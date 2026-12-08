@@ -1,0 +1,75 @@
+name: GIP (human)
+aliases: [Glucose-dependent insulinotropic polypeptide, Gastric inhibitory polypeptide, "GIP(1-42)"]
+class: Native incretin hormone
+sequence: YAEGTFISDYSIAMDKIHQQDFVNWLLAQKGKKNDWKHNITQ
+sequenceCitation:
+  source: uniprot
+  id: P09681
+  url: https://www.uniprot.org/uniprotkb/P09681/entry
+  note: PEPTIDE 52..93 "Gastric inhibitory polypeptide" (PRO_0000011215) of the human precursor.
+modifications: []
+derivedFrom: null
+comparedTo:
+  - slug: glp-1
+    reason: The two native incretin hormones; both are processed from different precursors.
+    citation:
+      source: uniprot
+      id: P09681
+      url: https://www.uniprot.org/uniprotkb/P09681/entry
+      note: UniProt names the protein "Incretin hormone"; GLP-1 is processed from proglucagon (P01275).
+family: glp-1
+structure:
+  source: pdb
+  id: 2QKH
+  chain: B
+  method: X-ray, 1.9 Å, bound to the GIP receptor extracellular domain
+  note: Chain B is full-length GIP(1-42), but only residues Tyr1–Lys32 have modelled coordinates.
+  citation:
+    source: doi
+    id: 10.1073/pnas.0706404104
+    url: https://doi.org/10.1073/pnas.0706404104
+    note: Parthier C, et al. PNAS 2007. PMID 17715056.
+helix:
+  relevant: true
+  note: Helical from Thr5 to Gln29 in the crystal structure (PDB 2QKH, chain B).
+  citation:
+    source: pdb
+    id: 2QKH
+    url: https://www.rcsb.org/structure/2QKH
+    note: struct_conf records Thr B5 – Gln B29.
+formula:
+  value: C226H338N60O66S
+  citation:
+    source: pubchem
+    id: CID 131954558
+    url: https://pubchem.ncbi.nlm.nih.gov/compound/131954558
+    note: PubChem record "GIP(human)".
+citedMasses:
+  - kind: average
+    value: 4984
+    citation:
+      source: pubchem
+      id: CID 131954558
+      url: https://pubchem.ncbi.nlm.nih.gov/compound/131954558
+      note: PubChem rounds the average mass to 4984.
+  - kind: monoisotopic
+    value: 4980.4657371
+    citation:
+      source: pubchem
+      id: CID 131954558
+      url: https://pubchem.ncbi.nlm.nih.gov/compound/131954558
+references:
+  - source: uniprot
+    id: P09681
+    url: https://www.uniprot.org/uniprotkb/P09681/entry
+  - source: pubchem
+    id: CID 131954558
+    url: https://pubchem.ncbi.nlm.nih.gov/compound/131954558
+  - source: doi
+    id: 10.1073/pnas.0706404104
+    url: https://doi.org/10.1073/pnas.0706404104
+summary: >-
+  Human GIP is a 42-residue peptide processed from its precursor (UniProt P09681, residues
+  52–93), with a free C-terminal acid. Its molecular formula is C226H338N60O66S.
+todos:
+  - PubChem gives the average mass only to the nearest dalton (4984).

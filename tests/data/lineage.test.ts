@@ -23,8 +23,19 @@ it('N-terminal extension', () => {
 it('identical sequence with no modifications (exenatide-style)', () => {
   expect(checkDerivation(mk('HGEG'), mk('HGEG'))).toEqual([]);
 });
-it('rejects an internal deletion (numbering gap)', () => {
+it('cited internal deletion leaves a gap in the shared numbering (des-Pro38 style)', () => {
   const r = applyDerivation(mk('HGSDP'), mk('HGDP', [{ position: 3, type: 'deletion', from: 'S', description: 'x', citation: cite }]));
+  expect(r.ok && r.tokens.map((x) => x.n)).toEqual([1, 2, 4, 5]);
+});
+it('substitution after an internal deletion reads the child residue at the shared number', () => {
+  const child = mk('HGDA', [
+    { position: 3, type: 'deletion', from: 'S', description: 'x', citation: cite },
+    { position: 5, type: 'substitution', from: 'P', description: 'x', citation: cite },
+  ]);
+  expect(checkDerivation(mk('HGSDP'), child)).toEqual([]);
+});
+it('rejects a deletion whose residue does not match', () => {
+  const r = applyDerivation(mk('HGSDP'), mk('HGDP', [{ position: 3, type: 'deletion', from: 'G', description: 'x', citation: cite }]));
   expect(r.ok).toBe(false);
 });
 it('rejects an extension that is not at a terminus', () => {

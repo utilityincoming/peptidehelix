@@ -1,0 +1,120 @@
+name: Tirzepatide
+aliases: [LY3298176]
+class: Incretin analog (lipidated GIP-based dual GIP/GLP-1 receptor agonist)
+sequence: Y[Aib]EGTFTSDYSI[Aib]LDKIAQKAFVQWLIAGGPSSGAPPPS
+sequenceCitation:
+  source: pdb
+  id: 7FIM
+  url: https://www.rcsb.org/structure/7FIM
+  note: >-
+    Entity 6 "Tirzepatide": Y(AIB)EGTFTSDYSI(AIB)LDKIAQKAFVQWLIAGGPSSGAPPPS. The same 39 residues are
+    given by ChEMBL CHEMBL4297839 and KEGG D11360 (X at positions 2 and 13).
+modifications:
+  - position: 20
+    type: lipidation
+    description: >-
+      Lys ε-amine acylated with a C20 fatty diacid (1,20-eicosanedioic acid) via a γ-Glu and two
+      8-amino-3,6-dioxaoctanoic acid spacers
+    formulaDelta: C37H65N3O12
+    blocksSideChain: true
+    citation:
+      source: fda-label
+      id: Mounjaro label, set ID 0818426a-53eb-4db7-9609-bbae1e7a3964
+      url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0818426a-53eb-4db7-9609-bbae1e7a3964
+      note: >-
+        "Lys residue at position 20 that is attached to 1,20-eicosanedioic acid via a linker". Delta = label
+        formula C225H348N48O68 minus amidated backbone C188H283N45O56. This composition equals two OEG units
+        (2 × C6H11NO3) + γ-Glu (C5H7NO3) + eicosanedioyl (C20H36O3); the label itself says only "via a linker".
+  - position: 39
+    type: amidation
+    description: C-terminal Ser amide
+    citation:
+      source: fda-label
+      id: Mounjaro label, set ID 0818426a-53eb-4db7-9609-bbae1e7a3964
+      url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0818426a-53eb-4db7-9609-bbae1e7a3964
+      note: '"a C-terminal amide".'
+derivedFrom: null
+comparedTo:
+  - slug: gip
+    reason: >-
+      The label says tirzepatide "is based on the GIP sequence", but it differs from GIP(1-39) at
+      many positions that no source lists as individual modifications, so it is compared, not derived.
+    citation:
+      source: fda-label
+      id: Mounjaro label, set ID 0818426a-53eb-4db7-9609-bbae1e7a3964
+      url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0818426a-53eb-4db7-9609-bbae1e7a3964
+      note: '"Tirzepatide is based on the GIP sequence and contains aminoisobutyric acid (Aib) in positions 2 and 13".'
+  - slug: glp-1
+    reason: Dual GIP and GLP-1 receptor agonist.
+    citation:
+      source: fda-label
+      id: Mounjaro label, set ID 0818426a-53eb-4db7-9609-bbae1e7a3964
+      url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0818426a-53eb-4db7-9609-bbae1e7a3964
+      note: '"a once weekly GIP receptor and GLP-1 receptor agonist".'
+family: glp-1
+structure:
+  source: pdb
+  id: 7FIM
+  chain: P
+  method: Cryo-EM, 3.4 Å, bound to the GLP-1 receptor–Gs complex
+  note: >-
+    Coordinates cover residues 1–29 only, and the deposited polymer lists Lys20 without the fatty-diacid linker. PDB 7FIY/7FIN and 7VBI/7VBH hold
+    other tirzepatide–receptor complexes.
+  citation:
+    source: doi
+    id: 10.1038/s41467-022-28683-0
+    url: https://doi.org/10.1038/s41467-022-28683-0
+    note: Primary citation of PDB 7FIM, PMID 35217653.
+helix:
+  relevant: true
+  note: Helical from Aib2 to Gly29 in the receptor-bound structure (PDB 7FIM, chain P).
+  citation:
+    source: pdb
+    id: 7FIM
+    url: https://www.rcsb.org/structure/7FIM
+    note: struct_conf records Aib P2 – Gly P29.
+formula:
+  value: C225H348N48O68
+  citation:
+    source: fda-label
+    id: Mounjaro label, set ID 0818426a-53eb-4db7-9609-bbae1e7a3964
+    url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0818426a-53eb-4db7-9609-bbae1e7a3964
+    note: Same formula in PubChem CID 166567236 and KEGG D11360.
+citedMasses:
+  - kind: average
+    value: 4813.53
+    citation:
+      source: fda-label
+      id: Mounjaro label, set ID 0818426a-53eb-4db7-9609-bbae1e7a3964
+      url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0818426a-53eb-4db7-9609-bbae1e7a3964
+  - kind: monoisotopic
+    value: 4810.5248574
+    citation:
+      source: pubchem
+      id: CID 166567236
+      url: https://pubchem.ncbi.nlm.nih.gov/compound/166567236
+references:
+  - source: fda-label
+    id: Mounjaro, set ID 0818426a-53eb-4db7-9609-bbae1e7a3964
+    url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0818426a-53eb-4db7-9609-bbae1e7a3964
+  - source: doi
+    id: 10.1016/j.molmet.2018.09.009
+    url: https://doi.org/10.1016/j.molmet.2018.09.009
+  - source: pubchem
+    id: CID 166567236
+    url: https://pubchem.ncbi.nlm.nih.gov/compound/166567236
+  - source: other
+    id: ChEMBL CHEMBL4297839
+    url: https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL4297839/
+  - source: pdb
+    id: 7FIM
+    url: https://www.rcsb.org/structure/7FIM
+summary: >-
+  Tirzepatide is a 39-residue peptide amide built on the GIP sequence, with Aib at positions 2
+  and 13 and a C20 fatty diacid attached to Lys20 through a γ-Glu and two OEG spacers. Its
+  molecular formula is C225H348N48O68.
+todos:
+  - Neither the label nor the primary paper (Coskun 2018, doi 10.1016/j.molmet.2018.09.009) lists the individual substitutions relative to GIP, so tirzepatide is linked to GIP with comparedTo, not derivedFrom.
+  - PubChem holds several untitled records with this formula (CIDs 166567236, 168009818, 163285897, 166639051, 172915556); CID 166567236 was used because it carries the tirzepatide synonyms.
+  - The linker composition (two OEG + γ-Glu) is inferred from the cited formula; the primary paper's Figure 1A (an image) was not read residue by residue.
+  - The label gives average mass 4813.53; KEGG D11360 gives 4813.45. The label value is used.

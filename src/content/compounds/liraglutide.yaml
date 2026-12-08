@@ -1,0 +1,105 @@
+name: Liraglutide
+aliases: [NN2211]
+class: Incretin analog (lipidated GLP-1 analog)
+sequence: HAEGTFTSDVSSYLEGQAAKEFIAWLVRGRG
+sequenceCitation:
+  source: pubchem
+  id: CID 16134956
+  url: https://pubchem.ncbi.nlm.nih.gov/compound/16134956
+  note: From the PubChem synonym giving the full residue-by-residue name (L-Histidyl-L-alanyl-...-L-arginylglycine).
+numbering:
+  start: 7
+  citation:
+    source: fda-label
+    id: Victoza label, set ID 5a9ef4ea-c76a-4d34-a604-27c5b505f5a4
+    url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a9ef4ea-c76a-4d34-a604-27c5b505f5a4
+    note: Label describes Arg for Lys at "position 34" and the acylated "lysine residue at position 26", i.e. GLP-1(7-37) numbering.
+modifications:
+  - position: 26
+    type: lipidation
+    description: Lys ε-amine acylated with palmitic acid (C16) via a γ-Glu spacer
+    formulaDelta: C21H37NO4
+    blocksSideChain: true
+    citation:
+      source: fda-label
+      id: Victoza label, set ID 5a9ef4ea-c76a-4d34-a604-27c5b505f5a4
+      url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a9ef4ea-c76a-4d34-a604-27c5b505f5a4
+      note: >-
+        "attaching a C-16 fatty acid (palmitic acid) with a glutamic acid spacer on the remaining lysine
+        residue at position 26". Delta = label formula C172H265N43O51 minus backbone C151H228N42O47; equals
+        palmitoyl (C16H30O) + γ-Glu residue (C5H7NO3), matching PubChem N6-(N-(1-oxohexadecyl)-L-gamma-glutamyl).
+  - position: 34
+    type: substitution
+    from: K
+    description: Lys → Arg
+    citation:
+      source: fda-label
+      id: Victoza label, set ID 5a9ef4ea-c76a-4d34-a604-27c5b505f5a4
+      url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a9ef4ea-c76a-4d34-a604-27c5b505f5a4
+      note: '"substituting arginine for lysine at position 34".'
+derivedFrom:
+  slug: glp-1
+  citation:
+    source: fda-label
+    id: Victoza label, set ID 5a9ef4ea-c76a-4d34-a604-27c5b505f5a4
+    url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a9ef4ea-c76a-4d34-a604-27c5b505f5a4
+    note: Label describes liraglutide as an analog of human GLP-1 engineered by the position-34 substitution and position-26 acylation.
+comparedTo: []
+family: glp-1
+structure:
+  source: pdb
+  id: 4APD
+  chain: A
+  method: Solution NMR
+  note: >-
+    Entry titled "Liraglutide"; the deposited polymer is the backbone only
+    (HAEGTFTSDVSSYLEGQAAKEFIAWLVRGRG) with no palmitoyl-γGlu side chain on Lys26.
+  citation:
+    source: pdb
+    id: 4APD
+    url: https://www.rcsb.org/structure/4APD
+    note: No primary citation DOI or PubMed ID is recorded in the entry.
+helix:
+  relevant: true
+  note: Helical segments Thr13–Tyr19 and Ala24–Arg34 in the NMR structure (PDB 4APD, chain A).
+  citation:
+    source: pdb
+    id: 4APD
+    url: https://www.rcsb.org/structure/4APD
+    note: struct_conf records Thr A13 – Tyr A19 and Ala A24 – Arg A34.
+formula:
+  value: C172H265N43O51
+  citation:
+    source: fda-label
+    id: Victoza label, set ID 5a9ef4ea-c76a-4d34-a604-27c5b505f5a4
+    url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a9ef4ea-c76a-4d34-a604-27c5b505f5a4
+    note: Same formula given by PubChem CID 16134956.
+citedMasses:
+  - kind: average
+    value: 3751.2
+    citation:
+      source: fda-label
+      id: Victoza label, set ID 5a9ef4ea-c76a-4d34-a604-27c5b505f5a4
+      url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a9ef4ea-c76a-4d34-a604-27c5b505f5a4
+  - kind: monoisotopic
+    value: 3748.9464612
+    citation:
+      source: pubchem
+      id: CID 16134956
+      url: https://pubchem.ncbi.nlm.nih.gov/compound/16134956
+references:
+  - source: pubchem
+    id: CID 16134956
+    url: https://pubchem.ncbi.nlm.nih.gov/compound/16134956
+  - source: fda-label
+    id: Victoza, set ID 5a9ef4ea-c76a-4d34-a604-27c5b505f5a4
+    url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a9ef4ea-c76a-4d34-a604-27c5b505f5a4
+  - source: pdb
+    id: 4APD
+    url: https://www.rcsb.org/structure/4APD
+summary: >-
+  Liraglutide is a 31-residue analog of GLP-1(7-37) with one backbone substitution (Arg34)
+  and a palmitoyl group on Lys26 attached through a γ-Glu spacer. Its molecular formula is
+  C172H265N43O51.
+todos:
+  - PDB 4APD has no primary citation recorded; find the publication describing the NMR structure.

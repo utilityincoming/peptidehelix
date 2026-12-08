@@ -16,6 +16,9 @@ import type { Formula } from './elements';
  *   Aib (2-aminoisobutyric acid): free amino acid C4H9NO2, PubChem CID 6119
  *   (https://pubchem.ncbi.nlm.nih.gov/compound/6119); residue = minus H2O.
  *   Kyte-Doolittle defines no value for Aib; it is excluded from GRAVY (see props.ts).
+ *   aMeL (alpha-methyl-L-leucine, 2-amino-2,4-dimethylpentanoic acid): free amino acid
+ *   C7H15NO2, PubChem CID 446181 (https://pubchem.ncbi.nlm.nih.gov/compound/446181);
+ *   residue = minus H2O. No Kyte-Doolittle value; excluded from GRAVY.
  */
 export interface Residue {
   code: string; // one-letter code, or bracketed name for non-standard
@@ -53,6 +56,7 @@ export const RESIDUES: Record<string, Residue> = Object.fromEntries(
     r('Y', 'Tyr', 'Tyrosine', { C: 9, H: 9, N: 1, O: 2 }, -1.3),
     r('V', 'Val', 'Valine', { C: 5, H: 9, N: 1, O: 1 }, 4.2),
     r('[Aib]', 'Aib', '2-Aminoisobutyric acid', { C: 4, H: 7, N: 1, O: 1 }, null, false),
+    r('[aMeL]', 'aMeL', 'alpha-Methyl-L-leucine', { C: 7, H: 13, N: 1, O: 1 }, null, false),
   ].map((x) => [x.code, x]),
 );
 

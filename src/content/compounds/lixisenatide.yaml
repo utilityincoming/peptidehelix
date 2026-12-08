@@ -1,0 +1,89 @@
+name: Lixisenatide
+aliases: [AVE0010, ZP10A]
+class: Incretin analog (exendin-4 analog)
+sequence: HGEGTFTSDLSKQMEEEAVRLFIEWLKNGGPSSGAPPSKKKKKK
+sequenceCitation:
+  source: pubchem
+  id: CID 90472060
+  url: https://pubchem.ncbi.nlm.nih.gov/compound/90472060
+  note: From the synonym H-His-Gly-Glu-...-Pro-Pro-Ser-Lys-Lys-Lys-Lys-Lys-Lys-NH2.
+modifications:
+  - position: 38
+    type: deletion
+    from: P
+    description: Pro38 removed (exendin-4 numbering)
+    citation:
+      source: pubchem
+      id: CID 90472060
+      url: https://pubchem.ncbi.nlm.nih.gov/compound/90472060
+      note: Synonym "Des-38-proline-exendine-4 (Heloderma suspectum)-(1-39)-peptidylpenta-L-lysyl-L-lysinamide".
+  - position: 40
+    type: extension
+    residues: KKKKKK
+    description: Six Lys added at the C-terminus
+    citation:
+      source: pubchem
+      id: CID 90472060
+      url: https://pubchem.ncbi.nlm.nih.gov/compound/90472060
+      note: Same synonym (penta-L-lysyl-L-lysinamide after exendin-4(1-39) des-Pro38).
+  - position: 44
+    type: amidation
+    description: C-terminal Lys amide
+    citation:
+      source: fda-label
+      id: Soliqua 100/33 label, set ID 4bba538b-cf7c-4310-ae8f-cb711ed21bcc
+      url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4bba538b-cf7c-4310-ae8f-cb711ed21bcc
+      note: '"a protein containing 44 amino acids, which is amidated at the C-terminal amino acid (position 44)".'
+derivedFrom:
+  slug: exenatide
+  citation:
+    source: pubchem
+    id: CID 90472060
+    url: https://pubchem.ncbi.nlm.nih.gov/compound/90472060
+    note: Named as des-38-proline-exendin-4(1-39) with a C-terminal hexa-lysine amide.
+comparedTo: []
+family: glp-1
+structure:
+  source: none
+  note: No PDB entry found by RCSB full-text search for "lixisenatide" (2026-12-08).
+helix:
+  relevant: true
+  note: No experimental structure of lixisenatide itself; its exendin-4 core is helical in PDB 1JRJ (see exenatide).
+  citation:
+    source: pdb
+    id: 1JRJ
+    url: https://www.rcsb.org/structure/1JRJ
+    note: Parent peptide only.
+formula:
+  value: C215H347N61O65S
+  citation:
+    source: pubchem
+    id: CID 90472060
+    url: https://pubchem.ncbi.nlm.nih.gov/compound/90472060
+citedMasses:
+  - kind: average
+    value: 4858.5
+    citation:
+      source: fda-label
+      id: Soliqua 100/33 label, set ID 4bba538b-cf7c-4310-ae8f-cb711ed21bcc
+      url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4bba538b-cf7c-4310-ae8f-cb711ed21bcc
+      note: Label gives 4.8585 kDa.
+  - kind: monoisotopic
+    value: 4855.5443218
+    citation:
+      source: pubchem
+      id: CID 90472060
+      url: https://pubchem.ncbi.nlm.nih.gov/compound/90472060
+references:
+  - source: pubchem
+    id: CID 90472060
+    url: https://pubchem.ncbi.nlm.nih.gov/compound/90472060
+  - source: fda-label
+    id: Soliqua 100/33, set ID 4bba538b-cf7c-4310-ae8f-cb711ed21bcc
+    url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4bba538b-cf7c-4310-ae8f-cb711ed21bcc
+summary: >-
+  Lixisenatide is a 44-residue analog of exendin-4 with Pro38 removed and six lysines
+  added at the C-terminus, which is amidated. Its molecular formula is C215H347N61O65S.
+todos:
+  - The stand-alone Adlyxin label was not found in openFDA; the Soliqua 100/33 combination label was used for length, amidation and mass.
+  - No PDB structure; recheck RCSB.

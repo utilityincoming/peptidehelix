@@ -11,12 +11,15 @@ export type DeriveResult = { ok: true; tokens: NumberedToken[] } | { ok: false; 
  *  - deletion: remove the parent residue at `position` (parent numbering; `from` must match)
  *  - substitution: replace the residue at `position` (`from` must equal the parent residue)
  *  - extension: add `residues` starting at `position`, at the N- or C-terminus
- * Retained residues keep the parent's numbering. Side-chain modifications are ignored.
+ * Retained residues keep the parent's numbering, so a cited internal deletion leaves a gap in
+ * the shared numbering (e.g. des-Pro38). Substitutions are read from the child's sequence at the
+ * same shared number. Side-chain modifications are ignored.
  */
 export function applyDerivation(parent: Compound, child: Compound): DeriveResult {
   const pt = tokenize(parent.sequence).map((t, i) => ({ n: i + parent.numbering.start, t }));
   let cur: NumberedToken[] = pt.map((x) => ({ ...x }));
   const mods = child.modifications;
+  const deleted = new Set<number>();
 
   for (const m of mods.filter((x) => x.type === 'deletion')) {
     if (m.position === null) return { ok: false, error: 'deletion needs a position' };
@@ -24,6 +27,7 @@ export function applyDerivation(parent: Compound, child: Compound): DeriveResult
     if (!at) return { ok: false, error: `deletion at ${m.position}: parent has no residue there` };
     if (m.from && m.from !== at.t) return { ok: false, error: `deletion at ${m.position}: parent residue is ${at.t}, not ${m.from}` };
     cur = cur.filter((x) => x.n !== m.position);
+    deleted.add(m.position);
   }
   for (const m of mods.filter((x) => x.type === 'substitution')) {
     if (m.position === null) return { ok: false, error: 'substitution needs a position' };
@@ -31,7 +35,7 @@ export function applyDerivation(parent: Compound, child: Compound): DeriveResult
     if (!at) return { ok: false, error: `substitution at ${m.position}: no parent residue there` };
     if (!m.from) return { ok: false, error: `substitution at ${m.position}: "from" is required` };
     if (m.from !== at.t) return { ok: false, error: `substitution at ${m.position}: parent residue is ${at.t}, not ${m.from}` };
-    const now = childSeqAt(child, m.position);
+    const now = childSeqAt(child, m.position, deleted);
     if (!now) return { ok: false, error: `substitution at ${m.position}: outside this compound's sequence` };
     at.t = now;
   }
@@ -44,14 +48,17 @@ export function applyDerivation(parent: Compound, child: Compound): DeriveResult
     else return { ok: false, error: `extension at ${m.position} is not at a terminus` };
   }
   for (let i = 1; i < cur.length; i++) {
-    if (cur[i].n !== cur[i - 1].n + 1) return { ok: false, error: `numbering gap after ${cur[i - 1].n} (internal deletions need renumbering, which is not supported)` };
+    for (let n = cur[i - 1].n + 1; n < cur[i].n; n++) {
+      if (!deleted.has(n)) return { ok: false, error: `numbering gap at ${n} without a cited deletion` };
+    }
   }
   return { ok: true, tokens: cur };
 }
 
-/** The child's residue at a given number in its own numbering. */
-function childSeqAt(child: Compound, n: number): string {
-  return tokenize(child.sequence)[n - child.numbering.start] ?? '';
+/** The child's residue at a shared number, skipping numbers removed by deletions before it. */
+function childSeqAt(child: Compound, n: number, deleted: Set<number>): string {
+  const shift = [...deleted].filter((d) => d < n).length;
+  return tokenize(child.sequence)[n - child.numbering.start - shift] ?? '';
 }
 
 /** Errors for a derivedFrom relation: result must equal the child's sequence and numbering. */
