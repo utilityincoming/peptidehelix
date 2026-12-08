@@ -23,6 +23,19 @@ formula:
     source: pubchem
     id: CID 9941957
     url: https://pubchem.ncbi.nlm.nih.gov/compound/9941957
+citedMasses:
+  - kind: average
+    value: 1419.5
+    citation:
+      source: pubchem
+      id: CID 9941957
+      url: https://pubchem.ncbi.nlm.nih.gov/compound/9941957
+  - kind: monoisotopic
+    value: 1418.70415882
+    citation:
+      source: pubchem
+      id: CID 9941957
+      url: https://pubchem.ncbi.nlm.nih.gov/compound/9941957
 references:
   - source: pubchem
     id: CID 9941957

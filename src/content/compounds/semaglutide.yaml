@@ -76,6 +76,19 @@ formula:
     id: Ozempic/Rybelsus label, set ID 27f15fac-7d98-4114-a2ec-92494a91da98
     url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=27f15fac-7d98-4114-a2ec-92494a91da98
     note: Same formula given by PubChem CID 56843331.
+citedMasses:
+  - kind: average
+    value: 4113.58
+    citation:
+      source: fda-label
+      id: Ozempic/Rybelsus label, set ID 27f15fac-7d98-4114-a2ec-92494a91da98
+      url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=27f15fac-7d98-4114-a2ec-92494a91da98
+  - kind: monoisotopic
+    value: 4111.115377
+    citation:
+      source: pubchem
+      id: CID 56843331
+      url: https://pubchem.ncbi.nlm.nih.gov/compound/56843331
 references:
   - source: pubchem
     id: CID 56843331

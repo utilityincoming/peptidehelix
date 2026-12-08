@@ -1,0 +1,27 @@
+/**
+ * Data integrity gate. Run before every build (npm "prebuild") and in CI.
+ * Exits 1 on any error; prints warnings (mass deviations > 0.05%) without failing.
+ */
+import { readdirSync, readFileSync } from 'node:fs';
+import { join, basename } from 'node:path';
+import { parse } from 'yaml';
+import { checkDataset } from '../src/lib/integrity';
+import { derive } from '../src/lib/compound';
+
+const dir = join(process.cwd(), 'src/content/compounds');
+const raw = readdirSync(dir)
+  .filter((f) => f.endsWith('.yaml'))
+  .map((f) => ({ slug: basename(f, '.yaml'), data: parse(readFileSync(join(dir, f), 'utf8')) }));
+
+const report = checkDataset(raw);
+for (const { slug, data } of report.compounds) {
+  const d = derive(data);
+  console.log(`  ${slug.padEnd(14)} ${d.formulaString.padEnd(18)} avg ${d.average.toFixed(3)}  mono ${d.monoisotopic.toFixed(4)}`);
+}
+for (const w of report.warnings) console.warn(`WARN  ${w.slug}: ${w.message}`);
+for (const e of report.errors) console.error(`ERROR ${e.slug}: ${e.message}`);
+if (report.errors.length) {
+  console.error(`\nData check failed with ${report.errors.length} error(s).`);
+  process.exit(1);
+}
+console.log(`Data check passed (${raw.length} compounds, ${report.warnings.length} warning(s)).`);
