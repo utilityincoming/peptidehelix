@@ -1,0 +1,60 @@
+# PeptideHelix: standing rules
+
+A structure-first reference for research peptides (Astro static + TypeScript + Tailwind, on Vercel).
+These rules apply to every change. When a request conflicts with them, stop and ask.
+
+## Scope
+- Chemistry and structure only. No dosing, protocols, cycles, reconstitution, sourcing, prices,
+  vendor links or benefit/effect claims, anywhere: page copy, data files, meta tags, alt text.
+- `npm run lint:scope` enforces this at build time. Legitimate scientific uses of a flagged word go in
+  `scope-allowlist.json` with a one-line justification; never weaken the term list to pass.
+- Site-wide footer: "For research and educational reference. Not medical advice."
+
+## Data
+- Every sequence, modification, structure, formula, mass and relationship carries a citation
+  (UniProt, PubChem, PDB, FDA label, DOI/PMID). If it cannot be cited, leave it out and record it in
+  the compound's `todos`.
+- Never fill in chemistry from memory. Fetch the source and read the value; record what was read in
+  the citation `note`.
+- Where sources disagree, model the cited consensus, record the disagreement in `todos`, and say so
+  in the report.
+- Structures carry a provenance label: "Experimental (PDB xxxx)", "Predicted (model, confidence)" or
+  "No structure available". Never present a predicted model as experimental. If a deposited
+  structure differs from the compound (missing side chain, different terminus), say so in `note`.
+
+## Security and performance
+- No `innerHTML`, `outerHTML`, `insertAdjacentHTML`, `eval` or `new Function` (ESLint enforces).
+  Write untrusted text with `textContent`.
+- Strict CSP from `vercel.json`: no inline scripts, no inline `style` attributes, no third-party
+  hosts. Self-host every asset (structures in `public/structures/`, fonts from npm).
+- JavaScript only in islands (`src/components/islands/`). Pages without islands ship no JS, except
+  the Vercel Web Analytics tag in Vercel builds.
+- All user and URL input goes through the validators in `src/lib/chem/parse.ts`.
+- Lighthouse budget: ≥ 95 in every category on home and compound pages.
+
+## Workflow
+- `npm run build` (which runs the data check and scope lint) and CI must pass before anything
+  reaches main. Keep CI green.
+- Commit in small steps with clear messages; work on a branch and open a PR.
+
+## Commands (work the same in Windows PowerShell)
+
+| Command | What it does |
+| --- | --- |
+| `npm ci` | Install exact dependencies |
+| `npm run dev` | Local dev server |
+| `npm test` | Vitest: chemistry, validators, URL-state fuzzing, data integrity |
+| `npm run lint` | ESLint (bans `innerHTML`, `eval` and friends) |
+| `npm run typecheck` | `astro check` |
+| `npm run check:data` | Strict schema + cross-record checks; warns on >0.05% mass deviation |
+| `npm run lint:scope` | Banned-term compliance scan (`scripts/scope-terms.ts`, `scope-allowlist.json`) |
+| `npm run build` | Runs `check:data` and `lint:scope`, builds, then scope-lints the generated HTML |
+| `node scripts/serve-dist.mjs` | Serve `dist/` with the `vercel.json` headers (CSP) for local testing |
+| `npx tsx scripts/fetch-structures.ts` | Re-extract PDB chains into `public/structures/` after data changes |
+
+## Adding a compound
+1. Add `src/content/compounds/<slug>.yaml`. Every sequence, modification, structure and cited mass
+   needs a citation; anything you cannot cite goes in `todos`.
+2. If it has a PDB structure, run `npx tsx scripts/fetch-structures.ts` and commit the new file in
+   `public/structures/`.
+3. `npm run build` must pass.
