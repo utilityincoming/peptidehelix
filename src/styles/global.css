@@ -1,22 +1,51 @@
 @import "tailwindcss";
 
+/* Self-hosted fonts (OFL), latin subset only, served same-origin (CSP 'self').
+   Display: Source Serif 4 500 (+ italic for the wordmark). UI: Inter 400/500.
+   Data: JetBrains Mono 400. */
+@import "@fontsource/source-serif-4/latin-500.css";
+@import "@fontsource/source-serif-4/latin-500-italic.css";
+@import "@fontsource/inter/latin-400.css";
+@import "@fontsource/inter/latin-500.css";
+@import "@fontsource/jetbrains-mono/latin-400.css";
+
 @theme {
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", "Segoe UI Mono", Menlo, Consolas, monospace;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Source Serif 4", ui-serif, Georgia, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  /* Direction A — lab notebook */
+  --color-bg: #faf8f3;
+  --color-surface: #ffffff;
   --color-ink: #14213d;
-  --color-accent: #0b6e69;
+  --color-muted: #5b6478;
+  --color-rule: #e4e0d6;
+  --color-accent: #0b6e69;        /* links, focus */
   --color-accent-soft: #e3f2f1;
-  --color-hydrophobic: #8a5a00;
-  --color-acidic: #b42318;
-  --color-basic: #1d4ed8;
-  --color-polar: #0b6e69;
-  --color-special: #6b21a8;
+  --color-signal: #c8553d;        /* modified positions, deltas */
+  --color-signal-soft: #f7e7e2;
+
+  /* Residue classes — tuned for AA text on the light surfaces, hue kept.
+     Letters and markers always accompany colour; colour is never the only signal. */
+  --color-hydrophobic: #8a5a00;   /* hue of #D08A1E, darkened for AA text */
+  --color-basic: #2558c0;         /* hue of #2F6FDB, darkened for AA text */
+  --color-acidic: #bc2f32;        /* hue of #C9373A, darkened for AA text */
+  --color-polar: #0b6e69;         /* hue of #0E8C7E, darkened for AA text */
+  --color-special: #6a32b0;       /* Gly/Pro, hue of #7A3FC4, darkened for AA text */
+  --color-nonstandard: #5b6478;   /* non-standard: neutral outline */
 }
 
-html { color: var(--color-ink); background: #fbfbf9; }
+html { color: var(--color-ink); background: var(--color-bg); }
+body { font-family: var(--font-sans); }
+h1, h2, h3, .font-display { font-family: var(--font-serif); }
+
 a { color: var(--color-accent); text-decoration: underline; text-underline-offset: 2px; }
 nav a, a.no-underline { text-decoration: none; }
 nav a:hover { text-decoration: underline; }
 a:hover { text-decoration-thickness: 2px; }
-:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; border-radius: 2px; }
+
+/* Native form controls (radios, checkboxes) adopt the accent. */
+:root { accent-color: var(--color-accent); }
+
+:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; border-radius: 2px; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
