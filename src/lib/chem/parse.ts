@@ -1,4 +1,5 @@
 import { RESIDUES } from './residues';
+import { ELEMENTS, type Element, type Formula } from './elements';
 
 /**
  * The single shared validator for every sequence and mass input on the site
@@ -89,4 +90,35 @@ export function parseMass(input: unknown): MassResult {
   if (!Number.isFinite(value) || value <= 0) return { ok: false, error: 'Mass must be greater than 0.' };
   if (value >= MAX_MASS_DA) return { ok: false, error: `Mass must be under ${MAX_MASS_DA.toLocaleString('en-US')} Da.` };
   return { ok: true, value };
+}
+
+export const MAX_FORMULA_LENGTH = 64;
+export type FormulaResult = { ok: true; formula: Formula; text: string } | { ok: false; error: string };
+
+/**
+ * Parse an optional modification given as a change in elemental composition,
+ * e.g. "C35H61N3O12" or "H-2". Only C, H, N, O, S, Na, K; counts up to ±9999.
+ * Empty input is valid and means "no extra modification".
+ */
+export function parseFormulaDelta(input: unknown): FormulaResult {
+  if (typeof input !== 'string') return { ok: false, error: 'Modification must be text.' };
+  const s = input.replace(/\s+/g, '');
+  if (s === '') return { ok: true, formula: {}, text: '' };
+  if (s.length > MAX_FORMULA_LENGTH) return { ok: false, error: `Modification formula is longer than ${MAX_FORMULA_LENGTH} characters.` };
+  const formula: Formula = {};
+  let pos = 0;
+  const re = /([A-Z][a-z]?)(-?\d{0,4})/y;
+  while (pos < s.length) {
+    re.lastIndex = pos;
+    const m = re.exec(s);
+    if (!m || !(m[1] in ELEMENTS)) {
+      const ch = Array.from(s.slice(pos))[0];
+      return { ok: false, error: `Unexpected ${describeChar(ch)} at position ${pos + 1} of the formula. Use elements C, H, N, O, S, Na, K with counts, e.g. C2H2O.` };
+    }
+    if (m[2] === '-') return { ok: false, error: `Missing count after "-" at position ${pos + m[1].length + 1}.` };
+    const el = m[1] as Element;
+    formula[el] = (formula[el] ?? 0) + (m[2] === '' ? 1 : Number(m[2]));
+    pos = re.lastIndex;
+  }
+  return { ok: true, formula, text: s };
 }

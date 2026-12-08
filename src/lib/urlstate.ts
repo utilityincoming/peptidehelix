@@ -1,4 +1,4 @@
-import { parseMass, parseSequence } from './chem/parse';
+import { parseFormulaDelta, parseMass, parseSequence } from './chem/parse';
 
 /** Total query-string length we will read or write. Anything longer is ignored. */
 export const MAX_URL_STATE = 1024;
@@ -9,9 +9,10 @@ export interface MassCheckState {
   kind: 'avg' | 'mono';
   tol: string;
   amidated: boolean;
+  mod: string; // extra composition delta, '' if none
 }
 
-export const DEFAULT_MASS_CHECK: MassCheckState = { seq: '', mass: '', kind: 'avg', tol: '0.5', amidated: false };
+export const DEFAULT_MASS_CHECK: MassCheckState = { seq: '', mass: '', kind: 'avg', tol: '0.5', amidated: false, mod: '' };
 
 /**
  * Read mass-check state from a query string. Every param goes through the same
@@ -34,6 +35,11 @@ export function readMassCheckState(search: unknown): MassCheckState {
       if (t.ok && t.value <= 100) out.tol = tol;
     }
     out.amidated = p.get('amide') === '1';
+    const mod = p.get('mod');
+    if (mod !== null) {
+      const m = parseFormulaDelta(mod);
+      if (m.ok) out.mod = m.text;
+    }
   } catch {
     return { ...DEFAULT_MASS_CHECK };
   }
@@ -48,6 +54,7 @@ export function writeMassCheckState(s: MassCheckState): string {
   if (s.kind !== DEFAULT_MASS_CHECK.kind) p.set('kind', s.kind);
   if (s.tol && s.tol !== DEFAULT_MASS_CHECK.tol) p.set('tol', s.tol.trim());
   if (s.amidated) p.set('amide', '1');
+  if (s.mod) p.set('mod', s.mod.replace(/\s+/g, ''));
   const q = p.toString();
   return q.length > MAX_URL_STATE ? '' : q;
 }

@@ -46,21 +46,34 @@ class PhViewer extends HTMLElement {
   private io: IntersectionObserver | null = null;
   private started = false;
   private onPageHide = () => this.dispose();
+  /** Restored from the back/forward cache after pagehide disposed the viewer: reset to the idle state. */
+  private onPageShow = (e: PageTransitionEvent) => {
+    if (!e.persisted || this.viewer) return;
+    this.started = false;
+    this.setMessage('3D model released while you were away. Press the button to load it again.', { showButton: true });
+    this.observe();
+  };
+
+  private observe() {
+    if (!('IntersectionObserver' in window)) return;
+    this.io?.disconnect();
+    this.io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) this.start();
+    }, { rootMargin: '200px' });
+    this.io.observe(this);
+  }
 
   connectedCallback() {
     const btn = this.querySelector<HTMLButtonElement>('[data-role="load"]');
     btn?.addEventListener('click', () => this.start());
-    if ('IntersectionObserver' in window) {
-      this.io = new IntersectionObserver((entries) => {
-        if (entries.some((e) => e.isIntersecting)) this.start();
-      }, { rootMargin: '200px' });
-      this.io.observe(this);
-    }
+    this.observe();
     window.addEventListener('pagehide', this.onPageHide);
+    window.addEventListener('pageshow', this.onPageShow);
   }
 
   disconnectedCallback() {
     window.removeEventListener('pagehide', this.onPageHide);
+    window.removeEventListener('pageshow', this.onPageShow);
     this.dispose();
   }
 
@@ -151,6 +164,7 @@ class PhViewer extends HTMLElement {
       v.clear();
       const gl = canvas?.getContext('webgl2') ?? canvas?.getContext('webgl');
       gl?.getExtension('WEBGL_lose_context')?.loseContext();
+      canvas?.parentElement?.remove();
     } catch {
       /* best effort */
     }

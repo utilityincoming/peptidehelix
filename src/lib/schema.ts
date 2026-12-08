@@ -8,7 +8,7 @@ import { z } from 'zod';
 export const citation = z.strictObject({
   source: z.enum(['uniprot', 'pubchem', 'drugbank', 'fda-label', 'pdb', 'doi', 'pmid', 'other']),
   id: z.string(),
-  url: z.string().url(),
+  url: z.url({ protocol: /^https$/ }),
   note: z.string().optional(),
 });
 

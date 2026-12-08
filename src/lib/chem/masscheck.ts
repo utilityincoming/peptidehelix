@@ -52,7 +52,8 @@ export function massCheck(input: MassCheckInput): MassCheckResult {
     cands.push({ label: 'Missing C-terminal amidation (free acid)', shift: -f(MOD_DELTAS.amidation, kind) });
   }
   for (const code of [...new Set(tokens)]) {
-    cands.push({ label: `Deletion of one ${RESIDUES[code].three} (${code})`, shift: -residueMass(code, kind) });
+    const r = RESIDUES[code];
+    cands.push({ label: r.standard ? `Deletion of one ${r.three} (${code})` : `Deletion of one ${r.three}`, shift: -residueMass(code, kind) });
   }
 
   const explanations = cands

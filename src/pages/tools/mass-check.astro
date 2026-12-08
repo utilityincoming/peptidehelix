@@ -1,0 +1,75 @@
+---
+import Base from '../../layouts/Base.astro';
+import { MAX_MASS_DA, MAX_SEQUENCE_LENGTH } from '../../lib/chem';
+---
+<Base
+  title="Peptide mass check: expected vs reported mass"
+  description="Compare a reported peptide mass with the expected average and monoisotopic mass for a sequence, and list single-event mass shifts that could explain the difference."
+  path="/tools/mass-check"
+>
+  <h1 class="text-3xl font-bold mb-2">Mass check</h1>
+  <div role="note" class="mb-6 rounded border-l-4 border-amber-500 bg-amber-50 p-3 text-sm text-amber-950 max-w-3xl">
+    <p><strong>Screening aid, not a verification.</strong> This compares one number with another. A matching mass does not confirm identity, sequence or purity, and a mismatch has many possible causes beyond those listed. Confirmatory analysis needs orthogonal methods (for example MS/MS sequencing and HPLC).</p>
+  </div>
+
+  <ph-mass-check class="grid gap-8 lg:grid-cols-[minmax(0,22rem)_1fr]">
+    <form data-role="form" class="space-y-4" novalidate>
+      <div>
+        <label for="mc-seq" class="block font-medium">Sequence</label>
+        <p id="mc-seq-help" class="text-xs text-slate-600">One-letter codes, up to {MAX_SEQUENCE_LENGTH} residues. Spaces and numbers are ignored. Supported non-standard token: [Aib].</p>
+        <textarea id="mc-seq" name="seq" rows="4" spellcheck="false" autocomplete="off" aria-describedby="mc-seq-help mc-seq-err" class="mt-1 w-full rounded border border-slate-400 bg-white p-2 font-mono text-sm"></textarea>
+        <p id="mc-seq-err" class="text-sm text-red-800" aria-live="polite"></p>
+      </div>
+      <fieldset>
+        <legend class="font-medium">Modifications (optional)</legend>
+        <label class="mt-1 flex items-center gap-2 text-sm"><input type="checkbox" name="amide" id="mc-amide" /> C-terminal amide</label>
+        <label for="mc-mod" class="block text-sm mt-2">Extra composition change</label>
+        <p id="mc-mod-help" class="text-xs text-slate-600">Elemental formula added to the peptide, e.g. C35H61N3O12. Negative counts allowed (H-2).</p>
+        <input id="mc-mod" name="mod" type="text" autocomplete="off" spellcheck="false" aria-describedby="mc-mod-help mc-mod-err" class="mt-1 w-full rounded border border-slate-400 bg-white p-2 font-mono text-sm" />
+        <p id="mc-mod-err" class="text-sm text-red-800" aria-live="polite"></p>
+      </fieldset>
+      <div>
+        <label for="mc-mass" class="block font-medium">Reported mass (Da)</label>
+        <p id="mc-mass-help" class="text-xs text-slate-600">Neutral mass as written on the certificate of analysis. Plain decimal under {MAX_MASS_DA.toLocaleString('en-US')}.</p>
+        <input id="mc-mass" name="mass" type="text" inputmode="decimal" autocomplete="off" aria-describedby="mc-mass-help mc-mass-err" class="mt-1 w-full rounded border border-slate-400 bg-white p-2 font-mono text-sm" />
+        <p id="mc-mass-err" class="text-sm text-red-800" aria-live="polite"></p>
+      </div>
+      <fieldset>
+        <legend class="font-medium">Compare against</legend>
+        <label class="mr-4 text-sm"><input type="radio" name="kind" value="avg" checked /> Average mass</label>
+        <label class="text-sm"><input type="radio" name="kind" value="mono" /> Monoisotopic mass</label>
+      </fieldset>
+      <div>
+        <label for="mc-tol" class="block font-medium">Tolerance (Da)</label>
+        <input id="mc-tol" name="tol" type="text" inputmode="decimal" value="0.5" autocomplete="off" aria-describedby="mc-tol-err" class="mt-1 w-32 rounded border border-slate-400 bg-white p-2 font-mono text-sm" />
+        <p id="mc-tol-err" class="text-sm text-red-800" aria-live="polite"></p>
+      </div>
+      <p class="text-xs text-slate-600">Results update as you type. The page address updates too, so you can bookmark or share a check.</p>
+    </form>
+
+    <section aria-labelledby="mc-results-h" aria-live="polite">
+      <h2 id="mc-results-h" class="text-xl font-semibold mb-2">Results</h2>
+      <p data-role="empty" class="text-slate-700">Enter a sequence and a reported mass.</p>
+      <div data-role="results" hidden>
+        <dl class="grid grid-cols-[auto_1fr] gap-x-6 gap-y-1 text-sm mb-4">
+          <dt class="text-slate-600">Expected average mass</dt><dd class="font-mono" data-out="avg"></dd>
+          <dt class="text-slate-600">Expected monoisotopic mass</dt><dd class="font-mono" data-out="mono"></dd>
+          <dt class="text-slate-600">Molecular formula</dt><dd class="font-mono" data-out="formula"></dd>
+          <dt class="text-slate-600">Reported − expected</dt><dd class="font-mono" data-out="delta"></dd>
+        </dl>
+        <h3 class="font-semibold mb-1">Candidate explanations, closest first</h3>
+        <p class="text-xs text-slate-600 mb-2">Each row is a single event. "Residual" is how far the observed difference is from that event's mass shift.</p>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm border-collapse">
+            <caption class="sr-only">Candidate explanations ranked by residual</caption>
+            <thead><tr class="text-left border-b border-slate-300"><th scope="col" class="py-1 pr-3">Rank</th><th scope="col" class="py-1 pr-3">Explanation</th><th scope="col" class="py-1 pr-3">Shift (Da)</th><th scope="col" class="py-1 pr-3">Residual (Da)</th><th scope="col" class="py-1">Within tolerance</th></tr></thead>
+            <tbody data-out="rows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </ph-mass-check>
+  <script>
+    import '../../components/islands/masscheck';
+  </script>
+</Base>

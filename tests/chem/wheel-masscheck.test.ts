@@ -37,6 +37,11 @@ describe('massCheck', () => {
   });
 });
 
+it('labels non-standard deletions without repeating the token', () => {
+  const r = massCheck({ tokens: tokenize('H[Aib]EG'), mods: [], reported: 400, kind: 'avg', tolerance: 0.5 });
+  expect(r.explanations.map((e) => e.label)).toContain('Deletion of one Aib');
+});
+
 describe('parsing and charge options', () => {
   it('amidation removes the C-terminal negative charge', () => {
     expect(netChargeAtPH('GGG', 7, { cTermAmidated: true }) - netChargeAtPH('GGG', 7)).toBeCloseTo(1, 2);
