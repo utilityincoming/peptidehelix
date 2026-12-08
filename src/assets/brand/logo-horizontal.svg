@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 252 64" role="img" aria-label="PeptideHelix">
+  <title>PeptideHelix</title>
+  <g transform="translate(4,4) scale(0.8125)">
+    <circle cx="32" cy="32" r="27" fill="none" stroke="#14213d" stroke-width="2.5"/>
+    <g stroke="#b9c0cf" stroke-width="2.5" stroke-linecap="round">
+      <line x1="32" y1="32" x2="32" y2="12"/><line x1="32" y1="32" x2="51.7" y2="35.47"/>
+      <line x1="32" y1="32" x2="25.16" y2="50.79"/><line x1="32" y1="32" x2="14.68" y2="22"/>
+    </g>
+    <circle cx="32" cy="12" r="5.5" fill="#14213d"/><circle cx="51.7" cy="35.47" r="5.5" fill="#0b6e69"/>
+    <circle cx="25.16" cy="50.79" r="5.5" fill="#14213d"/><circle cx="14.68" cy="22" r="5.5" fill="#0b6e69"/>
+    <circle cx="32" cy="32" r="3.2" fill="#0b6e69"/>
+  </g>
+  <text x="68" y="42" font-family="Source Serif 4, Georgia, serif" font-size="30" font-weight="500">
+    <tspan fill="#14213d">Peptide</tspan><tspan fill="#0b6e69" font-style="italic">Helix</tspan>
+  </text>
+</svg>

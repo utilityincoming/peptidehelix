@@ -6,3 +6,14 @@ dist/
 .DS_Store
 *.tsbuildinfo
 coverage/
+
+# visual tooling output
+screenshots/
+# generated brand rasters (built by scripts/brand-icons.ts)
+public/favicon.ico
+public/favicon.svg
+public/apple-touch-icon.png
+public/icon-192.png
+public/icon-512.png
+public/icon-maskable-512.png
+public/backbones/

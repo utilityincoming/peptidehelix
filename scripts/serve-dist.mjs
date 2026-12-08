@@ -25,8 +25,12 @@ createServer((req, res) => {
   const url = new URL(req.url, 'http://x');
   let p = normalize(decodeURIComponent(url.pathname)).replace(/^(\.\.[/\\])+/, '');
   let file = join(root, p);
-  if (existsSync(file) && statSync(file).isDirectory()) file = join(file, 'index.html');
-  else if (!existsSync(file) && existsSync(file + '.html')) file += '.html';
+  // cleanUrls: prefer a `foo.html` sibling over a `foo/` directory (Vercel serves
+  // compounds.html for /compounds even though a compounds/ directory also exists).
+  if (!existsSync(file) || statSync(file).isDirectory()) {
+    if (existsSync(file + '.html')) file += '.html';
+    else if (existsSync(join(file, 'index.html'))) file = join(file, 'index.html');
+  }
   const headers = headersFor(url.pathname);
   if (!file.startsWith(root) || !existsSync(file)) {
     const nf = join(root, '404.html');
