@@ -33,6 +33,14 @@ Astro (static) + TypeScript + Tailwind, deployed on Vercel.
 2. If it has a PDB structure, run `npx tsx scripts/fetch-structures.ts` and commit the new file in `public/structures/`.
 3. `npm run build` must pass.
 
+## Embeds
+
+`/embed/[slug]` is a minimal frameable view (provenance badge, lazy 3D viewer or 2D fallback,
+disclaimer, link back). It is the only route `vercel.json` lets other sites frame
+(`frame-ancestors *`); every other page sends `frame-ancestors 'none'` and `X-Frame-Options: DENY`.
+Embed pages are `noindex`, canonicalised to the compound page, and excluded from the sitemap.
+Each compound page shows copy-ready iframe code (560×500, which fits the disclaimer down to 360 px wide).
+
 ## Analytics
 
 Vercel Web Analytics is loaded only in Vercel builds (`VERCEL=1`), from the same-origin
@@ -41,6 +49,5 @@ contain no analytics tag. This is the one script present on pages without island
 
 ## Hooks for later (not built in v1)
 
-- `/embed/[slug]`: `vercel.json` already gives `/embed/*` a CSP that allows framing; build the page there.
 - More analog families: add the root slug to `ANALOG_PAGES` in `src/lib/compound.ts` and a page under `src/pages/analogs/`.
 - Predicted structures: the schema's `structure.source: predicted` (with model and confidence) and the dashed provenance badge are in place.

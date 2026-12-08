@@ -5,17 +5,19 @@
  * (and the viewer is near the viewport), or presses "Load 3D model". Without WebGL, the 2D fallback
  * slot is shown instead.
  */
-interface Props { src: string; label: string; residues: number }
-const { src, label, residues } = Astro.props;
+interface Props { src: string; label: string; residues: number; compact?: boolean }
+const { src, label, residues, compact = false } = Astro.props;
 ---
 <ph-viewer data-src={src} data-label={label} class="block">
-  <div data-role="stage" class="relative h-80 w-full rounded border border-slate-300 bg-white overflow-hidden" aria-label={`3D model: ${label}`} role="region">
+  <div data-role="stage" class:list={['relative w-full rounded border border-slate-300 bg-white overflow-hidden', compact ? 'h-60' : 'h-80']} aria-label={`3D model: ${label}`} role="region">
     <div data-role="status" class="absolute inset-0 flex flex-col items-center justify-center gap-3 p-4 text-center text-sm text-slate-700" aria-live="polite">
       <p data-role="message">3D model of {residues} residues ({label}). It loads when you scroll or press the button.</p>
       <button type="button" data-role="load" class="rounded bg-accent px-3 py-1.5 text-white font-medium hover:opacity-90">Load 3D model</button>
     </div>
   </div>
-  <p data-role="hint" class="mt-1 text-xs text-slate-600">Drag to rotate, scroll or pinch to zoom. Backbone drawn as a grey cartoon; side chains coloured by residue class as in the legend above.</p>
+  {compact
+    ? <p data-role="hint" class="mt-1 text-xs text-slate-600">Drag to rotate, scroll to zoom. Side chains: brown hydrophobic, teal polar, red acidic, blue basic, purple Gly/Pro.</p>
+    : <p data-role="hint" class="mt-1 text-xs text-slate-600">Drag to rotate, scroll or pinch to zoom. Backbone drawn as a grey cartoon; side chains coloured by residue class as in the legend above.</p>}
   <template data-role="fallback"><slot name="fallback" /></template>
 </ph-viewer>
 <script>
