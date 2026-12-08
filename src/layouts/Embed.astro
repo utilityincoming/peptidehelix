@@ -1,0 +1,35 @@
+---
+import '../styles/global.css';
+
+/**
+ * Minimal layout for /embed/* pages, which are designed to be framed by other
+ * sites (vercel.json gives /embed/* a CSP with frame-ancestors *). No site
+ * navigation; not indexed; canonical points at the full compound page.
+ */
+interface Props { title: string; canonicalPath: string }
+const { title, canonicalPath } = Astro.props;
+const canonical = new URL(canonicalPath, Astro.site).href;
+const analytics = import.meta.env.PROD && process.env.VERCEL === '1';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · PeptideHelix</title>
+    <meta name="robots" content="noindex" />
+    <meta name="description" content={`Embeddable structure view of ${title} from PeptideHelix.`} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {analytics && <script is:inline defer src="/_vercel/insights/script.js" />}
+  </head>
+  <body class="font-sans antialiased bg-white">
+    <main class="p-3">
+      <slot />
+    </main>
+    <footer class="px-3 pb-3 text-xs text-slate-600 flex flex-wrap justify-between gap-2">
+      <p>For research and educational reference. Not medical advice.</p>
+      <p><a href={canonical} target="_blank" rel="noopener">View on PeptideHelix</a></p>
+    </footer>
+  </body>
+</html>

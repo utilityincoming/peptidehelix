@@ -19,3 +19,10 @@ it('aligns semaglutide to GLP-1 by 7-37 numbering', () => {
   expect(sema.find((c) => c.number === 26)!.mods).toEqual(['lipidation']);
   expect(rows[0].cells.every((c) => c.kind === 'same')).toBe(true);
 });
+
+import { structureFile } from '../../src/lib/compound';
+it('maps structures to served files', () => {
+  expect(structureFile(load('glp-1').structure)).toBe('/structures/6x18-P.pdb');
+  expect(structureFile(load('semaglutide').structure)).toBe('/structures/4zgm-B.pdb');
+  expect(structureFile(load('bpc-157').structure)).toBeNull();
+});

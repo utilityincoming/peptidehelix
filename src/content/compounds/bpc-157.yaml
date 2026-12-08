@@ -6,12 +6,16 @@ sequenceCitation:
   source: pubchem
   id: CID 9941957
   url: https://pubchem.ncbi.nlm.nih.gov/compound/9941957
-  note: PubChem synonyms "Gly-Glu-Pro-Pro-Pro-Gly-Lys-Pro-Ala-Asp-Asp-Ala-Gly-Leu-Val" and "H-GEPPPGKPADDAGLV-OH" (free termini).
+  note: >-
+    PubChem synonyms "Gly-Glu-Pro-Pro-Pro-Gly-Lys-Pro-Ala-Asp-Asp-Ala-Gly-Leu-Val" and "H-GEPPPGKPADDAGLV-OH" (free termini).
+    The same sequence is stated in the primary literature (doi:10.3748/wjg.v23.i48.8465, Methods); see references.
 modifications: []
 parent: null
 structure:
   source: none
-  note: No entry was found in the PDB for this sequence, and no predicted model is published on this site.
+  note: >-
+    No PDB entry contains this sequence (RCSB sequence search at ≥90% identity and exact sequence-motif
+    search, 2026-12-08), and no predicted model is published on this site.
 helix:
   relevant: false
   note: >-
@@ -40,10 +44,19 @@ references:
   - source: pubchem
     id: CID 9941957
     url: https://pubchem.ncbi.nlm.nih.gov/compound/9941957
+  - source: doi
+    id: 10.3748/wjg.v23.i48.8465
+    url: https://doi.org/10.3748/wjg.v23.i48.8465
+    note: >-
+      Duzel A, et al. World J Gastroenterol 2017;23:8465-8488 (PMID 29358856, open access PMC5752708).
+      Methods state the sequence Gly-Glu-Pro-Pro-Pro-Gly-Lys-Pro-Ala-Asp-Asp-Ala-Gly-Leu-Val, M.W. 1419.
 summary: >-
   BPC-157 is a synthetic linear peptide of 15 residues with free N- and C-termini.
   Its sequence is proline-rich, with four prolines including a Pro-Pro-Pro run. No
   experimental three-dimensional structure has been deposited.
 todos:
-  - Primary paper describing the original sequence not cited; sequence currently rests on PubChem only.
-  - PDB "no entry" claim reflects a sequence search on 2026-12-08; recheck periodically.
+  - >-
+    The 1993 report introducing BPC (J Physiol Paris 1993;87:313-327, doi:10.1016/0928-4257(93)90038-u)
+    is paywalled and its abstract does not state the sequence, so it is not cited for the sequence;
+    the sequence is cited to PubChem and an open-access 2017 paper from the same group.
+  - PDB "no entry" claim reflects RCSB sequence and motif searches on 2026-12-08; recheck periodically.

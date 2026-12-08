@@ -53,5 +53,12 @@ export function structureLabel(s: Compound['structure']): string {
   return 'No structure available';
 }
 
+/** Served path of the structure file for a compound, or null. */
+export function structureFile(s: Compound['structure']): string | null {
+  if (s.source === 'pdb') return `/structures/${s.id.toLowerCase()}${s.chain ? '-' + s.chain : ''}.pdb`;
+  if (s.source === 'predicted') return s.file;
+  return null;
+}
+
 /** Families with a lineage page under /analogs/. */
 export const ANALOG_PAGES = ['glp-1'] as const;

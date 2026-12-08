@@ -39,10 +39,33 @@ helix:
     id: 1D0R
     url: https://www.rcsb.org/structure/1D0R
     note: HELIX records Thr7-Ala19 and Ala19-Leu26; primary citation doi:10.1002/mrc.880.
+formula:
+  value: C151H228N40O47
+  citation:
+    source: pubchem
+    id: CID 16133830
+    url: https://pubchem.ncbi.nlm.nih.gov/compound/16133830
+    note: PubChem record "Glucagon-like peptide 1 (7-37)", synonym H-HAEGTFTSDVSSYLEGQAAKEFIAWLVKGRG-OH (free termini).
+citedMasses:
+  - kind: average
+    value: 3355.7
+    citation:
+      source: pubchem
+      id: CID 16133830
+      url: https://pubchem.ncbi.nlm.nih.gov/compound/16133830
+  - kind: monoisotopic
+    value: 3353.6680545
+    citation:
+      source: pubchem
+      id: CID 16133830
+      url: https://pubchem.ncbi.nlm.nih.gov/compound/16133830
 references:
   - source: uniprot
     id: P01275
     url: https://www.uniprot.org/uniprotkb/P01275/entry
+  - source: pubchem
+    id: CID 16133830
+    url: https://pubchem.ncbi.nlm.nih.gov/compound/16133830
   - source: pdb
     id: 6X18
     url: https://www.rcsb.org/structure/6X18
@@ -57,5 +80,3 @@ summary: >-
   GLP-1(7-37) is a 31-residue peptide cleaved from human proglucagon. Experimental
   structures show it largely helical, both in membrane-mimetic solvent and when bound to
   its receptor. UniProt also lists a C-terminally amidated 7-36 form.
-todos:
-  - No PubChem CID verified for the free-acid GLP-1(7-37) form; formula here is computed from sequence only.

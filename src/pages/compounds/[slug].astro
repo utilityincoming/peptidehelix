@@ -11,7 +11,7 @@ import ModificationTable from '../../components/ModificationTable.astro';
 import References from '../../components/References.astro';
 import CitationLink from '../../components/CitationLink.astro';
 import { allCompounds, type CompoundEntry } from '../../lib/compounds';
-import { ANALOG_PAGES, derive } from '../../lib/compound';
+import { ANALOG_PAGES, derive, structureFile } from '../../lib/compound';
 import { isoelectricPoint } from '../../lib/chem';
 import { compoundDescription, compoundTitle } from '../../lib/seo';
 import { compoundJsonLd } from '../../lib/jsonld';
@@ -37,7 +37,9 @@ const wheelReason = !c.helix.relevant
 const s = c.structure;
 const description = compoundDescription(c, d);
 const jsonLd = compoundJsonLd(c, d, new URL(`/compounds/${slug}`, Astro.site).href, description);
-const structureSrc = s.source === 'pdb' ? `/structures/${s.id.toLowerCase()}${s.chain ? '-' + s.chain : ''}.pdb` : s.source === 'predicted' ? s.file : null;
+const structureSrc = structureFile(s);
+const embedUrl = new URL(`/embed/${slug}`, Astro.site).href;
+const embedCode = `<iframe src="${embedUrl}" title="${c.name.replace(/"/g, '&quot;')} structure (PeptideHelix)" width="560" height="500" loading="lazy" style="border:0;max-width:100%"></iframe>`;
 ---
 <Base title={compoundTitle(c)} description={description} path={`/compounds/${slug}`} ogImage={`/og/${slug}.png`} jsonLd={jsonLd}>
   <article>
@@ -123,6 +125,14 @@ const structureSrc = s.source === 'pdb' ? `/structures/${s.id.toLowerCase()}${s.
     <section aria-labelledby="refs-h" class="mb-8">
       <h2 id="refs-h" class="text-xl font-semibold mb-2">References</h2>
       <References refs={c.references} />
+    </section>
+
+    <section aria-labelledby="embed-h" class="mb-8">
+      <h2 id="embed-h" class="text-xl font-semibold mb-2">Embed</h2>
+      <p class="text-sm text-slate-700 mb-2">Embed this structure view, with its provenance label, on another page:</p>
+      <label for="embed-code" class="sr-only">Embed code for {c.name}</label>
+      <textarea id="embed-code" readonly rows="3" class="w-full rounded border border-slate-300 bg-white p-2 font-mono text-xs">{embedCode}</textarea>
+      <p class="text-xs text-slate-600 mt-1"><a href={`/embed/${slug}`}>Preview the embed</a></p>
     </section>
 
     <p class="text-sm"><a href={`/tools/mass-check?seq=${encodeURIComponent(c.sequence)}${d.amidated ? '&amide=1' : ''}`}>Check a reported mass against this sequence</a></p>
