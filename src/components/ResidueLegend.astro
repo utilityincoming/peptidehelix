@@ -1,0 +1,13 @@
+---
+import { CLASS_INFO, type ResidueClass } from '../lib/ui/residue-class';
+const classes = Object.keys(CLASS_INFO) as ResidueClass[];
+---
+<ul class="flex flex-wrap gap-x-4 gap-y-1 text-sm" aria-label="Residue class legend">
+  {classes.map((c) => (
+    <li class:list={['flex items-center gap-1', CLASS_INFO[c].text]}>
+      <span class:list={['inline-flex w-6 h-5 items-center justify-center rounded border-2 text-[10px] font-bold bg-white', CLASS_INFO[c].border]}>{CLASS_INFO[c].short}</span>
+      <span class="text-slate-700">{CLASS_INFO[c].label}</span>
+    </li>
+  ))}
+  <li class="flex items-center gap-1"><span class="text-amber-700">◆</span><span class="text-slate-700">Modified position</span></li>
+</ul>

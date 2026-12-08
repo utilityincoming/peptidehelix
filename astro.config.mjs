@@ -8,5 +8,9 @@ export default defineConfig({
   trailingSlash: 'never',
   build: { format: 'file', inlineStylesheets: 'never' },
   integrations: [sitemap()],
-  vite: { plugins: [tailwindcss()] },
+  vite: {
+    plugins: [tailwindcss()],
+    // Never inline scripts: CSP is script-src 'self' with no 'unsafe-inline'.
+    build: { assetsInlineLimit: 0 },
+  },
 });

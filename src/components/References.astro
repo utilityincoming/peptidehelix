@@ -1,0 +1,9 @@
+---
+import type { Citation } from '../lib/schema';
+import CitationLink from './CitationLink.astro';
+interface Props { refs: Citation[] }
+const { refs } = Astro.props;
+---
+<ol class="list-decimal pl-5 text-sm space-y-1">
+  {refs.map((c) => <li><CitationLink c={c} /></li>)}
+</ol>

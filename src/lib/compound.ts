@@ -46,3 +46,12 @@ export function derive(c: Compound): Derived {
 }
 
 export { addFormulas };
+
+export function structureLabel(s: Compound['structure']): string {
+  if (s.source === 'pdb') return `Experimental (PDB ${s.id})`;
+  if (s.source === 'predicted') return `Predicted (${s.model}, ${s.confidence})`;
+  return 'No structure available';
+}
+
+/** Families with a lineage page under /analogs/. */
+export const ANALOG_PAGES = ['glp-1'] as const;

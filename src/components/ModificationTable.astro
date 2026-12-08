@@ -1,0 +1,28 @@
+---
+import type { CompoundEntry } from '../lib/compounds';
+import CitationLink from './CitationLink.astro';
+interface Props { data: CompoundEntry['data'] }
+const { data } = Astro.props;
+const TYPE = { substitution: 'Substitution', lipidation: 'Lipidation', amidation: 'Amidation', cyclization: 'Cyclization', 'metal-complex': 'Metal complex', other: 'Other' } as const;
+---
+{data.modifications.length === 0 ? (
+  <p class="text-sm text-slate-700">No modifications relative to the listed sequence with free N- and C-termini.</p>
+) : (
+  <div class="overflow-x-auto">
+    <table class="w-full text-sm border-collapse">
+      <caption class="sr-only">Modifications</caption>
+      <thead><tr class="text-left border-b border-slate-300"><th scope="col" class="py-1 pr-3">Position</th><th scope="col" class="py-1 pr-3">Type</th><th scope="col" class="py-1 pr-3">Description</th><th scope="col" class="py-1 pr-3">Δ composition</th><th scope="col" class="py-1">Source</th></tr></thead>
+      <tbody>
+        {data.modifications.map((m) => (
+          <tr class="border-b border-slate-200 align-top">
+            <td class="py-1.5 pr-3 font-mono">{m.position ?? 'whole molecule'}</td>
+            <td class="py-1.5 pr-3">{TYPE[m.type]}</td>
+            <td class="py-1.5 pr-3">{m.description}</td>
+            <td class="py-1.5 pr-3 font-mono">{m.formulaDelta ? `+${m.formulaDelta}` : '—'}</td>
+            <td class="py-1.5"><CitationLink c={m.citation} compact /></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+)}

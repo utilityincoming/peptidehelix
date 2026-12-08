@@ -1,6 +1,7 @@
 import js from '@eslint/js';
 import tseslint from 'typescript-eslint';
 import astro from 'eslint-plugin-astro';
+import globals from 'globals';
 
 export default [
   { ignores: ['dist/', '.astro/', 'node_modules/', '.vercel/'] },
@@ -23,5 +24,6 @@ export default [
       'no-new-func': 'error',
     },
   },
+  { files: ['scripts/**', '*.config.*'], languageOptions: { globals: globals.node } },
   { files: ['tests/**'], rules: { '@typescript-eslint/no-explicit-any': 'off' } },
 ];

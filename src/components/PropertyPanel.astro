@@ -1,0 +1,31 @@
+---
+import { extinction280, gravy, isoelectricPoint, netChargeAtPH, PKA_SET_NAME } from '../lib/chem';
+import type { Derived } from '../lib/compound';
+import type { CompoundEntry } from '../lib/compounds';
+interface Props { d: Derived; data: CompoundEntry['data'] }
+const { d, data } = Astro.props;
+const pI = isoelectricPoint(d.tokens, d.charge);
+const nC = d.tokens.filter((t) => t === 'C').length;
+const ext = extinction280(d.tokens);
+const extCys = nC >= 2 ? extinction280(d.tokens, { cystines: true }) : null;
+const hasExtraGroups = data.modifications.some((m) => m.formulaDelta);
+const rows: [string, string][] = [
+  ['Molecular formula', d.formulaString],
+  ['Average mass', `${d.average.toFixed(2)} Da`],
+  ['Monoisotopic mass', `${d.monoisotopic.toFixed(4)} Da`],
+  ['Residues', String(d.tokens.length)],
+  ['Isoelectric point (pI)', pI.toFixed(2)],
+  ['Net charge at pH 7.4', netChargeAtPH(d.tokens, 7.4, d.charge).toFixed(2)],
+  ['GRAVY (Kyte-Doolittle)', gravy(d.tokens).toFixed(3)],
+  ['ε280 (M⁻¹ cm⁻¹)', ext === 0 ? '0 (no Trp or Tyr)' : extCys ? `${ext} reduced; ${extCys} as cystines` : String(ext)],
+];
+---
+<dl class="grid grid-cols-[auto_1fr] gap-x-6 gap-y-1.5 text-sm">
+  {rows.map(([k, v]) => (<><dt class="text-slate-600">{k}</dt><dd class="font-mono">{v}</dd></>))}
+</dl>
+<p class="text-xs text-slate-600 mt-3">
+  Computed on this site from the sequence and listed modifications.
+  pI and charge use the {PKA_SET_NAME} pKa set{d.charge.cTermAmidated && '; C-terminus treated as amidated'}{d.charge.blockedSideChains?.length ? '; acylated side chains treated as non-ionizable' : ''}.{' '}
+  {hasExtraGroups && ' Ionizable groups added by modifications (for example a fatty-diacid side chain) are not modelled, so pI and charge describe the peptide backbone and side chains only.'}{' '}
+  GRAVY excludes residues with no Kyte-Doolittle value{d.tokens.some((t) => t.startsWith('[')) && ' (here: non-standard residues)'}.
+</p>

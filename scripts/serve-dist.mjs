@@ -1,0 +1,38 @@
+/**
+ * Local static server for dist/ that applies the headers from vercel.json
+ * (CSP etc.) and Vercel's cleanUrls, so CSP problems show up before deploy.
+ * Usage: node scripts/serve-dist.mjs [port]
+ */
+import { createServer } from 'node:http';
+import { readFileSync, existsSync, statSync } from 'node:fs';
+import { join, extname, normalize } from 'node:path';
+
+const root = join(process.cwd(), 'dist');
+const port = Number(process.argv[2] ?? 4321);
+const cfg = JSON.parse(readFileSync('vercel.json', 'utf8'));
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.xml': 'application/xml', '.txt': 'text/plain', '.pdb': 'chemical/x-pdb', '.json': 'application/json' };
+
+function headersFor(path) {
+  const out = {};
+  for (const rule of cfg.headers) {
+    const re = new RegExp('^' + rule.source.replace(/\(\.\*\)/g, '(.*)') + '$');
+    if (re.test(path)) for (const h of rule.headers) out[h.key] = h.value;
+  }
+  return out;
+}
+
+createServer((req, res) => {
+  const url = new URL(req.url, 'http://x');
+  let p = normalize(decodeURIComponent(url.pathname)).replace(/^(\.\.[/\\])+/, '');
+  let file = join(root, p);
+  if (existsSync(file) && statSync(file).isDirectory()) file = join(file, 'index.html');
+  else if (!existsSync(file) && existsSync(file + '.html')) file += '.html';
+  const headers = headersFor(url.pathname);
+  if (!file.startsWith(root) || !existsSync(file)) {
+    const nf = join(root, '404.html');
+    res.writeHead(404, { ...headers, 'Content-Type': TYPES['.html'] });
+    return res.end(existsSync(nf) ? readFileSync(nf) : 'Not found');
+  }
+  res.writeHead(200, { ...headers, 'Content-Type': TYPES[extname(file)] ?? 'application/octet-stream' });
+  res.end(readFileSync(file));
+}).listen(port, () => console.log(`Serving dist/ with vercel.json headers on http://localhost:${port}`));
