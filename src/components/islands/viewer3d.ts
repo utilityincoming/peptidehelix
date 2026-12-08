@@ -1,6 +1,7 @@
 /**
  * <ph-viewer> custom element.
- * - Lazy: 3Dmol.js (a separate chunk) is imported only on intersection or click.
+ * - Lazy: 3Dmol.js (a separate chunk) is imported only on click, or once the user has
+ *   scrolled/interacted and the viewer is near the viewport.
  * - Resilient: no WebGL → static 2D fallback; HTTP errors or malformed files → visible message.
  * - Clean: disposes the viewer and releases the WebGL context on disconnect / pagehide.
  * All text is written with textContent; no HTML strings.
@@ -16,6 +17,7 @@ type Viewer = {
 };
 
 const MAX_BYTES = 5_000_000;
+const ARM_EVENTS = ['scroll', 'wheel', 'pointerdown', 'keydown', 'touchstart'] as const;
 
 /** Side-chain colours match the residue-class legend (src/lib/ui/residue-class.ts). */
 const CLASS_COLOR: Record<string, string> = {
@@ -63,10 +65,16 @@ class PhViewer extends HTMLElement {
     this.io.observe(this);
   }
 
+  /** Arm lazy loading on the user's first scroll or interaction, so 3Dmol never competes with first paint. */
+  private arm = () => {
+    for (const ev of ARM_EVENTS) window.removeEventListener(ev, this.arm);
+    this.observe();
+  };
+
   connectedCallback() {
     const btn = this.querySelector<HTMLButtonElement>('[data-role="load"]');
     btn?.addEventListener('click', () => this.start());
-    this.observe();
+    for (const ev of ARM_EVENTS) window.addEventListener(ev, this.arm, { once: true, passive: true });
     window.addEventListener('pagehide', this.onPageHide);
     window.addEventListener('pageshow', this.onPageShow);
   }
@@ -74,6 +82,7 @@ class PhViewer extends HTMLElement {
   disconnectedCallback() {
     window.removeEventListener('pagehide', this.onPageHide);
     window.removeEventListener('pageshow', this.onPageShow);
+    for (const ev of ARM_EVENTS) window.removeEventListener(ev, this.arm);
     this.dispose();
   }
 

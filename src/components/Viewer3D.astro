@@ -1,8 +1,8 @@
 ---
 /**
  * 3D structure viewer island. Server-renders a placeholder; the client script
- * (./islands/viewer3d.ts) loads 3Dmol.js only when the viewer scrolls near the
- * viewport or the user presses "Load 3D model". Without WebGL, the 2D fallback
+ * (./islands/viewer3d.ts) loads 3Dmol.js only after the user scrolls or interacts
+ * (and the viewer is near the viewport), or presses "Load 3D model". Without WebGL, the 2D fallback
  * slot is shown instead.
  */
 interface Props { src: string; label: string; residues: number }
@@ -11,7 +11,7 @@ const { src, label, residues } = Astro.props;
 <ph-viewer data-src={src} data-label={label} class="block">
   <div data-role="stage" class="relative h-80 w-full rounded border border-slate-300 bg-white overflow-hidden" aria-label={`3D model: ${label}`} role="region">
     <div data-role="status" class="absolute inset-0 flex flex-col items-center justify-center gap-3 p-4 text-center text-sm text-slate-700" aria-live="polite">
-      <p data-role="message">3D model of {residues} residues ({label}). It loads when it scrolls into view.</p>
+      <p data-role="message">3D model of {residues} residues ({label}). It loads when you scroll or press the button.</p>
       <button type="button" data-role="load" class="rounded bg-accent px-3 py-1.5 text-white font-medium hover:opacity-90">Load 3D model</button>
     </div>
   </div>
