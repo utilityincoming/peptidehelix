@@ -27,7 +27,7 @@ const nonStandardTokens = Object.values(RESIDUES).filter((r) => !r.standard).map
   path="/tools/mass-check"
 >
   <h1 class="text-3xl font-bold mb-2">Mass check</h1>
-  <div role="note" class="mb-6 rounded border-l-4 border-amber-500 bg-amber-50 p-3 text-sm text-amber-950 max-w-3xl">
+  <div role="note" class="mb-6 rounded-r border-l-4 border-signal bg-signal-soft p-3 text-sm text-ink max-w-3xl">
     <p><strong>Screening aid, not a verification.</strong> This compares one number with another. A matching mass does not confirm identity, sequence or purity, and a mismatch has many possible causes beyond those listed. Confirmatory analysis needs orthogonal methods (for example MS/MS sequencing and HPLC).</p>
   </div>
 
@@ -35,15 +35,15 @@ const nonStandardTokens = Object.values(RESIDUES).filter((r) => !r.standard).map
     <form data-role="form" class="space-y-4" novalidate>
       <div>
         <label for="mc-seq" class="block font-medium">Sequence</label>
-        <p id="mc-seq-help" class="text-xs text-slate-600">One-letter codes, up to {MAX_SEQUENCE_LENGTH} residues. Spaces and numbers are ignored. Supported non-standard tokens: {nonStandardTokens.join(', ')}.</p>
-        <textarea id="mc-seq" name="seq" rows="4" spellcheck="false" autocomplete="off" aria-describedby="mc-seq-help mc-seq-err" class="mt-1 w-full rounded border border-slate-400 bg-white p-2 font-mono text-sm"></textarea>
-        <p id="mc-seq-err" class="text-sm text-red-800" aria-live="polite"></p>
+        <p id="mc-seq-help" class="text-xs text-muted">One-letter codes, up to {MAX_SEQUENCE_LENGTH} residues. Spaces and numbers are ignored. Supported non-standard tokens: {nonStandardTokens.join(', ')}.</p>
+        <textarea id="mc-seq" name="seq" rows="4" spellcheck="false" autocomplete="off" aria-describedby="mc-seq-help mc-seq-err" class="mt-1 w-full rounded border border-rule bg-surface p-2 font-mono text-sm"></textarea>
+        <p id="mc-seq-err" class="text-sm text-signal" aria-live="polite"></p>
         <details class="mt-2">
           <summary class="text-sm cursor-pointer">Quick-fill from a compound</summary>
           <div class="mt-2 flex flex-wrap gap-1.5 max-h-40 overflow-y-auto">
             {fills.map((c) => (
               <button type="button" data-fill data-seq={c.seq} data-amide={c.amide ? '1' : '0'} data-mod={c.mod}
-                class="rounded border border-slate-300 bg-slate-50 px-2 py-0.5 text-xs hover:bg-slate-100">{c.name}</button>
+                class="rounded border border-rule bg-bg px-2 py-0.5 text-xs hover:bg-rule">{c.name}</button>
             ))}
           </div>
         </details>
@@ -52,9 +52,9 @@ const nonStandardTokens = Object.values(RESIDUES).filter((r) => !r.standard).map
         <legend class="font-medium">Modifications (optional)</legend>
         <label class="mt-1 flex items-center gap-2 text-sm"><input type="checkbox" name="amide" id="mc-amide" /> C-terminal amide</label>
         <label for="mc-mod" class="block text-sm mt-2">Extra composition change</label>
-        <p id="mc-mod-help" class="text-xs text-slate-600">Elemental formula added to the peptide, e.g. C35H61N3O12. Negative counts allowed (H-2).</p>
-        <input id="mc-mod" name="mod" type="text" autocomplete="off" spellcheck="false" aria-describedby="mc-mod-help mc-mod-err" class="mt-1 w-full rounded border border-slate-400 bg-white p-2 font-mono text-sm" />
-        <p id="mc-mod-err" class="text-sm text-red-800" aria-live="polite"></p>
+        <p id="mc-mod-help" class="text-xs text-muted">Elemental formula added to the peptide, e.g. C35H61N3O12. Negative counts allowed (H-2).</p>
+        <input id="mc-mod" name="mod" type="text" autocomplete="off" spellcheck="false" aria-describedby="mc-mod-help mc-mod-err" class="mt-1 w-full rounded border border-rule bg-surface p-2 font-mono text-sm" />
+        <p id="mc-mod-err" class="text-sm text-signal" aria-live="polite"></p>
       </fieldset>
       <fieldset>
         <legend class="font-medium">Observed value</legend>
@@ -63,17 +63,17 @@ const nonStandardTokens = Object.values(RESIDUES).filter((r) => !r.standard).map
       </fieldset>
       <div data-role="neutral-input">
         <label for="mc-mass" class="block font-medium">Reported mass (Da)</label>
-        <p id="mc-mass-help" class="text-xs text-slate-600">Neutral mass as written on the certificate of analysis. Plain decimal under {MAX_MASS_DA.toLocaleString('en-US')}.</p>
-        <input id="mc-mass" name="mass" type="text" inputmode="decimal" autocomplete="off" aria-describedby="mc-mass-help mc-mass-err" class="mt-1 w-full rounded border border-slate-400 bg-white p-2 font-mono text-sm" />
-        <p id="mc-mass-err" class="text-sm text-red-800" aria-live="polite"></p>
+        <p id="mc-mass-help" class="text-xs text-muted">Neutral mass as written on the certificate of analysis. Plain decimal under {MAX_MASS_DA.toLocaleString('en-US')}.</p>
+        <input id="mc-mass" name="mass" type="text" inputmode="decimal" autocomplete="off" aria-describedby="mc-mass-help mc-mass-err" class="mt-1 w-full rounded border border-rule bg-surface p-2 font-mono text-sm" />
+        <p id="mc-mass-err" class="text-sm text-signal" aria-live="polite"></p>
       </div>
       <div data-role="mz-input" hidden>
         <label for="mc-mz" class="block font-medium">Observed m/z</label>
-        <p id="mc-mz-help" class="text-xs text-slate-600">A peak from the spectrum. The charge states below convert it to a neutral mass under [M+zH]^z+ and [M+zNa]^z+.</p>
-        <input id="mc-mz" name="mz" type="text" inputmode="decimal" autocomplete="off" aria-describedby="mc-mz-help mc-mz-err" class="mt-1 w-full rounded border border-slate-400 bg-white p-2 font-mono text-sm" />
-        <p id="mc-mz-err" class="text-sm text-red-800" aria-live="polite"></p>
+        <p id="mc-mz-help" class="text-xs text-muted">A peak from the spectrum. The charge states below convert it to a neutral mass under [M+zH]^z+ and [M+zNa]^z+.</p>
+        <input id="mc-mz" name="mz" type="text" inputmode="decimal" autocomplete="off" aria-describedby="mc-mz-help mc-mz-err" class="mt-1 w-full rounded border border-rule bg-surface p-2 font-mono text-sm" />
+        <p id="mc-mz-err" class="text-sm text-signal" aria-live="polite"></p>
         <label for="mc-z" class="block text-sm mt-2">Charge</label>
-        <select id="mc-z" name="z" class="mt-1 w-32 rounded border border-slate-400 bg-white p-2 text-sm">
+        <select id="mc-z" name="z" class="mt-1 w-32 rounded border border-rule bg-surface p-2 text-sm">
           <option value="auto">Auto (1–8)</option>
           {[1, 2, 3, 4, 5, 6, 7, 8].map((z) => <option value={String(z)}>{z}+</option>)}
         </select>
@@ -85,40 +85,40 @@ const nonStandardTokens = Object.values(RESIDUES).filter((r) => !r.standard).map
       </fieldset>
       <div>
         <label for="mc-tol" class="block font-medium">Tolerance (Da)</label>
-        <input id="mc-tol" name="tol" type="text" inputmode="decimal" value="0.5" autocomplete="off" aria-describedby="mc-tol-err" class="mt-1 w-32 rounded border border-slate-400 bg-white p-2 font-mono text-sm" />
-        <p id="mc-tol-err" class="text-sm text-red-800" aria-live="polite"></p>
+        <input id="mc-tol" name="tol" type="text" inputmode="decimal" value="0.5" autocomplete="off" aria-describedby="mc-tol-err" class="mt-1 w-32 rounded border border-rule bg-surface p-2 font-mono text-sm" />
+        <p id="mc-tol-err" class="text-sm text-signal" aria-live="polite"></p>
       </div>
-      <p class="text-xs text-slate-600">Results update as you type. The page address updates too, so you can bookmark or share a check.</p>
+      <p class="text-xs text-muted">Results update as you type. The page address updates too, so you can bookmark or share a check.</p>
     </form>
 
-    <section aria-labelledby="mc-results-h" aria-live="polite">
+    <section aria-labelledby="mc-results-h" aria-live="polite" class="rounded border border-rule bg-surface p-4 lg:p-5">
       <h2 id="mc-results-h" class="text-xl font-semibold mb-2">Results</h2>
-      <p data-role="empty" class="text-slate-700">Enter a sequence and a reported mass.</p>
+      <p data-role="empty" class="text-muted">Enter a sequence and a reported mass.</p>
       <div data-role="results" hidden>
         <dl class="grid grid-cols-[auto_1fr] gap-x-6 gap-y-1 text-sm mb-4">
-          <dt class="text-slate-600">Expected average mass</dt><dd class="font-mono" data-out="avg"></dd>
-          <dt class="text-slate-600">Expected monoisotopic mass</dt><dd class="font-mono" data-out="mono"></dd>
-          <dt class="text-slate-600">Molecular formula</dt><dd class="font-mono" data-out="formula"></dd>
-          <dt class="text-slate-600">Reported − expected</dt><dd class="font-mono" data-out="delta"></dd>
+          <dt class="text-muted">Expected average mass</dt><dd class="font-mono" data-out="avg"></dd>
+          <dt class="text-muted">Expected monoisotopic mass</dt><dd class="font-mono" data-out="mono"></dd>
+          <dt class="text-muted">Molecular formula</dt><dd class="font-mono" data-out="formula"></dd>
+          <dt class="text-muted">Reported − expected</dt><dd class="font-mono" data-out="delta"></dd>
         </dl>
         <section data-role="charge-section" hidden class="mb-4">
           <h3 class="font-semibold mb-1">Charge states, closest first</h3>
-          <p class="text-xs text-slate-600 mb-2">Each row converts the observed m/z to a neutral mass for one charge and adduct, ranked by how closely it matches the expected mass.</p>
-          <div class="overflow-x-auto">
+          <p class="text-xs text-muted mb-2">Each row converts the observed m/z to a neutral mass for one charge and adduct, ranked by how closely it matches the expected mass.</p>
+          <div class="overflow-x-auto [contain:paint]">
             <table class="w-full text-sm border-collapse">
               <caption class="sr-only">Charge states ranked by residual</caption>
-              <thead><tr class="text-left border-b border-slate-300"><th scope="col" class="py-1 pr-3">Rank</th><th scope="col" class="py-1 pr-3">Ion</th><th scope="col" class="py-1 pr-3">Neutral mass (Da)</th><th scope="col" class="py-1 pr-3">Residual (Da)</th><th scope="col" class="py-1">Within tolerance</th></tr></thead>
+              <thead><tr class="text-left border-b border-rule"><th scope="col" class="py-1 pr-3">Rank</th><th scope="col" class="py-1 pr-3">Ion</th><th scope="col" class="py-1 pr-3">Neutral mass (Da)</th><th scope="col" class="py-1 pr-3">Residual (Da)</th><th scope="col" class="py-1">Within tolerance</th></tr></thead>
               <tbody data-out="charge-rows"></tbody>
             </table>
           </div>
-          <p class="text-xs text-slate-700 mt-1" data-out="mz-note"></p>
+          <p class="text-xs text-muted mt-1" data-out="mz-note"></p>
         </section>
         <h3 class="font-semibold mb-1">Candidate explanations, closest first</h3>
-        <p class="text-xs text-slate-600 mb-2">Each row is a single event, or a pair of two events (marked [pair], ranked below single events at equal residual). "Residual" is how far the observed difference is from that shift.</p>
-        <div class="overflow-x-auto">
+        <p class="text-xs text-muted mb-2">Each row is a single event, or a pair of two events (marked [pair], ranked below single events at equal residual). "Residual" is how far the observed difference is from that shift.</p>
+        <div class="overflow-x-auto [contain:paint]">
           <table class="w-full text-sm border-collapse">
             <caption class="sr-only">Candidate explanations ranked by residual</caption>
-            <thead><tr class="text-left border-b border-slate-300"><th scope="col" class="py-1 pr-3">Rank</th><th scope="col" class="py-1 pr-3">Explanation</th><th scope="col" class="py-1 pr-3">Shift (Da)</th><th scope="col" class="py-1 pr-3">Residual (Da)</th><th scope="col" class="py-1">Within tolerance</th></tr></thead>
+            <thead><tr class="text-left border-b border-rule"><th scope="col" class="py-1 pr-3">Rank</th><th scope="col" class="py-1 pr-3">Explanation</th><th scope="col" class="py-1 pr-3">Shift (Da)</th><th scope="col" class="py-1 pr-3">Residual (Da)</th><th scope="col" class="py-1">Within tolerance</th></tr></thead>
             <tbody data-out="rows"></tbody>
           </table>
         </div>
@@ -128,13 +128,13 @@ const nonStandardTokens = Object.values(RESIDUES).filter((r) => !r.standard).map
   <noscript>
     <section class="mt-8">
       <h2 class="text-xl font-semibold mb-2">Expected masses</h2>
-      <p class="text-sm text-slate-700 mb-2">The interactive check needs JavaScript. This table lists the expected masses for every compound in the reference, computed from its cited sequence.</p>
-      <div class="overflow-x-auto">
+      <p class="text-sm text-muted mb-2">The interactive check needs JavaScript. This table lists the expected masses for every compound in the reference, computed from its cited sequence.</p>
+      <div class="overflow-x-auto [contain:paint]">
         <table class="w-full text-sm border-collapse">
-          <thead><tr class="text-left border-b border-slate-300"><th scope="col" class="py-1 pr-3">Compound</th><th scope="col" class="py-1 pr-3">Formula</th><th scope="col" class="py-1 pr-3">Average (Da)</th><th scope="col" class="py-1">Monoisotopic (Da)</th></tr></thead>
+          <thead><tr class="text-left border-b border-rule"><th scope="col" class="py-1 pr-3">Compound</th><th scope="col" class="py-1 pr-3">Formula</th><th scope="col" class="py-1 pr-3">Average (Da)</th><th scope="col" class="py-1">Monoisotopic (Da)</th></tr></thead>
           <tbody>
             {fills.map((c) => (
-              <tr class="border-b border-slate-200">
+              <tr class="border-b border-rule">
                 <td class="py-1 pr-3"><a href={`/compounds/${c.id}`}>{c.name}</a></td>
                 <td class="py-1 pr-3 font-mono">{c.formula}</td>
                 <td class="py-1 pr-3 font-mono">{c.avg.toFixed(4)}</td>

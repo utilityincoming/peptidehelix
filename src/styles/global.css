@@ -38,6 +38,8 @@
 html { color: var(--color-ink); background: var(--color-bg); }
 body { font-family: var(--font-sans); }
 h1, h2, h3, .font-display { font-family: var(--font-serif); }
+/* Clear the sticky in-page anchor nav when jumping to a section. */
+main :is(h1, h2, h3)[id] { scroll-margin-top: 4.5rem; }
 
 a { color: var(--color-accent); text-decoration: underline; text-underline-offset: 2px; }
 nav a, a.no-underline { text-decoration: none; }

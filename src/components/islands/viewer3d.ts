@@ -22,12 +22,12 @@ const ARM_EVENTS = ['scroll', 'wheel', 'pointerdown', 'keydown', 'touchstart'] a
 /** Side-chain colours match the residue-class legend (src/lib/ui/residue-class.ts). */
 const CLASS_COLOR: Record<string, string> = {
   ALA: '#8a5a00', VAL: '#8a5a00', ILE: '#8a5a00', LEU: '#8a5a00', MET: '#8a5a00', PHE: '#8a5a00', TRP: '#8a5a00', CYS: '#8a5a00',
-  ASP: '#b42318', GLU: '#b42318',
-  LYS: '#1d4ed8', ARG: '#1d4ed8', HIS: '#1d4ed8',
-  GLY: '#6b21a8', PRO: '#6b21a8',
+  ASP: '#bc2f32', GLU: '#bc2f32',
+  LYS: '#2558c0', ARG: '#2558c0', HIS: '#2558c0',
+  GLY: '#6a32b0', PRO: '#6a32b0',
   SER: '#0b6e69', THR: '#0b6e69', ASN: '#0b6e69', GLN: '#0b6e69', TYR: '#0b6e69',
 };
-const colorFor = (atom: { resn?: string }) => CLASS_COLOR[(atom.resn ?? '').toUpperCase()] ?? '#475569';
+const colorFor = (atom: { resn?: string }) => CLASS_COLOR[(atom.resn ?? '').toUpperCase()] ?? '#5b6478';
 
 export function hasWebGL(): boolean {
   try {
@@ -92,7 +92,7 @@ class PhViewer extends HTMLElement {
     const status = this.querySelector<HTMLElement>('[data-role="status"]');
     if (msg) {
       msg.textContent = text;
-      msg.classList.toggle('text-red-800', !!opts.error);
+      msg.classList.toggle('text-signal', !!opts.error);
     }
     if (btn) btn.hidden = !opts.showButton;
     if (status) status.hidden = false;
@@ -103,10 +103,10 @@ class PhViewer extends HTMLElement {
     const tpl = this.querySelector<HTMLTemplateElement>('template[data-role="fallback"]');
     if (!stage) return;
     const note = document.createElement('p');
-    note.className = 'text-sm text-slate-700 mb-2';
+    note.className = 'text-sm text-muted mb-2';
     note.textContent = reason;
     const box = document.createElement('div');
-    box.className = 'rounded border border-slate-300 bg-white p-3';
+    box.className = 'rounded border border-rule bg-surface p-3';
     box.append(note);
     if (tpl) box.append(tpl.content.cloneNode(true));
     stage.replaceWith(box);
@@ -150,11 +150,12 @@ class PhViewer extends HTMLElement {
       const v = $3Dmol.createViewer(host, { backgroundColor: 'white', antialias: true });
       const model = v.addModel(text, 'pdb');
       if (!model || model.selectedAtoms({}).length === 0) throw new Error('the file contained no atoms');
-      v.setStyle({}, { cartoon: { color: '#cbd5e1', opacity: 0.9 }, stick: { radius: 0.14, colorfunc: colorFor } });
+      v.setStyle({}, { cartoon: { color: '#b9b3a4', opacity: 0.9 }, stick: { radius: 0.14, colorfunc: colorFor } });
       v.zoomTo();
       v.render();
       this.viewer = v;
       if (status) status.hidden = true;
+      this.querySelector<HTMLElement>('[data-role="poster"]')?.remove();
     } catch (e) {
       this.started = false;
       this.dispose();

@@ -1,23 +1,24 @@
 ---
 /**
- * 3D structure viewer island. Server-renders a placeholder; the client script
- * (./islands/viewer3d.ts) loads 3Dmol.js only after the user scrolls or interacts
- * (and the viewer is near the viewport), or presses "Load 3D model". Without WebGL, the 2D fallback
- * slot is shown instead.
+ * 3D structure viewer island. Server-renders a poster (the backbone silhouette)
+ * with the "Load 3D model" button overlaid; the client script (./islands/viewer3d.ts)
+ * loads 3Dmol.js only after the user scrolls or interacts (and the viewer is near the
+ * viewport), or presses the button. Without WebGL, the 2D fallback slot is shown instead.
  */
-interface Props { src: string; label: string; residues: number; compact?: boolean }
-const { src, label, residues, compact = false } = Astro.props;
+interface Props { src: string; label: string; residues: number; compact?: boolean; poster?: string; posterAlt?: string }
+const { src, label, residues, compact = false, poster, posterAlt = '' } = Astro.props;
 ---
 <ph-viewer data-src={src} data-label={label} class="block">
-  <div data-role="stage" class:list={['relative w-full rounded border border-slate-300 bg-white overflow-hidden', compact ? 'h-60' : 'h-80']} aria-label={`3D model: ${label}`} role="region">
-    <div data-role="status" class="absolute inset-0 flex flex-col items-center justify-center gap-3 p-4 text-center text-sm text-slate-700" aria-live="polite">
-      <p data-role="message">3D model of {residues} residues ({label}). It loads when you scroll or press the button.</p>
-      <button type="button" data-role="load" class="rounded bg-accent px-3 py-1.5 text-white font-medium hover:opacity-90">Load 3D model</button>
+  <div data-role="stage" class:list={['relative w-full rounded border border-rule bg-surface overflow-hidden', compact ? 'h-60' : 'h-80']} aria-label={`3D model: ${label}`} role="region">
+    {poster && <img data-role="poster" src={poster} alt={posterAlt} class="pointer-events-none absolute inset-0 h-full w-full object-contain p-3" />}
+    <div data-role="status" class="absolute inset-x-0 bottom-0 flex flex-col items-center gap-2 bg-surface/90 p-3 text-center text-sm text-muted" aria-live="polite">
+      <p data-role="message">3D model of {residues} residues ({label}). The poster above is a flat projection; load the interactive model to rotate it.</p>
+      <button type="button" data-role="load" class="rounded bg-accent px-3 py-1.5 text-surface font-medium hover:opacity-90">Load 3D model</button>
     </div>
   </div>
   {compact
-    ? <p data-role="hint" class="mt-1 text-xs text-slate-600">Drag to rotate, scroll to zoom. Side chains: brown hydrophobic, teal polar, red acidic, blue basic, purple Gly/Pro.</p>
-    : <p data-role="hint" class="mt-1 text-xs text-slate-600">Drag to rotate, scroll or pinch to zoom. Backbone drawn as a grey cartoon; side chains coloured by residue class as in the legend above.</p>}
+    ? <p data-role="hint" class="mt-1 text-xs text-muted">Drag to rotate, scroll to zoom. Side chains: brown hydrophobic, teal polar, red acidic, blue basic, purple Gly/Pro.</p>
+    : <p data-role="hint" class="mt-1 text-xs text-muted">Drag to rotate, scroll or pinch to zoom. Backbone drawn as a grey cartoon; side chains coloured by residue class as in the legend above.</p>}
   <template data-role="fallback"><slot name="fallback" /></template>
 </ph-viewer>
 <script>

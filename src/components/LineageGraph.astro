@@ -18,20 +18,25 @@ const pos = new Map(members.map((m, i) => {
 }));
 const derived = members.filter((m) => m.data.derivedFrom && inFamily.has(m.data.derivedFrom.slug))
   .map((m) => ({ from: pos.get(m.data.derivedFrom!.slug)!, to: pos.get(m.id)! }));
-const compared = members.flatMap((m) => m.data.comparedTo.filter((r) => inFamily.has(r.slug)).map((r) => ({ a: pos.get(m.id)!, b: pos.get(r.slug)! })));
-const height = TOP + members.length * ROW;
 const nameOf = (slug: string) => all.find((x) => x.id === slug)?.data.name ?? slug;
+// Right edge of a node's label, so "compared to" arcs route in a clear lane to the
+// right of the names instead of bowing left off the viewBox.
+const labelEnd = (slug: string) => pos.get(slug)!.x + 14 + nameOf(slug).length * 6.8;
+const LANE = Math.max(...members.map((m) => labelEnd(m.id)), 240);
+const compared = members.flatMap((m) => m.data.comparedTo.filter((r) => inFamily.has(r.slug)).map((r) => ({ a: pos.get(m.id)!, b: pos.get(r.slug)!, ea: labelEnd(m.id), eb: labelEnd(r.slug) })));
+const height = TOP + members.length * ROW;
+const VIEW_W = Math.ceil(LANE + 70);
 ---
 <figure class="mb-6">
-  <svg viewBox={`0 0 620 ${height}`} class="w-full max-w-2xl" role="img" aria-labelledby="lg-t lg-d">
+  <svg viewBox={`0 0 ${VIEW_W} ${height}`} class="w-full max-w-2xl" role="img" aria-labelledby="lg-t lg-d">
     <title id="lg-t">Lineage graph</title>
-    <desc id="lg-d">Solid lines connect compounds to the compound they are derived from; dashed arcs connect compounds that are compared but not derived. A text list follows.</desc>
+    <desc id="lg-d">Solid lines connect compounds to the compound they are derived from; dashed arcs on the right connect compounds that are compared but not derived. A text list follows.</desc>
     {derived.map(({ from, to }) => (
-      <path d={`M${from.x},${from.y + 6} V${to.y} H${to.x - 6}`} fill="none" stroke="#334155" stroke-width="1.6" />
+      <path d={`M${from.x},${from.y + 6} V${to.y} H${to.x - 6}`} fill="none" stroke="#5b6478" stroke-width="1.6" />
     ))}
-    {compared.map(({ a, b }, i) => {
-      const bow = 14 + (i % 4) * 10;
-      return <path d={`M${a.x - 6},${a.y} C${GUTTER - 30 - bow},${a.y} ${GUTTER - 30 - bow},${b.y} ${b.x - 6},${b.y}`} fill="none" stroke="#b45309" stroke-width="1.4" stroke-dasharray="5 4" />;
+    {compared.map(({ a, b, ea, eb }, i) => {
+      const bow = LANE + 10 + (i % 4) * 12;
+      return <path d={`M${ea},${a.y} C${bow},${a.y} ${bow},${b.y} ${eb},${b.y}`} fill="none" stroke="#c8553d" stroke-width="1.4" stroke-dasharray="5 4" />;
     })}
     {members.map((m) => {
       const p = pos.get(m.id)!;
@@ -45,8 +50,8 @@ const nameOf = (slug: string) => all.find((x) => x.id === slug)?.data.name ?? sl
   </svg>
   <figcaption class="text-sm mt-2">
     <ul class="flex flex-wrap gap-x-6 gap-y-1" aria-label="Graph legend">
-      <li><svg viewBox="0 0 30 10" class="inline w-8 h-3" aria-hidden="true"><line x1="0" y1="5" x2="30" y2="5" stroke="#334155" stroke-width="2" /></svg> derived from (parent sequence + cited modifications)</li>
-      <li><svg viewBox="0 0 30 10" class="inline w-8 h-3" aria-hidden="true"><line x1="0" y1="5" x2="30" y2="5" stroke="#b45309" stroke-width="2" stroke-dasharray="5 4" /></svg> compared to (aligned, not derived)</li>
+      <li><svg viewBox="0 0 30 10" class="inline w-8 h-3" aria-hidden="true"><line x1="0" y1="5" x2="30" y2="5" stroke="#5b6478" stroke-width="2" /></svg> derived from (parent sequence + cited modifications)</li>
+      <li><svg viewBox="0 0 30 10" class="inline w-8 h-3" aria-hidden="true"><line x1="0" y1="5" x2="30" y2="5" stroke="#c8553d" stroke-width="2" stroke-dasharray="5 4" /></svg> compared to (aligned, not derived)</li>
       <li><svg viewBox="0 0 12 12" class="inline w-3 h-3" aria-hidden="true"><circle cx="6" cy="6" r="4.5" fill="#0b6e69" /></svg> not derived from another compound</li>
     </ul>
   </figcaption>
