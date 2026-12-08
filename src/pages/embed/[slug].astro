@@ -35,13 +35,13 @@ const showWheel = c.helix.relevant && d.tokens.length <= 36;
           {showWheel && <HelicalWheel tokens={d.tokens} numbers={d.numbers} id="embed-wheel-fallback" />}
         </div>
       </Viewer3D>
-      <p class="mt-1 text-xs text-slate-600">
+      <p class="mt-1 text-xs text-muted">
         {s.note && <>{s.note} </>}Source: <CitationLink c={s.citation} compact />
       </p>
     </>
   ) : (
     <div>
-      <p class="text-sm text-slate-700 mb-2">No experimental or predicted structure is shown for this compound. Sequence:</p>
+      <p class="text-sm text-muted mb-2">No experimental or predicted structure is shown for this compound. Sequence:</p>
       <SequenceStrip tokens={d.tokens} numbers={d.numbers} marks={marks} caption={`${c.name} sequence`} />
     </div>
   )}

@@ -21,9 +21,9 @@ const rows: [string, string][] = [
 ];
 ---
 <dl class="grid grid-cols-[auto_1fr] gap-x-6 gap-y-1.5 text-sm">
-  {rows.map(([k, v]) => (<><dt class="text-slate-600">{k}</dt><dd class="font-mono">{v}</dd></>))}
+  {rows.map(([k, v]) => (<><dt class="text-muted">{k}</dt><dd class="font-mono">{v}</dd></>))}
 </dl>
-<p class="text-xs text-slate-600 mt-3">
+<p class="text-xs text-muted mt-3">
   Computed on this site from the sequence and listed modifications.
   pI and charge use the {PKA_SET_NAME} pKa set{d.charge.cTermAmidated && '; C-terminus treated as amidated'}{d.charge.blockedSideChains?.length ? '; acylated side chains treated as non-ionizable' : ''}.{' '}
   {hasExtraGroups && ' Ionizable groups added by modifications (for example a fatty-diacid side chain) are not modelled, so pI and charge describe the peptide backbone and side chains only.'}{' '}

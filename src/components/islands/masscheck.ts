@@ -193,7 +193,7 @@ class PhMassCheck extends HTMLElement {
 
   private row(cells: string[], highlight: boolean, mono: number[], yesCol: number): HTMLTableRowElement {
     const tr = document.createElement('tr');
-    tr.className = 'border-b border-slate-200' + (highlight ? ' bg-emerald-50' : '');
+    tr.className = 'border-b border-rule' + (highlight ? ' bg-accent-soft' : '');
     for (const [j, text] of cells.entries()) {
       const td = document.createElement('td');
       td.className = 'py-1 pr-3' + (mono.includes(j) ? ' font-mono' : '') + (j === yesCol && highlight ? ' font-semibold' : '');

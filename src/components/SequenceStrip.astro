@@ -17,12 +17,12 @@ const { tokens, numbers, marks = {}, caption = 'Sequence' } = Astro.props;
       const mark = marks[numbers[i]];
       return (
         <li class="flex flex-col items-center w-9" title={`${numbers[i]}: ${displayCode(t)} (${CLASS_INFO[cls].label})${mark ? ' — ' + mark : ''}`}>
-          <span class="text-[10px] text-slate-500 leading-none mb-0.5">{numbers[i]}</span>
+          <span class="text-[10px] text-muted leading-none mb-0.5">{numbers[i]}</span>
           <span
-            class:list={['w-9 h-9 flex items-center justify-center rounded text-sm font-semibold border-2 bg-white', CLASS_INFO[cls].border, CLASS_INFO[cls].text, mark && 'ring-2 ring-offset-1 ring-amber-500']}
+            class:list={['w-9 h-9 flex items-center justify-center rounded text-sm font-semibold border-2 bg-surface', CLASS_INFO[cls].border, CLASS_INFO[cls].text, mark && 'ring-2 ring-offset-1 ring-signal']}
           >{displayCode(t).length > 1 ? displayCode(t).slice(0, 3) : displayCode(t)}</span>
           <span class:list={['text-[10px] leading-none mt-0.5', CLASS_INFO[cls].text]}>{CLASS_INFO[cls].short}</span>
-          {mark && <span class="text-[10px] leading-none text-amber-700">◆</span>}
+          {mark && <span class="text-[10px] leading-none text-signal">◆</span>}
         </li>
       );
     })}

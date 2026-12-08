@@ -42,9 +42,9 @@ const gaps = all.flatMap((c) => c.data.todos.map((t) => ({ name: c.data.name, sl
     <section aria-labelledby="labels-h">
       <h2 id="labels-h" class="text-xl font-semibold mb-2">How structures are labelled</h2>
       <dl class="space-y-2">
-        <div><dt class="font-medium">● Experimental (PDB xxxx)</dt><dd class="text-slate-700">Coordinates determined by experiment and deposited in the Protein Data Bank. If the deposited molecule differs from the compound (for example a missing side chain or a different terminus), the page says so.</dd></div>
-        <div><dt class="font-medium">◐ Predicted (model, confidence)</dt><dd class="text-slate-700">A computational model, named with its method and confidence. Predicted models are never shown as experimental and use a dashed badge.</dd></div>
-        <div><dt class="font-medium">○ No structure available</dt><dd class="text-slate-700">No experimental entry was found and no prediction is published here.</dd></div>
+        <div><dt class="font-medium">● Experimental (PDB xxxx)</dt><dd class="text-muted">Coordinates determined by experiment and deposited in the Protein Data Bank. If the deposited molecule differs from the compound (for example a missing side chain or a different terminus), the page says so.</dd></div>
+        <div><dt class="font-medium">◐ Predicted (model, confidence)</dt><dd class="text-muted">A computational model, named with its method and confidence. Predicted models are never shown as experimental and use a dashed badge.</dd></div>
+        <div><dt class="font-medium">○ No structure available</dt><dd class="text-muted">No experimental entry was found and no prediction is published here.</dd></div>
       </dl>
     </section>
 
