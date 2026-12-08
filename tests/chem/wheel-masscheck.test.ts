@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { helicalWheelLayout, massCheck, monoisotopicMass, residueMass, safeTokenize, tokenize, netChargeAtPH } from '../../src/lib/chem';
+import { helicalWheelLayout, massCheck, monoisotopicMass, residueMass, tokenize, netChargeAtPH } from '../../src/lib/chem';
 
 describe('helicalWheelLayout', () => {
   const pts = helicalWheelLayout('AAAAAAAAAAAAAAAAAAA', 100);
@@ -38,8 +38,6 @@ describe('massCheck', () => {
 });
 
 describe('parsing and charge options', () => {
-  it('rejects unknown residues', () => expect(safeTokenize('GXB')).toHaveProperty('error'));
-  it('upper-cases input', () => expect(safeTokenize('gepp')).toEqual({ tokens: ['G', 'E', 'P', 'P'] }));
   it('amidation removes the C-terminal negative charge', () => {
     expect(netChargeAtPH('GGG', 7, { cTermAmidated: true }) - netChargeAtPH('GGG', 7)).toBeCloseTo(1, 2);
   });

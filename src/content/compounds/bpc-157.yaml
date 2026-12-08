@@ -1,0 +1,36 @@
+name: BPC-157
+aliases: [Bepecin, PL 14736, PLD-116]
+class: Synthetic pentadecapeptide
+sequence: GEPPPGKPADDAGLV
+sequenceCitation:
+  source: pubchem
+  id: CID 9941957
+  url: https://pubchem.ncbi.nlm.nih.gov/compound/9941957
+  note: PubChem synonyms "Gly-Glu-Pro-Pro-Pro-Gly-Lys-Pro-Ala-Asp-Asp-Ala-Gly-Leu-Val" and "H-GEPPPGKPADDAGLV-OH" (free termini).
+modifications: []
+parent: null
+structure:
+  source: none
+  note: No entry was found in the PDB for this sequence, and no predicted model is published on this site.
+helix:
+  relevant: false
+  note: >-
+    No cited experimental evidence of helical structure. The sequence contains four
+    prolines, including a Pro-Pro-Pro run, which is not compatible with a regular α-helix.
+formula:
+  value: C62H98N16O22
+  citation:
+    source: pubchem
+    id: CID 9941957
+    url: https://pubchem.ncbi.nlm.nih.gov/compound/9941957
+references:
+  - source: pubchem
+    id: CID 9941957
+    url: https://pubchem.ncbi.nlm.nih.gov/compound/9941957
+summary: >-
+  BPC-157 is a synthetic linear peptide of 15 residues with free N- and C-termini.
+  Its sequence is proline-rich, with four prolines including a Pro-Pro-Pro run. No
+  experimental three-dimensional structure has been deposited.
+todos:
+  - Primary paper describing the original sequence not cited; sequence currently rests on PubChem only.
+  - PDB "no entry" claim reflects a sequence search on 2026-12-08; recheck periodically.

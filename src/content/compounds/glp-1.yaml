@@ -1,0 +1,61 @@
+name: GLP-1 (7-37)
+aliases: [Glucagon-like peptide 1 (7-37), GLP-1]
+class: Incretin peptide (proglucagon-derived)
+sequence: HAEGTFTSDVSSYLEGQAAKEFIAWLVKGRG
+sequenceCitation:
+  source: uniprot
+  id: P01275
+  url: https://www.uniprot.org/uniprotkb/P01275/entry
+  note: Pro-glucagon, peptide feature "Glucagon-like peptide 1(7-37)", residues 98-128.
+numbering:
+  start: 7
+  citation:
+    source: uniprot
+    id: P01275
+    url: https://www.uniprot.org/uniprotkb/P01275/entry
+    note: Named "(7-37)" by UniProt; residue 7 is the first residue of this form.
+modifications: []
+parent: null
+structure:
+  source: pdb
+  id: 6X18
+  chain: P
+  method: Cryo-EM, 2.1 Å, bound to GLP-1 receptor–Gs complex
+  note: >-
+    The deposited peptide (chain P) is GLP-1(7-36)-NH2, not (7-37): it lacks Gly37 and
+    has a C-terminal amide. Residues 7-36 are otherwise identical.
+  citation:
+    source: doi
+    id: 10.1016/j.molcel.2020.09.020
+    url: https://doi.org/10.1016/j.molcel.2020.09.020
+    note: Zhang X, et al. Mol Cell 2020;80:485. PMID 33027691.
+helix:
+  relevant: true
+  note: >-
+    Helical in experimental structures: residues 7-26 in the NMR structure in TFE/water
+    (PDB 1D0R) and residues 8-34 in the receptor-bound cryo-EM structure (PDB 6X18).
+  citation:
+    source: pdb
+    id: 1D0R
+    url: https://www.rcsb.org/structure/1D0R
+    note: HELIX records Thr7-Ala19 and Ala19-Leu26; primary citation doi:10.1002/mrc.880.
+references:
+  - source: uniprot
+    id: P01275
+    url: https://www.uniprot.org/uniprotkb/P01275/entry
+  - source: pdb
+    id: 6X18
+    url: https://www.rcsb.org/structure/6X18
+  - source: pdb
+    id: 1D0R
+    url: https://www.rcsb.org/structure/1D0R
+  - source: doi
+    id: 10.1002/mrc.880
+    url: https://doi.org/10.1002/mrc.880
+    note: NMR structure of GLP-1(7-36)-amide in trifluoroethanol/water. Magn Reson Chem 2001;39:477-483.
+summary: >-
+  GLP-1(7-37) is a 31-residue peptide cleaved from human proglucagon. Experimental
+  structures show it largely helical, both in membrane-mimetic solvent and when bound to
+  its receptor. UniProt also lists a C-terminally amidated 7-36 form.
+todos:
+  - No PubChem CID verified for the free-acid GLP-1(7-37) form; formula here is computed from sequence only.
