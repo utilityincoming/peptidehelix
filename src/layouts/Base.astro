@@ -45,6 +45,7 @@ const families = (await allFamilies()).sort((a, b) => a.data.title.localeCompare
     <header class="border-b border-slate-200 bg-white">
       <nav aria-label="Primary" class="mx-auto max-w-5xl px-4 py-3 flex flex-wrap items-center gap-x-6 gap-y-2">
         <a href="/" class="font-semibold text-ink no-underline text-lg">PeptideHelix</a>
+        <a href="/compounds">Compounds</a>
         {families.map((f) => <a href={`/analogs/${f.id}`}>{f.data.title}</a>)}
         <a href="/tools/mass-check">Mass check</a>
         <a href="/about">About</a>
