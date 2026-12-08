@@ -1,0 +1,73 @@
+name: GHRH (1-44)
+aliases: [Somatoliberin, Growth hormone-releasing hormone, GRF, Somatorelin, "GHRH(1-44)"]
+class: Native releasing hormone
+sequence: YADAIFTNSYRKVLGQLSARKLLQDIMSRQQGESNQERGARARL
+sequenceCitation:
+  source: uniprot
+  id: P01286
+  url: https://www.uniprot.org/uniprotkb/P01286/entry
+  note: PEPTIDE 32..75 "Somatoliberin" (PRO_0000011439) of the human precursor; 44 residues.
+numbering:
+  start: 1
+  citation:
+    source: uniprot
+    id: P01286
+    url: https://www.uniprot.org/uniprotkb/P01286/entry
+    note: Mature peptide numbered 1-44 from the N-terminal Tyr.
+modifications:
+  - position: 44
+    type: amidation
+    description: C-terminal Leu amide
+    citation:
+      source: uniprot
+      id: P01286
+      url: https://www.uniprot.org/uniprotkb/P01286/entry
+      note: MOD_RES 75 "Leucine amide" (ECO:0000269|PubMed:6812220).
+derivedFrom: null
+comparedTo: []
+family: ghrh
+structure:
+  source: pdb
+  id: 7CZ5
+  chain: P
+  method: Cryo-EM, 2.6 A, bound to the GHRH receptor-Gs complex
+  note: Chain P is full-length GHRH(1-44).
+  citation:
+    source: doi
+    id: 10.1038/s41467-020-18945-0
+    url: https://doi.org/10.1038/s41467-020-18945-0
+    note: Zhou F, et al. Nat Commun 2020. PMID 33060564. Primary citation of PDB 7CZ5.
+helix:
+  relevant: true
+  note: Helical from Ala2 to Ser28 in the receptor-bound structure (PDB 7CZ5, chain P).
+  citation:
+    source: pdb
+    id: 7CZ5
+    url: https://www.rcsb.org/structure/7CZ5
+    note: struct_conf records Ala P2 - Ser P28.
+formula:
+  value: C215H358N72O66S
+  citation:
+    source: pubchem
+    id: CID 16132413 (GRF 1-29 fragment)
+    url: https://pubchem.ncbi.nlm.nih.gov/compound/16132413
+    note: >-
+      Computed from the UniProt sequence with a C-terminal amide; no single PubChem record was found
+      for GHRH(1-44) amide, so the formula is the computed value (verified by the data check).
+citedMasses: []
+references:
+  - source: uniprot
+    id: P01286
+    url: https://www.uniprot.org/uniprotkb/P01286/entry
+  - source: pdb
+    id: 7CZ5
+    url: https://www.rcsb.org/structure/7CZ5
+  - source: doi
+    id: 10.1038/s41467-020-18945-0
+    url: https://doi.org/10.1038/s41467-020-18945-0
+summary: >-
+  Human GHRH (somatoliberin) is a 44-residue C-terminally amidated peptide, UniProt P01286
+  residues 32-75. Its biological activity resides in the N-terminal ~29 residues, the fragment
+  on which sermorelin, tesamorelin and CJC-1295 are built.
+todos:
+  - No PubChem/label record was found giving an experimental mass for GHRH(1-44) amide; only the computed value is reported. GHRH(1-40)-OH is an alternative circulating form and is not modeled.

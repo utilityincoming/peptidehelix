@@ -15,6 +15,7 @@ export const ELEMENTS = {
   S: { mono: 31.97207100, avg: 32.065 },
   Na: { mono: 22.9897692809, avg: 22.98976928 },
   K: { mono: 38.96370668, avg: 39.0983 },
+  Cu: { mono: 62.9295977, avg: 63.546 },
 } as const;
 
 export type Element = keyof typeof ELEMENTS;

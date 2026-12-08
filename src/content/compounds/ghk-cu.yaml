@@ -1,0 +1,88 @@
+name: GHK-Cu
+aliases: [Copper tripeptide-1, "Gly-His-Lys copper(II)", "GHK-Cu(II)"]
+class: Metallopeptide (copper(II) tripeptide complex)
+sequence: GHK
+sequenceCitation:
+  source: pubchem
+  id: CID 73587
+  url: https://pubchem.ncbi.nlm.nih.gov/compound/73587
+  note: The tripeptide glycyl-L-histidyl-L-lysine (Gly-His-Lys), PubChem CID 73587.
+numbering:
+  start: 1
+  citation:
+    source: pubchem
+    id: CID 73587
+    url: https://pubchem.ncbi.nlm.nih.gov/compound/73587
+    note: Three residues numbered 1-3 (Gly1-His2-Lys3).
+modifications:
+  - position: null
+    type: metal-complex
+    description: >-
+      1:1 Cu(II) complex. In solution the copper is bound by three nitrogen donors - the
+      N-terminal amine nitrogen, one deprotonated amide nitrogen and the His2 imidazole
+      nitrogen - with a labile fourth equatorial position; net formula change +Cu, -3H
+      (one amine and the amide N-H are lost on coordination; the species carries a -1 charge).
+    formulaDelta: CuH-3
+    blocksSideChain: false
+    citation:
+      source: doi
+      id: 10.3390/pharmaceutics18091077
+      url: https://doi.org/10.3390/pharmaceutics18091077
+      note: >-
+        Mateescu et al., Pharmaceutics 2026;18(9):1077, Section 3.1: the equatorial donor set
+        "comprises the N-terminal amino nitrogen, one deprotonated amide nitrogen" and the histidine
+        imidazole nitrogen; "a mononuclear 1:1 Cu(II)-GHK complex"; "the fourth equatorial position
+        is comparatively labile". Formula/charge from PubChem CID 139035031 (C14H21CuN6O4-).
+derivedFrom: null
+comparedTo: []
+family: null
+structure:
+  source: none
+  note: >-
+    No self-hostable experimental coordinate file. PubChem CID 139035031 holds a computed 3D
+    conformer of the complex; crystallographic studies report the complex as dimeric in the solid
+    state and predominantly monomeric (1:1) in solution. CSD/crystal coordinates are not
+    redistributed here.
+helix:
+  relevant: false
+  note: GHK is a tripeptide; it is too short to form an alpha-helix, so no helical wheel is shown.
+formula:
+  value: C14H21CuN6O4
+  citation:
+    source: pubchem
+    id: CID 139035031
+    url: https://pubchem.ncbi.nlm.nih.gov/compound/139035031
+    note: PubChem gives C14H21CuN6O4- (anionic 1:1 Cu(II) complex); modeled here as the neutral-atom formula.
+citedMasses:
+  - kind: average
+    value: 400.90
+    citation:
+      source: pubchem
+      id: CID 139035031
+      url: https://pubchem.ncbi.nlm.nih.gov/compound/139035031
+  - kind: monoisotopic
+    value: 400.092025
+    citation:
+      source: pubchem
+      id: CID 139035031
+      url: https://pubchem.ncbi.nlm.nih.gov/compound/139035031
+references:
+  - source: pubchem
+    id: CID 73587 (GHK peptide)
+    url: https://pubchem.ncbi.nlm.nih.gov/compound/73587
+  - source: pubchem
+    id: CID 139035031 (GHK-Cu complex)
+    url: https://pubchem.ncbi.nlm.nih.gov/compound/139035031
+  - source: doi
+    id: 10.3390/pharmaceutics18091077
+    url: https://doi.org/10.3390/pharmaceutics18091077
+summary: >-
+  GHK-Cu is the 1:1 copper(II) complex of the tripeptide Gly-His-Lys. Copper is coordinated by the
+  N-terminal amine nitrogen, a deprotonated amide nitrogen and the His2 imidazole nitrogen. The
+  neutral-atom formula is C14H21CuN6O4.
+todos:
+  - >-
+    Coordination geometry is not asserted; the cited review names an equatorial three-nitrogen donor
+    set and a labile fourth position but does not state "square-planar" in the text that was read.
+  - The complex is anionic (C14H21CuN6O4-, charge -1); the site models the neutral-atom formula and the peptide-only ionization curve, which does not represent the metal centre.
+  - No self-hostable experimental structure; a CSD crystal structure exists but its coordinates are not redistributed.

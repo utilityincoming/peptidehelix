@@ -1,0 +1,118 @@
+name: Retatrutide
+aliases: [LY3437943]
+class: Incretin analog (investigational; lipidated GIP-based GIP/GLP-1/glucagon receptor agonist)
+sequence: Y[Aib]QGTFTSDYSI[aMeL]LDKKAQ[Aib]AFIEYLLEGGPSSGAPPPS
+sequenceCitation:
+  source: other
+  id: ChEMBL CHEMBL5095485
+  url: https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL5095485/
+  note: >-
+    ChEMBL sequence YA1QGTFTSDYSIL2LDKK4AQA1AFIEYLLEGGPSSGAPPPS3 with A1 = Aib, L2 = α-methyl-Leu,
+    K4 = acylated Lys, S3 = Ser amide. PDB 8YW3 (residues 1–30) gives Y(AIB)QGTFTSDYSI(2ML)LDKKAQ(AIB)AFIEYLLEGG.
+modifications:
+  - position: 17
+    type: lipidation
+    description: Lys ε-amine acylated with a C20 fatty diacid via a γ-Glu and one AEEA spacer
+    formulaDelta: C31H54N2O9
+    blocksSideChain: true
+    citation:
+      source: doi
+      id: 10.1002/rcm.70179
+      url: https://doi.org/10.1002/rcm.70179
+      note: >-
+        "Lys17 (K17*) by a side chain composed of an AEEA spacer, a γ-glutamate linker, and a C20 fatty diacid".
+        Delta = PubChem formula C221H342N46O68 minus amidated backbone C190H288N44O59; equals AEEA (C6H11NO3)
+        + γ-Glu (C5H7NO3) + eicosanedioyl (C20H36O3).
+  - position: 39
+    type: amidation
+    description: C-terminal Ser amide
+    citation:
+      source: doi
+      id: 10.1002/rcm.70179
+      url: https://doi.org/10.1002/rcm.70179
+      note: '"The C-terminus is amidated (-NH2)".'
+derivedFrom: null
+comparedTo:
+  - slug: gip
+    reason: >-
+      Described as a 39-residue sequence derived from a GIP backbone; no source lists the individual
+      substitutions, so it is compared, not derived.
+    citation:
+      source: doi
+      id: 10.1002/rcm.70179
+      url: https://doi.org/10.1002/rcm.70179
+      note: '"a 39-amino-acid sequence derived from a GIP backbone".'
+  - slug: tirzepatide
+    reason: Both are lipidated 39-residue GIP-based peptide amides.
+    citation:
+      source: doi
+      id: 10.1002/rcm.70179
+      url: https://doi.org/10.1002/rcm.70179
+      note: Structure described in the same terms as tirzepatide's label (GIP backbone, C20 diacid, amide).
+family: glp-1
+structure:
+  source: pdb
+  id: 8YW3
+  chain: P
+  method: Cryo-EM, 2.68 Å, bound to the GLP-1 receptor–Gs complex
+  note: >-
+    The deposited peptide covers residues 1–30 only (no Pro-rich C-terminal tail) and lists Lys17
+    without the fatty-diacid side chain. 8YW4, 8YW5 and 8YWF are related complexes.
+  citation:
+    source: doi
+    id: 10.1038/s41421-024-00700-0
+    url: https://doi.org/10.1038/s41421-024-00700-0
+    note: Primary citation of PDB 8YW3, PMID 39019866.
+helix:
+  relevant: true
+  note: Helical from Aib2 to Glu28 in the receptor-bound structure (PDB 8YW3, chain P).
+  citation:
+    source: pdb
+    id: 8YW3
+    url: https://www.rcsb.org/structure/8YW3
+    note: struct_conf records Aib P2 – Glu P28.
+formula:
+  value: C221H342N46O68
+  citation:
+    source: pubchem
+    id: CID 171390338
+    url: https://pubchem.ncbi.nlm.nih.gov/compound/171390338
+    note: PubChem substance records named retatrutide map to this CID; KEGG D12430 gives the same formula.
+citedMasses:
+  - kind: average
+    value: 4731.34
+    citation:
+      source: other
+      id: KEGG D12430
+      url: https://www.kegg.jp/entry/D12430
+  - kind: monoisotopic
+    value: 4728.4717592
+    citation:
+      source: pubchem
+      id: CID 171390338
+      url: https://pubchem.ncbi.nlm.nih.gov/compound/171390338
+references:
+  - source: doi
+    id: 10.1016/j.cmet.2022.07.013
+    url: https://doi.org/10.1016/j.cmet.2022.07.013
+  - source: doi
+    id: 10.1002/rcm.70179
+    url: https://doi.org/10.1002/rcm.70179
+  - source: other
+    id: ChEMBL CHEMBL5095485
+    url: https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL5095485/
+  - source: pubchem
+    id: CID 171390338
+    url: https://pubchem.ncbi.nlm.nih.gov/compound/171390338
+  - source: pdb
+    id: 8YW3
+    url: https://www.rcsb.org/structure/8YW3
+summary: >-
+  Retatrutide is an investigational 39-residue peptide amide on a GIP-based backbone, with Aib
+  at positions 2 and 20, α-methyl-leucine at position 13 and a C20 fatty diacid on Lys17 attached
+  through a γ-Glu and an AEEA spacer. Its molecular formula is C221H342N46O68.
+todos:
+  - The primary paper (Coskun 2022, doi 10.1016/j.cmet.2022.07.013) is not open access and was not read; the sequence comes from ChEMBL, PDB 8YW3 and an open-access LC-HRMS paper (doi 10.1002/rcm.70179).
+  - KEGG D12430 shows Leu (not α-methyl-Leu) at position 13; ChEMBL, PDB 8YW3 (2ML) and doi 10.1002/rcm.70179 give α-methyl-Leu, and the cited formula only matches with α-methyl-Leu. α-methyl-Leu is used.
+  - PubChem titles CID 171390338 "Triple G"; it is identified as retatrutide only through linked substance records.
+  - No approved label exists; registry entries were not consulted.

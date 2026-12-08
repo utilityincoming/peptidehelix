@@ -15,7 +15,8 @@ numbering:
     url: https://www.uniprot.org/uniprotkb/P01275/entry
     note: Named "(7-37)" by UniProt; residue 7 is the first residue of this form.
 modifications: []
-parent: null
+derivedFrom: null
+family: glp-1
 structure:
   source: pdb
   id: 6X18

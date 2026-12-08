@@ -3,7 +3,11 @@ import type { CompoundEntry } from '../lib/compounds';
 import CitationLink from './CitationLink.astro';
 interface Props { data: CompoundEntry['data'] }
 const { data } = Astro.props;
-const TYPE = { substitution: 'Substitution', lipidation: 'Lipidation', amidation: 'Amidation', cyclization: 'Cyclization', 'metal-complex': 'Metal complex', other: 'Other' } as const;
+type ModType = CompoundEntry['data']['modifications'][number]['type'];
+const TYPE: Record<ModType, string> = {
+  substitution: 'Substitution', deletion: 'Deletion', extension: 'Extension', lipidation: 'Lipidation',
+  amidation: 'Amidation', cyclization: 'Cyclization', 'metal-complex': 'Metal complex', other: 'Other',
+};
 ---
 {data.modifications.length === 0 ? (
   <p class="text-sm text-slate-700">No modifications relative to the listed sequence with free N- and C-termini.</p>
@@ -17,7 +21,7 @@ const TYPE = { substitution: 'Substitution', lipidation: 'Lipidation', amidation
           <tr class="border-b border-slate-200 align-top">
             <td class="py-1.5 pr-3 font-mono">{m.position ?? 'whole molecule'}</td>
             <td class="py-1.5 pr-3">{TYPE[m.type]}</td>
-            <td class="py-1.5 pr-3">{m.description}</td>
+            <td class="py-1.5 pr-3">{m.description}{m.type === 'extension' && m.residues && <span class="block font-mono text-xs text-slate-600">adds {m.residues}</span>}{m.type === 'deletion' && m.from && <span class="block text-xs text-slate-600">removes {m.from} (parent numbering)</span>}</td>
             <td class="py-1.5 pr-3 font-mono">{m.formulaDelta ? `+${m.formulaDelta}` : '—'}</td>
             <td class="py-1.5"><CitationLink c={m.citation} compact /></td>
           </tr>

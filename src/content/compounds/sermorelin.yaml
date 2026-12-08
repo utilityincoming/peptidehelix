@@ -1,0 +1,90 @@
+name: Sermorelin
+aliases: ["GRF(1-29) amide", "Somatorelin(1-29)", GRF 1-29]
+class: GHRH analog (N-terminal fragment)
+sequence: YADAIFTNSYRKVLGQLSARKLLQDIMSR
+sequenceCitation:
+  source: pubchem
+  id: CID 16132413
+  url: https://pubchem.ncbi.nlm.nih.gov/compound/16132413
+  note: Synonym TYR-ALA-ASP-...-MET-SER-ARG-NH2 (29 residues), "Growth Hormone-Releasing Factor(1-29)Amide".
+numbering:
+  start: 1
+  citation:
+    source: pubchem
+    id: CID 16132413
+    url: https://pubchem.ncbi.nlm.nih.gov/compound/16132413
+    note: Numbered 1-29 as GRF(1-29), the GHRH N-terminal fragment.
+modifications:
+  - position: 30
+    type: deletion
+    from: Q
+    description: GHRH residues 30-44 removed (fragment truncation)
+    citation: &serfrag
+      source: pubchem
+      id: CID 16132413
+      url: https://pubchem.ncbi.nlm.nih.gov/compound/16132413
+      note: >-
+        PubChem names sermorelin relative to somatoliberin as "29-L-argininamide-30-de-L-glutamine ...
+        -44-de-L-leucinamide", i.e. deletion of residues 30-44 and a C-terminal amide at residue 29.
+  - { position: 31, type: deletion, from: Q, description: GHRH residue 31 removed, citation: *serfrag }
+  - { position: 32, type: deletion, from: G, description: GHRH residue 32 removed, citation: *serfrag }
+  - { position: 33, type: deletion, from: E, description: GHRH residue 33 removed, citation: *serfrag }
+  - { position: 34, type: deletion, from: S, description: GHRH residue 34 removed, citation: *serfrag }
+  - { position: 35, type: deletion, from: N, description: GHRH residue 35 removed, citation: *serfrag }
+  - { position: 36, type: deletion, from: Q, description: GHRH residue 36 removed, citation: *serfrag }
+  - { position: 37, type: deletion, from: E, description: GHRH residue 37 removed, citation: *serfrag }
+  - { position: 38, type: deletion, from: R, description: GHRH residue 38 removed, citation: *serfrag }
+  - { position: 39, type: deletion, from: G, description: GHRH residue 39 removed, citation: *serfrag }
+  - { position: 40, type: deletion, from: A, description: GHRH residue 40 removed, citation: *serfrag }
+  - { position: 41, type: deletion, from: R, description: GHRH residue 41 removed, citation: *serfrag }
+  - { position: 42, type: deletion, from: A, description: GHRH residue 42 removed, citation: *serfrag }
+  - { position: 43, type: deletion, from: R, description: GHRH residue 43 removed, citation: *serfrag }
+  - { position: 44, type: deletion, from: L, description: GHRH residue 44 removed, citation: *serfrag }
+  - position: 29
+    type: amidation
+    description: C-terminal Arg amide
+    citation: *serfrag
+derivedFrom:
+  slug: ghrh
+  citation: *serfrag
+comparedTo: []
+family: ghrh
+structure:
+  source: none
+  note: No PDB entry found by RCSB full-text search for "sermorelin" (2026-12-08).
+helix:
+  relevant: true
+  note: No experimental structure of sermorelin itself; the GHRH(1-29) region is helical (Ala2-Ser28) in PDB 7CZ5.
+  citation:
+    source: pdb
+    id: 7CZ5
+    url: https://www.rcsb.org/structure/7CZ5
+    note: Parent peptide only.
+formula:
+  value: C149H246N44O42S
+  citation:
+    source: pubchem
+    id: CID 16132413
+    url: https://pubchem.ncbi.nlm.nih.gov/compound/16132413
+citedMasses:
+  - kind: average
+    value: 3357.9
+    citation:
+      source: pubchem
+      id: CID 16132413
+      url: https://pubchem.ncbi.nlm.nih.gov/compound/16132413
+  - kind: monoisotopic
+    value: 3355.8186992
+    citation:
+      source: pubchem
+      id: CID 16132413
+      url: https://pubchem.ncbi.nlm.nih.gov/compound/16132413
+references:
+  - source: pubchem
+    id: CID 16132413
+    url: https://pubchem.ncbi.nlm.nih.gov/compound/16132413
+summary: >-
+  Sermorelin is GRF(1-29) amide: the first 29 residues of GHRH with a C-terminal amide. Its
+  molecular formula is C149H246N44O42S.
+todos:
+  - No PDB structure for sermorelin; recheck RCSB.

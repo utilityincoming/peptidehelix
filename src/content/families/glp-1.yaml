@@ -1,0 +1,16 @@
+title: Incretin peptides
+description: >-
+  Native GLP-1 and GIP and the peptide analogs built on their backbones or aligned against them.
+numbering:
+  label: GLP-1(7-37) numbering
+  reference: glp-1
+  citation:
+    source: fda-label
+    id: Ozempic/Rybelsus label, set ID 27f15fac-7d98-4114-a2ec-92494a91da98
+    url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=27f15fac-7d98-4114-a2ec-92494a91da98
+    note: The label numbers semaglutide's modifications as positions 8, 26 and 34 of GLP-1(7-37).
+excluded:
+  - name: Dulaglutide
+    reason: >-
+      An Fc-fusion protein (two GLP-1 analog chains joined to an IgG4 Fc fragment), not a peptide;
+      out of scope for peptide-level alignment.

@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import Footer from '../components/Footer.astro';
+import { allFamilies } from '../lib/compounds';
 
 interface Props {
   title: string;
@@ -16,6 +17,7 @@ const ogUrl = new URL(ogImage, Astro.site).href;
 const fullTitle = path === '/' ? title : `${title} · PeptideHelix`;
 // Vercel Web Analytics: same-origin script (CSP script-src 'self'), only in Vercel builds.
 const analytics = import.meta.env.PROD && process.env.VERCEL === '1';
+const families = (await allFamilies()).sort((a, b) => a.data.title.localeCompare(b.data.title));
 ---
 <!doctype html>
 <html lang="en">
@@ -43,7 +45,8 @@ const analytics = import.meta.env.PROD && process.env.VERCEL === '1';
     <header class="border-b border-slate-200 bg-white">
       <nav aria-label="Primary" class="mx-auto max-w-5xl px-4 py-3 flex flex-wrap items-center gap-x-6 gap-y-2">
         <a href="/" class="font-semibold text-ink no-underline text-lg">PeptideHelix</a>
-        <a href="/analogs/glp-1">GLP-1 analogs</a>
+        <a href="/compounds">Compounds</a>
+        {families.map((f) => <a href={`/analogs/${f.id}`}>{f.data.title}</a>)}
         <a href="/tools/mass-check">Mass check</a>
         <a href="/about">About</a>
       </nav>

@@ -47,7 +47,16 @@ modifications:
       id: 4ZGM
       url: https://www.rcsb.org/structure/4ZGM
       note: Entity 2 "8Aib,34R-GLP-1(7-37)-OH". FDA label confirms a modification at position 34.
-parent: glp-1
+derivedFrom:
+  slug: glp-1
+  citation:
+    source: pdb
+    id: 4ZGM
+    url: https://www.rcsb.org/structure/4ZGM
+    note: >-
+      Entity 2 is named "Semaglutide peptide backbone; 8Aib,34R-GLP-1(7-37)-OH". The FDA label
+      describes modifications of GLP-1 at positions 8, 26 and 34.
+family: glp-1
 structure:
   source: pdb
   id: 4ZGM

@@ -80,7 +80,7 @@ describe('parseFormulaDelta', () => {
 
 describe('URL state', () => {
   it('round-trips valid state', () => {
-    const s = { seq: 'GEPPPGKPADDAGLV', mass: '1419.5', kind: 'mono' as const, tol: '0.02', amidated: true, mod: 'C35H61N3O12' };
+    const s = { seq: 'GEPPPGKPADDAGLV', mass: '1419.5', kind: 'mono' as const, tol: '0.02', amidated: true, mod: 'C35H61N3O12', input: 'mz' as const, mz: '710.8', charge: '2' };
     expect(readMassCheckState(writeMassCheckState(s))).toEqual(s);
   });
   it('drops invalid params individually', () => {
@@ -93,13 +93,16 @@ describe('URL state', () => {
   // Deterministic PRNG so failures are reproducible.
   let seed = 0x5eed;
   const rand = () => ((seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff);
-  const pieces = ['seq', 'mass', 'kind', 'tol', 'amide', 'mod', 'C35H61', 'Xx', 'H-', '-2', '=', '&', '%', '%ZZ', '%00', '%E0%A4', '[', ']', '<script>', '"', "'", '\u0000', '\uD800', '😀', 'А', '1e309', '-1', 'NaN', '__proto__', 'constructor', '?', '#', '+', ' ', 'mono', 'avg', 'GEPP', '[Aib]', '[[', '9'.repeat(40)];
+  const pieces = ['seq', 'mass', 'kind', 'tol', 'amide', 'mod', 'in', 'mz', 'z', 'C35H61', 'Xx', 'H-', '-2', '=', '&', '%', '%ZZ', '%00', '%E0%A4', '[', ']', '<script>', '"', "'", '\u0000', '\uD800', '😀', 'А', '1e309', '-1', 'NaN', '__proto__', 'constructor', '?', '#', '+', ' ', 'mono', 'avg', 'neutral', '0', '9', '42', 'GEPP', '[Aib]', '[[', '9'.repeat(40)];
   const fuzz = Array.from({ length: 200 }, () => Array.from({ length: 1 + Math.floor(rand() * 20) }, () => pieces[Math.floor(rand() * pieces.length)]).join(''));
   it.each(fuzz.map((f, i) => [i, f]))('fuzz #%i never throws and stays valid', (_i, input) => {
     const s = readMassCheckState(input);
     expect(['avg', 'mono']).toContain(s.kind);
+    expect(['neutral', 'mz']).toContain(s.input);
+    expect(s.charge === 'auto' || /^[1-8]$/.test(s.charge)).toBe(true);
     if (s.seq) expect(parseSequence(s.seq).ok).toBe(true);
     if (s.mass) expect(parseMass(s.mass).ok).toBe(true);
+    if (s.mz) expect(parseMass(s.mz).ok).toBe(true);
     if (s.mod) expect(parseFormulaDelta(s.mod).ok).toBe(true);
   });
   it('non-string input falls back', () => {

@@ -13,7 +13,12 @@ const raw = readdirSync(dir)
   .filter((f) => f.endsWith('.yaml'))
   .map((f) => ({ slug: basename(f, '.yaml'), data: parse(readFileSync(join(dir, f), 'utf8')) }));
 
-const report = checkDataset(raw);
+const fdir = join(process.cwd(), 'src/content/families');
+const families = readdirSync(fdir)
+  .filter((f) => f.endsWith('.yaml'))
+  .map((f) => ({ slug: basename(f, '.yaml'), data: parse(readFileSync(join(fdir, f), 'utf8')) }));
+
+const report = checkDataset(raw, families);
 for (const { slug, data } of report.compounds) {
   const d = derive(data);
   console.log(`  ${slug.padEnd(14)} ${d.formulaString.padEnd(18)} avg ${d.average.toFixed(3)}  mono ${d.monoisotopic.toFixed(4)}`);

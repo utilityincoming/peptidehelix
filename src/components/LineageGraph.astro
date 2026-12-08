@@ -1,0 +1,65 @@
+---
+/**
+ * Family lineage graph. Solid lines: derivedFrom (chemical lineage).
+ * Dashed arcs: comparedTo (aligned against, not derived from). Rendered as
+ * static SVG with a legend and a text equivalent.
+ */
+import type { CompoundEntry } from '../lib/compounds';
+
+interface Props { members: CompoundEntry[]; all: CompoundEntry[] }
+const { members, all } = Astro.props;
+const ROW = 34, GUTTER = 70, INDENT = 26, TOP = 18;
+const inFamily = new Set(members.map((m) => m.id));
+const pos = new Map(members.map((m, i) => {
+  // depth counted only within the family
+  let d = 0, cur = m.data.derivedFrom?.slug;
+  while (cur && inFamily.has(cur)) { d++; cur = all.find((x) => x.id === cur)?.data.derivedFrom?.slug; }
+  return [m.id, { x: GUTTER + d * INDENT, y: TOP + i * ROW, depth: d }];
+}));
+const derived = members.filter((m) => m.data.derivedFrom && inFamily.has(m.data.derivedFrom.slug))
+  .map((m) => ({ from: pos.get(m.data.derivedFrom!.slug)!, to: pos.get(m.id)! }));
+const compared = members.flatMap((m) => m.data.comparedTo.filter((r) => inFamily.has(r.slug)).map((r) => ({ a: pos.get(m.id)!, b: pos.get(r.slug)! })));
+const height = TOP + members.length * ROW;
+const nameOf = (slug: string) => all.find((x) => x.id === slug)?.data.name ?? slug;
+---
+<figure class="mb-6">
+  <svg viewBox={`0 0 620 ${height}`} class="w-full max-w-2xl" role="img" aria-labelledby="lg-t lg-d">
+    <title id="lg-t">Lineage graph</title>
+    <desc id="lg-d">Solid lines connect compounds to the compound they are derived from; dashed arcs connect compounds that are compared but not derived. A text list follows.</desc>
+    {derived.map(({ from, to }) => (
+      <path d={`M${from.x},${from.y + 6} V${to.y} H${to.x - 6}`} fill="none" stroke="#334155" stroke-width="1.6" />
+    ))}
+    {compared.map(({ a, b }, i) => {
+      const bow = 14 + (i % 4) * 10;
+      return <path d={`M${a.x - 6},${a.y} C${GUTTER - 30 - bow},${a.y} ${GUTTER - 30 - bow},${b.y} ${b.x - 6},${b.y}`} fill="none" stroke="#b45309" stroke-width="1.4" stroke-dasharray="5 4" />;
+    })}
+    {members.map((m) => {
+      const p = pos.get(m.id)!;
+      return (
+        <a href={`/compounds/${m.id}`}>
+          <circle cx={p.x} cy={p.y} r="5.5" fill={m.data.derivedFrom ? '#ffffff' : '#0b6e69'} stroke="#0b6e69" stroke-width="2" />
+          <text x={p.x + 12} y={p.y + 4.5} font-size="13" fill="#0b6e69" text-decoration="underline">{m.data.name}</text>
+        </a>
+      );
+    })}
+  </svg>
+  <figcaption class="text-sm mt-2">
+    <ul class="flex flex-wrap gap-x-6 gap-y-1" aria-label="Graph legend">
+      <li><svg viewBox="0 0 30 10" class="inline w-8 h-3" aria-hidden="true"><line x1="0" y1="5" x2="30" y2="5" stroke="#334155" stroke-width="2" /></svg> derived from (parent sequence + cited modifications)</li>
+      <li><svg viewBox="0 0 30 10" class="inline w-8 h-3" aria-hidden="true"><line x1="0" y1="5" x2="30" y2="5" stroke="#b45309" stroke-width="2" stroke-dasharray="5 4" /></svg> compared to (aligned, not derived)</li>
+      <li><svg viewBox="0 0 12 12" class="inline w-3 h-3" aria-hidden="true"><circle cx="6" cy="6" r="4.5" fill="#0b6e69" /></svg> not derived from another compound</li>
+    </ul>
+  </figcaption>
+  <details class="mt-2 text-sm">
+    <summary class="cursor-pointer">Lineage as a list</summary>
+    <ul class="list-disc pl-5 mt-1">
+      {members.map((m) => (
+        <li>
+          <a href={`/compounds/${m.id}`}>{m.data.name}</a>
+          {m.data.derivedFrom ? `: derived from ${nameOf(m.data.derivedFrom.slug)}` : ': not derived from another compound on this site'}
+          {m.data.comparedTo.length > 0 && `; compared to ${m.data.comparedTo.map((r) => `${nameOf(r.slug)} (${r.reason})`).join(', ')}`}
+        </li>
+      ))}
+    </ul>
+  </details>
+</figure>

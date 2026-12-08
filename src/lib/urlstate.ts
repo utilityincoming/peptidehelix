@@ -10,9 +10,14 @@ export interface MassCheckState {
   tol: string;
   amidated: boolean;
   mod: string; // extra composition delta, '' if none
+  input: 'neutral' | 'mz'; // whether `mass` is a neutral mass or an observed m/z
+  mz: string; // raw (validated) observed m/z, '' if absent/invalid
+  charge: string; // 'auto' or a single charge '1'..'8'
 }
 
-export const DEFAULT_MASS_CHECK: MassCheckState = { seq: '', mass: '', kind: 'avg', tol: '0.5', amidated: false, mod: '' };
+export const DEFAULT_MASS_CHECK: MassCheckState = {
+  seq: '', mass: '', kind: 'avg', tol: '0.5', amidated: false, mod: '', input: 'neutral', mz: '', charge: 'auto',
+};
 
 /**
  * Read mass-check state from a query string. Every param goes through the same
@@ -40,6 +45,11 @@ export function readMassCheckState(search: unknown): MassCheckState {
       const m = parseFormulaDelta(mod);
       if (m.ok) out.mod = m.text;
     }
+    if (p.get('in') === 'mz') out.input = 'mz';
+    const mz = p.get('mz');
+    if (mz !== null && parseMass(mz).ok) out.mz = mz;
+    const charge = p.get('z');
+    if (charge !== null && /^[1-8]$/.test(charge)) out.charge = charge;
   } catch {
     return { ...DEFAULT_MASS_CHECK };
   }
@@ -55,6 +65,9 @@ export function writeMassCheckState(s: MassCheckState): string {
   if (s.tol && s.tol !== DEFAULT_MASS_CHECK.tol) p.set('tol', s.tol.trim());
   if (s.amidated) p.set('amide', '1');
   if (s.mod) p.set('mod', s.mod.replace(/\s+/g, ''));
+  if (s.input === 'mz') p.set('in', 'mz');
+  if (s.mz) p.set('mz', s.mz.trim());
+  if (s.charge && s.charge !== DEFAULT_MASS_CHECK.charge) p.set('z', s.charge.trim());
   const q = p.toString();
   return q.length > MAX_URL_STATE ? '' : q;
 }

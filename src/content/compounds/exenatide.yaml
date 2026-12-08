@@ -1,0 +1,94 @@
+name: Exenatide
+aliases: [Exendin-4, AC2993]
+class: Incretin analog (GLP-1 receptor agonist from Heloderma suspectum)
+sequence: HGEGTFTSDLSKQMEEEAVRLFIEWLKNGGPSSGAPPPS
+sequenceCitation:
+  source: fda-label
+  id: Byetta label, set ID 53d03c03-ebf7-418d-88a8-533eabd2ee4f
+  url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=53d03c03-ebf7-418d-88a8-533eabd2ee4f
+  note: >-
+    Label gives H-His-Gly-...-Pro-Pro-Pro-Ser-NH2 (39 residues, peptide amide). UniProt P26349 (exendin-4,
+    Heloderma suspectum) peptide 48–86 is the same 39 residues, followed by the Gly amide donor.
+modifications:
+  - position: 39
+    type: amidation
+    description: C-terminal Ser amide
+    citation:
+      source: fda-label
+      id: Byetta label, set ID 53d03c03-ebf7-418d-88a8-533eabd2ee4f
+      url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=53d03c03-ebf7-418d-88a8-533eabd2ee4f
+      note: '"Exenatide is a 39-amino acid peptide amide"; sequence ends -Ser-NH2.'
+derivedFrom: null
+comparedTo:
+  - slug: glp-1
+    reason: Both are GLP-1 receptor agonists; exenatide is a lizard peptide, not a GLP-1 derivative.
+    citation:
+      source: fda-label
+      id: Byetta label, set ID 53d03c03-ebf7-418d-88a8-533eabd2ee4f
+      url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=53d03c03-ebf7-418d-88a8-533eabd2ee4f
+      note: Label describes exenatide as a GLP-1 receptor agonist "originally identified in the lizard Heloderma suspectum".
+family: glp-1
+structure:
+  source: pdb
+  id: 1JRJ
+  chain: A
+  method: Solution NMR in 30% trifluoroethanol
+  note: >-
+    Deposited as exendin-4 (HGEGTFTSDLSKQMEEEAVRLFIEWLKNGGPSSGAPPPS). PDB 7MLL (CS-Rosetta model of the
+    same peptide, with the C-terminal amide) is an alternative.
+  citation:
+    source: doi
+    id: 10.1021/bi010902s
+    url: https://doi.org/10.1021/bi010902s
+    note: Primary citation of PDB 1JRJ, PMID 11683627.
+helix:
+  relevant: true
+  note: Helical from Phe6 to Asn28 in the NMR structure (PDB 1JRJ), with a short helical turn Gly29–Ser33.
+  citation:
+    source: pdb
+    id: 1JRJ
+    url: https://www.rcsb.org/structure/1JRJ
+    note: struct_conf records Phe A6 – Asn A28 and Gly A29 – Ser A33.
+formula:
+  value: C184H282N50O60S
+  citation:
+    source: fda-label
+    id: Byetta label, set ID 53d03c03-ebf7-418d-88a8-533eabd2ee4f
+    url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=53d03c03-ebf7-418d-88a8-533eabd2ee4f
+    note: PubChem CID 45588096 (exenatide) and CID 56927919 (exendin-4) give the same formula.
+citedMasses:
+  - kind: average
+    value: 4186.6
+    citation:
+      source: fda-label
+      id: Byetta label, set ID 53d03c03-ebf7-418d-88a8-533eabd2ee4f
+      url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=53d03c03-ebf7-418d-88a8-533eabd2ee4f
+  - kind: monoisotopic
+    value: 4184.0273075
+    citation:
+      source: pubchem
+      id: CID 45588096
+      url: https://pubchem.ncbi.nlm.nih.gov/compound/45588096
+references:
+  - source: fda-label
+    id: Byetta, set ID 53d03c03-ebf7-418d-88a8-533eabd2ee4f
+    url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=53d03c03-ebf7-418d-88a8-533eabd2ee4f
+  - source: uniprot
+    id: P26349
+    url: https://www.uniprot.org/uniprotkb/P26349/entry
+  - source: pubchem
+    id: CID 45588096
+    url: https://pubchem.ncbi.nlm.nih.gov/compound/45588096
+  - source: pubchem
+    id: CID 56927919 (exendin-4)
+    url: https://pubchem.ncbi.nlm.nih.gov/compound/56927919
+  - source: doi
+    id: 10.1021/bi010902s
+    url: https://doi.org/10.1021/bi010902s
+summary: >-
+  Exenatide is the synthetic form of exendin-4, a 39-residue C-terminally amidated peptide
+  first found in Heloderma suspectum. The label sequence and the UniProt exendin-4 sequence
+  are identical, so both names are modeled as one compound. Its molecular formula is
+  C184H282N50O60S.
+todos:
+  - PubChem lists exenatide (CID 45588096) and exendin-4 (CID 56927919) as separate records with identical formula and mass; they are modeled as one compound.

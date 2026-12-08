@@ -27,12 +27,14 @@ export function derive(c: Compound): Derived {
   const numbers = tokens.map((_, i) => i + c.numbering.start);
   const modFormulas: Formula[] = [];
   let amidated = false;
+  let nTermBlocked = false;
   const blocked: number[] = [];
   for (const m of c.modifications) {
     if (m.formulaDelta) modFormulas.push(parseFormula(m.formulaDelta));
     else if (m.type === 'amidation') modFormulas.push(MOD_DELTAS.amidation);
     if (m.type === 'amidation') amidated = true;
     if (m.blocksSideChain && m.position !== null) blocked.push(indexOfPosition(c, m.position));
+    if (m.blocksNTerm) nTermBlocked = true;
   }
   const formula = molecularFormula(tokens, modFormulas);
   return {
@@ -40,7 +42,7 @@ export function derive(c: Compound): Derived {
     formulaString: formatFormula(formula),
     average: averageMass(tokens, modFormulas),
     monoisotopic: monoisotopicMass(tokens, modFormulas),
-    charge: { cTermAmidated: amidated, blockedSideChains: blocked },
+    charge: { cTermAmidated: amidated, nTermBlocked, blockedSideChains: blocked },
     amidated,
   };
 }
@@ -60,5 +62,3 @@ export function structureFile(s: Compound['structure']): string | null {
   return null;
 }
 
-/** Families with a lineage page under /analogs/. */
-export const ANALOG_PAGES = ['glp-1'] as const;
