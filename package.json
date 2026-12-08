@@ -1,27 +1,45 @@
 {
   "name": "peptidehelix",
+  "type": "module",
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
+    "dev": "astro dev",
+    "check:data": "tsx scripts/check-data.ts",
+    "lint:scope": "tsx scripts/scope-lint.ts",
+    "lint:scope:dist": "tsx scripts/scope-lint.ts --dist",
+    "lint": "eslint .",
+    "typecheck": "astro check",
+    "test": "vitest run",
+    "prebuild": "npm run check:data && npm run lint:scope",
+    "build": "astro build",
+    "postbuild": "npm run lint:scope:dist",
+    "preview": "astro preview"
   },
   "dependencies": {
-    "@vercel/analytics": "^2.0.1",
-    "next": "16.5.1",
-    "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/sitemap": "^3.7.7",
+    "@resvg/resvg-js": "^2.6.2",
+    "@tailwindcss/vite": "^4.3.5",
+    "3dmol": "^2.5.5",
+    "astro": "^7.4.14",
+    "satori": "^0.64.3",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@tailwindcss/turbopack": "4.3.3",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "eslint": "^10",
-    "eslint-config-next": "16.5.1",
-    "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "@eslint/js": "^10.0.1",
+    "@fontsource/inter": "^5.3.1",
+    "eslint": "^10.16.0",
+    "eslint-plugin-astro": "^3.2.3",
+    "globals": "^17.15.0",
+    "tsx": "^4.23.15",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2",
+    "yaml": "^2.9.1"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }

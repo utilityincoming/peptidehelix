@@ -1,0 +1,45 @@
+---
+import { netChargeAtPH, PKA_SET_NAME, type ChargeOptions } from '../lib/chem';
+interface Props { tokens: string[]; charge: ChargeOptions; pI: number; id: string }
+const { tokens, charge, pI, id } = Astro.props;
+
+const W = 520, H = 260, L = 44, R = 12, T = 12, B = 36;
+const pHs = Array.from({ length: 141 }, (_, i) => i / 10);
+const qs = pHs.map((pH) => netChargeAtPH(tokens, pH, charge));
+const qMax = Math.ceil(Math.max(...qs, 1));
+const qMin = Math.floor(Math.min(...qs, -1));
+const x = (pH: number) => L + (pH / 14) * (W - L - R);
+const y = (q: number) => T + ((qMax - q) / (qMax - qMin)) * (H - T - B);
+const path = pHs.map((pH, i) => `${i ? 'L' : 'M'}${x(pH).toFixed(1)},${y(qs[i]).toFixed(1)}`).join('');
+const yTicks: number[] = [];
+const step = Math.max(1, Math.ceil((qMax - qMin) / 6));
+for (let q = qMin; q <= qMax; q += step) yTicks.push(q);
+const tableRows = [1, 2, 3, 4, 5, 6, 7, 7.4, 8, 9, 10, 11, 12, 13].map((pH) => [pH, netChargeAtPH(tokens, pH, charge)]);
+---
+<figure>
+  <svg viewBox={`0 0 ${W} ${H}`} class="w-full max-w-xl" role="img" aria-labelledby={`${id}-t ${id}-d`}>
+    <title id={`${id}-t`}>Net charge versus pH</title>
+    <desc id={`${id}-d`}>Net charge falls from {qs[0].toFixed(1)} at pH 0 to {qs[qs.length - 1].toFixed(1)} at pH 14, crossing zero at pH {pI.toFixed(2)}. A table follows.</desc>
+    {yTicks.map((q) => (
+      <g>
+        <line x1={L} x2={W - R} y1={y(q)} y2={y(q)} stroke={q === 0 ? '#334155' : '#e2e8f0'} stroke-width={q === 0 ? 1.2 : 1} />
+        <text x={L - 6} y={y(q) + 4} text-anchor="end" font-size="11" fill="#475569">{q > 0 ? `+${q}` : q}</text>
+      </g>
+    ))}
+    {[0, 2, 4, 6, 8, 10, 12, 14].map((pH) => (
+      <text x={x(pH)} y={H - B + 16} text-anchor="middle" font-size="11" fill="#475569">{pH}</text>
+    ))}
+    <text x={(L + W - R) / 2} y={H - 4} text-anchor="middle" font-size="11" fill="#334155">pH</text>
+    <text x="12" y={(T + H - B) / 2} text-anchor="middle" font-size="11" fill="#334155" transform={`rotate(-90 12 ${(T + H - B) / 2})`}>Net charge</text>
+    <path d={path} fill="none" stroke="#0b6e69" stroke-width="2.5" />
+    <line x1={x(pI)} x2={x(pI)} y1={T} y2={H - B} stroke="#f59e0b" stroke-dasharray="4 3" />
+    <text x={x(pI) + 4} y={T + 12} font-size="11" fill="#92400e">pI {pI.toFixed(2)}</text>
+  </svg>
+  <figcaption class="text-sm text-slate-600">Henderson–Hasselbalch estimate using the {PKA_SET_NAME} pKa set.</figcaption>
+  <details class="mt-2 text-sm">
+    <summary class="cursor-pointer">Net charge as a table</summary>
+    <table class="mt-2"><thead><tr><th class="pr-6 text-left">pH</th><th class="text-left">Net charge</th></tr></thead>
+      <tbody>{tableRows.map(([pH, q]) => <tr><td class="pr-6">{pH}</td><td class="font-mono">{q >= 0 ? '+' : ''}{q.toFixed(2)}</td></tr>)}</tbody>
+    </table>
+  </details>
+</figure>

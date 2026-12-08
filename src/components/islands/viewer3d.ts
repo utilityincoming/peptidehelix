@@ -1,0 +1,183 @@
+/**
+ * <ph-viewer> custom element.
+ * - Lazy: 3Dmol.js (a separate chunk) is imported only on click, or once the user has
+ *   scrolled/interacted and the viewer is near the viewport.
+ * - Resilient: no WebGL → static 2D fallback; HTTP errors or malformed files → visible message.
+ * - Clean: disposes the viewer and releases the WebGL context on disconnect / pagehide.
+ * All text is written with textContent; no HTML strings.
+ */
+type Viewer = {
+  addModel: (data: string, format: string) => { selectedAtoms: (s: object) => unknown[] };
+  setStyle: (sel: object, style: object) => void;
+  zoomTo: () => void;
+  render: () => void;
+  clear: () => void;
+  resize: () => void;
+  getCanvas?: () => HTMLCanvasElement;
+};
+
+const MAX_BYTES = 5_000_000;
+const ARM_EVENTS = ['scroll', 'wheel', 'pointerdown', 'keydown', 'touchstart'] as const;
+
+/** Side-chain colours match the residue-class legend (src/lib/ui/residue-class.ts). */
+const CLASS_COLOR: Record<string, string> = {
+  ALA: '#8a5a00', VAL: '#8a5a00', ILE: '#8a5a00', LEU: '#8a5a00', MET: '#8a5a00', PHE: '#8a5a00', TRP: '#8a5a00', CYS: '#8a5a00',
+  ASP: '#b42318', GLU: '#b42318',
+  LYS: '#1d4ed8', ARG: '#1d4ed8', HIS: '#1d4ed8',
+  GLY: '#6b21a8', PRO: '#6b21a8',
+  SER: '#0b6e69', THR: '#0b6e69', ASN: '#0b6e69', GLN: '#0b6e69', TYR: '#0b6e69',
+};
+const colorFor = (atom: { resn?: string }) => CLASS_COLOR[(atom.resn ?? '').toUpperCase()] ?? '#475569';
+
+export function hasWebGL(): boolean {
+  try {
+    const c = document.createElement('canvas');
+    return !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl')));
+  } catch {
+    return false;
+  }
+}
+
+/** Minimal sanity check that the payload looks like a PDB file with coordinates. */
+export function looksLikePdb(text: string): boolean {
+  return /^(ATOM {2}|HETATM)/m.test(text) && !/^\s*</.test(text);
+}
+
+class PhViewer extends HTMLElement {
+  private viewer: Viewer | null = null;
+  private io: IntersectionObserver | null = null;
+  private started = false;
+  private onPageHide = () => this.dispose();
+  /** Restored from the back/forward cache after pagehide disposed the viewer: reset to the idle state. */
+  private onPageShow = (e: PageTransitionEvent) => {
+    if (!e.persisted || this.viewer) return;
+    this.started = false;
+    this.setMessage('3D model released while you were away. Press the button to load it again.', { showButton: true });
+    this.observe();
+  };
+
+  private observe() {
+    if (!('IntersectionObserver' in window)) return;
+    this.io?.disconnect();
+    this.io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) this.start();
+    }, { rootMargin: '200px' });
+    this.io.observe(this);
+  }
+
+  /** Arm lazy loading on the user's first scroll or interaction, so 3Dmol never competes with first paint. */
+  private arm = () => {
+    for (const ev of ARM_EVENTS) window.removeEventListener(ev, this.arm);
+    this.observe();
+  };
+
+  connectedCallback() {
+    const btn = this.querySelector<HTMLButtonElement>('[data-role="load"]');
+    btn?.addEventListener('click', () => this.start());
+    for (const ev of ARM_EVENTS) window.addEventListener(ev, this.arm, { once: true, passive: true });
+    window.addEventListener('pagehide', this.onPageHide);
+    window.addEventListener('pageshow', this.onPageShow);
+  }
+
+  disconnectedCallback() {
+    window.removeEventListener('pagehide', this.onPageHide);
+    window.removeEventListener('pageshow', this.onPageShow);
+    for (const ev of ARM_EVENTS) window.removeEventListener(ev, this.arm);
+    this.dispose();
+  }
+
+  private setMessage(text: string, opts: { showButton?: boolean; error?: boolean } = {}) {
+    const msg = this.querySelector<HTMLElement>('[data-role="message"]');
+    const btn = this.querySelector<HTMLElement>('[data-role="load"]');
+    const status = this.querySelector<HTMLElement>('[data-role="status"]');
+    if (msg) {
+      msg.textContent = text;
+      msg.classList.toggle('text-red-800', !!opts.error);
+    }
+    if (btn) btn.hidden = !opts.showButton;
+    if (status) status.hidden = false;
+  }
+
+  private showFallback(reason: string) {
+    const stage = this.querySelector<HTMLElement>('[data-role="stage"]');
+    const tpl = this.querySelector<HTMLTemplateElement>('template[data-role="fallback"]');
+    if (!stage) return;
+    const note = document.createElement('p');
+    note.className = 'text-sm text-slate-700 mb-2';
+    note.textContent = reason;
+    const box = document.createElement('div');
+    box.className = 'rounded border border-slate-300 bg-white p-3';
+    box.append(note);
+    if (tpl) box.append(tpl.content.cloneNode(true));
+    stage.replaceWith(box);
+    this.querySelector('[data-role="hint"]')?.remove();
+  }
+
+  async start() {
+    if (this.started) return;
+    this.started = true;
+    this.io?.disconnect();
+
+    if (!hasWebGL()) {
+      this.showFallback('3D view unavailable: this browser has WebGL turned off or unsupported. Showing the sequence and helical wheel instead.');
+      return;
+    }
+    const src = this.dataset.src ?? '';
+    this.setMessage('Loading structure…');
+
+    let text: string;
+    try {
+      const res = await fetch(src, { credentials: 'same-origin' });
+      if (!res.ok) throw new Error(`the structure file returned HTTP ${res.status}`);
+      text = await res.text();
+      if (text.length > MAX_BYTES) throw new Error('the structure file is too large');
+      if (!looksLikePdb(text)) throw new Error('the structure file is not a valid PDB file');
+    } catch (e) {
+      this.started = false;
+      this.setMessage(`Could not load the 3D model: ${(e as Error).message}.`, { showButton: true, error: true });
+      return;
+    }
+
+    let host: HTMLDivElement | null = null;
+    try {
+      const mod = await import('3dmol');
+      const $3Dmol = ((mod as unknown as { default?: unknown }).default ?? mod) as { createViewer: (el: HTMLElement, cfg: object) => Viewer };
+      const stage = this.querySelector<HTMLElement>('[data-role="stage"]')!;
+      const status = this.querySelector<HTMLElement>('[data-role="status"]');
+      host = document.createElement('div');
+      host.className = 'absolute inset-0';
+      stage.prepend(host);
+      const v = $3Dmol.createViewer(host, { backgroundColor: 'white', antialias: true });
+      const model = v.addModel(text, 'pdb');
+      if (!model || model.selectedAtoms({}).length === 0) throw new Error('the file contained no atoms');
+      v.setStyle({}, { cartoon: { color: '#cbd5e1', opacity: 0.9 }, stick: { radius: 0.14, colorfunc: colorFor } });
+      v.zoomTo();
+      v.render();
+      this.viewer = v;
+      if (status) status.hidden = true;
+    } catch (e) {
+      this.started = false;
+      this.dispose();
+      host?.remove();
+      this.setMessage(`Could not display the 3D model: ${(e as Error).message}.`, { showButton: true, error: true });
+    }
+  }
+
+  dispose() {
+    this.io?.disconnect();
+    const v = this.viewer;
+    this.viewer = null;
+    if (!v) return;
+    try {
+      const canvas = v.getCanvas?.() ?? this.querySelector('canvas');
+      v.clear();
+      const gl = canvas?.getContext('webgl2') ?? canvas?.getContext('webgl');
+      gl?.getExtension('WEBGL_lose_context')?.loseContext();
+      canvas?.parentElement?.remove();
+    } catch {
+      /* best effort */
+    }
+  }
+}
+
+if (!customElements.get('ph-viewer')) customElements.define('ph-viewer', PhViewer);

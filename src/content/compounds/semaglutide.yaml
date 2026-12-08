@@ -1,0 +1,110 @@
+name: Semaglutide
+aliases: [NN9535, NNC 0113-0217]
+class: Incretin analog (lipidated GLP-1 analog)
+sequence: H[Aib]EGTFTSDVSSYLEGQAAKEFIAWLVRGRG
+sequenceCitation:
+  source: pubchem
+  id: CID 56843331
+  url: https://pubchem.ncbi.nlm.nih.gov/compound/56843331
+  note: From the PubChem synonym giving the full residue-by-residue name (L-Histidyl-2-methylalanyl-...-L-arginylglycine).
+numbering:
+  start: 7
+  citation:
+    source: fda-label
+    id: Ozempic/Rybelsus label, set ID 27f15fac-7d98-4114-a2ec-92494a91da98
+    url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=27f15fac-7d98-4114-a2ec-92494a91da98
+    note: Label describes modifications at "position 8", "position 26" and "position 34", i.e. GLP-1(7-37) numbering.
+modifications:
+  - position: 8
+    type: substitution
+    from: A
+    description: Ala → Aib (2-aminoisobutyric acid)
+    citation:
+      source: pdb
+      id: 4ZGM
+      url: https://www.rcsb.org/structure/4ZGM
+      note: Entity 2 is described as "8Aib,34R-GLP-1(7-37)-OH". FDA label confirms a modification at position 8.
+  - position: 26
+    type: lipidation
+    description: >-
+      Lys ε-amine acylated with a C18 fatty diacid via a γ-Glu and two
+      8-amino-3,6-dioxaoctanoic acid (OEG) spacers
+    formulaDelta: C35H61N3O12
+    blocksSideChain: true
+    citation:
+      source: pubchem
+      id: CID 56843331
+      url: https://pubchem.ncbi.nlm.nih.gov/compound/56843331
+      note: >-
+        Structure from PubChem name N6-(N-(17-carboxy-1-oxoheptadecyl)-L-gamma-glutamyl-2-(2-(2-aminoethoxy)ethoxy)acetyl-2-(2-(2-aminoethoxy)ethoxy)acetyl)-L-lysyl.
+        Composition delta = PubChem formula C187H291N45O59 minus backbone formula.
+  - position: 34
+    type: substitution
+    from: K
+    description: Lys → Arg
+    citation:
+      source: pdb
+      id: 4ZGM
+      url: https://www.rcsb.org/structure/4ZGM
+      note: Entity 2 "8Aib,34R-GLP-1(7-37)-OH". FDA label confirms a modification at position 34.
+parent: glp-1
+structure:
+  source: pdb
+  id: 4ZGM
+  chain: B
+  method: X-ray, 1.8 Å, bound to the GLP-1 receptor extracellular domain
+  note: >-
+    The crystallised peptide (chain B) is the semaglutide backbone only; it does not
+    include the Lys26 fatty-acid side chain.
+  citation:
+    source: doi
+    id: 10.1021/acs.jmedchem.5b00726
+    url: https://doi.org/10.1021/acs.jmedchem.5b00726
+    note: Lau J, et al. J Med Chem 2015;58:7370-7380. PMID 26308095.
+helix:
+  relevant: true
+  note: The backbone is helical from Phe12 to Arg34 in the crystal structure (PDB 4ZGM, chain B).
+  citation:
+    source: pdb
+    id: 4ZGM
+    url: https://www.rcsb.org/structure/4ZGM
+    note: HELIX record Phe B12 – Arg B34.
+formula:
+  value: C187H291N45O59
+  citation:
+    source: fda-label
+    id: Ozempic/Rybelsus label, set ID 27f15fac-7d98-4114-a2ec-92494a91da98
+    url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=27f15fac-7d98-4114-a2ec-92494a91da98
+    note: Same formula given by PubChem CID 56843331.
+citedMasses:
+  - kind: average
+    value: 4113.58
+    citation:
+      source: fda-label
+      id: Ozempic/Rybelsus label, set ID 27f15fac-7d98-4114-a2ec-92494a91da98
+      url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=27f15fac-7d98-4114-a2ec-92494a91da98
+  - kind: monoisotopic
+    value: 4111.115377
+    citation:
+      source: pubchem
+      id: CID 56843331
+      url: https://pubchem.ncbi.nlm.nih.gov/compound/56843331
+references:
+  - source: pubchem
+    id: CID 56843331
+    url: https://pubchem.ncbi.nlm.nih.gov/compound/56843331
+  - source: fda-label
+    id: Ozempic/Rybelsus, set ID 27f15fac-7d98-4114-a2ec-92494a91da98
+    url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=27f15fac-7d98-4114-a2ec-92494a91da98
+  - source: pdb
+    id: 4ZGM
+    url: https://www.rcsb.org/structure/4ZGM
+  - source: doi
+    id: 10.1021/acs.jmedchem.5b00726
+    url: https://doi.org/10.1021/acs.jmedchem.5b00726
+summary: >-
+  Semaglutide is a 31-residue analog of GLP-1(7-37) with two backbone substitutions
+  (Aib8, Arg34) and a fatty-diacid side chain on Lys26, attached through a γ-Glu and two
+  OEG spacers. Its molecular formula is C187H291N45O59.
+todos:
+  - DrugBank entry not consulted (requires account); PubChem, FDA label and PDB were used instead.

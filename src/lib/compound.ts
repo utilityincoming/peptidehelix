@@ -1,0 +1,57 @@
+import { addFormulas, formatFormula, parseFormula, type Formula } from './chem/elements';
+import { averageMass, molecularFormula, monoisotopicMass, MOD_DELTAS } from './chem/mass';
+import { tokenize } from './chem/parse';
+import type { ChargeOptions } from './chem/charge';
+import type { Compound } from './schema';
+
+/** Everything the site computes from a compound record, in one place. */
+export interface Derived {
+  tokens: string[];
+  /** Residue numbers in the compound's own numbering, parallel to tokens. */
+  numbers: number[];
+  modFormulas: Formula[];
+  formula: Formula;
+  formulaString: string;
+  average: number;
+  monoisotopic: number;
+  charge: ChargeOptions;
+  amidated: boolean;
+}
+
+export function indexOfPosition(c: Pick<Compound, 'numbering'>, position: number): number {
+  return position - c.numbering.start;
+}
+
+export function derive(c: Compound): Derived {
+  const tokens = tokenize(c.sequence);
+  const numbers = tokens.map((_, i) => i + c.numbering.start);
+  const modFormulas: Formula[] = [];
+  let amidated = false;
+  const blocked: number[] = [];
+  for (const m of c.modifications) {
+    if (m.formulaDelta) modFormulas.push(parseFormula(m.formulaDelta));
+    else if (m.type === 'amidation') modFormulas.push(MOD_DELTAS.amidation);
+    if (m.type === 'amidation') amidated = true;
+    if (m.blocksSideChain && m.position !== null) blocked.push(indexOfPosition(c, m.position));
+  }
+  const formula = molecularFormula(tokens, modFormulas);
+  return {
+    tokens, numbers, modFormulas, formula,
+    formulaString: formatFormula(formula),
+    average: averageMass(tokens, modFormulas),
+    monoisotopic: monoisotopicMass(tokens, modFormulas),
+    charge: { cTermAmidated: amidated, blockedSideChains: blocked },
+    amidated,
+  };
+}
+
+export { addFormulas };
+
+export function structureLabel(s: Compound['structure']): string {
+  if (s.source === 'pdb') return `Experimental (PDB ${s.id})`;
+  if (s.source === 'predicted') return `Predicted (${s.model}, ${s.confidence})`;
+  return 'No structure available';
+}
+
+/** Families with a lineage page under /analogs/. */
+export const ANALOG_PAGES = ['glp-1'] as const;

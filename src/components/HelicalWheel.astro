@@ -1,0 +1,57 @@
+---
+import { helicalWheelLayout, hydrophobicMoment } from '../lib/chem';
+import { CLASS_INFO, displayCode, residueClass } from '../lib/ui/residue-class';
+
+interface Props { tokens: string[]; numbers: number[]; id: string }
+const { tokens, numbers, id } = Astro.props;
+// 18 residues complete 5 turns (18 × 100° = 1800°), so later residues go on inner rings.
+const RING = 18;
+const pts = helicalWheelLayout(tokens, 1).map((p) => {
+  const ring = Math.floor(p.index / RING);
+  const r = 118 - ring * 46;
+  return { ...p, ring, cx: 150 + p.x * r, cy: 150 + p.y * r };
+});
+const moment = hydrophobicMoment(tokens);
+const titleId = `${id}-title`;
+const descId = `${id}-desc`;
+---
+<figure>
+  <svg viewBox="0 0 300 300" class="w-full max-w-sm" role="img" aria-labelledby={`${titleId} ${descId}`}>
+    <title id={titleId}>Helical wheel projection</title>
+    <desc id={descId}>
+      {tokens.length} residues placed at 100° steps around the helix axis, starting at the top and proceeding clockwise; residues after the 18th are on an inner ring. A table with the same data follows.
+    </desc>
+    <polyline
+      points={pts.map((p) => `${p.cx.toFixed(1)},${p.cy.toFixed(1)}`).join(' ')}
+      fill="none" stroke="#cbd5e1" stroke-width="1"
+    />
+    {pts.map((p) => {
+      const cls = residueClass(p.residue);
+      const info = CLASS_INFO[cls];
+      const filled = cls === 'hydrophobic';
+      const label = displayCode(p.residue);
+      return (
+        <g>
+          <circle cx={p.cx} cy={p.cy} r="15" fill={filled ? info.fill : '#ffffff'} stroke={info.fill} stroke-width="2.5" />
+          <text x={p.cx} y={p.cy + 4.5} text-anchor="middle" font-size={label.length > 1 ? 8 : 13} font-weight="700" font-family="ui-monospace, monospace" fill={filled ? '#ffffff' : info.fill}>{label}</text>
+          <text x={p.cx} y={p.cy - 18} text-anchor="middle" font-size="8" fill="#64748b">{numbers[p.index]}</text>
+        </g>
+      );
+    })}
+  </svg>
+  <figcaption class="text-sm text-slate-600 mt-2">
+    Filled circles: hydrophobic residues. Open circles: all others, coloured by class (letter codes in the legend).
+    Mean hydrophobic moment (Kyte-Doolittle, 100°): <span class="font-mono">{moment.toFixed(2)}</span>.
+  </figcaption>
+  <details class="mt-2 text-sm">
+    <summary class="cursor-pointer">Helical wheel as a table</summary>
+    <table class="mt-2 border-collapse">
+      <thead><tr class="text-left"><th class="pr-4">Position</th><th class="pr-4">Residue</th><th class="pr-4">Angle</th><th class="pr-4">Ring</th><th class="pr-4">Class</th><th>Hydropathy</th></tr></thead>
+      <tbody>
+        {pts.map((p) => (
+          <tr><td class="pr-4">{numbers[p.index]}</td><td class="pr-4 font-mono">{displayCode(p.residue)}</td><td class="pr-4">{p.angleDeg}°</td><td class="pr-4">{p.ring === 0 ? 'outer' : 'inner'}</td><td class="pr-4">{CLASS_INFO[residueClass(p.residue)].label}</td><td>{p.hydropathy ?? 'n/a'}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </details>
+</figure>

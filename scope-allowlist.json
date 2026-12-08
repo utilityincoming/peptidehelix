@@ -1,0 +1,8 @@
+[
+  {
+    "file": "src/lib/schema.ts",
+    "term": "protocol",
+    "match": "z.url({ protocol: /^https$/ })",
+    "justification": "Zod option restricting citation URLs to the https URL scheme; not dosing content."
+  }
+]

@@ -1,0 +1,15 @@
+---
+import type { CompoundEntry } from '../lib/compounds';
+import { structureLabel } from '../lib/compounds';
+interface Props { structure: CompoundEntry['data']['structure'] }
+const { structure } = Astro.props;
+const styles = {
+  pdb: 'bg-emerald-50 text-emerald-900 border-emerald-300',
+  predicted: 'bg-amber-50 text-amber-900 border-amber-400 border-dashed',
+  none: 'bg-slate-100 text-slate-700 border-slate-300',
+}[structure.source];
+const icon = { pdb: '●', predicted: '◐', none: '○' }[structure.source];
+---
+<span class={`inline-flex items-center gap-1.5 rounded border px-2 py-0.5 text-sm font-medium ${styles}`}>
+  <span aria-hidden="true">{icon}</span>{structureLabel(structure)}
+</span>

@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PeptideHelix
 
-## Getting Started
+A structure-first reference for research peptides: **see the molecule, not just the monograph.**
+Chemistry and structure only. For research and educational reference. Not medical advice.
 
-First, run the development server:
+Astro (static) + TypeScript + Tailwind, deployed on Vercel.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Commands (work the same in Windows PowerShell)
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| Command | What it does |
+| --- | --- |
+| `npm ci` | Install exact dependencies |
+| `npm run dev` | Local dev server |
+| `npm test` | Vitest: chemistry, validators, URL-state fuzzing, data integrity |
+| `npm run lint` | ESLint (bans `innerHTML`, `eval` and friends) |
+| `npm run typecheck` | `astro check` |
+| `npm run check:data` | Strict schema + cross-record checks; warns on >0.05% mass deviation |
+| `npm run lint:scope` | Banned-term compliance scan (see `scripts/scope-terms.ts`, `scope-allowlist.json`) |
+| `npm run build` | Runs `check:data` and `lint:scope`, builds, then scope-lints the generated HTML |
+| `node scripts/serve-dist.mjs` | Serve `dist/` with the `vercel.json` headers (CSP) for local testing |
+| `npx tsx scripts/fetch-structures.ts` | Re-extract PDB chains into `public/structures/` after data changes |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Layout
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `src/lib/chem/` pure chemistry (masses, pI, charge, GRAVY, ε280, helical wheel, mass check, input validators)
+- `src/lib/schema.ts` Zod schema for compound data; `src/content/compounds/*.yaml` the data
+- `src/lib/integrity.ts` build-failing data checks; `src/lib/urlstate.ts` validated query-string state
+- `src/components/islands/` the only client JS: 3D viewer, mass check, home search
 
-## Learn More
+## Adding a compound
 
-To learn more about Next.js, take a look at the following resources:
+1. Add `src/content/compounds/<slug>.yaml`. Every sequence, modification, structure and cited mass needs a citation; anything you cannot cite goes in `todos`.
+2. If it has a PDB structure, run `npx tsx scripts/fetch-structures.ts` and commit the new file in `public/structures/`.
+3. `npm run build` must pass.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Hooks for later (not built in v1)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `/embed/[slug]`: `vercel.json` already gives `/embed/*` a CSP that allows framing; build the page there.
+- More analog families: add the root slug to `ANALOG_PAGES` in `src/lib/compound.ts` and a page under `src/pages/analogs/`.
+- Predicted structures: the schema's `structure.source: predicted` (with model and confidence) and the dashed provenance badge are in place.

@@ -1,0 +1,7 @@
+---
+import type { Citation } from '../lib/schema';
+interface Props { c: Citation; compact?: boolean }
+const { c, compact = false } = Astro.props;
+const SOURCE = { uniprot: 'UniProt', pubchem: 'PubChem', drugbank: 'DrugBank', 'fda-label': 'FDA label', pdb: 'PDB', doi: 'DOI', pmid: 'PMID', other: 'Source' } as const;
+---
+<span><a href={c.url} rel="noopener">{SOURCE[c.source]} {c.id}</a>{!compact && c.note && <span class="text-slate-600"> — {c.note}</span>}</span>
