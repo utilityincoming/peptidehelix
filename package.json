@@ -14,7 +14,9 @@
     "prebuild": "npm run check:data && npm run lint:scope",
     "build": "astro build",
     "postbuild": "npm run lint:scope:dist",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "screenshots": "tsx scripts/screenshots.ts",
+    "test:visual": "npm run build && vitest run --config vitest.visual.config.ts"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
