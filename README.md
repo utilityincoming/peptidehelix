@@ -33,6 +33,12 @@ Astro (static) + TypeScript + Tailwind, deployed on Vercel.
 2. If it has a PDB structure, run `npx tsx scripts/fetch-structures.ts` and commit the new file in `public/structures/`.
 3. `npm run build` must pass.
 
+## Analytics
+
+Vercel Web Analytics is loaded only in Vercel builds (`VERCEL=1`), from the same-origin
+`/_vercel/insights/script.js`, so the strict CSP needs no changes. Local and CI builds
+contain no analytics tag. This is the one script present on pages without islands.
+
 ## Hooks for later (not built in v1)
 
 - `/embed/[slug]`: `vercel.json` already gives `/embed/*` a CSP that allows framing; build the page there.
