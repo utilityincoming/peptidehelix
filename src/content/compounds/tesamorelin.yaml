@@ -1,0 +1,75 @@
+name: Tesamorelin
+aliases: [TH9507, "TH-9507"]
+class: GHRH analog (N-terminally acylated GHRH(1-44))
+sequence: YADAIFTNSYRKVLGQLSARKLLQDIMSRQQGESNQERGARARL
+sequenceCitation:
+  source: fda-label
+  id: EGRIFTA SV label, set ID 3d783378-b02d-4f19-99dd-0fc91a042224
+  url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3d783378-b02d-4f19-99dd-0fc91a042224
+  note: '"the 44 amino acid sequence of human GRF and a hexenoyl moiety ... attached to the tyrosine residue at the N-terminal".'
+numbering:
+  start: 1
+  citation:
+    source: fda-label
+    id: EGRIFTA SV label, set ID 3d783378-b02d-4f19-99dd-0fc91a042224
+    url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3d783378-b02d-4f19-99dd-0fc91a042224
+    note: Same 44-residue GHRH numbering.
+modifications:
+  - position: 1
+    type: lipidation
+    description: N-terminal alpha-amine acylated with a (3E)-hex-3-enoyl (C6) group
+    formulaDelta: C6H8O
+    blocksNTerm: true
+    citation: &tesa
+      source: fda-label
+      id: EGRIFTA SV label, set ID 3d783378-b02d-4f19-99dd-0fc91a042224
+      url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3d783378-b02d-4f19-99dd-0fc91a042224
+      note: >-
+        "a hexenoyl moiety, a C6 chain with a double bond at position 3, attached to the tyrosine residue".
+        Delta C6H8O = hexenoic acid C6H10O2 minus H2O (amide bond); reproduces the label formula
+        C221H366N72O67S from GHRH(1-44) amide C215H358N72O66S.
+  - position: 44
+    type: amidation
+    description: C-terminal Leu amide (as in native GHRH)
+    citation: *tesa
+derivedFrom:
+  slug: ghrh
+  citation: *tesa
+comparedTo: []
+family: ghrh
+structure:
+  source: none
+  note: No PDB entry found by RCSB full-text search for "tesamorelin" (2026-12-08).
+helix:
+  relevant: true
+  note: No experimental structure of tesamorelin; its GHRH backbone is helical (Ala2-Ser28) in PDB 7CZ5.
+  citation:
+    source: pdb
+    id: 7CZ5
+    url: https://www.rcsb.org/structure/7CZ5
+    note: Parent peptide only.
+formula:
+  value: C221H366N72O67S
+  citation: *tesa
+citedMasses:
+  - kind: average
+    value: 5135.9
+    citation: *tesa
+  - kind: monoisotopic
+    value: 5132.7166406
+    citation:
+      source: pubchem
+      id: CID 16137828
+      url: https://pubchem.ncbi.nlm.nih.gov/compound/16137828
+references:
+  - source: fda-label
+    id: EGRIFTA SV, set ID 3d783378-b02d-4f19-99dd-0fc91a042224
+    url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3d783378-b02d-4f19-99dd-0fc91a042224
+  - source: pubchem
+    id: CID 16137828
+    url: https://pubchem.ncbi.nlm.nih.gov/compound/16137828
+summary: >-
+  Tesamorelin is full-length GHRH(1-44) with a (3E)-hexenoyl group on the N-terminal Tyr. Its
+  molecular formula is C221H366N72O67S.
+todos:
+  - The label gives the free-base molecular weight 5135.9 Da; the monoisotopic mass is from PubChem CID 16137828.

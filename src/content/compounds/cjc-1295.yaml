@@ -1,0 +1,113 @@
+name: CJC-1295
+aliases: ["Modified GRF(1-29)", DAC:GRF, "CJC-1295 with DAC"]
+class: GHRH analog (stabilized GRF(1-29) with an albumin-binding linker)
+sequence: YADAIFTQSYRKVLAQLSARKLLQDILSRK
+sequenceCitation:
+  source: pubchem
+  id: CID 91971820
+  url: https://pubchem.ncbi.nlm.nih.gov/compound/91971820
+  note: >-
+    Synonym "L-Lysinamide, L-Tyrosyl-D-alanyl-L-aspartyl-... " (30 residues, C-terminal Lys amide);
+    SMILES shows a 3-maleimidopropionyl group on the Lys30 side chain.
+numbering:
+  start: 1
+  citation:
+    source: pubchem
+    id: CID 91971820
+    url: https://pubchem.ncbi.nlm.nih.gov/compound/91971820
+    note: Numbered on GHRH(1-29) with an added Lys at position 30.
+modifications:
+  - position: 2
+    type: other
+    description: L-Ala -> D-Ala (stereochemistry only; no change in composition)
+    citation: &cjc
+      source: pubchem
+      id: CID 91971820
+      url: https://pubchem.ncbi.nlm.nih.gov/compound/91971820
+      note: >-
+        Synonym gives D-alanyl at position 2, Gln at 8, Ala at 15, Leu at 27, and a C-terminal
+        L-lysinamide bearing a 3-maleimidopropionyl group (SMILES ...CCCCNC(=O)CCN(maleimide)).
+  - { position: 8, type: substitution, from: N, description: "Asn -> Gln", citation: *cjc }
+  - { position: 15, type: substitution, from: G, description: "Gly -> Ala", citation: *cjc }
+  - { position: 27, type: substitution, from: M, description: "Met -> Leu", citation: *cjc }
+  - { position: 30, type: deletion, from: Q, description: GHRH residues 30-44 removed, citation: *cjc }
+  - { position: 31, type: deletion, from: Q, description: GHRH residue 31 removed, citation: *cjc }
+  - { position: 32, type: deletion, from: G, description: GHRH residue 32 removed, citation: *cjc }
+  - { position: 33, type: deletion, from: E, description: GHRH residue 33 removed, citation: *cjc }
+  - { position: 34, type: deletion, from: S, description: GHRH residue 34 removed, citation: *cjc }
+  - { position: 35, type: deletion, from: N, description: GHRH residue 35 removed, citation: *cjc }
+  - { position: 36, type: deletion, from: Q, description: GHRH residue 36 removed, citation: *cjc }
+  - { position: 37, type: deletion, from: E, description: GHRH residue 37 removed, citation: *cjc }
+  - { position: 38, type: deletion, from: R, description: GHRH residue 38 removed, citation: *cjc }
+  - { position: 39, type: deletion, from: G, description: GHRH residue 39 removed, citation: *cjc }
+  - { position: 40, type: deletion, from: A, description: GHRH residue 40 removed, citation: *cjc }
+  - { position: 41, type: deletion, from: R, description: GHRH residue 41 removed, citation: *cjc }
+  - { position: 42, type: deletion, from: A, description: GHRH residue 42 removed, citation: *cjc }
+  - { position: 43, type: deletion, from: R, description: GHRH residue 43 removed, citation: *cjc }
+  - { position: 44, type: deletion, from: L, description: GHRH residue 44 removed, citation: *cjc }
+  - position: 30
+    type: extension
+    residues: K
+    description: Lys added at the C-terminus (carries the linker)
+    citation: *cjc
+  - position: 30
+    type: amidation
+    description: C-terminal Lys amide
+    citation: *cjc
+  - position: 30
+    type: other
+    description: >-
+      Lys30 side-chain epsilon-amine acylated with 3-maleimidopropionyl (the "drug affinity complex"
+      linker, which forms a covalent thioether with a serum-albumin cysteine)
+    formulaDelta: C7H5NO3
+    blocksSideChain: true
+    citation: *cjc
+derivedFrom:
+  slug: ghrh
+  citation: *cjc
+comparedTo: []
+family: ghrh
+structure:
+  source: none
+  note: No PDB entry found by RCSB full-text search for "CJC-1295" (2026-12-08).
+helix:
+  relevant: true
+  note: No experimental structure of CJC-1295; its GHRH(1-29) core is helical (Ala2-Ser28) in PDB 7CZ5.
+  citation:
+    source: pdb
+    id: 7CZ5
+    url: https://www.rcsb.org/structure/7CZ5
+    note: Parent peptide only.
+formula:
+  value: C165H269N47O46
+  citation:
+    source: pubchem
+    id: CID 91971820
+    url: https://pubchem.ncbi.nlm.nih.gov/compound/91971820
+citedMasses:
+  - kind: average
+    value: 3647.2
+    citation:
+      source: pubchem
+      id: CID 91971820
+      url: https://pubchem.ncbi.nlm.nih.gov/compound/91971820
+  - kind: monoisotopic
+    value: 3645.0154843
+    citation:
+      source: pubchem
+      id: CID 91971820
+      url: https://pubchem.ncbi.nlm.nih.gov/compound/91971820
+references:
+  - source: pubchem
+    id: CID 91971820
+    url: https://pubchem.ncbi.nlm.nih.gov/compound/91971820
+summary: >-
+  CJC-1295 is a stabilized GRF(1-29) analog: D-Ala2, Gln8, Ala15 and Leu27 substitutions, with a
+  C-terminal Lys30 amide carrying a 3-maleimidopropionyl linker for covalent albumin binding. Its
+  molecular formula is C165H269N47O46.
+todos:
+  - >-
+    PubChem CID 91971820 is modeled as CJC-1295 with the DAC (maleimidopropionyl) linker. The name
+    "CJC-1295" is also used in the literature for the same peptide without the linker (modified GRF(1-29));
+    the two differ by the C7H5NO3 maleimidopropionyl group.
+  - D-Ala2 is recorded as a stereochemistry-only modification; the mass model does not distinguish D- from L-alanine.

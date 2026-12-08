@@ -24,6 +24,8 @@ export const modification = z.strictObject({
   formulaDelta: z.string().regex(/^([A-Z][a-z]?-?\d*)+$/).optional(),
   /** The residue's side-chain ionizable group is consumed (e.g. acylated Lys ε-amine). */
   blocksSideChain: z.boolean().default(false),
+  /** The free N-terminal alpha-amine is consumed (e.g. N-terminal acylation). */
+  blocksNTerm: z.boolean().default(false),
   /** For substitutions: the residue in the parent at this position. For deletions: the residue removed. */
   from: z.string().optional(),
   /** For extensions: the residues added (one-letter / bracketed tokens), starting at `position`. */

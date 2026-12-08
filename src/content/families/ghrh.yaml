@@ -1,0 +1,13 @@
+title: GHRH peptides
+description: >-
+  Native growth hormone-releasing hormone (GHRH/somatoliberin) and the peptide analogs built on
+  its N-terminal fragment.
+numbering:
+  label: GHRH(1-44) numbering
+  reference: ghrh
+  citation:
+    source: uniprot
+    id: P01286
+    url: https://www.uniprot.org/uniprotkb/P01286/entry
+    note: Mature somatoliberin is residues 32-75 of the precursor, numbered 1-44 here.
+excluded: []
