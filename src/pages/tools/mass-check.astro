@@ -1,6 +1,25 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { MAX_MASS_DA, MAX_SEQUENCE_LENGTH } from '../../lib/chem';
+import { MAX_MASS_DA, MAX_SEQUENCE_LENGTH, RESIDUES, addFormulas, formatFormula, parseFormula } from '../../lib/chem';
+import { derive } from '../../lib/compound';
+import { allCompounds } from '../../lib/compounds';
+
+const all = await allCompounds();
+const fills = all.map((c) => {
+  const d = derive(c.data);
+  const extra = c.data.modifications.filter((m) => m.formulaDelta).map((m) => parseFormula(m.formulaDelta!));
+  return {
+    id: c.id,
+    name: c.data.name,
+    seq: d.tokens.join(''),
+    amide: d.amidated,
+    mod: extra.length ? formatFormula(addFormulas(...extra)) : '',
+    avg: d.average,
+    mono: d.monoisotopic,
+    formula: d.formulaString,
+  };
+});
+const nonStandardTokens = Object.values(RESIDUES).filter((r) => !r.standard).map((r) => r.code);
 ---
 <Base
   title="Peptide mass check: expected vs reported mass"
@@ -16,9 +35,18 @@ import { MAX_MASS_DA, MAX_SEQUENCE_LENGTH } from '../../lib/chem';
     <form data-role="form" class="space-y-4" novalidate>
       <div>
         <label for="mc-seq" class="block font-medium">Sequence</label>
-        <p id="mc-seq-help" class="text-xs text-slate-600">One-letter codes, up to {MAX_SEQUENCE_LENGTH} residues. Spaces and numbers are ignored. Supported non-standard token: [Aib].</p>
+        <p id="mc-seq-help" class="text-xs text-slate-600">One-letter codes, up to {MAX_SEQUENCE_LENGTH} residues. Spaces and numbers are ignored. Supported non-standard tokens: {nonStandardTokens.join(', ')}.</p>
         <textarea id="mc-seq" name="seq" rows="4" spellcheck="false" autocomplete="off" aria-describedby="mc-seq-help mc-seq-err" class="mt-1 w-full rounded border border-slate-400 bg-white p-2 font-mono text-sm"></textarea>
         <p id="mc-seq-err" class="text-sm text-red-800" aria-live="polite"></p>
+        <details class="mt-2">
+          <summary class="text-sm cursor-pointer">Quick-fill from a compound</summary>
+          <div class="mt-2 flex flex-wrap gap-1.5 max-h-40 overflow-y-auto">
+            {fills.map((c) => (
+              <button type="button" data-fill data-seq={c.seq} data-amide={c.amide ? '1' : '0'} data-mod={c.mod}
+                class="rounded border border-slate-300 bg-slate-50 px-2 py-0.5 text-xs hover:bg-slate-100">{c.name}</button>
+            ))}
+          </div>
+        </details>
       </div>
       <fieldset>
         <legend class="font-medium">Modifications (optional)</legend>
@@ -28,11 +56,27 @@ import { MAX_MASS_DA, MAX_SEQUENCE_LENGTH } from '../../lib/chem';
         <input id="mc-mod" name="mod" type="text" autocomplete="off" spellcheck="false" aria-describedby="mc-mod-help mc-mod-err" class="mt-1 w-full rounded border border-slate-400 bg-white p-2 font-mono text-sm" />
         <p id="mc-mod-err" class="text-sm text-red-800" aria-live="polite"></p>
       </fieldset>
-      <div>
+      <fieldset>
+        <legend class="font-medium">Observed value</legend>
+        <label class="mr-4 text-sm"><input type="radio" name="in" value="neutral" checked /> Neutral mass</label>
+        <label class="text-sm"><input type="radio" name="in" value="mz" /> Observed m/z</label>
+      </fieldset>
+      <div data-role="neutral-input">
         <label for="mc-mass" class="block font-medium">Reported mass (Da)</label>
         <p id="mc-mass-help" class="text-xs text-slate-600">Neutral mass as written on the certificate of analysis. Plain decimal under {MAX_MASS_DA.toLocaleString('en-US')}.</p>
         <input id="mc-mass" name="mass" type="text" inputmode="decimal" autocomplete="off" aria-describedby="mc-mass-help mc-mass-err" class="mt-1 w-full rounded border border-slate-400 bg-white p-2 font-mono text-sm" />
         <p id="mc-mass-err" class="text-sm text-red-800" aria-live="polite"></p>
+      </div>
+      <div data-role="mz-input" hidden>
+        <label for="mc-mz" class="block font-medium">Observed m/z</label>
+        <p id="mc-mz-help" class="text-xs text-slate-600">A peak from the spectrum. The charge states below convert it to a neutral mass under [M+zH]^z+ and [M+zNa]^z+.</p>
+        <input id="mc-mz" name="mz" type="text" inputmode="decimal" autocomplete="off" aria-describedby="mc-mz-help mc-mz-err" class="mt-1 w-full rounded border border-slate-400 bg-white p-2 font-mono text-sm" />
+        <p id="mc-mz-err" class="text-sm text-red-800" aria-live="polite"></p>
+        <label for="mc-z" class="block text-sm mt-2">Charge</label>
+        <select id="mc-z" name="z" class="mt-1 w-32 rounded border border-slate-400 bg-white p-2 text-sm">
+          <option value="auto">Auto (1–8)</option>
+          {[1, 2, 3, 4, 5, 6, 7, 8].map((z) => <option value={String(z)}>{z}+</option>)}
+        </select>
       </div>
       <fieldset>
         <legend class="font-medium">Compare against</legend>
@@ -57,8 +101,20 @@ import { MAX_MASS_DA, MAX_SEQUENCE_LENGTH } from '../../lib/chem';
           <dt class="text-slate-600">Molecular formula</dt><dd class="font-mono" data-out="formula"></dd>
           <dt class="text-slate-600">Reported − expected</dt><dd class="font-mono" data-out="delta"></dd>
         </dl>
+        <section data-role="charge-section" hidden class="mb-4">
+          <h3 class="font-semibold mb-1">Charge states, closest first</h3>
+          <p class="text-xs text-slate-600 mb-2">Each row converts the observed m/z to a neutral mass for one charge and adduct, ranked by how closely it matches the expected mass.</p>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm border-collapse">
+              <caption class="sr-only">Charge states ranked by residual</caption>
+              <thead><tr class="text-left border-b border-slate-300"><th scope="col" class="py-1 pr-3">Rank</th><th scope="col" class="py-1 pr-3">Ion</th><th scope="col" class="py-1 pr-3">Neutral mass (Da)</th><th scope="col" class="py-1 pr-3">Residual (Da)</th><th scope="col" class="py-1">Within tolerance</th></tr></thead>
+              <tbody data-out="charge-rows"></tbody>
+            </table>
+          </div>
+          <p class="text-xs text-slate-700 mt-1" data-out="mz-note"></p>
+        </section>
         <h3 class="font-semibold mb-1">Candidate explanations, closest first</h3>
-        <p class="text-xs text-slate-600 mb-2">Each row is a single event. "Residual" is how far the observed difference is from that event's mass shift.</p>
+        <p class="text-xs text-slate-600 mb-2">Each row is a single event, or a pair of two events (marked [pair], ranked below single events at equal residual). "Residual" is how far the observed difference is from that shift.</p>
         <div class="overflow-x-auto">
           <table class="w-full text-sm border-collapse">
             <caption class="sr-only">Candidate explanations ranked by residual</caption>
@@ -69,6 +125,27 @@ import { MAX_MASS_DA, MAX_SEQUENCE_LENGTH } from '../../lib/chem';
       </div>
     </section>
   </ph-mass-check>
+  <noscript>
+    <section class="mt-8">
+      <h2 class="text-xl font-semibold mb-2">Expected masses</h2>
+      <p class="text-sm text-slate-700 mb-2">The interactive check needs JavaScript. This table lists the expected masses for every compound in the reference, computed from its cited sequence.</p>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm border-collapse">
+          <thead><tr class="text-left border-b border-slate-300"><th scope="col" class="py-1 pr-3">Compound</th><th scope="col" class="py-1 pr-3">Formula</th><th scope="col" class="py-1 pr-3">Average (Da)</th><th scope="col" class="py-1">Monoisotopic (Da)</th></tr></thead>
+          <tbody>
+            {fills.map((c) => (
+              <tr class="border-b border-slate-200">
+                <td class="py-1 pr-3"><a href={`/compounds/${c.id}`}>{c.name}</a></td>
+                <td class="py-1 pr-3 font-mono">{c.formula}</td>
+                <td class="py-1 pr-3 font-mono">{c.avg.toFixed(4)}</td>
+                <td class="py-1 font-mono">{c.mono.toFixed(4)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </noscript>
   <script>
     import '../../components/islands/masscheck';
   </script>
