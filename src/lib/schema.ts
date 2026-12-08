@@ -13,16 +13,21 @@ export const citation = z.strictObject({
 });
 
 export const modification = z.strictObject({
-  /** Residue number in the compound's own numbering (see `numbering`); null = whole molecule / terminus. */
+  /**
+   * Residue number in the compound's own numbering (see `numbering`); null = whole molecule / terminus.
+   * Deletions use the parent's numbering (the residue no longer exists here).
+   */
   position: z.number().int().nullable(),
-  type: z.enum(['substitution', 'lipidation', 'amidation', 'cyclization', 'metal-complex', 'other']),
+  type: z.enum(['substitution', 'deletion', 'extension', 'lipidation', 'amidation', 'cyclization', 'metal-complex', 'other']),
   description: z.string(),
   /** Change in elemental composition not already captured by `sequence`, e.g. "C35H61N3O12". */
   formulaDelta: z.string().regex(/^([A-Z][a-z]?-?\d*)+$/).optional(),
   /** The residue's side-chain ionizable group is consumed (e.g. acylated Lys ε-amine). */
   blocksSideChain: z.boolean().default(false),
-  /** For substitutions: the residue in the parent at this position. */
+  /** For substitutions: the residue in the parent at this position. For deletions: the residue removed. */
   from: z.string().optional(),
+  /** For extensions: the residues added (one-letter / bracketed tokens), starting at `position`. */
+  residues: z.string().regex(/^([ACDEFGHIKLMNPQRSTVWY]|\[[A-Za-z0-9]+\])+$/).optional(),
   citation,
 });
 
@@ -64,8 +69,15 @@ export const compoundSchema = z.strictObject({
   /** Residue number of the first residue (e.g. 7 for GLP-1(7-37)). */
   numbering: z.strictObject({ start: z.number().int(), citation: citation.optional() }).default({ start: 1 }),
   modifications: z.array(modification).default([]),
-  /** Slug of the native peptide this derives from. Existence is checked by scripts/check-data.ts. */
-  parent: z.string().nullable().default(null),
+  /**
+   * True chemical lineage: the parent's sequence plus this compound's cited sequence-changing
+   * modifications (substitution, deletion, extension) must equal this sequence exactly.
+   */
+  derivedFrom: z.strictObject({ slug: z.string(), citation }).nullable().default(null),
+  /** Aligned against but not derived from (another species, another hormone backbone, same receptor). */
+  comparedTo: z.array(z.strictObject({ slug: z.string(), reason: z.string(), citation })).default([]),
+  /** Family page this compound appears on (slug in src/content/families). */
+  family: z.string().nullable().default(null),
   structure,
   helix: z.strictObject({ relevant: z.boolean(), note: z.string(), citation: citation.optional() }),
   formula: z.strictObject({ value: z.string(), citation }).optional(),
@@ -77,3 +89,13 @@ export const compoundSchema = z.strictObject({
 
 export type Compound = z.infer<typeof compoundSchema>;
 export type Citation = z.infer<typeof citation>;
+
+export const familySchema = z.strictObject({
+  title: z.string(),
+  description: z.string(),
+  /** Conventional numbering used to align the family, if one exists. */
+  numbering: z.strictObject({ label: z.string(), reference: z.string(), citation }).optional(),
+  /** Compounds deliberately not covered yet, with the reason shown on the page. */
+  excluded: z.array(z.strictObject({ name: z.string(), reason: z.string() })).default([]),
+});
+export type Family = z.infer<typeof familySchema>;

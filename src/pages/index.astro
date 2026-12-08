@@ -1,11 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import ProvenanceBadge from '../components/ProvenanceBadge.astro';
-import { allCompounds, lineage } from '../lib/compounds';
+import { allCompounds, derivationDepth, familyMembers } from '../lib/compounds';
 import { derive } from '../lib/compound';
 
 const all = await allCompounds();
-const featured = lineage(all, 'glp-1');
+const featured = familyMembers(all, 'glp-1');
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
@@ -52,13 +52,14 @@ const jsonLd = {
   </section>
 
   <section aria-labelledby="tree-h" class="mb-10">
-    <h2 id="tree-h" class="text-xl font-semibold mb-2">Featured lineage: GLP-1</h2>
+    <h2 id="tree-h" class="text-xl font-semibold mb-2">Featured family: incretin peptides</h2>
     <ol class="text-sm space-y-1">
       {featured.map((c) => (
-        <li class:list={[c.data.parent && 'pl-6']}>
-          {c.data.parent && <span aria-hidden="true">└ </span>}
+        <li class:list={[derivationDepth(all, c.id) === 1 && 'pl-6', derivationDepth(all, c.id) >= 2 && 'pl-12']}>
+          {c.data.derivedFrom && <span aria-hidden="true">└ </span>}
           <a href={`/compounds/${c.id}`} class="font-medium">{c.data.name}</a>
-          {c.data.parent && <span class="text-slate-600"> · {c.data.modifications.length} modifications from parent</span>}
+          {c.data.derivedFrom && <span class="text-slate-600"> · derived, {c.data.modifications.length} cited modifications</span>}
+          {!c.data.derivedFrom && c.data.comparedTo.length > 0 && <span class="text-slate-600"> · compared, not derived</span>}
         </li>
       ))}
     </ol>

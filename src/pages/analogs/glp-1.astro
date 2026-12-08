@@ -1,17 +1,14 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ProvenanceBadge from '../../components/ProvenanceBadge.astro';
-import { allCompounds, lineage } from '../../lib/compounds';
+import { allCompounds, derivationDepth, familyMembers } from '../../lib/compounds';
 import { alignLineage } from '../../lib/align';
 import { displayCode } from '../../lib/ui/residue-class';
 
 const ROOT = 'glp-1';
 const all = await allCompounds();
-const chain = lineage(all, ROOT);
-const depthOf = (slug: string): number => {
-  const c = all.find((x) => x.id === slug);
-  return c?.data.parent ? 1 + depthOf(c.data.parent) : 0;
-};
+const chain = familyMembers(all, ROOT);
+const depthOf = (slug: string): number => derivationDepth(all, slug);
 const { numbers, rows } = alignLineage(chain.map((c) => ({ slug: c.id, data: c.data, depth: depthOf(c.id) })));
 const root = chain[0];
 const MOD_MARK: Record<string, string> = { lipidation: 'L', amidation: 'N', cyclization: 'C', 'metal-complex': 'M', other: '•' };

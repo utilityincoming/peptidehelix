@@ -1,5 +1,6 @@
-import { compoundSchema, type Compound } from './schema';
-import { derive, indexOfPosition } from './compound';
+import { compoundSchema, familySchema, type Compound } from './schema';
+import { checkDerivation } from './lineage';
+import { derive } from './compound';
 import { formatFormula, parseFormula } from './chem/elements';
 
 export interface Issue { slug: string; message: string }
@@ -13,7 +14,7 @@ export const MASS_WARN_FRACTION = 0.0005;
  * Schema (strict Zod) catches missing citations, unknown keys, and PDB entries without an ID.
  * This adds cross-record and computed checks.
  */
-export function checkDataset(raw: { slug: string; data: unknown }[]): IntegrityReport {
+export function checkDataset(raw: { slug: string; data: unknown }[], rawFamilies: { slug: string; data: unknown }[] = []): IntegrityReport {
   const errors: Issue[] = [];
   const warnings: Issue[] = [];
   const compounds: { slug: string; data: Compound }[] = [];
@@ -25,30 +26,54 @@ export function checkDataset(raw: { slug: string; data: unknown }[]): IntegrityR
     } else compounds.push({ slug, data: r.data });
   }
   const bySlug = new Map(compounds.map((c) => [c.slug, c.data]));
+  const familySlugs = new Set<string>();
+  for (const { slug, data } of rawFamilies) {
+    const r = familySchema.safeParse(data);
+    if (!r.success) for (const i of r.error.issues) errors.push({ slug: `family:${slug}`, message: `schema: ${i.path.join('.') || '(root)'}: ${i.message}` });
+    else familySlugs.add(slug);
+  }
+
+  // derivedFrom must form a forest (nothing circular).
+  for (const { slug } of compounds) {
+    const seen = new Set<string>([slug]);
+    let cur = bySlug.get(slug)?.derivedFrom?.slug;
+    while (cur) {
+      if (seen.has(cur)) { errors.push({ slug, message: `circular derivedFrom chain: ${[...seen, cur].join(' → ')}` }); break; }
+      seen.add(cur);
+      cur = bySlug.get(cur)?.derivedFrom?.slug;
+    }
+  }
 
   for (const { slug, data: c } of compounds) {
     const err = (message: string) => errors.push({ slug, message });
     let d;
     try { d = derive(c); } catch (e) { err(`sequence: ${(e as Error).message}`); continue; }
 
-    if (c.parent !== null) {
-      if (!bySlug.has(c.parent)) err(`parent "${c.parent}" does not exist`);
-      else if (c.parent === slug) err('parent refers to itself');
+    const df = c.derivedFrom;
+    if (df) {
+      if (df.slug === slug) err('derivedFrom refers to itself');
+      else if (!bySlug.has(df.slug)) err(`derivedFrom "${df.slug}" does not exist`);
+      else for (const e of checkDerivation(bySlug.get(df.slug)!, c)) err(`derivedFrom ${df.slug}: ${e}`);
+    } else if (c.modifications.some((m) => ['substitution', 'deletion', 'extension'].includes(m.type))) {
+      err('substitution/deletion/extension modifications need a derivedFrom parent');
     }
+    const cmp = new Set<string>();
+    for (const r of c.comparedTo) {
+      if (r.slug === slug) err('comparedTo refers to itself');
+      else if (!bySlug.has(r.slug)) err(`comparedTo "${r.slug}" does not exist`);
+      if (cmp.has(r.slug)) err(`comparedTo "${r.slug}" listed twice`);
+      if (df && r.slug === df.slug) err(`"${r.slug}" is both derivedFrom and comparedTo`);
+      cmp.add(r.slug);
+    }
+    if (c.family !== null && !familySlugs.has(c.family)) err(`family "${c.family}" does not exist`);
 
     const first = c.numbering.start;
     const last = first + d.tokens.length - 1;
     c.modifications.forEach((m, i) => {
-      if (m.position === null) return;
+      if (m.position === null || m.type === 'deletion' || m.type === 'extension') return;
       if (m.position < first || m.position > last) {
         err(`modifications[${i}]: position ${m.position} is outside ${first}-${last}`);
         return;
-      }
-      if (m.type === 'substitution' && m.from && c.parent && bySlug.has(c.parent)) {
-        const p = bySlug.get(c.parent)!;
-        const pd = derive(p);
-        const pi = indexOfPosition(p, m.position);
-        if (pd.tokens[pi] !== m.from) err(`modifications[${i}]: parent residue at ${m.position} is ${pd.tokens[pi] ?? 'absent'}, not ${m.from}`);
       }
     });
 

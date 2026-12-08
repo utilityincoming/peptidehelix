@@ -11,7 +11,7 @@ import ModificationTable from '../../components/ModificationTable.astro';
 import References from '../../components/References.astro';
 import CitationLink from '../../components/CitationLink.astro';
 import { allCompounds, type CompoundEntry } from '../../lib/compounds';
-import { ANALOG_PAGES, derive, structureFile } from '../../lib/compound';
+import { derive, structureFile } from '../../lib/compound';
 import { isoelectricPoint } from '../../lib/chem';
 import { compoundDescription, compoundTitle } from '../../lib/seo';
 import { compoundJsonLd } from '../../lib/jsonld';
@@ -26,8 +26,9 @@ const c = entry.data;
 const slug = entry.id;
 const d = derive(c);
 const pI = isoelectricPoint(d.tokens, d.charge);
-const parent = c.parent ? all.find((x) => x.id === c.parent) : undefined;
-const children = all.filter((x) => x.data.parent === slug);
+const parent = c.derivedFrom ? all.find((x) => x.id === c.derivedFrom!.slug) : undefined;
+const children = all.filter((x) => x.data.derivedFrom?.slug === slug);
+const compared = c.comparedTo.map((r) => ({ ...r, entry: all.find((x) => x.id === r.slug)! }));
 const marks = Object.fromEntries(c.modifications.filter((m) => m.position !== null).map((m) => [m.position!, m.description]));
 const WHEEL_MAX = 36;
 const showWheel = c.helix.relevant && d.tokens.length <= WHEEL_MAX;
@@ -47,7 +48,11 @@ const embedCode = `<iframe src="${embedUrl}" title="${c.name.replace(/"/g, '&quo
       <p class="text-sm text-slate-600">{c.class}</p>
       <h1 class="text-3xl font-bold">{c.name}</h1>
       {c.aliases.length > 0 && <p class="text-slate-700 mt-1">Also: {c.aliases.join(', ')}</p>}
-      {parent && <p class="mt-1 text-sm">Analog of <a href={`/compounds/${parent.id}`}>{parent.data.name}</a> {(ANALOG_PAGES as readonly string[]).includes(parent.id) && <> · <a href={`/analogs/${parent.id}`}>view lineage</a></>}</p>}
+      {parent && <p class="mt-1 text-sm">Derived from <a href={`/compounds/${parent.id}`}>{parent.data.name}</a> <span class="text-slate-600">(source: <CitationLink c={c.derivedFrom!.citation} compact />)</span></p>}
+      {compared.length > 0 && (
+        <p class="mt-1 text-sm">Compared with: {compared.map((r, i) => <>{i > 0 && '; '}<a href={`/compounds/${r.slug}`}>{r.entry.data.name}</a> <span class="text-slate-600">({r.reason})</span></>)}</p>
+      )}
+      {c.family && <p class="mt-1 text-sm"><a href={`/analogs/${c.family}`}>View the family alignment</a></p>}
       <p class="mt-3 max-w-3xl">{c.summary}</p>
     </header>
 
@@ -117,7 +122,7 @@ const embedCode = `<iframe src="${embedUrl}" title="${c.name.replace(/"/g, '&quo
 
     {children.length > 0 && (
       <section aria-labelledby="analogs-h" class="mb-8">
-        <h2 id="analogs-h" class="text-xl font-semibold mb-2">Analogs on this site</h2>
+        <h2 id="analogs-h" class="text-xl font-semibold mb-2">Derived compounds on this site</h2>
         <ul class="list-disc pl-5">{children.map((ch) => <li><a href={`/compounds/${ch.id}`}>{ch.data.name}</a></li>)}</ul>
       </section>
     )}

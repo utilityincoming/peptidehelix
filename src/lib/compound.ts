@@ -60,5 +60,3 @@ export function structureFile(s: Compound['structure']): string | null {
   return null;
 }
 
-/** Families with a lineage page under /analogs/. */
-export const ANALOG_PAGES = ['glp-1'] as const;
