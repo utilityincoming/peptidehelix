@@ -49,6 +49,7 @@ comparedTo:
       id: 10.1002/rcm.70179
       url: https://doi.org/10.1002/rcm.70179
       note: Structure described in the same terms as tirzepatide's label (GIP backbone, C20 diacid, amide).
+plate: 16
 family: glp-1
 structure:
   source: pdb

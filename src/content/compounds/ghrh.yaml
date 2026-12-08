@@ -25,6 +25,7 @@ modifications:
       note: MOD_RES 75 "Leucine amide" (ECO:0000269|PubMed:6812220).
 derivedFrom: null
 comparedTo: []
+plate: 1
 family: ghrh
 structure:
   source: pdb
