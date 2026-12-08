@@ -6,7 +6,7 @@ export default defineConfig({
   site: 'https://peptidehelix.com',
   output: 'static',
   trailingSlash: 'never',
-  build: { format: 'file' },
+  build: { format: 'file', inlineStylesheets: 'never' },
   integrations: [sitemap()],
   vite: { plugins: [tailwindcss()] },
 });

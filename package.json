@@ -5,10 +5,16 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
+    "check:data": "tsx scripts/check-data.ts",
+    "lint:scope": "tsx scripts/scope-lint.ts",
+    "lint:scope:dist": "tsx scripts/scope-lint.ts --dist",
+    "lint": "eslint .",
+    "typecheck": "astro check",
+    "test": "vitest run",
+    "prebuild": "npm run check:data && npm run lint:scope",
     "build": "astro build",
-    "preview": "astro preview",
-    "check": "astro check",
-    "test": "vitest run"
+    "postbuild": "npm run lint:scope:dist",
+    "preview": "astro preview"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
@@ -16,11 +22,11 @@
     "@resvg/resvg-js": "^2.6.2",
     "@tailwindcss/vite": "^4.3.5",
     "3dmol": "^2.5.5",
-    "astro": "^5.18.2",
+    "astro": "^7.4.14",
     "satori": "^0.64.3",
     "tailwindcss": "^4.3.5",
     "typescript": "^5.9.3",
-    "zod": "^3.25.76"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -30,5 +36,8 @@
     "typescript-eslint": "^8.75.0",
     "vitest": "^5.1.2",
     "yaml": "^2.9.1"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }

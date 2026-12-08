@@ -1,0 +1,5 @@
+---
+import { getCollection } from 'astro:content';
+const all = await getCollection('compounds');
+---
+<html lang="en"><head><title>PeptideHelix</title></head><body><ul>{all.map((c) => <li>{c.data.name}</li>)}</ul></body></html>
