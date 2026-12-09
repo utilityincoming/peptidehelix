@@ -43,10 +43,11 @@ describe('backbone renderer v2', () => {
     const f = principalFrame(helix(25).reverse());
     expect(f[0][0]).toBeLessThan(f[f.length - 1][0]);
   });
-  it('thumbs carry no residue dots; plates add class ticks', () => {
+  it('no residue dots; class ticks on both variants', () => {
     const input = { pts: helix(30), classes: Array(30).fill('hydrophobic'), source: 'PDB TEST' };
     expect(backboneSvg(input, 'thumb')).not.toMatch(/<circle/);
     expect(backboneSvg(input, 'plate')).toMatch(/stroke-opacity="0\.6"/);
+    expect(backboneSvg(input, 'thumb')).toMatch(/stroke="#8a5a00" stroke-width="2.4"/);
   });
   it('letter ribbon: every residue, coloured, captioned', () => {
     const svg = letterRibbonSvg(['G', 'H', 'K'], 'thumb');

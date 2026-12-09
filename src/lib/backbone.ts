@@ -177,6 +177,7 @@ export function backboneSvg({ pts, classes, source }: BackboneInput, variant: Va
   // Tube width scales with the drawing so every thumbnail has the same visual weight.
   const wBack = variant === 'plate' ? 4.2 : 5.2, wFront = variant === 'plate' ? 7.2 : 8.4;
   const halo = variant === 'plate' ? 2.4 : 2.8;
+  const tick = variant === 'plate' ? { w: 1.6, o: 0.6 } : { w: 2.4, o: 0.85 };
 
   // Segments between consecutive samples, binned by mean depth (back → front).
   const binOf = (i: number) => Math.min(BINS - 1, Math.floor((((zs[i] + zs[i + 1]) / 2 - zMin) / zSpan) * BINS));
@@ -206,8 +207,10 @@ export function backboneSvg({ pts, classes, source }: BackboneInput, variant: Va
     // Ground-coloured underlay (butt caps) so a nearer strand visibly crosses a farther one.
     if (b > 0) body.push(`<path d="${d}" stroke="${GROUND}" stroke-width="${r1(w + halo)}" stroke-linecap="butt"/>`);
     body.push(`<path d="${d}" stroke="${hex(mix(BACK_RGB, FRONT_RGB, t))}" stroke-width="${r1(w)}"/>`);
-    if (variant === 'plate') {
-      // Faint residue-class ticks across the tube at each Cα, drawn with their depth bin.
+    {
+      // Residue-class ticks across the tube at each Cα, drawn with their depth bin. They
+      // carry each sequence's pattern, so single straight helices do not look identical;
+      // slightly heavier on thumbnails so they survive the small size.
       const ticks = new Map<ResidueClass, string[]>();
       for (const i of segs) {
         const s = samples[i];
@@ -221,7 +224,7 @@ export function backboneSvg({ pts, classes, source }: BackboneInput, variant: Va
         arr.push(`M${r1(scr[i][0] - px)} ${r1(scr[i][1] - py)}L${r1(scr[i][0] + px)} ${r1(scr[i][1] + py)}`);
         ticks.set(cls, arr);
       }
-      for (const [cls, ds] of ticks) body.push(`<path d="${ds.join('')}" stroke="${CLASS_INFO[cls].fill}" stroke-width="1.6" stroke-opacity="0.6" stroke-linecap="butt"/>`);
+      for (const [cls, ds] of ticks) body.push(`<path d="${ds.join('')}" stroke="${CLASS_INFO[cls].fill}" stroke-width="${tick.w}" stroke-opacity="${tick.o}" stroke-linecap="butt"/>`);
     }
   }
 
