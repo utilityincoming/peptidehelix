@@ -1,0 +1,80 @@
+name: Teduglutide
+aliases: ["[Gly2]GLP-2", ALX-0600]
+class: GLP-2 analog
+sequence: HGDGSFSDEMNTILDNLAARDFINWLIQTKITD
+sequenceCitation:
+  source: fda-label
+  id: Gattex label, set ID 66b69c1e-b25c-44d3-b5ff-1c1de9a516fa
+  url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=66b69c1e-b25c-44d3-b5ff-1c1de9a516fa
+  note: '"a 33 amino acid glucagon-like peptide-2 (GLP-2) analog"; full name L-histidyl-L-glycyl-L-aspartyl-...-L-threonyl-L-aspartic acid.'
+numbering:
+  start: 1
+  citation:
+    source: pubchem
+    id: CID 16139605
+    url: https://pubchem.ncbi.nlm.nih.gov/compound/16139605
+    note: Synonym "Glucagon-like peptide II (2-glycine) (human)", i.e. GLP-2(1-33) numbering.
+modifications:
+  - position: 2
+    type: substitution
+    from: A
+    description: Ala → Gly
+    citation:
+      source: pubchem
+      id: CID 16139605
+      url: https://pubchem.ncbi.nlm.nih.gov/compound/16139605
+      note: Synonyms "[Gly2]GLP-2" and "Glucagon-like peptide II (2-glycine) (human)".
+derivedFrom:
+  slug: glp-2
+  citation:
+    source: fda-label
+    id: Gattex label, set ID 66b69c1e-b25c-44d3-b5ff-1c1de9a516fa
+    url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=66b69c1e-b25c-44d3-b5ff-1c1de9a516fa
+    note: The label describes teduglutide as a GLP-2 analog; the residue-level change is from PubChem.
+comparedTo: []
+plate: 33
+family: glp-2
+structure:
+  source: none
+  note: >-
+    No PDB entry contains this sequence: an RCSB sequence search (≥95% identity, 2026-12-09)
+    returns only native GLP-2 entries (2L63, 2L64, 7D68), and no predicted model is published on this site.
+helix:
+  relevant: true
+  note: No experimental structure of teduglutide; native GLP-2 is helical (Ala2–Thr29) in PDB 7D68.
+  citation:
+    source: pdb
+    id: 7D68
+    url: https://www.rcsb.org/structure/7D68
+    note: Parent peptide only.
+formula:
+  value: C164H252N44O55S
+  citation:
+    source: pubchem
+    id: CID 16139605
+    url: https://pubchem.ncbi.nlm.nih.gov/compound/16139605
+citedMasses:
+  - kind: average
+    value: 3752.1
+    citation:
+      source: pubchem
+      id: CID 16139605
+      url: https://pubchem.ncbi.nlm.nih.gov/compound/16139605
+      note: The Gattex label gives "a molecular weight of 3752 Daltons".
+  - kind: monoisotopic
+    value: 3749.7995395
+    citation:
+      source: pubchem
+      id: CID 16139605
+      url: https://pubchem.ncbi.nlm.nih.gov/compound/16139605
+references:
+  - source: fda-label
+    id: Gattex label, set ID 66b69c1e-b25c-44d3-b5ff-1c1de9a516fa
+    url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=66b69c1e-b25c-44d3-b5ff-1c1de9a516fa
+  - source: pubchem
+    id: CID 16139605
+    url: https://pubchem.ncbi.nlm.nih.gov/compound/16139605
+summary: >-
+  Teduglutide is human GLP-2 with glycine in place of Ala2: a 33-residue peptide with free termini.
+todos:
+  - The Gattex label gives the full residue name but no molecular formula; the formula is PubChem's only.

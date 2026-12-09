@@ -1,0 +1,12 @@
+title: GLP-2 peptides
+description: >-
+  Native glucagon-like peptide 2 and the peptide analogs built on its backbone.
+numbering:
+  label: GLP-2(1-33) numbering
+  reference: glp-2
+  citation:
+    source: uniprot
+    id: P01275
+    url: https://www.uniprot.org/uniprotkb/P01275/entry
+    note: GLP-2 is residues 146-178 of pro-glucagon, numbered 1-33 here.
+excluded: []

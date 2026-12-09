@@ -1,0 +1,89 @@
+name: GLP-2 (human)
+aliases: [Glucagon-like peptide 2, "GLP-2(1-33)", "Proglucagon (126-158)"]
+class: Native intestinal peptide (proglucagon-derived)
+sequence: HADGSFSDEMNTILDNLAARDFINWLIQTKITD
+sequenceCitation:
+  source: uniprot
+  id: P01275
+  url: https://www.uniprot.org/uniprotkb/P01275/entry
+  note: Pro-glucagon, peptide feature "Glucagon-like peptide 2", residues 146-178.
+numbering:
+  start: 1
+  citation:
+    source: uniprot
+    id: P01275
+    url: https://www.uniprot.org/uniprotkb/P01275/entry
+    note: Residues 146-178 of the precursor, numbered 1-33 here.
+modifications: []
+derivedFrom: null
+comparedTo:
+  - slug: glp-1
+    reason: Both are cut from the same precursor, proglucagon.
+    citation:
+      source: uniprot
+      id: P01275
+      url: https://www.uniprot.org/uniprotkb/P01275/entry
+      note: GLP-1(7-37) is residues 98-128 and GLP-2 residues 146-178 of pro-glucagon.
+plate: 32
+family: glp-2
+structure:
+  source: pdb
+  id: 7D68
+  chain: P
+  method: Cryo-EM, 3.0 Å, bound to GLP-2 receptor–Gs complex
+  note: Chain P is full-length GLP-2 (33 residues), but only His1–Ile31 have modelled coordinates.
+  citation:
+    source: doi
+    id: 10.1038/s41422-020-00442-0
+    url: https://doi.org/10.1038/s41422-020-00442-0
+    note: Sun W, et al. Cell Res 2020;30:1098. PMID 33239759.
+helix:
+  relevant: true
+  note: Helical from Ala2 to Thr29 in the receptor-bound structure (PDB 7D68, chain P).
+  citation:
+    source: pdb
+    id: 7D68
+    url: https://www.rcsb.org/structure/7D68
+    note: HELIX record Ala P2 – Thr P29.
+formula:
+  value: C165H254N44O55S
+  citation:
+    source: pubchem
+    id: CID 71300624
+    url: https://pubchem.ncbi.nlm.nih.gov/compound/71300624
+    note: PubChem record "Glucagon-like peptide II", synonym "Proglucagon (126-158)".
+citedMasses:
+  - kind: average
+    value: 3766.1
+    citation:
+      source: pubchem
+      id: CID 71300624
+      url: https://pubchem.ncbi.nlm.nih.gov/compound/71300624
+  - kind: monoisotopic
+    value: 3763.8151895
+    citation:
+      source: pubchem
+      id: CID 71300624
+      url: https://pubchem.ncbi.nlm.nih.gov/compound/71300624
+references:
+  - source: uniprot
+    id: P01275
+    url: https://www.uniprot.org/uniprotkb/P01275/entry
+  - source: pubchem
+    id: CID 71300624
+    url: https://pubchem.ncbi.nlm.nih.gov/compound/71300624
+  - source: pdb
+    id: 7D68
+    url: https://www.rcsb.org/structure/7D68
+  - source: pdb
+    id: 2L63
+    url: https://www.rcsb.org/structure/2L63
+    note: NMR structure in trifluoroethanol. Venneti KC, Hewage CM. FEBS Lett 2011;585:346. doi:10.1016/j.febslet.2010.12.011.
+summary: >-
+  Human GLP-2 is a 33-residue peptide cut from proglucagon (UniProt P01275, residues 146–178),
+  with free termini. It is helical over most of its length when bound to its receptor.
+todos:
+  - >-
+    PubChem CID 71300624 also lists 34-residue synonyms ending ...KITDR (e.g.
+    H-HADGSFSDEMNTILDNLAARDFINWLIQTKITDR-OH), which conflict with its 33-residue formula. This record
+    follows UniProt (33 residues) and the formula.
