@@ -32,7 +32,7 @@ structure:
   id: 7CZ5
   chain: P
   method: Cryo-EM, 2.6 A, bound to the GHRH receptor-Gs complex
-  note: Chain P is full-length GHRH(1-44).
+  note: Chain P is full-length GHRH(1-44), but only Tyr1-Ser28 have modelled coordinates.
   citation:
     source: doi
     id: 10.1038/s41467-020-18945-0
