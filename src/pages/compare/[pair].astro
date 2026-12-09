@@ -1,0 +1,142 @@
+---
+import Base from '../../layouts/Base.astro';
+import AlignmentTable from '../../components/AlignmentTable.astro';
+import CitationLink from '../../components/CitationLink.astro';
+import Formula from '../../components/Formula.astro';
+import ModificationTable from '../../components/ModificationTable.astro';
+import ProvenanceBadge from '../../components/ProvenanceBadge.astro';
+import { allCompounds, type CompoundEntry } from '../../lib/compounds';
+import { comparisonPath, comparisons, type Comparison } from '../../lib/compare';
+import { alignFamily, NW_LABEL } from '../../lib/align';
+import { derive } from '../../lib/compound';
+import { isoelectricPoint, netChargeAtPH } from '../../lib/chem';
+import { plateLabel } from '../../lib/plate';
+import { moleculeId } from '../../lib/seo/jsonld';
+import { abs } from '../../lib/seo/site';
+
+export async function getStaticPaths() {
+  const all = await allCompounds();
+  return comparisons(all).map((cmp) => ({ params: { pair: cmp.slug }, props: { cmp } }));
+}
+interface Props { cmp: Comparison }
+const { cmp } = Astro.props;
+const { a, b } = cmp;
+const da = derive(a.data), db = derive(b.data);
+const derived = cmp.kind === 'derived';
+const reason = (cmp.reason ?? '').replace(/\.\s*$/, '');
+
+const alignment = alignFamily(
+  { slug: a.id, data: a.data, sharesNumbering: true },
+  [{ slug: a.id, data: a.data, sharesNumbering: true }, { slug: b.id, data: b.data, sharesNumbering: derived }],
+);
+const identity = Math.round(alignment.rows[1].identity * 100);
+const byId = new Map<string, CompoundEntry>([[a.id, a], [b.id, b]]);
+
+const title = `${b.data.name} vs ${a.data.name}`;
+const deltaAvg = db.average - da.average;
+const description = derived
+  ? `${b.data.name} is derived from ${a.data.name}. Sequences aligned residue by residue, with each cited modification, formulas, masses and structure sources side by side.`
+  : `${b.data.name} and ${a.data.name} side by side: aligned sequences, formulas, masses and structure sources, with the cited reason for the comparison.`;
+
+const pI = (d: typeof da) => isoelectricPoint(d.tokens, d.charge).toFixed(2);
+const z = (d: typeof da) => netChargeAtPH(d.tokens, 7.4, d.charge).toFixed(2);
+const rows: { label: string; a: string; b: string; mono?: boolean }[] = [
+  { label: 'Class', a: a.data.class, b: b.data.class },
+  { label: 'Residues', a: String(da.tokens.length), b: String(db.tokens.length), mono: true },
+  { label: 'Average mass', a: `${da.average.toFixed(2)} Da`, b: `${db.average.toFixed(2)} Da`, mono: true },
+  { label: 'Monoisotopic mass', a: `${da.monoisotopic.toFixed(4)} Da`, b: `${db.monoisotopic.toFixed(4)} Da`, mono: true },
+  { label: 'pI', a: pI(da), b: pI(db), mono: true },
+  { label: 'Charge at pH 7.4', a: z(da), b: z(db), mono: true },
+  { label: 'Modifications listed', a: String(a.data.modifications.length), b: String(b.data.modifications.length), mono: true },
+];
+---
+<Base
+  title={`${title}: sequence and structure compared`}
+  description={description}
+  path={comparisonPath(cmp.slug)}
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Compounds', path: '/compounds' }, { name: title, path: comparisonPath(cmp.slug) }]}
+  aboutIds={[moleculeId(abs(`/compounds/${a.id}`)), moleculeId(abs(`/compounds/${b.id}`))]}
+>
+  <article>
+    <header class="mb-6">
+      <h1 class="text-3xl font-bold">{title}</h1>
+      <p class="font-serif italic text-muted">Sequence and structure compared</p>
+      <p class="mt-3 max-w-3xl" data-answer>
+        {derived ? (
+          <>
+            <a href={`/compounds/${b.id}`}>{b.data.name}</a> is derived from <a href={`/compounds/${a.id}`}>{a.data.name}</a>{' '}
+            (<CitationLink c={cmp.citation} compact />), with {b.data.modifications.length} cited modification{b.data.modifications.length === 1 ? '' : 's'}.
+            Aligned by shared residue numbering, {identity}% of {a.data.name}'s {da.tokens.length} positions carry the same residue. The average mass differs by
+            {' '}{deltaAvg >= 0 ? '+' : '−'}{Math.abs(deltaAvg).toFixed(2)} Da.
+          </>
+        ) : (
+          <>
+            <a href={`/compounds/${b.id}`}>{b.data.name}</a> is compared with <a href={`/compounds/${a.id}`}>{a.data.name}</a>:{' '}
+            {reason} (<CitationLink c={cmp.citation} compact />). Neither is derived from the other on this site. With a {NW_LABEL}, {identity}% of {a.data.name}'s {da.tokens.length} positions carry the same residue
+            ({db.tokens.length} residues vs {da.tokens.length}).
+          </>
+        )}
+      </p>
+    </header>
+
+    <section aria-labelledby="props-h" class="mb-8">
+      <h2 id="props-h" class="text-xl font-semibold mb-2">Side by side</h2>
+      <div class="overflow-x-auto [contain:paint] rounded border border-rule bg-surface">
+        <table class="w-full text-sm">
+          <caption class="sr-only">Computed properties of {a.data.name} and {b.data.name}</caption>
+          <thead>
+            <tr class="text-left">
+              <th scope="col" class="px-3 py-2 font-medium text-muted">Property</th>
+              <th scope="col" class="px-3 py-2"><a href={`/compounds/${a.id}`}>{a.data.name}</a>{a.data.plate !== undefined && <span class="block font-mono text-xs font-normal text-muted">{plateLabel(a.data.plate, 'prose')}</span>}</th>
+              <th scope="col" class="px-3 py-2"><a href={`/compounds/${b.id}`}>{b.data.name}</a>{b.data.plate !== undefined && <span class="block font-mono text-xs font-normal text-muted">{plateLabel(b.data.plate, 'prose')}</span>}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr class="border-t border-rule">
+                <th scope="row" class="px-3 py-2 text-left font-normal text-muted">{r.label}</th>
+                <td class:list={['px-3 py-2', r.mono && 'font-mono']}>{r.a}</td>
+                <td class:list={['px-3 py-2', r.mono && 'font-mono']}>{r.b}</td>
+              </tr>
+            ))}
+            <tr class="border-t border-rule">
+              <th scope="row" class="px-3 py-2 text-left font-normal text-muted">Formula</th>
+              <td class="px-3 py-2 break-all"><Formula value={da.formulaString} /></td>
+              <td class="px-3 py-2 break-all"><Formula value={db.formulaString} /></td>
+            </tr>
+            <tr class="border-t border-rule">
+              <th scope="row" class="px-3 py-2 text-left font-normal text-muted">Structure</th>
+              <td class="px-3 py-2"><ProvenanceBadge structure={a.data.structure} /></td>
+              <td class="px-3 py-2"><ProvenanceBadge structure={b.data.structure} /></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-2 text-xs text-muted">Computed on this site from each cited sequence and its listed modifications; method notes are on each compound page.</p>
+    </section>
+
+    <section aria-labelledby="align-h" class="mb-8">
+      <h2 id="align-h" class="text-xl font-semibold mb-2">Aligned sequences</h2>
+      <p class="text-sm text-muted max-w-3xl mb-3">
+        Reference row: {a.data.name}.{derived
+          ? ` ${b.data.name} is placed by residue number because it is derived from the reference.`
+          : ` ${b.data.name} was aligned to the reference by ${NW_LABEL}; treat its column placement as computed, not curated.`}
+      </p>
+      <AlignmentTable alignment={alignment} refSlug={a.id} byId={byId} />
+    </section>
+
+    <section aria-labelledby="mods-h" class="mb-8">
+      <h2 id="mods-h" class="text-xl font-semibold mb-2">{derived ? `Modifications of ${b.data.name}` : 'Modifications'}</h2>
+      {derived ? (
+        <ModificationTable data={b.data} />
+      ) : (
+        <div class="space-y-4">
+          <div><h3 class="font-semibold mb-1">{b.data.name}</h3><ModificationTable data={b.data} /></div>
+          <div><h3 class="font-semibold mb-1">{a.data.name}</h3><ModificationTable data={a.data} /></div>
+        </div>
+      )}
+    </section>
+
+    <p class="text-sm">Full records: <a href={`/compounds/${a.id}`}>{a.data.name}</a> · <a href={`/compounds/${b.id}`}>{b.data.name}</a></p>
+  </article>
+</Base>

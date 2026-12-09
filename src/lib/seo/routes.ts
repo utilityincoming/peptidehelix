@@ -1,5 +1,6 @@
 import { allCompounds, allFamilies, familyMembers, type CompoundEntry } from '../compounds';
 import { lastModified } from './lastmod';
+import { comparisonPath, comparisons } from '../compare';
 
 /** An indexable, canonical page and the source files its content is built from. */
 export interface Route { path: string; sources: string[] }
@@ -33,6 +34,10 @@ export async function indexableRoutes(): Promise<Route[]> {
     ...families.map((f) => ({
       path: `/analogs/${f.id}`,
       sources: [familyFile(f.id), ...familyMembers(all, f.id).map((m) => compoundFile(m.id))],
+    })),
+    ...comparisons(all).map((cmp) => ({
+      path: comparisonPath(cmp.slug),
+      sources: [compoundFile(cmp.a.id), compoundFile(cmp.b.id)],
     })),
     { path: '/tools/mass-check', sources: ['src/pages/tools/mass-check.astro'] },
     { path: '/about', sources: ['src/pages/about.astro', ...all.map((c) => compoundFile(c.id))] },
