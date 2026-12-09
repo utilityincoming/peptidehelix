@@ -1,0 +1,7 @@
+---
+/** A molecular formula with real subscripts: C187H291N45O59 → C₁₈₇H₂₉₁N₄₅O₅₉ (as <sub>). */
+interface Props { value: string }
+const { value } = Astro.props;
+const parts = [...value.matchAll(/([A-Z][a-z]?)(\d*)/g)].map((m) => ({ el: m[1], n: m[2] }));
+---
+<span class="formula font-mono">{parts.map(({ el, n }) => <>{el}{n && <sub>{n}</sub>}</>)}</span>

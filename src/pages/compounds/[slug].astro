@@ -10,19 +10,26 @@ import ChargeChart from '../../components/ChargeChart.astro';
 import ModificationTable from '../../components/ModificationTable.astro';
 import References from '../../components/References.astro';
 import CitationLink from '../../components/CitationLink.astro';
-import { allCompounds, type CompoundEntry } from '../../lib/compounds';
+import PlateStamp from '../../components/PlateStamp.astro';
+import PlateBadge from '../../components/PlateBadge.astro';
+import { allCompounds, allFamilies, type CompoundEntry } from '../../lib/compounds';
+import { plateLabel } from '../../lib/plate';
 import { derive, structureFile } from '../../lib/compound';
 import { isoelectricPoint } from '../../lib/chem';
-import { thumbnailPath, thumbnailAlt } from '../../lib/ui/thumbnail';
+import { platePath, thumbnailAlt } from '../../lib/ui/thumbnail';
 import { compoundDescription, compoundTitle } from '../../lib/seo';
 import { compoundJsonLd } from '../../lib/jsonld';
 
 export async function getStaticPaths() {
   const all = await allCompounds();
-  return all.map((entry) => ({ params: { slug: entry.id }, props: { entry, all } }));
+  const families = await allFamilies();
+  return all.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry, all, familyTitle: families.find((f) => f.id === entry.data.family)?.data.title ?? 'Other compounds' },
+  }));
 }
-interface Props { entry: CompoundEntry; all: CompoundEntry[] }
-const { entry, all } = Astro.props;
+interface Props { entry: CompoundEntry; all: CompoundEntry[]; familyTitle: string }
+const { entry, all, familyTitle } = Astro.props;
 const c = entry.data;
 const slug = entry.id;
 const d = derive(c);
@@ -46,8 +53,14 @@ const embedCode = `<iframe src="${embedUrl}" title="${c.name.replace(/"/g, '&quo
 <Base title={compoundTitle(c)} description={description} path={`/compounds/${slug}`} ogImage={`/og/${slug}.png`} jsonLd={jsonLd}>
   <article>
     <header class="mb-6">
-      <p class="text-sm text-muted">{c.class}</p>
+      {c.plate !== undefined && (
+        <p class="mb-3 flex items-center gap-3 font-mono text-sm text-muted">
+          <PlateStamp n={c.plate} size={64} decorative />
+          <span><span class="text-ink">{plateLabel(c.plate)}</span> · {familyTitle}</span>
+        </p>
+      )}
       <h1 class="text-3xl font-bold">{c.name}</h1>
+      <p class="font-serif italic text-muted">{c.class}</p>
       {c.aliases.length > 0 && <p class="text-muted mt-1">Also: {c.aliases.join(', ')}</p>}
       {parent && <p class="mt-1 text-sm">Derived from <a href={`/compounds/${parent.id}`}>{parent.data.name}</a> <span class="text-muted">(source: <CitationLink c={c.derivedFrom!.citation} compact />)</span></p>}
       {compared.length > 0 && (
@@ -61,14 +74,17 @@ const embedCode = `<iframe src="${embedUrl}" title="${c.name.replace(/"/g, '&quo
       <ul class="flex gap-5 overflow-x-auto text-sm whitespace-nowrap">
         <li><a href="#seq-h" class="no-underline hover:underline">Sequence</a></li>
         <li><a href="#struct-h" class="no-underline hover:underline">Structure</a></li>
-        <li><a href="#props-h" class="no-underline hover:underline">Properties</a></li>
+        <li><a href="#glance-h" class="no-underline hover:underline">Properties</a></li>
         <li><a href="#mods-h" class="no-underline hover:underline">Modifications</a></li>
         <li><a href="#refs-h" class="no-underline hover:underline">References</a></li>
       </ul>
     </nav>
 
-    <div class="lg:grid lg:grid-cols-[minmax(0,1fr)_16rem] lg:gap-10 lg:items-start">
-    <div>
+    <div class="lg:grid lg:grid-cols-[minmax(0,1fr)_17rem] lg:gap-10 lg:items-start">
+    <div class="mb-8 lg:col-start-2 lg:row-start-1 lg:mb-0 lg:h-full">
+      <PropertyPanel d={d} data={c} />
+    </div>
+    <div class="lg:col-start-1 lg:row-start-1">
     <section aria-labelledby="seq-h" class="mb-8">
       <h2 id="seq-h" class="text-xl font-semibold mb-2">Sequence</h2>
       <p class="font-mono break-all text-sm bg-surface border border-rule rounded p-2">{c.sequence}</p>
@@ -83,7 +99,7 @@ const embedCode = `<iframe src="${embedUrl}" title="${c.name.replace(/"/g, '&quo
         <p class="mb-2"><ProvenanceBadge structure={s} /></p>
         {s.source !== 'none' && structureSrc ? (
           <>
-            <Viewer3D src={structureSrc} label={s.source === 'pdb' ? `PDB ${s.id}${s.chain ? ' chain ' + s.chain : ''}` : `${s.model} prediction`} residues={d.tokens.length} poster={thumbnailPath(slug)} posterAlt={thumbnailAlt(c)}>
+            <Viewer3D src={structureSrc} label={s.source === 'pdb' ? `PDB ${s.id}${s.chain ? ' chain ' + s.chain : ''}` : `${s.model} prediction`} residues={d.tokens.length} poster={platePath(slug)} posterAlt={thumbnailAlt(c)}>
               <div slot="fallback">
                 <SequenceStrip tokens={d.tokens} numbers={d.numbers} marks={marks} caption={`${c.name} sequence`} />
                 {showWheel && <HelicalWheel tokens={d.tokens} numbers={d.numbers} id="wheel-fallback" />}
@@ -116,16 +132,9 @@ const embedCode = `<iframe src="${embedUrl}" title="${c.name.replace(/"/g, '&quo
       </section>
     </div>
 
-    <section aria-labelledby="props-h" class="mb-8 grid gap-8 lg:grid-cols-2">
-      <div>
-        <h2 id="props-h" class="text-xl font-semibold mb-2">Properties</h2>
-        <PropertyPanel d={d} data={c} />
-        {c.formula && <p class="text-xs text-muted mt-2">Cited formula {c.formula.value} matches the computed formula. Source: <CitationLink c={c.formula.citation} compact /></p>}
-      </div>
-      <div>
-        <h3 class="text-lg font-semibold mb-2">Net charge vs pH</h3>
-        <ChargeChart tokens={d.tokens} charge={d.charge} pI={pI} id="charge" />
-      </div>
+    <section aria-labelledby="charge-h" class="mb-8 max-w-xl">
+      <h2 id="charge-h" class="text-xl font-semibold mb-2">Net charge vs pH</h2>
+      <ChargeChart tokens={d.tokens} charge={d.charge} pI={pI} id="charge" />
     </section>
 
     <section aria-labelledby="mods-h" class="mb-8">
@@ -147,7 +156,8 @@ const embedCode = `<iframe src="${embedUrl}" title="${c.name.replace(/"/g, '&quo
 
     <section aria-labelledby="embed-h" class="mb-8">
       <h2 id="embed-h" class="text-xl font-semibold mb-2">Embed</h2>
-      <p class="text-sm text-muted mb-2">Embed this structure view, with its provenance label, on another page:</p>
+      <p class="text-sm text-muted mb-2">Embed this structure view, with its provenance label, on another page. The embed carries the plate badge:</p>
+      {c.plate !== undefined && <p class="mb-3"><PlateBadge n={c.plate} /></p>}
       <label for="embed-code" class="sr-only">Embed code for {c.name}</label>
       <textarea id="embed-code" readonly rows="3" class="w-full rounded border border-rule bg-surface p-2 font-mono text-xs">{embedCode}</textarea>
       <p class="text-xs text-muted mt-1"><a href={`/embed/${slug}`}>Preview the embed</a></p>
@@ -156,18 +166,6 @@ const embedCode = `<iframe src="${embedUrl}" title="${c.name.replace(/"/g, '&quo
     <p class="text-sm"><a href={`/tools/mass-check?seq=${encodeURIComponent(c.sequence)}${d.amidated ? '&amide=1' : ''}`}>Check a reported mass against this sequence</a></p>
     </div>
 
-    <aside class="hidden lg:block lg:sticky lg:top-14 rounded border border-rule bg-surface p-4" aria-labelledby="glance-h">
-      <h2 id="glance-h" class="text-base font-semibold mb-3">At a glance</h2>
-      <dl class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-sm">
-        <dt class="text-muted">Class</dt><dd>{c.class}</dd>
-        <dt class="text-muted">Residues</dt><dd class="font-mono">{d.tokens.length}</dd>
-        <dt class="text-muted">Average mass</dt><dd class="font-mono">{d.average.toFixed(1)} Da</dd>
-        <dt class="text-muted">Monoisotopic</dt><dd class="font-mono">{d.monoisotopic.toFixed(2)} Da</dd>
-        <dt class="text-muted">pI</dt><dd class="font-mono">{pI.toFixed(2)}</dd>
-      </dl>
-      <p class="mt-3"><ProvenanceBadge structure={s} /></p>
-      <p class="mt-3 text-sm"><a href="#props-h">Full properties ↓</a></p>
-    </aside>
     </div>
   </article>
 </Base>
