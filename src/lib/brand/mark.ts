@@ -84,11 +84,12 @@ export function coil(o: CoilOptions): string {
   ].join('');
 }
 
-/* ---------- Stroke glyphs for the plate number ("No.0123456789") ----------
+/* ---------- Stroke glyphs for plate numbers ("No.0123456789") and termini ("N", "C") ----------
  * Drawn on a 4 × 6 box with round caps, so the stamp renders identically in the
  * browser, in resvg (icons, OG) and in static files, with no font dependency. */
 const GLYPHS: Record<string, string> = {
   N: 'M0 6V0L4 6V0',
+  C: 'M4 1C3.4.3 2.7 0 2 0C.8 0 0 1.3 0 3S.8 6 2 6C2.7 6 3.4 5.7 4 5',
   o: 'M0 4.4a2 1.6 0 1 0 4 0a2 1.6 0 1 0-4 0',
   '.': 'M2 6h.01',
   '0': 'M0 3a2 3 0 1 0 4 0a2 3 0 1 0-4 0',
