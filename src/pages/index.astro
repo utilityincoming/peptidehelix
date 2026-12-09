@@ -43,7 +43,7 @@ const jsonLd = {
           <img src={platePath(hero.id)} alt={thumbnailAlt(hero.data)} width="600" height="400" class="mx-auto block h-auto max-h-[200px] w-full object-contain md:max-h-none" loading="eager" fetchpriority="high" />
         </a>
         <figcaption class="mt-2 flex items-center gap-2 px-4 font-mono text-xs text-muted md:px-0">
-          <PlateStamp n={hero.data.plate} size={32} decorative />
+          <PlateStamp n={hero.data.plate} size={32} decorative eager />
           <span>{plateLabel(hero.data.plate)} · {hero.data.name}{heroSource && <> · {heroSource}</>}</span>
         </figcaption>
       </figure>

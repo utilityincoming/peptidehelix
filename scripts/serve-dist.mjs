@@ -1,16 +1,27 @@
 /**
  * Local static server for dist/ that applies the headers from vercel.json
  * (CSP etc.) and Vercel's cleanUrls, so CSP problems show up before deploy.
+ * Text responses are gzipped when the client accepts it, as Vercel compresses them,
+ * so Lighthouse runs against it measure realistic transfer sizes.
  * Usage: node scripts/serve-dist.mjs [port]
  */
 import { createServer } from 'node:http';
 import { readFileSync, existsSync, statSync } from 'node:fs';
 import { join, extname, normalize } from 'node:path';
+import { gzipSync } from 'node:zlib';
 
 const root = join(process.cwd(), 'dist');
 const port = Number(process.argv[2] ?? 4321);
 const cfg = JSON.parse(readFileSync('vercel.json', 'utf8'));
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.xml': 'application/xml', '.txt': 'text/plain', '.pdb': 'chemical/x-pdb', '.json': 'application/json' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.xml': 'application/xml', '.txt': 'text/plain', '.pdb': 'chemical/x-pdb', '.json': 'application/json', '.webmanifest': 'application/manifest+json' };
+const COMPRESSIBLE = new Set(['.html', '.js', '.css', '.svg', '.xml', '.txt', '.pdb', '.json', '.webmanifest']);
+
+/** Send a file, gzipped if the client accepts it and the type is text. */
+function send(req, res, status, headers, file, body) {
+  const gz = COMPRESSIBLE.has(extname(file)) && /\bgzip\b/.test(req.headers['accept-encoding'] ?? '');
+  res.writeHead(status, gz ? { ...headers, 'Content-Encoding': 'gzip', Vary: 'Accept-Encoding' } : headers);
+  res.end(gz ? gzipSync(body) : body);
+}
 
 function headersFor(path) {
   const out = {};
@@ -34,9 +45,7 @@ createServer((req, res) => {
   const headers = headersFor(url.pathname);
   if (!file.startsWith(root) || !existsSync(file)) {
     const nf = join(root, '404.html');
-    res.writeHead(404, { ...headers, 'Content-Type': TYPES['.html'] });
-    return res.end(existsSync(nf) ? readFileSync(nf) : 'Not found');
+    return send(req, res, 404, { ...headers, 'Content-Type': TYPES['.html'] }, nf, existsSync(nf) ? readFileSync(nf) : Buffer.from('Not found'));
   }
-  res.writeHead(200, { ...headers, 'Content-Type': TYPES[extname(file)] ?? 'application/octet-stream' });
-  res.end(readFileSync(file));
+  send(req, res, 200, { ...headers, 'Content-Type': TYPES[extname(file)] ?? 'application/octet-stream' }, file, readFileSync(file));
 }).listen(port, () => console.log(`Serving dist/ with vercel.json headers on http://localhost:${port}`));

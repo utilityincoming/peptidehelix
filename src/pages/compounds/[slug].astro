@@ -55,7 +55,7 @@ const embedCode = `<iframe src="${embedUrl}" title="${c.name.replace(/"/g, '&quo
     <header class="mb-6">
       {c.plate !== undefined && (
         <p class="mb-3 flex items-center gap-3 font-mono text-sm text-muted">
-          <PlateStamp n={c.plate} size={64} decorative />
+          <PlateStamp n={c.plate} size={64} decorative eager />
           <span><span class="text-ink">{plateLabel(c.plate)}</span> · {familyTitle}</span>
         </p>
       )}
