@@ -1,0 +1,104 @@
+name: Taspoglutide
+aliases: [BIM-51077, R1583, Ro-5073031]
+class: Incretin analog (Aib-substituted GLP-1 analog)
+sequence: H[Aib]EGTFTSDVSSYLEGQAAKEFIAWLVK[Aib]R
+sequenceCitation:
+  source: pubchem
+  id: CID 56842233
+  url: https://pubchem.ncbi.nlm.nih.gov/compound/56842233
+  note: >-
+    Synonym H2N-His-2-methyl-Ala-Glu-Gly-...-Lys-2-methyl-Ala-Arg-CONH2; 2-methylalanine is Aib.
+numbering:
+  start: 7
+  citation:
+    source: pubchem
+    id: CID 56842233
+    url: https://pubchem.ncbi.nlm.nih.gov/compound/56842233
+    note: Synonym "7-36-Glucagon-like peptide I (human), 8-(2-methylalanine)-35-(2-methylalanine)-36-L-argininamide-".
+modifications:
+  - position: 8
+    type: substitution
+    from: A
+    description: Ala → Aib
+    citation:
+      source: pubchem
+      id: CID 56842233
+      url: https://pubchem.ncbi.nlm.nih.gov/compound/56842233
+      note: '"8-(2-methylalanine)" in GLP-1 numbering.'
+  - position: 35
+    type: substitution
+    from: G
+    description: Gly → Aib
+    citation:
+      source: pubchem
+      id: CID 56842233
+      url: https://pubchem.ncbi.nlm.nih.gov/compound/56842233
+      note: '"35-(2-methylalanine)" in GLP-1 numbering.'
+  - position: 37
+    type: deletion
+    from: G
+    description: Gly37 absent (the peptide is GLP-1 7-36)
+    citation:
+      source: pubchem
+      id: CID 56842233
+      url: https://pubchem.ncbi.nlm.nih.gov/compound/56842233
+      note: Named as a "7-36" GLP-1 analog; GLP-1(7-37) ends in Gly37.
+  - position: 36
+    type: amidation
+    description: C-terminal Arg amide
+    citation:
+      source: pubchem
+      id: CID 56842233
+      url: https://pubchem.ncbi.nlm.nih.gov/compound/56842233
+      note: '"36-L-argininamide"; sequence synonym ends -Arg-CONH2.'
+derivedFrom:
+  slug: glp-1
+  citation:
+    source: pubchem
+    id: CID 56842233
+    url: https://pubchem.ncbi.nlm.nih.gov/compound/56842233
+    note: Named as a substituted human GLP-1(7-36) amide.
+comparedTo: []
+plate: 20
+family: glp-1
+structure:
+  source: none
+  note: >-
+    No PDB entry contains this sequence (RCSB sequence search, 2026-12-09), and no predicted
+    model is published on this site.
+helix:
+  relevant: true
+  note: No experimental structure of taspoglutide; its GLP-1 backbone is helical (residues 8–34) in PDB 6X18.
+  citation:
+    source: pdb
+    id: 6X18
+    url: https://www.rcsb.org/structure/6X18
+    note: Parent peptide only.
+formula:
+  value: C152H232N40O45
+  citation:
+    source: pubchem
+    id: CID 56842233
+    url: https://pubchem.ncbi.nlm.nih.gov/compound/56842233
+citedMasses:
+  - kind: average
+    value: 3339.7
+    citation:
+      source: pubchem
+      id: CID 56842233
+      url: https://pubchem.ncbi.nlm.nih.gov/compound/56842233
+  - kind: monoisotopic
+    value: 3337.7095254
+    citation:
+      source: pubchem
+      id: CID 56842233
+      url: https://pubchem.ncbi.nlm.nih.gov/compound/56842233
+references:
+  - source: pubchem
+    id: CID 56842233
+    url: https://pubchem.ncbi.nlm.nih.gov/compound/56842233
+summary: >-
+  Taspoglutide is human GLP-1(7-36) amide with 2-aminoisobutyric acid (Aib) in place of Ala8 and
+  Gly35: a 30-residue peptide with a C-terminal Arg amide.
+todos:
+  - No regulatory label exists to cross-check the PubChem sequence and formula.
