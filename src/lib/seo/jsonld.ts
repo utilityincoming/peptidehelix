@@ -1,0 +1,108 @@
+import type { Compound } from '../schema';
+import type { Derived } from '../compound';
+import { ORG_ID, ORG_SAME_AS, SITE_DESCRIPTION, SITE_NAME, SITE_URL, WEBSITE_ID, abs } from './site';
+
+type Node = Record<string, unknown>;
+export interface Crumb { name: string; path: string }
+
+/** Sitewide publisher. Only facts shown on the site; sameAs only when real profiles exist. */
+export function organizationNode(): Node {
+  return {
+    '@type': 'Organization',
+    '@id': ORG_ID,
+    name: SITE_NAME,
+    url: `${SITE_URL}/`,
+    description: SITE_DESCRIPTION,
+    logo: { '@type': 'ImageObject', url: abs('/icon-512.png'), width: 512, height: 512 },
+    ...(ORG_SAME_AS.length ? { sameAs: ORG_SAME_AS } : {}),
+  };
+}
+
+export function websiteNode(): Node {
+  return {
+    '@type': 'WebSite',
+    '@id': WEBSITE_ID,
+    name: SITE_NAME,
+    url: `${SITE_URL}/`,
+    description: SITE_DESCRIPTION,
+    inLanguage: 'en',
+    publisher: { '@id': ORG_ID },
+  };
+}
+
+export function breadcrumbNode(pageUrl: string, crumbs: Crumb[]): Node {
+  return {
+    '@type': 'BreadcrumbList',
+    '@id': `${pageUrl}#breadcrumb`,
+    itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: abs(c.path) })),
+  };
+}
+
+export interface PageNodeInput {
+  type: 'WebPage' | 'CollectionPage' | 'AboutPage';
+  url: string;
+  name: string;
+  description: string;
+  image: string;
+  hasBreadcrumb: boolean;
+  /** @id of the entity the page is about (e.g. a compound's MolecularEntity). */
+  mainEntityId?: string;
+  dateModified?: string | null;
+}
+
+export function webPageNode(p: PageNodeInput): Node {
+  return {
+    '@type': p.type,
+    '@id': p.url,
+    url: p.url,
+    name: p.name,
+    description: p.description,
+    inLanguage: 'en',
+    isPartOf: { '@id': WEBSITE_ID },
+    publisher: { '@id': ORG_ID },
+    primaryImageOfPage: { '@type': 'ImageObject', url: p.image },
+    ...(p.hasBreadcrumb ? { breadcrumb: { '@id': `${p.url}#breadcrumb` } } : {}),
+    ...(p.mainEntityId ? { mainEntity: { '@id': p.mainEntityId }, about: { '@id': p.mainEntityId } } : {}),
+    ...(p.dateModified ? { dateModified: p.dateModified } : {}),
+  };
+}
+
+/** One @graph per page, with the sitewide nodes first. */
+export function graph(nodes: Node[]): Node {
+  return { '@context': 'https://schema.org', '@graph': nodes };
+}
+
+/** Serialise for a <script type="application/ld+json"> data block; `<` escaped so text cannot close the tag. */
+export const serializeJsonLd = (data: unknown): string => JSON.stringify(data).replace(/</g, '\\u003c');
+
+export const moleculeId = (pageUrl: string) => `${pageUrl}#molecule`;
+
+/**
+ * schema.org MolecularEntity for a compound page. Only computed or cited
+ * values; sameAs lists the cited database records.
+ */
+export function compoundJsonLd(c: Compound, d: Derived, url: string, description: string): Node {
+  const sameAs = [...new Set(c.references.filter((r) => ['pubchem', 'uniprot', 'pdb'].includes(r.source)).map((r) => r.url))];
+  return {
+    '@type': 'MolecularEntity',
+    '@id': moleculeId(url),
+    url,
+    name: c.name,
+    ...(c.aliases.length ? { alternateName: c.aliases } : {}),
+    description,
+    molecularFormula: d.formulaString,
+    molecularWeight: { '@type': 'QuantitativeValue', value: Number(d.average.toFixed(2)), unitCode: 'D43', unitText: 'Da' },
+    monoisotopicMolecularWeight: { '@type': 'QuantitativeValue', value: Number(d.monoisotopic.toFixed(4)), unitCode: 'D43', unitText: 'Da' },
+    ...(sameAs.length ? { sameAs } : {}),
+  };
+}
+
+/** ItemList of compound pages, in the order the page lists them. */
+export function compoundListNode(id: string, items: { name: string; path: string }[]): Node {
+  return {
+    '@type': 'ItemList',
+    '@id': id,
+    numberOfItems: items.length,
+    itemListElement: items.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.name, url: abs(x.path) })),
+  };
+}

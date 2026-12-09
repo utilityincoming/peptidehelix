@@ -1,0 +1,98 @@
+import type { CompoundEntry, FamilyEntry } from '../compounds';
+import { familyMembers } from '../family-order';
+import { derive, structureLabel } from '../compound';
+import { plateLabel } from '../plate';
+import { DISCLAIMER, SITE_DESCRIPTION, SITE_NAME, abs } from './site';
+
+/**
+ * /llms.txt and /llms-full.txt (https://llmstxt.org): Markdown overviews built only from the same
+ * records the pages render. No text here that is not on the site.
+ */
+
+const oneLine = (s: string) => s.replace(/\s+/g, ' ').trim();
+const link = (name: string, path: string) => `[${name}](${abs(path)})`;
+
+function compoundLine(c: CompoundEntry): string {
+  const d = derive(c.data);
+  const plate = c.data.plate !== undefined ? `${plateLabel(c.data.plate, 'prose')}. ` : '';
+  return `- ${link(c.data.name, `/compounds/${c.id}`)}: ${plate}${c.data.class}; ${d.tokens.length} residues, ${d.formulaString}, ${d.average.toFixed(2)} Da average. ${structureLabel(c.data.structure)}.`;
+}
+
+function groups(all: CompoundEntry[], families: FamilyEntry[]) {
+  return [
+    ...families.map((f) => ({ title: f.data.title, path: `/analogs/${f.id}`, description: oneLine(f.data.description), members: familyMembers(all, f.id) })),
+    { title: 'Other compounds', path: null as string | null, description: 'Compounds that are not part of an analog family.', members: all.filter((c) => !c.data.family) },
+  ].filter((g) => g.members.length > 0);
+}
+
+const HEADER = (all: CompoundEntry[]) => [
+  `# ${SITE_NAME}`,
+  '',
+  `> ${SITE_DESCRIPTION}`,
+  '',
+  `${SITE_NAME} covers chemistry and structure only: sequences, modifications, formulas, masses, experimental or predicted 3D structures and residue-level properties. Every sequence, structure, formula and cited mass links to its primary source (UniProt, PubChem, PDB, FDA labels, DOI/PMID). Structures are labelled "Experimental (PDB id)", "Predicted (model, confidence)" or "No structure available". ${DISCLAIMER}`,
+  '',
+  `The reference currently has ${all.length} compounds.`,
+];
+
+export function llmsTxt(all: CompoundEntry[], families: FamilyEntry[]): string {
+  const out = [...HEADER(all), ''];
+  for (const g of groups(all, families)) {
+    out.push(`## ${g.title}`, '', g.description, '');
+    if (g.path) out.push(`- ${link(`${g.title}: lineage and aligned sequences`, g.path)}`);
+    out.push(...g.members.map(compoundLine), '');
+  }
+  out.push(
+    '## Reference pages', '',
+    `- ${link('All compounds', '/compounds')}: every compound grouped by family and class.`,
+    `- ${link('About and data provenance', '/about')}: scope, sources, structure labels, computation methods and known data gaps.`,
+    `- ${link('Mass check', '/tools/mass-check')}: compare a reported mass with the expected average and monoisotopic mass of a sequence.`,
+    '',
+    '## Optional', '',
+    `- ${link('Full text of every compound record', '/llms-full.txt')}: sequences, modifications, structures and citations in one Markdown file.`,
+    `- ${link('Sitemap', '/sitemap.xml')}`,
+    '',
+  );
+  return out.join('\n');
+}
+
+function compoundSection(c: CompoundEntry, all: CompoundEntry[]): string[] {
+  const x = c.data;
+  const d = derive(x);
+  const s = x.structure;
+  const parent = x.derivedFrom ? all.find((p) => p.id === x.derivedFrom!.slug) : undefined;
+  const lines = [
+    `### ${x.name}`,
+    '',
+    `URL: ${abs(`/compounds/${c.id}`)}`,
+    '',
+    oneLine(x.summary),
+    '',
+    `- Class: ${x.class}`,
+    ...(x.plate !== undefined ? [`- Plate: ${plateLabel(x.plate, 'prose')}`] : []),
+    ...(x.aliases.length ? [`- Also known as: ${x.aliases.join(', ')}`] : []),
+    `- Sequence (${d.tokens.length} residues, numbered from ${x.numbering.start}): ${x.sequence}`,
+    `- Sequence source: ${x.sequenceCitation.url}`,
+    `- Molecular formula (computed): ${d.formulaString}`,
+    `- Average mass (computed): ${d.average.toFixed(2)} Da; monoisotopic: ${d.monoisotopic.toFixed(4)} Da`,
+    ...(x.formula ? [`- Cited formula: ${x.formula.value} (${x.formula.citation.url})`] : []),
+    `- Structure: ${structureLabel(s)}${s.source === 'pdb' && s.chain ? `, chain ${s.chain}` : ''}${'method' in s && s.method ? `; ${s.method}` : ''}`,
+    ...('note' in s && s.note ? [`- Structure note: ${oneLine(s.note)}`] : []),
+    ...(parent ? [`- Derived from: ${parent.data.name} (${abs(`/compounds/${parent.id}`)})`] : []),
+  ];
+  if (x.modifications.length) {
+    lines.push('- Modifications:');
+    for (const m of x.modifications) lines.push(`  - ${m.position ?? '—'} ${m.type}: ${oneLine(m.description)} (${m.citation.url})`);
+  }
+  lines.push('- References:', ...[...new Set(x.references.map((r) => r.url))].map((u) => `  - ${u}`), '');
+  return lines;
+}
+
+export function llmsFullTxt(all: CompoundEntry[], families: FamilyEntry[]): string {
+  const out = [...HEADER(all), ''];
+  for (const g of groups(all, families)) {
+    out.push(`## ${g.title}`, '', g.description, ...(g.path ? ['', `Family page: ${abs(g.path)}`] : []), '');
+    for (const c of g.members) out.push(...compoundSection(c, all));
+  }
+  return out.join('\n');
+}

@@ -1,0 +1,23 @@
+---
+import type { Crumb } from '../lib/seo/jsonld';
+/**
+ * Visible breadcrumb trail; the same items are published as BreadcrumbList JSON-LD by Base.
+ * Always one line (the current page's name truncates), so its height never depends on which font
+ * has loaded: a wrapping trail shifted the content below it when web fonts swapped in.
+ */
+interface Props { crumbs: Crumb[] }
+const { crumbs } = Astro.props;
+---
+<nav aria-label="Breadcrumb" class="mb-4 h-5 text-sm leading-5 text-muted">
+  <ol class="flex flex-nowrap items-center gap-x-2 overflow-hidden whitespace-nowrap">
+    {crumbs.map((c, i) => {
+      const last = i === crumbs.length - 1;
+      return (
+        <li class:list={['flex items-center gap-x-2', last ? 'min-w-0' : 'shrink-0']}>
+          {i > 0 && <span aria-hidden="true">›</span>}
+          {last ? <span aria-current="page" class="truncate text-ink" title={c.name}>{c.name}</span> : <a href={c.path}>{c.name}</a>}
+        </li>
+      );
+    })}
+  </ol>
+</nav>

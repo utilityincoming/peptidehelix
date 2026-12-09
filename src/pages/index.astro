@@ -17,19 +17,12 @@ const hero = all.find((c) => c.id === 'semaglutide');
 const heroStruct = hero?.data.structure;
 const heroSource = heroStruct && heroStruct.source === 'pdb' ? `PDB ${heroStruct.id}${heroStruct.chain ? ` chain ${heroStruct.chain}` : ''}` : null;
 const principles = ['Structure first', 'Every number cited', 'Chemistry and nothing else'];
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  name: 'PeptideHelix',
-  url: 'https://peptidehelix.com/',
-  description: 'An atlas of peptide structure: every shape sourced, every number cited.',
-};
+const featuredFamily = families.find((f) => f.id === 'glp-1');
 ---
 <Base
   title="PeptideHelix: see the molecule, not just the monograph"
   description="Structure-first reference for research peptides. Each compound page shows a 3D model with its provenance, a helical wheel, and residue-level properties computed from cited sequences."
   path="/"
-  jsonLd={jsonLd}
 >
   <section class="mb-12 grid items-center gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] md:gap-8">
     <div>
@@ -73,7 +66,7 @@ const jsonLd = {
   </section>
 
   <section aria-labelledby="tree-h" class="mb-12">
-    <h2 id="tree-h" class="text-xl font-semibold mb-3">Featured family: incretin peptides</h2>
+    <h2 id="tree-h" class="text-xl font-semibold mb-3">Featured family: {featuredFamily?.data.title.toLowerCase() ?? 'incretin peptides'}</h2>
     <FamilyBrief members={featured} all={all} />
     <p class="mt-4 text-sm"><a href="/analogs/glp-1">See the full lineage graph and aligned sequences →</a></p>
   </section>
