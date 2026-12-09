@@ -3,9 +3,9 @@ import Base from '../../layouts/Base.astro';
 import ProvenanceBadge from '../../components/ProvenanceBadge.astro';
 import LineageGraph from '../../components/LineageGraph.astro';
 import CitationLink from '../../components/CitationLink.astro';
+import AlignmentTable from '../../components/AlignmentTable.astro';
 import { allCompounds, allFamilies, familyMembers, type CompoundEntry, type FamilyEntry } from '../../lib/compounds';
 import { alignFamily, NW_LABEL } from '../../lib/align';
-import { displayCode } from '../../lib/ui/residue-class';
 import { compoundListNode } from '../../lib/seo/jsonld';
 import { abs } from '../../lib/seo/site';
 
@@ -30,9 +30,9 @@ const reachesRef = (slug: string): boolean => {
 };
 const asMember = (c: CompoundEntry) => ({ slug: c.id, data: c.data, sharesNumbering: reachesRef(c.id) });
 const ordered = [ref, ...members.filter((m) => m.id !== ref.id)];
-const { columns, rows } = alignFamily(asMember(ref), ordered.map(asMember));
+const alignment = alignFamily(asMember(ref), ordered.map(asMember));
+const { rows } = alignment;
 const anyPairwise = rows.some((r) => r.method === 'pairwise');
-const MOD_MARK: Record<string, string> = { lipidation: 'L', amidation: 'N', cyclization: 'C', 'metal-complex': 'M', other: '•' };
 const byId = new Map(members.map((m) => [m.id, m]));
 const listId = `${abs(`/analogs/${family.id}`)}#compounds`;
 const jsonLd = [compoundListNode(listId, members.map((m) => ({ name: m.data.name, path: `/compounds/${m.id}` })))];
@@ -61,59 +61,7 @@ const jsonLd = [compoundListNode(listId, members.map((m) => ({ name: m.data.name
       Rows marked <strong>numbering</strong> are placed by residue number because they are derived from the reference.{anyPairwise && <> Rows marked <strong>pairwise</strong> were aligned to the reference by {NW_LABEL}; treat their column placement as computed, not curated.</>}
     </p>
   </div>
-  <p class="text-xs text-muted mb-1 lg:hidden" aria-hidden="true">Scroll the table sideways to see all positions →</p>
-  <div class="overflow-x-auto [contain:paint] border border-rule rounded bg-surface">
-    <table class="border-collapse font-mono text-xs">
-      <caption class="sr-only">Sequence alignment. Rows are compounds; columns are reference residue positions, with unlabelled columns for residues that have no counterpart in the reference.</caption>
-      <thead>
-        <tr>
-          <th scope="col" class="sticky left-0 bg-surface px-2 py-1 text-left font-sans text-sm">Compound</th>
-          {columns.map((c) => (
-            <th scope="col" class:list={['px-1 py-1 font-normal min-w-7', c.refNumber === null ? 'text-rule' : 'text-muted']}>
-              {c.refNumber === null ? <span aria-hidden="true">·</span><span class="sr-only">insertion</span> : c.label}
-            </th>
-          ))}
-        </tr>
-      </thead>
-      <tbody>
-        {rows.map((r) => (
-          <tr class="border-t border-rule">
-            <th scope="row" class="sticky left-0 bg-surface px-2 py-1 text-left font-sans text-sm font-medium whitespace-nowrap">
-              <a href={`/compounds/${r.slug}`}>{r.name}</a>
-              <span class="block text-xs font-normal text-muted">{r.method}{r.slug !== ref.id && ` · ${Math.round(r.identity * 100)}% identical to reference`}</span>
-              {byId.get(r.slug)?.data.modifications.some((m) => m.type === 'amidation') && <span class="block text-xs font-normal text-muted">C-terminal amide</span>}
-            </th>
-            {r.cells.map((c, i) => {
-              const col = columns[i];
-              const label = c.residue === null ? '–' : displayCode(c.residue);
-              const parts = [col.refNumber !== null ? `Reference position ${col.refNumber}` : 'Insertion relative to reference'];
-              parts.push(c.residue === null ? 'gap' : `${label}${c.number !== null ? ` (residue ${c.number})` : ''}`);
-              if (c.kind === 'substitution') parts.push('differs from reference');
-              for (const m of c.mods) parts.push(m);
-              return (
-                <td class="px-1 py-1 text-center align-top">
-                  <span
-                    class:list={['inline-block min-w-6 rounded px-1', c.kind === 'substitution' && 'font-bold border-2 border-signal bg-signal-soft', c.kind === 'insertion' && 'border-2 border-dashed border-accent bg-accent-soft', c.kind === 'gap' && 'text-muted']}
-                    title={parts.join('; ')}
-                  >
-                    <span aria-hidden="true">{label}</span><span class="sr-only">{parts.join('; ')}</span>
-                  </span>
-                  {c.mods.length > 0 && <span aria-hidden="true" class="block text-[10px] font-bold text-signal">{c.mods.map((m) => MOD_MARK[m] ?? '•').join('')}</span>}
-                </td>
-              );
-            })}
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  </div>
-  <ul class="mt-3 text-sm flex flex-wrap gap-x-6 gap-y-1">
-    <li><span class="inline-block font-mono font-bold border-2 border-signal bg-signal-soft rounded px-1">X</span> differs from the reference residue</li>
-    <li><span class="inline-block font-mono border-2 border-dashed border-accent bg-accent-soft rounded px-1">X</span> residue with no reference counterpart</li>
-    <li><span class="font-mono text-muted">–</span> gap</li>
-    <li><span class="font-mono font-bold text-signal">L</span> lipidation</li>
-    <li><span class="font-mono font-bold text-signal">N</span> amidation</li>
-  </ul>
+  <AlignmentTable alignment={alignment} refSlug={ref.id} byId={byId} />
 
   <h2 class="text-xl font-semibold mt-8 mb-2">Compounds</h2>
   <ul class="space-y-3">
