@@ -36,7 +36,11 @@ async function main() {
       for (let run = 1; run <= RUNS; run++) {
         const name = `${path === '/' ? 'home' : path.slice(1).replace(/\//g, '-')}-${run}.json`;
         execFileSync('npx', ['-y', LIGHTHOUSE, `http://localhost:${PORT}${path}`, '--quiet',
-          '--chrome-flags=--headless=new --no-sandbox', '--output=json', `--output-path=${join(OUT, name)}`], { stdio: 'inherit' });
+          '--chrome-flags=--headless=new --no-sandbox', '--output=json', `--output-path=${join(OUT, name)}`], {
+          stdio: 'inherit',
+          // Lighthouse itself calls the deprecated url.parse(); silence only that warning (DEP0169).
+          env: { ...process.env, NODE_OPTIONS: `${process.env.NODE_OPTIONS ?? ''} --disable-warning=DEP0169`.trim() },
+        });
         const report = JSON.parse(readFileSync(join(OUT, name), 'utf8')) as { categories: Record<string, { score: number }> };
         for (const [id, c] of Object.entries(report.categories)) (scores[id] ??= []).push(Math.round(c.score * 100));
       }
