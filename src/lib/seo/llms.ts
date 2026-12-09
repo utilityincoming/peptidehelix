@@ -2,6 +2,7 @@ import type { CompoundEntry, FamilyEntry } from '../compounds';
 import { familyMembers } from '../family-order';
 import { derive, structureLabel } from '../compound';
 import { plateLabel } from '../plate';
+import { comparisonPath, comparisons } from '../compare';
 import { DISCLAIMER, SITE_DESCRIPTION, SITE_NAME, abs } from './site';
 
 /**
@@ -41,6 +42,11 @@ export function llmsTxt(all: CompoundEntry[], families: FamilyEntry[]): string {
     out.push(`## ${g.title}`, '', g.description, '');
     if (g.path) out.push(`- ${link(`${g.title}: lineage and aligned sequences`, g.path)}`);
     out.push(...g.members.map(compoundLine), '');
+  }
+  const cmps = comparisons(all);
+  if (cmps.length) {
+    out.push('## Comparisons', '', 'Pairs the records already relate (derived from, or compared with, with a citation), aligned residue by residue.', '');
+    out.push(...cmps.map((x) => `- ${link(`${x.b.data.name} vs ${x.a.data.name}`, comparisonPath(x.slug))}: ${x.kind === 'derived' ? `${x.b.data.name} is derived from ${x.a.data.name}.` : oneLine(x.reason ?? '')}`), '');
   }
   out.push(
     '## Reference pages', '',

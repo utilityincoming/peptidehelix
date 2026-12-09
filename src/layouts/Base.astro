@@ -21,6 +21,8 @@ interface Props {
   pageType?: PageNodeInput['type'];
   /** @id of the page's main entity, if one of the jsonLd nodes is what the page is about. */
   mainEntityId?: string;
+  /** @ids of entities the page is about, when there is no single main entity. */
+  aboutIds?: string[];
   /** Real last-modified date (from version history). Only pass one the page also shows. */
   dateModified?: string | null;
   /** Visible breadcrumb trail, starting at Home. Omit on the home page. */
@@ -29,7 +31,7 @@ interface Props {
 }
 const {
   title, description, path, ogImage = '/og/default.png', ogImageAlt, jsonLd = [], pageType = 'WebPage',
-  mainEntityId, dateModified, breadcrumbs, noindex = false,
+  mainEntityId, aboutIds, dateModified, breadcrumbs, noindex = false,
 } = Astro.props;
 const canonical = new URL(path, Astro.site).href;
 const ogUrl = new URL(ogImage, Astro.site).href;
@@ -40,7 +42,7 @@ const imageAlt = ogImageAlt ?? `${SITE_NAME}: ${title}`;
 const ld = noindex ? null : graph([
   organizationNode(),
   websiteNode(),
-  webPageNode({ type: pageType, url: canonical, name: fullTitle, description, image: ogUrl, hasBreadcrumb: !!breadcrumbs, mainEntityId, dateModified }),
+  webPageNode({ type: pageType, url: canonical, name: fullTitle, description, image: ogUrl, hasBreadcrumb: !!breadcrumbs, mainEntityId, aboutIds, dateModified }),
   ...(breadcrumbs ? [breadcrumbNode(canonical, breadcrumbs)] : []),
   ...jsonLd,
 ]);

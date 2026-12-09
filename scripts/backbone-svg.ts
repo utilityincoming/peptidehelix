@@ -10,7 +10,7 @@ import { join } from 'node:path';
 import { parse } from 'yaml';
 import { tokenize } from '../src/lib/chem/parse';
 import { residueClass, type ResidueClass } from '../src/lib/ui/residue-class';
-import { backboneSvg, letterRibbonSvg, type Vec3 } from '../src/lib/backbone';
+import { backboneSvg, letterRibbonSvg, sharedScale, type Vec3 } from '../src/lib/backbone';
 
 const OUT = join(process.cwd(), 'public/backbones');
 const STRUCT = join(process.cwd(), 'public/structures');
@@ -46,18 +46,25 @@ export function readCalpha(file: string, chain: string): { pts: Vec3[]; classes:
 function main() {
   mkdirSync(OUT, { recursive: true });
   let tubes = 0, ribbons = 0;
-  for (const f of readdirSync(COMPOUNDS).filter((n) => n.endsWith('.yaml'))) {
-    const slug = f.replace(/\.yaml$/, '');
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const d = parse(readFileSync(join(COMPOUNDS, f), 'utf8')) as any;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const records = readdirSync(COMPOUNDS).filter((n) => n.endsWith('.yaml')).map((f) => ({ slug: f.replace(/\.yaml$/, ''), d: parse(readFileSync(join(COMPOUNDS, f), 'utf8')) as any }));
+  const traces = new Map<string, { pts: Vec3[]; classes: ResidueClass[]; source: string }>();
+  for (const { slug, d } of records) {
+    if (d.structure?.source !== 'pdb') continue;
+    const chain = d.structure.chain ?? '';
+    const file = join(STRUCT, `${String(d.structure.id).toLowerCase()}${chain ? '-' + chain : ''}.pdb`);
+    const { pts, classes } = readCalpha(file, chain);
+    if (pts.length < 2) throw new Error(`${slug}: structure ${d.structure.id} chain ${chain} yielded ${pts.length} Cα atoms; cannot build a backbone SVG`);
+    traces.set(slug, { pts, classes, source: `PDB ${d.structure.id}${chain ? ` chain ${chain}` : ''}` });
+  }
+  // Thumbnails share one px-per-Å scale so their lengths compare; plates fit their own frame.
+  const scale = sharedScale([...traces.values()].map((t) => t.pts));
+  for (const { slug, d } of records) {
     let thumb: string, plate: string;
-    if (d.structure?.source === 'pdb') {
-      const chain = d.structure.chain ?? '';
-      const file = join(STRUCT, `${String(d.structure.id).toLowerCase()}${chain ? '-' + chain : ''}.pdb`);
-      const { pts, classes } = readCalpha(file, chain);
-      if (pts.length < 2) throw new Error(`${slug}: structure ${d.structure.id} chain ${chain} yielded ${pts.length} Cα atoms; cannot build a backbone SVG`);
-      const source = `PDB ${d.structure.id}${chain ? ` chain ${chain}` : ''}`;
-      thumb = backboneSvg({ pts, classes, source }, 'thumb');
+    const tr = traces.get(slug);
+    if (tr) {
+      const { pts, classes, source } = tr;
+      thumb = backboneSvg({ pts, classes, source, scale }, 'thumb');
       plate = backboneSvg({ pts, classes, source }, 'plate');
       tubes++;
     } else {
@@ -69,7 +76,7 @@ function main() {
     writeFileSync(join(OUT, `${slug}.svg`), thumb);
     writeFileSync(join(OUT, `${slug}-plate.svg`), plate);
   }
-  console.log(`backbones v2 → ${tubes} Cα tubes, ${ribbons} letter ribbons (thumb + plate each)`);
+  console.log(`backbones v2 → ${tubes} Cα tubes, ${ribbons} letter ribbons (thumb + plate each); thumbnail scale ${scale.toFixed(3)} px/Å`);
 }
 
 main();

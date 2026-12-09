@@ -47,6 +47,8 @@ export interface PageNodeInput {
   hasBreadcrumb: boolean;
   /** @id of the entity the page is about (e.g. a compound's MolecularEntity). */
   mainEntityId?: string;
+  /** @ids of entities the page is about, when it has no single main entity (e.g. a comparison). */
+  aboutIds?: string[];
   dateModified?: string | null;
 }
 
@@ -63,6 +65,7 @@ export function webPageNode(p: PageNodeInput): Node {
     primaryImageOfPage: { '@type': 'ImageObject', url: p.image },
     ...(p.hasBreadcrumb ? { breadcrumb: { '@id': `${p.url}#breadcrumb` } } : {}),
     ...(p.mainEntityId ? { mainEntity: { '@id': p.mainEntityId }, about: { '@id': p.mainEntityId } } : {}),
+    ...(!p.mainEntityId && p.aboutIds?.length ? { about: p.aboutIds.map((id) => ({ '@id': id })) } : {}),
     ...(p.dateModified ? { dateModified: p.dateModified } : {}),
   };
 }
