@@ -23,6 +23,7 @@ const BACK_RGB: Vec3 = [0x9f, 0xcf, 0xcb];
 const FRONT_RGB: Vec3 = [0x0b, 0x6e, 0x69];
 const GROUND = '#faf8f3';
 const MUTED = '#5b6478';
+export const RIBBON = '#e3f2f1';
 const BINS = 10;
 
 const r1 = (n: number) => +n.toFixed(1);
@@ -236,17 +237,21 @@ export function backboneSvg({ pts, classes, source }: BackboneInput, variant: Va
 /** Display form of a sequence token: "A", or "Aib" for a bracketed non-standard residue. */
 const tokenText = (t: string) => (t.startsWith('[') ? t.slice(1, -1) : t);
 
+export interface RibbonLayout {
+  /** Type size and character-cell metrics in frame units (300 × 200). */
+  fs: number; cw: number; lh: number; x0: number; y0: number;
+  rows: Array<Array<{ text: string; cls: ResidueClass; cells: number }>>;
+}
+
 /**
- * Fallback for compounds without a deposited structure: the sequence set as a mono
- * letter ribbon wrapping inside the 3:2 frame, letters coloured by residue class, with
- * the caption "No deposited structure".
+ * Lay a sequence out as rows of letters inside the 3:2 frame: the largest type size
+ * that fits ~80% of the width and the height above the caption; on ties, fewer rows,
+ * then the most even rows (no orphaned last row).
  */
-export function letterRibbonSvg(tokens: string[], variant: Variant): string {
+export function ribbonLayout(tokens: string[]): RibbonLayout {
   const CHAR_W = 0.6, LINE = 1.75;
   const availW = 0.8 * VIEW_W, availH = VIEW_H - 64;
   const cells = tokens.map((t) => Math.max(1, tokenText(t).length));
-  // Lay out tokens into rows of at most `cols` character cells; pick the column count
-  // that gives the largest type size.
   const layout = (cols: number) => {
     const rows: number[][] = [[]];
     let used = 0;
@@ -262,7 +267,6 @@ export function letterRibbonSvg(tokens: string[], variant: Variant): string {
   for (let cols = maxCells; cols >= Math.max(...cells); cols--) {
     const rows = layout(cols);
     const fs = Math.min(availW / (cols * CHAR_W), availH / (rows.length * LINE), 30);
-    // Equal type size → fewer rows, then the most even rows (no orphaned last row).
     const widths = rows.map((r) => r.reduce((a, i) => a + cells[i], 0));
     const ragged = Math.max(...widths) - Math.min(...widths);
     const better = fs > best.fs + 1e-9
@@ -271,19 +275,31 @@ export function letterRibbonSvg(tokens: string[], variant: Variant): string {
   }
   const { fs, cols, rows } = best;
   const cw = fs * CHAR_W, lh = fs * LINE;
-  const blockW = cols * cw, blockH = rows.length * lh;
-  const x0 = (VIEW_W - blockW) / 2, y0 = (VIEW_H - 22 - blockH) / 2;
+  return {
+    fs, cw, lh,
+    x0: (VIEW_W - cols * cw) / 2,
+    y0: (VIEW_H - 22 - rows.length * lh) / 2,
+    rows: rows.map((r) => r.map((i) => ({ text: tokenText(tokens[i]), cls: residueClass(tokens[i]), cells: cells[i] }))),
+  };
+}
+
+/**
+ * Fallback for compounds without a deposited structure: the sequence set as a mono
+ * letter ribbon wrapping inside the 3:2 frame, letters coloured by residue class, with
+ * the caption "No deposited structure".
+ */
+export function letterRibbonSvg(tokens: string[], variant: Variant): string {
+  const { fs, cw, lh, x0, y0, rows } = ribbonLayout(tokens);
   const out: string[] = [];
   rows.forEach((row, r) => {
-    const rowCells = row.reduce((a, i) => a + cells[i], 0);
+    const rowCells = row.reduce((a, t) => a + t.cells, 0);
     const yMid = y0 + r * lh + lh / 2;
     // The ribbon: a soft band behind each row of letters.
-    out.push(`<rect x="${r1(x0 - cw * 0.35)}" y="${r1(yMid - fs * 0.72)}" width="${r1(rowCells * cw + cw * 0.7)}" height="${r1(fs * 1.44)}" rx="${r1(fs * 0.72)}" fill="#e3f2f1"/>`);
+    out.push(`<rect x="${r1(x0 - cw * 0.35)}" y="${r1(yMid - fs * 0.72)}" width="${r1(rowCells * cw + cw * 0.7)}" height="${r1(fs * 1.44)}" rx="${r1(fs * 0.72)}" fill="${RIBBON}"/>`);
     let c = 0;
-    for (const i of row) {
-      const cls = residueClass(tokens[i]);
-      out.push(`<text x="${r1(x0 + c * cw)}" y="${r1(yMid + fs * 0.36)}" fill="${CLASS_INFO[cls].fill}">${tokenText(tokens[i])}</text>`);
-      c += cells[i];
+    for (const t of row) {
+      out.push(`<text x="${r1(x0 + c * cw)}" y="${r1(yMid + fs * 0.36)}" fill="${CLASS_INFO[t.cls].fill}">${t.text}</text>`);
+      c += t.cells;
     }
   });
   const capFs = variant === 'plate' ? 10 : 12;

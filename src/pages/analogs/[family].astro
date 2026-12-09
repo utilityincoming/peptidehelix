@@ -61,7 +61,7 @@ const byId = new Map(members.map((m) => [m.id, m]));
         <tr>
           <th scope="col" class="sticky left-0 bg-surface px-2 py-1 text-left font-sans text-sm">Compound</th>
           {columns.map((c) => (
-            <th scope="col" class:list={['px-0.5 py-1 font-normal min-w-7', c.refNumber === null ? 'text-rule' : 'text-muted']}>
+            <th scope="col" class:list={['px-1 py-1 font-normal min-w-7', c.refNumber === null ? 'text-rule' : 'text-muted']}>
               {c.refNumber === null ? <span aria-hidden="true">·</span><span class="sr-only">insertion</span> : c.label}
             </th>
           ))}
@@ -83,9 +83,9 @@ const byId = new Map(members.map((m) => [m.id, m]));
               if (c.kind === 'substitution') parts.push('differs from reference');
               for (const m of c.mods) parts.push(m);
               return (
-                <td class="px-0.5 py-1 text-center align-top">
+                <td class="px-1 py-1 text-center align-top">
                   <span
-                    class:list={['inline-block min-w-6 rounded px-0.5', c.kind === 'substitution' && 'font-bold border-2 border-signal bg-signal-soft', c.kind === 'insertion' && 'border-2 border-dashed border-accent bg-accent-soft', c.kind === 'gap' && 'text-muted']}
+                    class:list={['inline-block min-w-6 rounded px-1', c.kind === 'substitution' && 'font-bold border-2 border-signal bg-signal-soft', c.kind === 'insertion' && 'border-2 border-dashed border-accent bg-accent-soft', c.kind === 'gap' && 'text-muted']}
                     title={parts.join('; ')}
                   >
                     <span aria-hidden="true">{label}</span><span class="sr-only">{parts.join('; ')}</span>
@@ -115,7 +115,7 @@ const byId = new Map(members.map((m) => [m.id, m]));
         <span class="text-sm text-muted"> · {m.data.class}</span>{' '}
         <ProvenanceBadge structure={m.data.structure} />
         {m.data.modifications.length > 0 && (
-          <ul class="list-disc pl-5 text-sm mt-1">
+          <ul class="list-disc pl-6 text-sm mt-1">
             {m.data.modifications.map((x) => <li><span class="font-mono">{x.position ?? '—'}</span> {x.type}: {x.description}</li>)}
           </ul>
         )}
@@ -126,7 +126,7 @@ const byId = new Map(members.map((m) => [m.id, m]));
   {f.excluded.length > 0 && (
     <section class="mt-8">
       <h2 class="text-xl font-semibold mb-2">Not covered yet</h2>
-      <ul class="list-disc pl-5 text-sm">{f.excluded.map((x) => <li><strong>{x.name}</strong>: {x.reason}</li>)}</ul>
+      <ul class="list-disc pl-6 text-sm">{f.excluded.map((x) => <li><strong>{x.name}</strong>: {x.reason}</li>)}</ul>
     </section>
   )}
 </Base>

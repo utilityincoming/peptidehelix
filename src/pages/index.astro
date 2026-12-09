@@ -1,22 +1,28 @@
 ---
 import Base from '../layouts/Base.astro';
-import ProvenanceBadge from '../components/ProvenanceBadge.astro';
-import LineageGraph from '../components/LineageGraph.astro';
-import { allCompounds, familyMembers } from '../lib/compounds';
-import { derive } from '../lib/compound';
-import { thumbnailPath, thumbnailAlt } from '../lib/ui/thumbnail';
+import PlateCard from '../components/PlateCard.astro';
+import PlateStamp from '../components/PlateStamp.astro';
+import FamilyBrief from '../components/FamilyBrief.astro';
+import { allCompounds, allFamilies, familyMembers } from '../lib/compounds';
+import { platePath, thumbnailAlt } from '../lib/ui/thumbnail';
+import { plateLabel } from '../lib/plate';
 
 const all = await allCompounds();
+const families = await allFamilies();
+const familyTitle = (slug: string | null) => families.find((f) => f.id === slug)?.data.title ?? 'Other compounds';
+// The atlas in plate order.
+const plates = [...all].sort((a, b) => (a.data.plate ?? 999) - (b.data.plate ?? 999) || a.data.name.localeCompare(b.data.name));
 const featured = familyMembers(all, 'glp-1');
 const hero = all.find((c) => c.id === 'semaglutide');
 const heroStruct = hero?.data.structure;
-const heroPdb = heroStruct && heroStruct.source === 'pdb' ? heroStruct.id : null;
+const heroSource = heroStruct && heroStruct.source === 'pdb' ? `PDB ${heroStruct.id}${heroStruct.chain ? ` chain ${heroStruct.chain}` : ''}` : null;
+const principles = ['Structure first', 'Every number cited', 'Chemistry and nothing else'];
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
   name: 'PeptideHelix',
   url: 'https://peptidehelix.com/',
-  description: 'Structure-first reference for research peptides: 3D models, helical wheels and residue-level properties with cited data.',
+  description: 'An atlas of peptide structure: every shape sourced, every number cited.',
 };
 ---
 <Base
@@ -25,61 +31,51 @@ const jsonLd = {
   path="/"
   jsonLd={jsonLd}
 >
-  <section class="mb-12 grid gap-8 md:grid-cols-[1fr_auto] md:items-center">
+  <section class="mb-12 grid items-center gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] md:gap-8">
     <div>
-      <h1 class="text-4xl font-bold tracking-tight max-w-2xl">See the molecule, not just the monograph.</h1>
-      <p class="mt-4 text-lg text-muted max-w-2xl">
-        A structure-first reference for research peptides. Every compound page shows the 3D structure with its source, a helical wheel, and properties computed from a cited sequence.
-      </p>
-      <p class="mt-4 text-sm"><a href="/compounds">Browse all compounds by family and class →</a></p>
+      <h1 class="text-4xl font-bold tracking-tight max-w-xl">See the molecule, not just the monograph.</h1>
+      <p class="mt-4 text-lg text-muted max-w-xl">An atlas of peptide structure: every shape sourced, every number cited.</p>
+      <p class="mt-4 text-sm"><a href="/compounds">Browse all plates by family and class →</a></p>
     </div>
-    {hero && (
-      <figure class="mx-auto">
-        <a href={`/compounds/${hero.id}`} class="no-underline block rounded border border-rule bg-surface p-3">
-          <img src={thumbnailPath(hero.id)} alt={thumbnailAlt(hero.data)} class="mx-auto h-[220px] w-[220px] md:h-64 md:w-64 object-contain" loading="eager" />
+    {hero && hero.data.plate !== undefined && (
+      <figure class="hero-plate -mx-4 md:mx-0">
+        <a href={`/compounds/${hero.id}`} class="no-underline block">
+          <img src={platePath(hero.id)} alt={thumbnailAlt(hero.data)} width="600" height="400" class="mx-auto block h-auto max-h-[200px] w-full object-contain md:max-h-none" loading="eager" fetchpriority="high" />
         </a>
-        <figcaption class="mt-2 text-xs text-muted text-center max-w-[16rem]">
-          {hero.data.name}{heroPdb && <> — Cα backbone from PDB {heroPdb}</>}
+        <figcaption class="mt-2 flex items-center gap-2 px-4 font-mono text-xs text-muted md:px-0">
+          <PlateStamp n={hero.data.plate} size={32} decorative eager />
+          <span>{plateLabel(hero.data.plate)} · {hero.data.name}{heroSource && <> · {heroSource}</>}</span>
         </figcaption>
       </figure>
     )}
   </section>
 
+  <ul class="mb-12 grid gap-4 sm:grid-cols-3" aria-label="Principles">
+    {principles.map((p) => <li class="border-t border-ink/30 pt-2 font-display text-lg text-ink">{p}</li>)}
+  </ul>
+
   <section aria-labelledby="search-h" class="mb-12">
-    <h2 id="search-h" class="text-xl font-semibold mb-3">Compounds</h2>
+    <h2 id="search-h" class="text-xl font-semibold mb-3">Plates</h2>
     <ph-search class="block">
       <div data-role="controls" hidden>
-        <label for="q" class="block text-sm font-medium">Search by name, alias, class or sequence</label>
+        <label for="q" class="block text-sm font-medium">Search by name, alias, class, sequence or plate number</label>
         <input id="q" type="search" autocomplete="off" maxlength="100" class="mt-1 w-full max-w-md rounded border border-rule bg-surface p-2" />
         <p data-role="status" class="text-sm text-muted mt-1" aria-live="polite"></p>
       </div>
       <ul class="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {all.map((c) => {
-          const d = derive(c.data);
-          return (
-            <li data-search={[c.data.name, ...c.data.aliases, c.data.class, c.data.sequence].join(' ')} class="list-none">
-              <a href={`/compounds/${c.id}`} class="no-underline block h-full rounded border border-rule bg-surface overflow-hidden hover:border-accent">
-                <img src={thumbnailPath(c.id)} alt="" class="w-full h-28 object-contain bg-bg border-b border-rule p-2" loading="lazy" />
-                <div class="p-3">
-                  <h3 class="font-display text-lg text-ink leading-tight">{c.data.name}</h3>
-                  <p class="text-sm text-muted">{c.data.class}</p>
-                  <p class="text-sm mt-1 font-mono">{d.tokens.length} residues · {d.average.toFixed(1)} Da</p>
-                  <p class="mt-2"><ProvenanceBadge structure={c.data.structure} /></p>
-                </div>
-              </a>
-            </li>
-          );
-        })}
+        {plates.map((c) => (
+          <li data-search={[c.data.name, ...c.data.aliases, c.data.class, c.data.sequence, c.data.plate !== undefined ? plateLabel(c.data.plate) : ''].join(' ')} class="list-none">
+            <PlateCard c={c} familyTitle={familyTitle(c.data.family)} />
+          </li>
+        ))}
       </ul>
     </ph-search>
   </section>
 
   <section aria-labelledby="tree-h" class="mb-12">
     <h2 id="tree-h" class="text-xl font-semibold mb-3">Featured family: incretin peptides</h2>
-    <div class="max-w-lg">
-      <LineageGraph members={featured} all={all} />
-    </div>
-    <p class="mt-2 text-sm"><a href="/analogs/glp-1">See the aligned sequences →</a></p>
+    <FamilyBrief members={featured} all={all} />
+    <p class="mt-4 text-sm"><a href="/analogs/glp-1">See the full lineage graph and aligned sequences →</a></p>
   </section>
 
   <section aria-labelledby="tools-h">

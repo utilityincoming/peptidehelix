@@ -21,6 +21,9 @@ export const PAGES = [
   '/analogs/glp-1',
   '/analogs/ghrh',
   '/tools/mass-check',
+  '/about',
+  '/brand',
+  '/embed/semaglutide',
 ];
 
 /** Viewport widths to test, in CSS px. */

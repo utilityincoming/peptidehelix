@@ -31,7 +31,7 @@ const gaps = all.flatMap((c) => c.data.todos.map((t) => ({ name: c.data.name, sl
 
     <section aria-labelledby="provenance-h" id="provenance">
       <h2 id="provenance-h" class="text-xl font-semibold mb-2">Data provenance</h2>
-      <ul class="list-disc pl-5 space-y-1">
+      <ul class="list-disc pl-6 space-y-1">
         <li>Every sequence, modification, structure and cited mass or formula carries a citation (UniProt, PubChem, PDB, FDA label, or a DOI). The build fails if one is missing.</li>
         <li>Data is never filled in from memory. If a value cannot be cited, it is left out and recorded as a known gap below.</li>
         <li>The build recomputes each compound's formula and mass from its sequence and modifications, fails if a cited formula disagrees, and warns if a cited mass differs by more than 0.05%.</li>
@@ -50,7 +50,7 @@ const gaps = all.flatMap((c) => c.data.todos.map((t) => ({ name: c.data.name, sl
 
     <section aria-labelledby="methods-h">
       <h2 id="methods-h" class="text-xl font-semibold mb-2">How properties are computed</h2>
-      <ul class="list-disc pl-5 space-y-1">
+      <ul class="list-disc pl-6 space-y-1">
         <li>Masses come from elemental composition, using NIST monoisotopic masses and IUPAC/CIAAW standard atomic weights. Residue compositions follow Expasy FindMod.</li>
         <li>pI and net charge use the Henderson–Hasselbalch equation with the {PKA_SET_NAME} pKa set (Bjellqvist et al., Electrophoresis 1993). pI is found by bisection.</li>
         <li>GRAVY uses the Kyte–Doolittle scale (J Mol Biol 1982). Extinction coefficients at 280 nm use Pace et al. (Protein Sci 1995).</li>
@@ -62,7 +62,7 @@ const gaps = all.flatMap((c) => c.data.todos.map((t) => ({ name: c.data.name, sl
     <section aria-labelledby="gaps-h">
       <h2 id="gaps-h" class="text-xl font-semibold mb-2">Known data gaps</h2>
       {gaps.length === 0 ? <p>None recorded.</p> : (
-        <ul class="list-disc pl-5 space-y-1 text-sm">
+        <ul class="list-disc pl-6 space-y-1 text-sm">
           {gaps.map((g) => <li><a href={`/compounds/${g.slug}`}>{g.name}</a>: {g.todo}</li>)}
         </ul>
       )}

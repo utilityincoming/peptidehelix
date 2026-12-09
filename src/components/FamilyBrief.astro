@@ -1,0 +1,51 @@
+---
+/**
+ * Compact family graph for the home page: the derivedFrom tree as an indented list at
+ * body size, and the "compared to" relations bundled into one bracket per target
+ * ("compared to GLP-1: Exenatide, GIP, Tirzepatide") instead of one arc per pair.
+ * The full graph stays on the analog page.
+ */
+import type { CompoundEntry } from '../lib/compounds';
+import { plateLabel } from '../lib/plate';
+
+interface Props { members: CompoundEntry[]; all: CompoundEntry[] }
+const { members, all } = Astro.props;
+const inFamily = new Set(members.map((m) => m.id));
+const nameOf = (slug: string) => all.find((x) => x.id === slug)?.data.name ?? slug;
+const depth = (m: CompoundEntry) => {
+  let d = 0, cur = m.data.derivedFrom?.slug;
+  while (cur && inFamily.has(cur)) { d++; cur = all.find((x) => x.id === cur)?.data.derivedFrom?.slug; }
+  return d;
+};
+// Bundle comparedTo edges by target, in family order.
+const bundles = members
+  .map((t) => ({ target: t, from: members.filter((m) => m.data.comparedTo.some((r) => r.slug === t.id)) }))
+  .filter((b) => b.from.length > 0);
+const pad = ['', 'pl-6', 'pl-12', 'pl-18'];
+---
+<div class="grid gap-6 md:grid-cols-2">
+  <div>
+    <h3 class="font-mono text-xs uppercase tracking-wide text-muted">Derived from</h3>
+    <ul class="mt-2 border-t border-rule">
+      {members.map((m) => (
+        <li class:list={['border-b border-rule py-2', pad[Math.min(depth(m), 3)]]}>
+          {depth(m) > 0 && <span class="text-muted" aria-hidden="true">└ </span>}
+          <a href={`/compounds/${m.id}`}>{m.data.name}</a>
+          {m.data.plate !== undefined && <span class="ml-2 font-mono text-xs text-muted">{plateLabel(m.data.plate)}</span>}
+          {depth(m) > 0 && <span class="sr-only">, derived from {nameOf(m.data.derivedFrom!.slug)}</span>}
+        </li>
+      ))}
+    </ul>
+  </div>
+  <div>
+    <h3 class="font-mono text-xs uppercase tracking-wide text-muted">Compared to (aligned, not derived)</h3>
+    <ul class="mt-2 space-y-3">
+      {bundles.map(({ target, from }) => (
+        <li class="border-l-2 border-signal pl-3">
+          <span class="text-muted">compared to </span><a href={`/compounds/${target.id}`}>{target.data.name}</a><span class="text-muted">:</span>{' '}
+          {from.map((m, i) => <>{i > 0 && ', '}<a href={`/compounds/${m.id}`}>{m.data.name}</a></>)}
+        </li>
+      ))}
+    </ul>
+  </div>
+</div>

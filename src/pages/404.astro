@@ -1,7 +1,21 @@
 ---
 import Base from '../layouts/Base.astro';
+import mark from '../assets/brand/logo-mark.svg?raw';
 ---
-<Base title="Page not found" description="The requested page does not exist on PeptideHelix." path="/404">
-  <h1 class="text-3xl font-bold mb-2">Page not found</h1>
-  <p>That address does not match a page. Try the <a href="/">compound list</a>.</p>
+<Base title="Plate not found" description="The requested page does not exist on PeptideHelix." path="/404" noindex>
+  <article class="mx-auto max-w-md rounded border border-rule bg-surface p-4">
+    <p class="flex items-center gap-2 font-mono text-xs text-muted">
+      <span class="block h-8 w-8 [&>svg]:h-full [&>svg]:w-full" aria-hidden="true" set:html={mark} />
+      <span class="text-ink">Plate —</span>
+      <span class="ml-auto">Not in the atlas</span>
+    </p>
+    <div class="mt-2 flex aspect-[3/2] w-full items-center justify-center rounded border border-dashed border-rule bg-bg">
+      <p class="font-mono text-sm text-muted">No specimen at this address</p>
+    </div>
+    <div class="mt-3 border-t border-rule pt-2">
+      <h1 class="font-display text-2xl leading-tight text-ink">Plate not found</h1>
+      <p class="font-serif text-sm italic text-muted">That address does not match a page.</p>
+      <p class="mt-3 text-sm"><a href="/compounds">Browse the index of plates →</a></p>
+    </div>
+  </article>
 </Base>

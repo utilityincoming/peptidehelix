@@ -10,6 +10,6 @@ const styles = {
 }[structure.source];
 const icon = { pdb: '●', predicted: '◐', none: '○' }[structure.source];
 ---
-<span class={`inline-flex items-center gap-1.5 rounded border px-2 py-0.5 text-sm font-medium ${styles}`}>
+<span class={`inline-flex items-center gap-2 rounded border px-2 py-1 text-sm font-medium ${styles}`}>
   <span aria-hidden="true">{icon}</span>{structureLabel(structure)}
 </span>

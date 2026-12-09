@@ -56,40 +56,40 @@ const residues: Array<[keyof typeof CLASS_INFO, string, string]> = [
     <h2 id="logos-h" class="text-xl font-semibold">Logos</h2>
     <p class="mt-1 text-sm text-muted max-w-2xl">Every compound is a numbered specimen plate, and the mark is the plate stamp: a square frame holding three helical turns drawn side-on. Back strands are light teal, front strands deep teal and about 15% heavier, with round caps.</p>
     <div class="mt-3 grid gap-4 sm:grid-cols-2">
-      <figure class="rounded border border-rule bg-surface p-5">
+      <figure class="rounded border border-rule bg-surface p-6">
         <div class="w-20 [&>svg]:w-full [&>svg]:h-auto" set:html={markSvg} />
         <figcaption class="mt-2 text-sm text-muted">Mark: plate frame (ink) and depth-ribbon coil. No number.</figcaption>
       </figure>
-      <figure class="rounded border border-rule bg-surface p-5 flex flex-col">
+      <figure class="rounded border border-rule bg-surface p-6 flex flex-col">
         <div class="h-12 [&>svg]:h-full [&>svg]:w-auto" set:html={horizontalSvg} />
         <figcaption class="mt-2 text-sm text-muted">Horizontal: mark + "Peptide" (roman) + "Helix" (italic serif).</figcaption>
       </figure>
-      <figure class="rounded border border-rule bg-surface p-5 text-ink">
+      <figure class="rounded border border-rule bg-surface p-6 text-ink">
         <div class="w-16 [&>svg]:w-full [&>svg]:h-auto" set:html={monoSvg} />
         <figcaption class="mt-2 text-sm text-muted">Mono: one colour (currentColor); depth carried by stroke weight and a lighter back strand.</figcaption>
       </figure>
-      <figure class="rounded border border-rule bg-ink p-5 flex flex-col">
+      <figure class="rounded border border-rule bg-ink p-6 flex flex-col">
         <div class="flex items-center gap-4">
           <div class="w-16 [&>svg]:w-full [&>svg]:h-auto" set:html={reversedMarkSvg} />
           <div class="h-12 [&>svg]:h-full [&>svg]:w-auto" set:html={reversedSvg} />
         </div>
         <figcaption class="mt-2 text-sm text-rule">Reversed: for dark surfaces.</figcaption>
       </figure>
-      <figure class="rounded border border-rule bg-surface p-5">
+      <figure class="rounded border border-rule bg-surface p-6">
         <div class="w-20 [&>svg]:w-full [&>svg]:h-auto" set:html={avatarSvg} />
         <figcaption class="mt-2 text-sm text-muted">Social avatar: ink circle, thin inner square, reversed coil.</figcaption>
       </figure>
-      <figure class="rounded border border-rule bg-surface p-5">
+      <figure class="rounded border border-rule bg-surface p-6">
         <PlateBadge n={12} />
         <figcaption class="mt-2 text-sm text-muted">Embed badge: small stamp + plate number in mono, bordered.</figcaption>
       </figure>
     </div>
   </section>
 
-  <section class="mt-10" aria-labelledby="sizes-h">
+  <section class="mt-12" aria-labelledby="sizes-h">
     <h2 id="sizes-h" class="text-xl font-semibold">Sizes</h2>
     <p class="mt-1 text-sm text-muted max-w-2xl">At 16 px the favicon is a separate drawing: the ink square is the frame, with two turns in reversed colours. From 32 px up the mark is the frame and three turns.</p>
-    <div class="mt-3 flex flex-wrap items-end gap-8 rounded border border-rule bg-surface p-5">
+    <div class="mt-3 flex flex-wrap items-end gap-8 rounded border border-rule bg-surface p-6">
       <figure class="flex flex-col items-start">
         <div class="w-4 h-4 [&>svg]:w-full [&>svg]:h-full" set:html={faviconSvg} />
         <figcaption class="mt-2 font-mono text-xs text-muted">16 px · favicon</figcaption>
@@ -105,10 +105,10 @@ const residues: Array<[keyof typeof CLASS_INFO, string, string]> = [
     </div>
   </section>
 
-  <section class="mt-10" aria-labelledby="stamps-h">
+  <section class="mt-12" aria-labelledby="stamps-h">
     <h2 id="stamps-h" class="text-xl font-semibold">Numbered plate stamps</h2>
     <p class="mt-1 text-sm text-muted max-w-2xl">Each compound's stamp carries its plate number top-left inside the frame. Numbers are an editorial index, locked in <code class="font-mono">plates.lock.json</code>: GHRH peptides 001–009, incretin peptides 010–029, other compounds from 030.</p>
-    <div class="mt-3 flex flex-wrap items-end gap-8 rounded border border-rule bg-surface p-5">
+    <div class="mt-3 flex flex-wrap items-end gap-8 rounded border border-rule bg-surface p-6">
       {sampleNumbers.map((n) => (
         <figure class="flex flex-col items-start">
           <PlateStamp n={n} size={64} />
@@ -122,14 +122,14 @@ const residues: Array<[keyof typeof CLASS_INFO, string, string]> = [
     </div>
   </section>
 
-  <section class="mt-10" aria-labelledby="space-h">
+  <section class="mt-12" aria-labelledby="space-h">
     <h2 id="space-h" class="text-xl font-semibold">Clear space and minimum sizes</h2>
     <div class="mt-3 grid gap-4 sm:grid-cols-2">
-      <figure class="rounded border border-rule bg-surface p-5">
+      <figure class="rounded border border-rule bg-surface p-6">
         <div class="w-32 [&>svg]:w-full [&>svg]:h-auto" set:html={clearSpace} />
         <figcaption class="mt-2 text-sm text-muted">Keep one coil-turn width clear on every side (dashed line).</figcaption>
       </figure>
-      <ul class="rounded border border-rule bg-surface p-5 space-y-1.5 text-sm">
+      <ul class="rounded border border-rule bg-surface p-6 space-y-2 text-sm">
         <li><span class="font-mono">Mark</span>: at least 16 px (the 16 px favicon drawing below 32 px).</li>
         <li><span class="font-mono">Numbered stamp</span>: at least 32 px. Below that, use the generic mark.</li>
         <li><span class="font-mono">Horizontal logo</span>: mark at least 24 px tall.</li>
@@ -137,7 +137,7 @@ const residues: Array<[keyof typeof CLASS_INFO, string, string]> = [
     </div>
   </section>
 
-  <section class="mt-10" aria-labelledby="colours-h">
+  <section class="mt-12" aria-labelledby="colours-h">
     <h2 id="colours-h" class="text-xl font-semibold">Colours</h2>
     <ul class="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
       {colours.map(([name, token, cls]) => (
@@ -152,16 +152,16 @@ const residues: Array<[keyof typeof CLASS_INFO, string, string]> = [
     </ul>
   </section>
 
-  <section class="mt-10" aria-labelledby="type-h">
+  <section class="mt-12" aria-labelledby="type-h">
     <h2 id="type-h" class="text-xl font-semibold">Type scale</h2>
-    <div class="mt-3 rounded border border-rule bg-surface p-5 space-y-3">
+    <div class="mt-3 rounded border border-rule bg-surface p-6 space-y-3">
       <p class="font-serif text-4xl font-medium">Source Serif 4 — display</p>
       <p class="text-lg">Inter — interface and body text (400 / 500).</p>
       <p class="font-mono text-sm">JetBrains Mono — data: 4113.5775 Da · C187H291N45O59</p>
     </div>
   </section>
 
-  <section class="mt-10" aria-labelledby="palette-h">
+  <section class="mt-12" aria-labelledby="palette-h">
     <h2 id="palette-h" class="text-xl font-semibold">Residue palette</h2>
     <p class="text-sm text-muted">Each class carries a colour, a one-letter code and a short marker. All meet WCAG AA as text on the surfaces.</p>
     <ul class="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -177,16 +177,16 @@ const residues: Array<[keyof typeof CLASS_INFO, string, string]> = [
     </ul>
   </section>
 
-  <section class="mt-10" aria-labelledby="dod-h">
+  <section class="mt-12" aria-labelledby="dod-h">
     <h2 id="dod-h" class="text-xl font-semibold">Do / Don't</h2>
     <div class="mt-3 grid gap-4 sm:grid-cols-2">
-      <ul class="rounded border border-rule bg-surface p-4 space-y-1.5 text-sm">
+      <ul class="rounded border border-rule bg-surface p-4 space-y-2 text-sm">
         <li><strong class="text-accent">Do</strong> keep the light back strands behind the heavier front strands.</li>
         <li><strong class="text-accent">Do</strong> pair every residue colour with its letter and marker.</li>
         <li><strong class="text-accent">Do</strong> use the reversed mark on dark surfaces only.</li>
         <li><strong class="text-accent">Do</strong> keep the accent for links, focus and interactive state.</li>
       </ul>
-      <ul class="rounded border border-rule bg-surface p-4 space-y-1.5 text-sm">
+      <ul class="rounded border border-rule bg-surface p-4 space-y-2 text-sm">
         <li><strong class="text-signal">Don't</strong> renumber a plate; a locked number stays with its compound.</li>
         <li><strong class="text-signal">Don't</strong> show a plate number below 32 px.</li>
         <li><strong class="text-signal">Don't</strong> recolour the strands, the frame or the residue classes.</li>
