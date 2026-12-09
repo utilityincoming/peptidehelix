@@ -1,0 +1,42 @@
+import { allCompounds, allFamilies, familyMembers, type CompoundEntry } from '../compounds';
+import { lastModified } from './lastmod';
+
+/** An indexable, canonical page and the source files its content is built from. */
+export interface Route { path: string; sources: string[] }
+
+const compoundFile = (slug: string) => `src/content/compounds/${slug}.yaml`;
+const familyFile = (id: string) => `src/content/families/${id}.yaml`;
+
+/** Data files shown on a compound page: its own record plus parent, compared and derived records. */
+export function compoundSources(c: CompoundEntry, all: CompoundEntry[]): string[] {
+  const related = [
+    c.data.derivedFrom?.slug,
+    ...c.data.comparedTo.map((r) => r.slug),
+    ...all.filter((x) => x.data.derivedFrom?.slug === c.id).map((x) => x.id),
+  ].filter((s): s is string => !!s);
+  return [compoundFile(c.id), ...related.map(compoundFile), ...(c.data.family ? [familyFile(c.data.family)] : [])];
+}
+
+/**
+ * Every canonical page that should be indexed. Pages with noindex (404, /brand, /embed/*) and
+ * non-HTML endpoints are deliberately absent. scripts/check-seo-dist.ts verifies this list against
+ * the built HTML after every build.
+ */
+export async function indexableRoutes(): Promise<Route[]> {
+  const all = await allCompounds();
+  const families = await allFamilies();
+  const allData = [...all.map((c) => compoundFile(c.id)), ...families.map((f) => familyFile(f.id))];
+  return [
+    { path: '/', sources: ['src/pages/index.astro', ...allData] },
+    { path: '/compounds', sources: ['src/pages/compounds/index.astro', ...allData] },
+    ...all.map((c) => ({ path: `/compounds/${c.id}`, sources: compoundSources(c, all) })),
+    ...families.map((f) => ({
+      path: `/analogs/${f.id}`,
+      sources: [familyFile(f.id), ...familyMembers(all, f.id).map((m) => compoundFile(m.id))],
+    })),
+    { path: '/tools/mass-check', sources: ['src/pages/tools/mass-check.astro'] },
+    { path: '/about', sources: ['src/pages/about.astro', ...all.map((c) => compoundFile(c.id))] },
+  ];
+}
+
+export const routeLastModified = (r: Route): string | null => lastModified(r.sources);
