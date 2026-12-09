@@ -159,10 +159,14 @@ export function stampSvg(plate: number, displayPx: number, variant: MarkVariant 
   return svg(64, 64, markBody(variant, plate), plateLabel(plate));
 }
 
-/** 16 px favicon: a separate drawing. The ink square is the frame; two turns, reversed colours. */
+/**
+ * 16 px favicon: a separate drawing. The ink square is the frame; two turns, reversed
+ * colours. A thin back-strand-colour edge keeps the square distinct on dark tab bars.
+ */
 export const favicon16Svg = () =>
   svg(16, 16,
     `<rect width="16" height="16" rx="2.5" fill="${INK}"/>`
+    + `<rect x="0.5" y="0.5" width="15" height="15" rx="2" fill="none" stroke="${BACK_REV}" stroke-width="1"/>`
     + coil({ x0: 2.6, length: 10.8, cy: 8, radius: 4.4, turns: 2, width: 1.5, back: BACK_REV, front: FRONT_REV, ground: INK }),
     'PeptideHelix');
 

@@ -107,7 +107,7 @@ const residues: Array<[keyof typeof CLASS_INFO, string, string]> = [
 
   <section class="mt-12" aria-labelledby="stamps-h">
     <h2 id="stamps-h" class="text-xl font-semibold">Numbered plate stamps</h2>
-    <p class="mt-1 text-sm text-muted max-w-2xl">Each compound's stamp carries its plate number top-left inside the frame. Numbers are an editorial index, locked in <code class="font-mono">plates.lock.json</code>: GHRH peptides 001–009, incretin peptides 010–029, other compounds from 030.</p>
+    <p class="mt-1 text-sm text-muted max-w-2xl">Each compound's stamp carries its plate number top-left inside the frame. Numbers are an editorial index, locked in <code class="font-mono">plates.lock.json</code>: GHRH peptides 001–009, incretin and glucagon peptides 010–029, other compounds and smaller families from 030.</p>
     <div class="mt-3 flex flex-wrap items-end gap-8 rounded border border-rule bg-surface p-6">
       {sampleNumbers.map((n) => (
         <figure class="flex flex-col items-start">

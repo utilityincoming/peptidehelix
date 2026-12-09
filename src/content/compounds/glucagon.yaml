@@ -1,0 +1,88 @@
+name: Glucagon (human)
+aliases: ["Proglucagon (33-61)", Hyperglycemic-glycogenolytic factor]
+class: Native pancreatic hormone (proglucagon-derived)
+sequence: HSQGTFTSDYSKYLDSRRAQDFVQWLMNT
+sequenceCitation:
+  source: uniprot
+  id: P01275
+  url: https://www.uniprot.org/uniprotkb/P01275/entry
+  note: Pro-glucagon, peptide feature "Glucagon", residues 53-81.
+numbering:
+  start: 1
+  citation:
+    source: fda-label
+    id: Glucagon label (Amphastar), set ID 8cc40354-b5ac-45b6-a211-93b44444f2a3
+    url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8cc40354-b5ac-45b6-a211-93b44444f2a3
+    note: '"contains 29 amino acid residues"; "identical to human glucagon". Numbered 1-29 here.'
+modifications: []
+derivedFrom: null
+comparedTo:
+  - slug: glp-1
+    reason: Both are cut from the same precursor, proglucagon.
+    citation:
+      source: uniprot
+      id: P01275
+      url: https://www.uniprot.org/uniprotkb/P01275/entry
+      note: Glucagon is residues 53-81 and GLP-1(7-37) residues 98-128 of pro-glucagon.
+plate: 18
+family: glp-1
+structure:
+  source: pdb
+  id: 6LMK
+  chain: E
+  method: Cryo-EM, 3.7 Å, bound to glucagon receptor–Gs complex
+  note: Chain E is full-length glucagon with all 29 residues modelled.
+  citation:
+    source: doi
+    id: 10.1126/science.aaz5346
+    url: https://doi.org/10.1126/science.aaz5346
+    note: Qiao A, et al. Science 2020;367:1346. PMID 32193322.
+helix:
+  relevant: true
+  note: >-
+    Helical from Ser2 to Thr29 in the receptor-bound structure (PDB 6LMK, chain E). The 1975
+    crystal structure (PDB 1GCN) records a helix from Phe6 to Leu26.
+  citation:
+    source: pdb
+    id: 6LMK
+    url: https://www.rcsb.org/structure/6LMK
+    note: HELIX records Ser E2 – Tyr E13 and Tyr E13 – Thr E29; 1GCN records Phe A6 – Leu A26.
+formula:
+  value: C153H225N43O49S
+  citation:
+    source: fda-label
+    id: Glucagon label (Amphastar), set ID 8cc40354-b5ac-45b6-a211-93b44444f2a3
+    url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8cc40354-b5ac-45b6-a211-93b44444f2a3
+    note: '"The empirical formula is C153H225N43O49S"; PubChem CID 16132283 gives the same formula.'
+citedMasses:
+  - kind: average
+    value: 3482.7
+    citation:
+      source: pubchem
+      id: CID 16132283
+      url: https://pubchem.ncbi.nlm.nih.gov/compound/16132283
+      note: The label rounds the molecular weight to 3483 Da.
+  - kind: monoisotopic
+    value: 3480.6157019
+    citation:
+      source: pubchem
+      id: CID 16132283
+      url: https://pubchem.ncbi.nlm.nih.gov/compound/16132283
+references:
+  - source: uniprot
+    id: P01275
+    url: https://www.uniprot.org/uniprotkb/P01275/entry
+  - source: pubchem
+    id: CID 16132283
+    url: https://pubchem.ncbi.nlm.nih.gov/compound/16132283
+  - source: pdb
+    id: 6LMK
+    url: https://www.rcsb.org/structure/6LMK
+  - source: pdb
+    id: 1GCN
+    url: https://www.rcsb.org/structure/1GCN
+    note: Sasaki K, et al. X-ray analysis of glucagon. Nature 1975;257:751.
+summary: >-
+  Human glucagon is a 29-residue peptide cut from proglucagon (UniProt P01275, residues 53–81),
+  with free termini. It is helical along almost its whole length when bound to its receptor.
+todos: []

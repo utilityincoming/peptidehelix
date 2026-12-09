@@ -1,0 +1,92 @@
+name: Oxyntomodulin (human)
+aliases: [Glucagon-37, OXM]
+class: Native peptide (proglucagon-derived)
+sequence: HSQGTFTSDYSKYLDSRRAQDFVQWLMNTKRNRNNIA
+sequenceCitation:
+  source: uniprot
+  id: P01275
+  url: https://www.uniprot.org/uniprotkb/P01275/entry
+  note: Pro-glucagon, peptide feature "Oxyntomodulin", residues 53-89.
+numbering:
+  start: 1
+  citation:
+    source: uniprot
+    id: P01275
+    url: https://www.uniprot.org/uniprotkb/P01275/entry
+    note: Residues 53-89 of the precursor, numbered 1-37 here; residues 1-29 are glucagon.
+modifications: []
+derivedFrom: null
+comparedTo:
+  - slug: glucagon
+    reason: Oxyntomodulin is glucagon followed by eight more residues (KRNRNNIA).
+    citation:
+      source: uniprot
+      id: P01275
+      url: https://www.uniprot.org/uniprotkb/P01275/entry
+      note: Glucagon is residues 53-81 and oxyntomodulin residues 53-89 of pro-glucagon.
+plate: 19
+family: glp-1
+structure:
+  source: pdb
+  id: 9N0E
+  chain: P
+  method: Cryo-EM, 2.3 Å, bound to glucagon receptor–Gs complex
+  note: >-
+    Chain P is full-length oxyntomodulin (37 residues), but only His1–Met27 have modelled
+    coordinates; the C-terminal ten residues are not resolved.
+  citation:
+    source: pdb
+    id: 9N0E
+    url: https://www.rcsb.org/structure/9N0E
+    note: Primary citation "To Be Published"; no DOI or PubMed ID recorded.
+helix:
+  relevant: true
+  note: Helical from Ser2 to Met27 in the receptor-bound structure (PDB 9N0E, chain P).
+  citation:
+    source: pdb
+    id: 9N0E
+    url: https://www.rcsb.org/structure/9N0E
+    note: HELIX record Ser P2 – Met P27.
+formula:
+  value: C192H295N61O60S
+  citation:
+    source: pubchem
+    id: CID 171991412
+    url: https://pubchem.ncbi.nlm.nih.gov/compound/171991412
+    note: >-
+      Synonyms "Oxyntomodulin, Glucagon-37 (Human, Mouse, Rat)" and
+      H-HSQGTFTSDYSKYLDSRRAQDFVQWLMNTKRNRNNIA-OH (free termini).
+citedMasses:
+  - kind: average
+    value: 4450
+    citation:
+      source: pubchem
+      id: CID 171991412
+      url: https://pubchem.ncbi.nlm.nih.gov/compound/171991412
+      note: PubChem rounds the average mass to 4450.
+  - kind: monoisotopic
+    value: 4447.162847
+    citation:
+      source: pubchem
+      id: CID 171991412
+      url: https://pubchem.ncbi.nlm.nih.gov/compound/171991412
+references:
+  - source: uniprot
+    id: P01275
+    url: https://www.uniprot.org/uniprotkb/P01275/entry
+  - source: pubchem
+    id: CID 171991412
+    url: https://pubchem.ncbi.nlm.nih.gov/compound/171991412
+  - source: pdb
+    id: 9N0E
+    url: https://www.rcsb.org/structure/9N0E
+summary: >-
+  Oxyntomodulin is a 37-residue peptide cut from proglucagon (UniProt P01275, residues 53–89):
+  the glucagon sequence followed by eight further residues, with free termini.
+todos:
+  - PubChem gives the average mass only to the nearest dalton (4450).
+  - >-
+    PubChem CID 16144019, titled "Oxyntomodulin" (C192H295N59O60S, 4422), has Lys at position 33
+    (...KRNKNNIA per its IUPAC name), not the human Arg33 in UniProt P01275. This record uses
+    CID 171991412, which matches the human sequence.
+  - PDB 9N0E has no published primary citation yet; add the DOI when it appears.
