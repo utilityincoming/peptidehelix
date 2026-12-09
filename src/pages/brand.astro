@@ -4,6 +4,20 @@ import markSvg from '../assets/brand/logo-mark.svg?raw';
 import horizontalSvg from '../assets/brand/logo-horizontal.svg?raw';
 import monoSvg from '../assets/brand/logo-mono.svg?raw';
 import reversedSvg from '../assets/brand/logo-horizontal-reversed.svg?raw';
+import reversedMarkSvg from '../assets/brand/logo-reversed.svg?raw';
+import avatarSvg from '../assets/brand/avatar.svg?raw';
+import faviconSvg from '../assets/brand/favicon.svg?raw';
+import PlateStamp from '../components/PlateStamp.astro';
+import PlateBadge from '../components/PlateBadge.astro';
+import { plateLabel } from '../lib/plate';
+
+// Clear-space diagram: the mark with one coil-turn width (14 of 64 units) marked on every side.
+const TURN = 14;
+const clearSpace = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${64 + 2 * TURN} ${64 + 2 * TURN}" aria-hidden="true" focusable="false">`
+  + `<rect x="0.5" y="0.5" width="${64 + 2 * TURN - 1}" height="${64 + 2 * TURN - 1}" fill="none" stroke="#c8553d" stroke-width="1" stroke-dasharray="3 2"/>`
+  + `<g transform="translate(${TURN} ${TURN})">${markSvg.replace(/^<svg[^>]*>|<\/svg>\s*$/g, '').replace(/<title>[^<]*<\/title>/, '')}</g>`
+  + `<path d="M0 ${TURN / 2}H${TURN}" stroke="#c8553d" stroke-width="1"/></svg>`;
+const sampleNumbers = [1, 12, 31];
 import { CLASS_INFO } from '../lib/ui/residue-class';
 
 // Swatch colours carry a static token-backed Tailwind class (no inline styles under the CSP).
@@ -36,27 +50,90 @@ const residues: Array<[keyof typeof CLASS_INFO, string, string]> = [
   noindex
 >
   <h1 class="text-3xl font-bold tracking-tight">Brand</h1>
-  <p class="mt-2 text-muted max-w-2xl">Direction A — lab notebook. The reference for PeptideHelix and any sibling sites. Colour is paired with a letter and a shape everywhere; it is never the only signal.</p>
+  <p class="mt-2 text-muted max-w-2xl">Direction A, the plate system. The reference for PeptideHelix and any sibling sites. Colour is paired with a letter and a shape everywhere; it is never the only signal.</p>
 
   <section class="mt-8" aria-labelledby="logos-h">
     <h2 id="logos-h" class="text-xl font-semibold">Logos</h2>
+    <p class="mt-1 text-sm text-muted max-w-2xl">Every compound is a numbered specimen plate, and the mark is the plate stamp: a square frame holding three helical turns drawn side-on. Back strands are light teal, front strands deep teal and about 15% heavier, with round caps.</p>
     <div class="mt-3 grid gap-4 sm:grid-cols-2">
       <figure class="rounded border border-rule bg-surface p-5">
         <div class="w-20 [&>svg]:w-full [&>svg]:h-auto" set:html={markSvg} />
-        <figcaption class="mt-2 text-sm text-muted">Mark — helical-wheel monogram (four spokes at 100°, dots alternating ink/accent).</figcaption>
+        <figcaption class="mt-2 text-sm text-muted">Mark: plate frame (ink) and depth-ribbon coil. No number.</figcaption>
       </figure>
       <figure class="rounded border border-rule bg-surface p-5 flex flex-col">
         <div class="h-12 [&>svg]:h-full [&>svg]:w-auto" set:html={horizontalSvg} />
-        <figcaption class="mt-2 text-sm text-muted">Horizontal — mark + wordmark ("Helix" in italic serif).</figcaption>
+        <figcaption class="mt-2 text-sm text-muted">Horizontal: mark + "Peptide" (roman) + "Helix" (italic serif).</figcaption>
       </figure>
       <figure class="rounded border border-rule bg-surface p-5 text-ink">
         <div class="w-16 [&>svg]:w-full [&>svg]:h-auto" set:html={monoSvg} />
-        <figcaption class="mt-2 text-sm text-muted">Mono — single colour (currentColor).</figcaption>
+        <figcaption class="mt-2 text-sm text-muted">Mono: one colour (currentColor); depth carried by stroke weight and a lighter back strand.</figcaption>
       </figure>
       <figure class="rounded border border-rule bg-ink p-5 flex flex-col">
-        <div class="h-12 [&>svg]:h-full [&>svg]:w-auto" set:html={reversedSvg} />
-        <figcaption class="mt-2 text-sm text-rule">Reversed — for dark surfaces.</figcaption>
+        <div class="flex items-center gap-4">
+          <div class="w-16 [&>svg]:w-full [&>svg]:h-auto" set:html={reversedMarkSvg} />
+          <div class="h-12 [&>svg]:h-full [&>svg]:w-auto" set:html={reversedSvg} />
+        </div>
+        <figcaption class="mt-2 text-sm text-rule">Reversed: for dark surfaces.</figcaption>
       </figure>
+      <figure class="rounded border border-rule bg-surface p-5">
+        <div class="w-20 [&>svg]:w-full [&>svg]:h-auto" set:html={avatarSvg} />
+        <figcaption class="mt-2 text-sm text-muted">Social avatar: ink circle, thin inner square, reversed coil.</figcaption>
+      </figure>
+      <figure class="rounded border border-rule bg-surface p-5">
+        <PlateBadge n={12} />
+        <figcaption class="mt-2 text-sm text-muted">Embed badge: small stamp + plate number in mono, bordered.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="mt-10" aria-labelledby="sizes-h">
+    <h2 id="sizes-h" class="text-xl font-semibold">Sizes</h2>
+    <p class="mt-1 text-sm text-muted max-w-2xl">At 16 px the favicon is a separate drawing: the ink square is the frame, with two turns in reversed colours. From 32 px up the mark is the frame and three turns.</p>
+    <div class="mt-3 flex flex-wrap items-end gap-8 rounded border border-rule bg-surface p-5">
+      <figure class="flex flex-col items-start">
+        <div class="w-4 h-4 [&>svg]:w-full [&>svg]:h-full" set:html={faviconSvg} />
+        <figcaption class="mt-2 font-mono text-xs text-muted">16 px · favicon</figcaption>
+      </figure>
+      <figure class="flex flex-col items-start">
+        <div class="w-8 h-8 [&>svg]:w-full [&>svg]:h-full" set:html={markSvg} />
+        <figcaption class="mt-2 font-mono text-xs text-muted">32 px</figcaption>
+      </figure>
+      <figure class="flex flex-col items-start">
+        <div class="w-16 h-16 [&>svg]:w-full [&>svg]:h-full" set:html={markSvg} />
+        <figcaption class="mt-2 font-mono text-xs text-muted">64 px</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="mt-10" aria-labelledby="stamps-h">
+    <h2 id="stamps-h" class="text-xl font-semibold">Numbered plate stamps</h2>
+    <p class="mt-1 text-sm text-muted max-w-2xl">Each compound's stamp carries its plate number top-left inside the frame. Numbers are an editorial index, locked in <code class="font-mono">plates.lock.json</code>: GHRH peptides 001–009, incretin peptides 010–029, other compounds from 030.</p>
+    <div class="mt-3 flex flex-wrap items-end gap-8 rounded border border-rule bg-surface p-5">
+      {sampleNumbers.map((n) => (
+        <figure class="flex flex-col items-start">
+          <PlateStamp n={n} size={64} />
+          <figcaption class="mt-2 font-mono text-xs text-muted">{plateLabel(n)}</figcaption>
+        </figure>
+      ))}
+      <figure class="flex flex-col items-start">
+        <PlateStamp n={12} size={32} />
+        <figcaption class="mt-2 font-mono text-xs text-muted">32 px (minimum)</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="mt-10" aria-labelledby="space-h">
+    <h2 id="space-h" class="text-xl font-semibold">Clear space and minimum sizes</h2>
+    <div class="mt-3 grid gap-4 sm:grid-cols-2">
+      <figure class="rounded border border-rule bg-surface p-5">
+        <div class="w-32 [&>svg]:w-full [&>svg]:h-auto" set:html={clearSpace} />
+        <figcaption class="mt-2 text-sm text-muted">Keep one coil-turn width clear on every side (dashed line).</figcaption>
+      </figure>
+      <ul class="rounded border border-rule bg-surface p-5 space-y-1.5 text-sm">
+        <li><span class="font-mono">Mark</span>: at least 16 px (the 16 px favicon drawing below 32 px).</li>
+        <li><span class="font-mono">Numbered stamp</span>: at least 32 px. Below that, use the generic mark.</li>
+        <li><span class="font-mono">Horizontal logo</span>: mark at least 24 px tall.</li>
+      </ul>
     </div>
   </section>
 
@@ -104,16 +181,16 @@ const residues: Array<[keyof typeof CLASS_INFO, string, string]> = [
     <h2 id="dod-h" class="text-xl font-semibold">Do / Don't</h2>
     <div class="mt-3 grid gap-4 sm:grid-cols-2">
       <ul class="rounded border border-rule bg-surface p-4 space-y-1.5 text-sm">
-        <li><strong class="text-accent">Do</strong> keep the mark's four spokes at 100° and the alternating ink/accent dots.</li>
+        <li><strong class="text-accent">Do</strong> keep the light back strands behind the heavier front strands.</li>
         <li><strong class="text-accent">Do</strong> pair every residue colour with its letter and marker.</li>
-        <li><strong class="text-accent">Do</strong> use the reversed logo on dark surfaces only.</li>
+        <li><strong class="text-accent">Do</strong> use the reversed mark on dark surfaces only.</li>
         <li><strong class="text-accent">Do</strong> keep the accent for links, focus and interactive state.</li>
       </ul>
       <ul class="rounded border border-rule bg-surface p-4 space-y-1.5 text-sm">
-        <li><strong class="text-signal">Don't</strong> recolour the residue classes or drop the letter/marker.</li>
-        <li><strong class="text-signal">Don't</strong> use the signal colour for anything but deltas and modified positions.</li>
-        <li><strong class="text-signal">Don't</strong> stretch or rotate the mark, or change the spoke angles.</li>
-        <li><strong class="text-signal">Don't</strong> place the standard logo on a dark background.</li>
+        <li><strong class="text-signal">Don't</strong> renumber a plate; a locked number stays with its compound.</li>
+        <li><strong class="text-signal">Don't</strong> show a plate number below 32 px.</li>
+        <li><strong class="text-signal">Don't</strong> recolour the strands, the frame or the residue classes.</li>
+        <li><strong class="text-signal">Don't</strong> put the mark on a busy background, or stretch or rotate it.</li>
       </ul>
     </div>
   </section>

@@ -1,0 +1,16 @@
+---
+/** Embed badge: small numbered stamp + "Plate 014 · PeptideHelix" in mono, bordered. */
+import PlateStamp from './PlateStamp.astro';
+import { plateLabel } from '../lib/plate';
+
+interface Props { n: number; href?: string }
+const { n, href } = Astro.props;
+const Tag = href ? 'a' : 'span';
+---
+<Tag
+  href={href}
+  class="plate-badge no-underline inline-flex items-center gap-2 rounded border border-ink/80 bg-surface py-1 pl-1 pr-3 font-mono text-xs text-ink"
+>
+  <PlateStamp n={n} size={32} decorative />
+  <span>{plateLabel(n)} · PeptideHelix</span>
+</Tag>
