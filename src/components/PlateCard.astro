@@ -1,0 +1,42 @@
+---
+/**
+ * A compound as a specimen plate: mono header row (stamp, plate number, family),
+ * the backbone thumbnail, a thin rule, serif name, italic class and one mono legend
+ * line. The whole card is the link. Compounds without a deposited structure show the
+ * letter ribbon inline, so it is set in the site's mono face.
+ */
+import PlateStamp from './PlateStamp.astro';
+import type { CompoundEntry } from '../lib/compounds';
+import { plateLabel } from '../lib/plate';
+import { plateLegend } from '../lib/ui/legend';
+import { thumbnailPath } from '../lib/ui/thumbnail';
+import { letterRibbonSvg } from '../lib/backbone';
+import { tokenize } from '../lib/chem/parse';
+
+interface Props {
+  c: CompoundEntry;
+  familyTitle: string;
+  headingLevel?: 'h3' | 'h4';
+}
+const { c, familyTitle, headingLevel = 'h3' } = Astro.props;
+const H = headingLevel;
+const n = c.data.plate;
+const tube = c.data.structure.source === 'pdb';
+const ribbon = tube ? '' : letterRibbonSvg(tokenize(c.data.sequence), 'thumb')
+  .replace(/ role="img" aria-label="[^"]*"/, ' aria-hidden="true" focusable="false"');
+---
+<a href={`/compounds/${c.id}`} class="plate-card no-underline flex h-full flex-col rounded border border-rule bg-surface p-3 text-ink transition-colors hover:border-ink/40 focus-visible:border-accent">
+  <span class="flex items-center gap-2 font-mono text-xs text-muted">
+    {n !== undefined && <PlateStamp n={n} size={32} decorative />}
+    {n !== undefined && <span class="text-ink">{plateLabel(n)}</span>}
+    <span class="ml-auto truncate text-right">{familyTitle}</span>
+  </span>
+  {tube
+    ? <img src={thumbnailPath(c.id)} alt="" width="300" height="200" class="mt-2 aspect-[3/2] w-full bg-bg object-contain" loading="lazy" decoding="async" />
+    : <span class="mt-2 block aspect-[3/2] w-full bg-bg [&>svg]:h-full [&>svg]:w-full" set:html={ribbon} />}
+  <span class="mt-3 block border-t border-rule pt-2">
+    <H class="font-display text-lg leading-tight text-ink">{c.data.name}</H>
+    <span class="block font-serif text-sm italic text-muted">{c.data.class}</span>
+    <span class="mt-1 block font-mono text-xs text-ink">{plateLegend(c.data)}</span>
+  </span>
+</a>
