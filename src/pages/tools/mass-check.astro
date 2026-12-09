@@ -40,10 +40,10 @@ const nonStandardTokens = Object.values(RESIDUES).filter((r) => !r.standard).map
         <p id="mc-seq-err" class="text-sm text-signal" aria-live="polite"></p>
         <details class="mt-2">
           <summary class="text-sm cursor-pointer">Quick-fill from a compound</summary>
-          <div class="mt-2 flex flex-wrap gap-1.5 max-h-40 overflow-y-auto">
+          <div class="mt-2 flex flex-wrap gap-2 max-h-40 overflow-y-auto">
             {fills.map((c) => (
               <button type="button" data-fill data-seq={c.seq} data-amide={c.amide ? '1' : '0'} data-mod={c.mod}
-                class="rounded border border-rule bg-bg px-2 py-0.5 text-xs hover:bg-rule">{c.name}</button>
+                class="rounded border border-rule bg-bg px-2 py-1 text-xs hover:bg-rule">{c.name}</button>
             ))}
           </div>
         </details>
@@ -91,7 +91,7 @@ const nonStandardTokens = Object.values(RESIDUES).filter((r) => !r.standard).map
       <p class="text-xs text-muted">Results update as you type. The page address updates too, so you can bookmark or share a check.</p>
     </form>
 
-    <section aria-labelledby="mc-results-h" aria-live="polite" class="rounded border border-rule bg-surface p-4 lg:p-5">
+    <section aria-labelledby="mc-results-h" aria-live="polite" class="rounded border border-rule bg-surface p-4 lg:p-6">
       <h2 id="mc-results-h" class="text-xl font-semibold mb-2">Results</h2>
       <p data-role="empty" class="text-muted">Enter a sequence and a reported mass.</p>
       <div data-role="results" hidden>

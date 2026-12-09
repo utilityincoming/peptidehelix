@@ -28,7 +28,7 @@ const pad = ['', 'pl-6', 'pl-12', 'pl-18'];
     <h3 class="font-mono text-xs uppercase tracking-wide text-muted">Derived from</h3>
     <ul class="mt-2 border-t border-rule">
       {members.map((m) => (
-        <li class:list={['border-b border-rule py-1.5', pad[Math.min(depth(m), 3)]]}>
+        <li class:list={['border-b border-rule py-2', pad[Math.min(depth(m), 3)]]}>
           {depth(m) > 0 && <span class="text-muted" aria-hidden="true">└ </span>}
           <a href={`/compounds/${m.id}`}>{m.data.name}</a>
           {m.data.plate !== undefined && <span class="ml-2 font-mono text-xs text-muted">{plateLabel(m.data.plate)}</span>}

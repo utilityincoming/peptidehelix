@@ -13,7 +13,7 @@ const { src, label, residues, compact = false, poster, posterAlt = '' } = Astro.
     {poster && <img data-role="poster" src={poster} alt={posterAlt} class="pointer-events-none absolute inset-0 h-full w-full object-contain p-3" />}
     <div data-role="status" class="absolute inset-x-0 bottom-0 flex flex-col items-center gap-2 bg-surface/90 p-3 text-center text-sm text-muted" aria-live="polite">
       <p data-role="message">2D projection; load the 3D model to rotate it.<span class="sr-only"> {residues} residues, {label}.</span></p>
-      <button type="button" data-role="load" class="rounded bg-accent px-3 py-1.5 text-surface font-medium hover:opacity-90">Load 3D model</button>
+      <button type="button" data-role="load" class="rounded bg-accent px-3 py-2 text-surface font-medium hover:opacity-90">Load 3D model</button>
     </div>
   </div>
   {compact

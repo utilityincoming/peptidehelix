@@ -71,7 +71,7 @@ const embedCode = `<iframe src="${embedUrl}" title="${c.name.replace(/"/g, '&quo
     </header>
 
     <nav aria-label="On this page" class="sticky top-0 z-10 -mx-4 mb-6 border-y border-rule bg-bg/95 px-4 py-2 backdrop-blur">
-      <ul class="flex gap-5 overflow-x-auto text-sm whitespace-nowrap">
+      <ul class="flex gap-6 overflow-x-auto text-sm whitespace-nowrap">
         <li><a href="#seq-h" class="no-underline hover:underline">Sequence</a></li>
         <li><a href="#struct-h" class="no-underline hover:underline">Structure</a></li>
         <li><a href="#glance-h" class="no-underline hover:underline">Properties</a></li>
@@ -80,7 +80,7 @@ const embedCode = `<iframe src="${embedUrl}" title="${c.name.replace(/"/g, '&quo
       </ul>
     </nav>
 
-    <div class="lg:grid lg:grid-cols-[minmax(0,1fr)_17rem] lg:gap-10 lg:items-start">
+    <div class="lg:grid lg:grid-cols-[minmax(0,1fr)_17rem] lg:gap-12 lg:items-start">
     <div class="mb-8 lg:col-start-2 lg:row-start-1 lg:mb-0 lg:h-full">
       <PropertyPanel d={d} data={c} />
     </div>
@@ -145,7 +145,7 @@ const embedCode = `<iframe src="${embedUrl}" title="${c.name.replace(/"/g, '&quo
     {children.length > 0 && (
       <section aria-labelledby="analogs-h" class="mb-8">
         <h2 id="analogs-h" class="text-xl font-semibold mb-2">Derived compounds on this site</h2>
-        <ul class="list-disc pl-5">{children.map((ch) => <li><a href={`/compounds/${ch.id}`}>{ch.data.name}</a></li>)}</ul>
+        <ul class="list-disc pl-6">{children.map((ch) => <li><a href={`/compounds/${ch.id}`}>{ch.data.name}</a></li>)}</ul>
       </section>
     )}
 
@@ -154,7 +154,7 @@ const embedCode = `<iframe src="${embedUrl}" title="${c.name.replace(/"/g, '&quo
       <References refs={c.references} />
     </section>
 
-    <section aria-labelledby="embed-h" class="mb-8">
+    <section aria-labelledby="embed-h" class="embed-section mb-8">
       <h2 id="embed-h" class="text-xl font-semibold mb-2">Embed</h2>
       <p class="text-sm text-muted mb-2">Embed this structure view, with its provenance label, on another page. The embed carries the plate badge:</p>
       {c.plate !== undefined && <p class="mb-3"><PlateBadge n={c.plate} /></p>}
@@ -163,7 +163,7 @@ const embedCode = `<iframe src="${embedUrl}" title="${c.name.replace(/"/g, '&quo
       <p class="text-xs text-muted mt-1"><a href={`/embed/${slug}`}>Preview the embed</a></p>
     </section>
 
-    <p class="text-sm"><a href={`/tools/mass-check?seq=${encodeURIComponent(c.sequence)}${d.amidated ? '&amide=1' : ''}`}>Check a reported mass against this sequence</a></p>
+    <p class="print-hidden text-sm"><a href={`/tools/mass-check?seq=${encodeURIComponent(c.sequence)}${d.amidated ? '&amide=1' : ''}`}>Check a reported mass against this sequence</a></p>
     </div>
 
     </div>

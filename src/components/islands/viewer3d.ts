@@ -145,7 +145,7 @@ class PhViewer extends HTMLElement {
       const stage = this.querySelector<HTMLElement>('[data-role="stage"]')!;
       const status = this.querySelector<HTMLElement>('[data-role="status"]');
       host = document.createElement('div');
-      host.className = 'absolute inset-0';
+      host.className = 'viewer-host absolute inset-0';
       stage.prepend(host);
       const v = $3Dmol.createViewer(host, { backgroundColor: 'white', antialias: true });
       const model = v.addModel(text, 'pdb');
@@ -155,7 +155,12 @@ class PhViewer extends HTMLElement {
       v.render();
       this.viewer = v;
       if (status) status.hidden = true;
-      this.querySelector<HTMLElement>('[data-role="poster"]')?.remove();
+      // Fade the canvas in over the poster (CSS: 150 ms, none under reduced motion).
+      const shown = host;
+      requestAnimationFrame(() => {
+        shown.classList.add('is-shown');
+        setTimeout(() => this.querySelector<HTMLElement>('[data-role="poster"]')?.remove(), 160);
+      });
     } catch (e) {
       this.started = false;
       this.dispose();

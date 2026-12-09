@@ -15,15 +15,15 @@ const TYPE: Record<ModType, string> = {
   <div class="overflow-x-auto [contain:paint] rounded border border-rule bg-surface">
     <table class="w-full text-sm border-collapse">
       <caption class="sr-only">Modifications</caption>
-      <thead><tr class="text-left border-b border-rule"><th scope="col" class="py-1.5 px-3">Position</th><th scope="col" class="py-1.5 px-3">Type</th><th scope="col" class="py-1.5 px-3">Description</th><th scope="col" class="py-1.5 px-3">Δ composition</th><th scope="col" class="py-1.5 px-3">Source</th></tr></thead>
+      <thead><tr class="text-left border-b border-rule"><th scope="col" class="py-2 px-3">Position</th><th scope="col" class="py-2 px-3">Type</th><th scope="col" class="py-2 px-3">Description</th><th scope="col" class="py-2 px-3">Δ composition</th><th scope="col" class="py-2 px-3">Source</th></tr></thead>
       <tbody>
         {data.modifications.map((m) => (
           <tr class="border-b border-rule last:border-0 align-top">
-            <td class="py-1.5 px-3 font-mono">{m.position ?? 'whole molecule'}</td>
-            <td class="py-1.5 px-3">{TYPE[m.type]}</td>
-            <td class="py-1.5 px-3">{m.description}{m.type === 'extension' && m.residues && <span class="block font-mono text-xs text-muted">adds {m.residues}</span>}{m.type === 'deletion' && m.from && <span class="block text-xs text-muted">removes {m.from} (parent numbering)</span>}</td>
-            <td class="py-1.5 px-3 font-mono">{m.formulaDelta ? `+${m.formulaDelta}` : '—'}</td>
-            <td class="py-1.5 px-3"><CitationLink c={m.citation} compact /></td>
+            <td class="py-2 px-3 font-mono">{m.position ?? 'whole molecule'}</td>
+            <td class="py-2 px-3">{TYPE[m.type]}</td>
+            <td class="py-2 px-3">{m.description}{m.type === 'extension' && m.residues && <span class="block font-mono text-xs text-muted">adds {m.residues}</span>}{m.type === 'deletion' && m.from && <span class="block text-xs text-muted">removes {m.from} (parent numbering)</span>}</td>
+            <td class="py-2 px-3 font-mono">{m.formulaDelta ? `+${m.formulaDelta}` : '—'}</td>
+            <td class="py-2 px-3"><CitationLink c={m.citation} compact /></td>
           </tr>
         ))}
       </tbody>
