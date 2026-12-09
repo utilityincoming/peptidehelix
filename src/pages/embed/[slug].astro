@@ -48,6 +48,6 @@ const showWheel = c.helix.relevant && d.tokens.length <= 36;
     </div>
   )}
   {c.plate !== undefined && (
-    <p class="mt-3"><PlateBadge n={c.plate} href={`/compounds/${entry.id}`} newTab /></p>
+    <p class="mt-3"><PlateBadge n={c.plate} href={`/compounds/${entry.id}`} newTab mono={false} /></p>
   )}
 </Embed>
