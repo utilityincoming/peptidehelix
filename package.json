@@ -18,7 +18,8 @@
     "screenshots": "tsx scripts/screenshots.ts",
     "test:visual": "npm run build && vitest run --config vitest.visual.config.ts",
     "brand": "tsx scripts/brand-icons.ts",
-    "backbones": "tsx scripts/backbone-svg.ts"
+    "backbones": "tsx scripts/backbone-svg.ts",
+    "lighthouse": "tsx scripts/lighthouse-budget.ts"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",

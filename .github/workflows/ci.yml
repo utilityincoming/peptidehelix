@@ -31,3 +31,27 @@ jobs:
         run: npm run build
       - name: Audit (high/critical)
         run: npm audit --audit-level=high --omit=dev
+
+  lighthouse:
+    # Lighthouse budget (every category >= 95, median of 3 runs) on home, a compound
+    # page, an analog page and mass check, served with the vercel.json headers.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Lighthouse budget
+        run: npm run lighthouse
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+      - name: Upload Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-reports
+          path: lighthouse-reports/
+          retention-days: 14
