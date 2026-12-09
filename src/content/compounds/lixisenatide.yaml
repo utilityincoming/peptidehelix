@@ -42,6 +42,7 @@ derivedFrom:
     url: https://pubchem.ncbi.nlm.nih.gov/compound/90472060
     note: Named as des-38-proline-exendin-4(1-39) with a C-terminal hexa-lysine amide.
 comparedTo: []
+plate: 14
 family: glp-1
 structure:
   source: none

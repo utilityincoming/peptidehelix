@@ -80,6 +80,8 @@ export const compoundSchema = z.strictObject({
   comparedTo: z.array(z.strictObject({ slug: z.string(), reason: z.string(), citation })).default([]),
   /** Family page this compound appears on (slug in src/content/families). */
   family: z.string().nullable().default(null),
+  /** Editorial plate index (no citation: it is a catalogue number, not chemistry). Locked in plates.lock.json. */
+  plate: z.number().int().min(1).max(999).optional(),
   structure,
   helix: z.strictObject({ relevant: z.boolean(), note: z.string(), citation: citation.optional() }),
   formula: z.strictObject({ value: z.string(), citation }).optional(),

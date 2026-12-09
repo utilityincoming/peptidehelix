@@ -45,6 +45,7 @@ derivedFrom:
     url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a9ef4ea-c76a-4d34-a604-27c5b505f5a4
     note: Label describes liraglutide as an analog of human GLP-1 engineered by the position-34 substitution and position-26 acylation.
 comparedTo: []
+plate: 11
 family: glp-1
 structure:
   source: pdb

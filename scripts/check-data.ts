@@ -7,6 +7,7 @@ import { join, basename } from 'node:path';
 import { parse } from 'yaml';
 import { checkDataset } from '../src/lib/integrity';
 import { derive } from '../src/lib/compound';
+import { checkPlates, type PlateLock } from '../src/lib/plate';
 
 const dir = join(process.cwd(), 'src/content/compounds');
 const raw = readdirSync(dir)
@@ -19,6 +20,8 @@ const families = readdirSync(fdir)
   .map((f) => ({ slug: basename(f, '.yaml'), data: parse(readFileSync(join(fdir, f), 'utf8')) }));
 
 const report = checkDataset(raw, families);
+const lock = JSON.parse(readFileSync(join(process.cwd(), 'plates.lock.json'), 'utf8')) as PlateLock;
+report.errors.push(...checkPlates(report.compounds.map((c) => ({ slug: c.slug, plate: c.data.plate })), lock));
 for (const { slug, data } of report.compounds) {
   const d = derive(data);
   console.log(`  ${slug.padEnd(14)} ${d.formulaString.padEnd(18)} avg ${d.average.toFixed(3)}  mono ${d.monoisotopic.toFixed(4)}`);

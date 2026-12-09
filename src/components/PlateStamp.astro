@@ -1,0 +1,22 @@
+---
+/**
+ * Numbered plate stamp (the D1 mark with "No.014" top-left), inlined as SVG.
+ * `size` is the display size in px; below 32 px the number is never drawn, so
+ * stampSvg() refuses and the build fails rather than shipping an unreadable stamp.
+ */
+import { stampSvg } from '../lib/brand/mark';
+
+interface Props {
+  n: number;
+  /** Display size in px (≥ 32). */
+  size?: 32 | 48 | 64 | 96 | 128;
+  /** Decorative when the plate number is also in adjacent text. */
+  decorative?: boolean;
+  class?: string;
+}
+const { n, size = 32, decorative = false, class: cls } = Astro.props;
+let svg = stampSvg(n, size);
+if (decorative) svg = svg.replace(/ role="img" aria-label="[^"]*"><title>[^<]*<\/title>/, ' aria-hidden="true" focusable="false">');
+const box: Record<number, string> = { 32: 'w-8 h-8', 48: 'w-12 h-12', 64: 'w-16 h-16', 96: 'w-24 h-24', 128: 'w-32 h-32' };
+---
+<span class:list={['plate-stamp inline-block shrink-0 [&>svg]:w-full [&>svg]:h-full', box[size], cls]} set:html={svg} />

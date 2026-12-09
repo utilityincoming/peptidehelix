@@ -1,0 +1,19 @@
+{
+  "$comment": "Plate number → compound slug. Append only: a locked number is never reassigned to another slug and a slug is never renumbered. A retired compound keeps its number reserved. Checked by npm run check:data.",
+  "plates": {
+    "001": "ghrh",
+    "002": "cjc-1295",
+    "003": "sermorelin",
+    "004": "tesamorelin",
+    "010": "glp-1",
+    "011": "liraglutide",
+    "012": "semaglutide",
+    "013": "exenatide",
+    "014": "lixisenatide",
+    "015": "gip",
+    "016": "retatrutide",
+    "017": "tirzepatide",
+    "030": "ghk-cu",
+    "031": "bpc-157"
+  }
+}

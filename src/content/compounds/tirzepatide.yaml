@@ -51,6 +51,7 @@ comparedTo:
       id: Mounjaro label, set ID 0818426a-53eb-4db7-9609-bbae1e7a3964
       url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0818426a-53eb-4db7-9609-bbae1e7a3964
       note: '"a once weekly GIP receptor and GLP-1 receptor agonist".'
+plate: 17
 family: glp-1
 structure:
   source: pdb

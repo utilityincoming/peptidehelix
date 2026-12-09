@@ -16,6 +16,7 @@ numbering:
     note: Named "(7-37)" by UniProt; residue 7 is the first residue of this form.
 modifications: []
 derivedFrom: null
+plate: 10
 family: glp-1
 structure:
   source: pdb

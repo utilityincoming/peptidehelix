@@ -17,6 +17,7 @@ comparedTo:
       id: P09681
       url: https://www.uniprot.org/uniprotkb/P09681/entry
       note: UniProt names the protein "Incretin hormone"; GLP-1 is processed from proglucagon (P01275).
+plate: 15
 family: glp-1
 structure:
   source: pdb

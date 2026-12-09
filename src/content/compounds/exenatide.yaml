@@ -27,6 +27,7 @@ comparedTo:
       id: Byetta label, set ID 53d03c03-ebf7-418d-88a8-533eabd2ee4f
       url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=53d03c03-ebf7-418d-88a8-533eabd2ee4f
       note: Label describes exenatide as a GLP-1 receptor agonist "originally identified in the lizard Heloderma suspectum".
+plate: 13
 family: glp-1
 structure:
   source: pdb
