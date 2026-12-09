@@ -1,5 +1,5 @@
-import type { Compound } from './schema';
-import { structureLabel, type Derived } from './compound';
+import type { Compound } from '../schema';
+import { structureLabel, type Derived } from '../compound';
 
 export function compoundTitle(c: Compound): string {
   return `${c.name}: structure, sequence and properties`;

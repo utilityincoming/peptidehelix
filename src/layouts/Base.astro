@@ -1,7 +1,10 @@
 ---
 import '../styles/global.css';
 import Footer from '../components/Footer.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { allFamilies } from '../lib/compounds';
+import { breadcrumbNode, graph, organizationNode, serializeJsonLd, webPageNode, websiteNode, type Crumb, type PageNodeInput } from '../lib/seo/jsonld';
+import { SITE_NAME } from '../lib/seo/site';
 import mark from '../assets/brand/logo-mark.svg?raw';
 
 interface Props {
@@ -10,15 +13,37 @@ interface Props {
   /** Path for canonical URL and OG, e.g. "/compounds/glp-1". */
   path: string;
   ogImage?: string;
-  jsonLd?: Record<string, unknown>;
+  /** Alt text for the OG image. */
+  ogImageAlt?: string;
+  /** Page-specific JSON-LD nodes, added to the page's @graph after Organization, WebSite and WebPage. */
+  jsonLd?: Record<string, unknown>[];
+  /** schema.org type of the page node. */
+  pageType?: PageNodeInput['type'];
+  /** @id of the page's main entity, if one of the jsonLd nodes is what the page is about. */
+  mainEntityId?: string;
+  /** Real last-modified date (from version history). Only pass one the page also shows. */
+  dateModified?: string | null;
+  /** Visible breadcrumb trail, starting at Home. Omit on the home page. */
+  breadcrumbs?: Crumb[];
   noindex?: boolean;
 }
-const { title, description, path, ogImage = '/og/default.png', jsonLd, noindex = false } = Astro.props;
+const {
+  title, description, path, ogImage = '/og/default.png', ogImageAlt, jsonLd = [], pageType = 'WebPage',
+  mainEntityId, dateModified, breadcrumbs, noindex = false,
+} = Astro.props;
 const canonical = new URL(path, Astro.site).href;
 const ogUrl = new URL(ogImage, Astro.site).href;
 const fullTitle = path === '/' ? title : `${title} · PeptideHelix`;
 // Vercel Web Analytics: same-origin script (CSP script-src 'self'), only in Vercel builds.
 const analytics = import.meta.env.PROD && process.env.VERCEL === '1';
+const imageAlt = ogImageAlt ?? `${SITE_NAME}: ${title}`;
+const ld = noindex ? null : graph([
+  organizationNode(),
+  websiteNode(),
+  webPageNode({ type: pageType, url: canonical, name: fullTitle, description, image: ogUrl, hasBreadcrumb: !!breadcrumbs, mainEntityId, dateModified }),
+  ...(breadcrumbs ? [breadcrumbNode(canonical, breadcrumbs)] : []),
+  ...jsonLd,
+]);
 const families = (await allFamilies()).sort((a, b) => a.data.title.localeCompare(b.data.title));
 ---
 <!doctype html>
@@ -37,15 +62,22 @@ const families = (await allFamilies()).sort((a, b) => a.data.title.localeCompare
     <meta name="theme-color" content="#14213d" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="PeptideHelix" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogUrl} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogUrl} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+    <link rel="alternate" type="text/markdown" href="/llms.txt" title="PeptideHelix overview for language models" />
     {analytics && <script is:inline defer src="/_vercel/insights/script.js" />}
-    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />}
+    {ld && <script type="application/ld+json" set:html={serializeJsonLd(ld)} />}
   </head>
   <body class="min-h-screen flex flex-col font-sans antialiased">
     <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:m-2 focus:p-2 focus:bg-surface">Skip to content</a>
@@ -73,6 +105,7 @@ const families = (await allFamilies()).sort((a, b) => a.data.title.localeCompare
       </div>
     </header>
     <main id="main" class="mx-auto w-full max-w-5xl px-4 py-8 flex-1">
+      {breadcrumbs && <Breadcrumbs crumbs={breadcrumbs} />}
       <slot />
     </main>
     <Footer />

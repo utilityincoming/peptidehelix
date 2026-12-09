@@ -6,6 +6,8 @@ import CitationLink from '../../components/CitationLink.astro';
 import { allCompounds, allFamilies, familyMembers, type CompoundEntry, type FamilyEntry } from '../../lib/compounds';
 import { alignFamily, NW_LABEL } from '../../lib/align';
 import { displayCode } from '../../lib/ui/residue-class';
+import { compoundListNode } from '../../lib/seo/jsonld';
+import { abs } from '../../lib/seo/site';
 
 export async function getStaticPaths() {
   const all = await allCompounds();
@@ -32,11 +34,17 @@ const { columns, rows } = alignFamily(asMember(ref), ordered.map(asMember));
 const anyPairwise = rows.some((r) => r.method === 'pairwise');
 const MOD_MARK: Record<string, string> = { lipidation: 'L', amidation: 'N', cyclization: 'C', 'metal-complex': 'M', other: '•' };
 const byId = new Map(members.map((m) => [m.id, m]));
+const listId = `${abs(`/analogs/${family.id}`)}#compounds`;
+const jsonLd = [compoundListNode(listId, members.map((m) => ({ name: m.data.name, path: `/compounds/${m.id}` })))];
 ---
 <Base
   title={`${f.title}: lineage and aligned sequences`}
   description={`${f.description} ${members.length} compounds aligned residue by residue, with derivations and comparisons marked.`}
   path={`/analogs/${family.id}`}
+  pageType="CollectionPage"
+  mainEntityId={listId}
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Compounds', path: '/compounds' }, { name: f.title, path: `/analogs/${family.id}` }]}
+  jsonLd={jsonLd}
 >
   <h1 class="text-3xl font-bold mb-2">{f.title}</h1>
   <p class="max-w-3xl mb-6">{f.description}</p>

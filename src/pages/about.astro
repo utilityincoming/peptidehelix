@@ -9,6 +9,8 @@ const gaps = all.flatMap((c) => c.data.todos.map((t) => ({ name: c.data.name, sl
   title="About PeptideHelix: scope and data provenance"
   description="What PeptideHelix covers, where its data comes from, how structures are labelled, and how properties are computed."
   path="/about"
+  pageType="AboutPage"
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'About', path: '/about' }]}
 >
   <article class="max-w-3xl space-y-8">
     <h1 class="text-3xl font-bold">About</h1>
