@@ -51,16 +51,29 @@ comparedTo: []
 plate: 3
 family: ghrh
 structure:
-  source: none
-  note: No PDB entry found by RCSB full-text search for "sermorelin" (2026-12-08).
+  source: pdb
+  id: 7CZ5
+  chain: P
+  method: Cryo-EM, 2.6 A, bound to the GHRH receptor-Gs complex
+  note: >-
+    No entry of sermorelin itself (RCSB full-text search for "sermorelin", 2026-12-08). This is native
+    GHRH(1-44): only Tyr1-Ser28 have modelled coordinates, and they match sermorelin residues 1-28
+    exactly. Sermorelin's Arg29 and C-terminal amide are not in the model.
+  citation:
+    source: doi
+    id: 10.1038/s41467-020-18945-0
+    url: https://doi.org/10.1038/s41467-020-18945-0
+    note: Zhou F, et al. Nat Commun 2020. PMID 33060564. Primary citation of PDB 7CZ5.
 helix:
   relevant: true
-  note: No experimental structure of sermorelin itself; the GHRH(1-29) region is helical (Ala2-Ser28) in PDB 7CZ5.
+  note: >-
+    Helical from Ala2 to Ser28 in the receptor-bound GHRH structure (PDB 7CZ5, chain P), whose modelled
+    residues are the same as sermorelin residues 1-28.
   citation:
     source: pdb
     id: 7CZ5
     url: https://www.rcsb.org/structure/7CZ5
-    note: Parent peptide only.
+    note: struct_conf records Ala P2 - Ser P28; the deposited molecule is GHRH(1-44).
 formula:
   value: C149H246N44O42S
   citation:
