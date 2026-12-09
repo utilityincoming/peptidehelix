@@ -120,11 +120,14 @@ function resample(pts: Vec3[], per: number): { p: Vec3; res: number }[] {
 }
 
 interface Fit { scale: number; ox: number; oy: number }
-/** Fit x/y into the frame: ~80% of the width, never more than ~72% of the height; centred. */
-function fitFrame(pts: Vec3[]): Fit {
+/**
+ * Fit x/y into the frame: ~80% of the width, never more than ~72% of the height; centred.
+ * With `fixedScale` (px per Å) the drawing is only centred, so drawings share one scale.
+ */
+function fitFrame(pts: Vec3[], fixedScale?: number): Fit {
   const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
   const minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
-  const scale = Math.min((0.8 * VIEW_W) / Math.max(maxX - minX, 1e-6), (0.72 * VIEW_H) / Math.max(maxY - minY, 1e-6));
+  const scale = fixedScale ?? Math.min((0.8 * VIEW_W) / Math.max(maxX - minX, 1e-6), (0.72 * VIEW_H) / Math.max(maxY - minY, 1e-6));
   // SVG y points down: screen y = oy − y·scale.
   return { scale, ox: VIEW_W / 2 - ((minX + maxX) / 2) * scale, oy: VIEW_H / 2 + ((minY + maxY) / 2) * scale };
 }
@@ -159,17 +162,32 @@ export interface BackboneInput {
   classes: ResidueClass[];
   /** "PDB 4ZGM chain B" — for the comment and accessible label. */
   source: string;
+  /** Shared px-per-Å scale (see sharedScale); omitted → fit this drawing to the frame. */
+  scale?: number;
+}
+
+/** The projected view used for drawing: principal frame rotated to its best angle about PC1. */
+function projectedView(pts: Vec3[]): { view: Vec3[]; angle: number } {
+  const frame = principalFrame(pts);
+  const { angle } = bestAngle(frame);
+  return { view: rotateAboutPC1(frame, angle), angle };
+}
+
+/**
+ * The largest px-per-Å scale at which every given trace still fits the frame (80% width, 72% height).
+ * Thumbnails drawn at this one scale can be compared by size: a longer helix draws longer.
+ */
+export function sharedScale(traces: Vec3[][]): number {
+  return Math.min(...traces.map((pts) => fitFrame(resample(projectedView(pts).view, 4).map((s) => s.p)).scale));
 }
 
 /** Depth-cued tube drawing of a Cα trace. */
-export function backboneSvg({ pts, classes, source }: BackboneInput, variant: Variant): string {
+export function backboneSvg({ pts, classes, source, scale }: BackboneInput, variant: Variant): string {
   if (pts.length < 2) throw new Error(`${source}: need at least 2 Cα atoms`);
-  const frame = principalFrame(pts);
-  const { angle } = bestAngle(frame);
-  const view = rotateAboutPC1(frame, angle);
+  const { view, angle } = projectedView(pts);
   const per = variant === 'plate' ? 8 : 4;
   const samples = resample(view, per);
-  const fit = fitFrame(samples.map((s) => s.p));
+  const fit = fitFrame(samples.map((s) => s.p), scale);
   const scr = samples.map((s) => [fit.ox + s.p[0] * fit.scale, fit.oy - s.p[1] * fit.scale] as [number, number]);
   const zs = samples.map((s) => s.p[2]);
   const zMin = Math.min(...zs), zMax = Math.max(...zs), zSpan = Math.max(zMax - zMin, 1e-6);
@@ -233,7 +251,7 @@ export function backboneSvg({ pts, classes, source }: BackboneInput, variant: Va
   const labels = terminusLabel('N', scr[0], scr[Math.min(per, n - 1)], scr, labelH, 13)
     + terminusLabel('C', scr[n - 1], scr[Math.max(n - 1 - per, 0)], scr, labelH, 13);
 
-  return svgOpen(`backbone v2 · ${source} · ${pts.length} Cα · PC1 horizontal, rotated ${angle}° about PC1 (max projected length) · ${variant}`, `2D projection of the Cα trace from ${source}, rotated about the long axis`)
+  return svgOpen(`backbone v2 · ${source} · ${pts.length} Cα · PC1 horizontal, rotated ${angle}° about PC1 (max projected length) · ${variant}${scale ? ` · shared scale ${scale.toFixed(3)} px/Å` : ''}`, `2D projection of the Cα trace from ${source}, rotated about the long axis`)
     + `<g fill="none" stroke-linecap="round" stroke-linejoin="round">${body.join('')}</g>${labels}</svg>\n`;
 }
 

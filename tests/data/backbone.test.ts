@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { backboneSvg, bestAngle, letterRibbonSvg, principalFrame, rotateAboutPC1, VIEW_H, VIEW_W, type Vec3 } from '../../src/lib/backbone';
+import { backboneSvg, bestAngle, sharedScale, letterRibbonSvg, principalFrame, rotateAboutPC1, VIEW_H, VIEW_W, type Vec3 } from '../../src/lib/backbone';
 
 /** Ideal right-handed α-helix Cα trace: 100°/residue, 1.5 Å rise, 2.3 Å radius. */
 const helix = (n: number): Vec3[] =>
@@ -49,6 +49,21 @@ describe('backbone renderer v2', () => {
     expect(backboneSvg(input, 'plate')).toMatch(/stroke-opacity="0\.6"/);
     expect(backboneSvg(input, 'thumb')).toMatch(/stroke="#8a5a00" stroke-width="2.4"/);
   });
+  it('shared scale: the largest scale at which every trace fits, applied without refitting', () => {
+    const line = (n: number): Vec3[] => Array.from({ length: n }, (_, i) => [i * 1.5, Math.sin(i) * 2.3, Math.cos(i) * 2.3]);
+    const short = line(12), long = line(30);
+    const s = sharedScale([short, long]);
+    expect(s).toBeCloseTo(sharedScale([long]), 9);
+    expect(s).toBeLessThan(sharedScale([short]));
+    // Path x coordinates, ignoring the frame edge and terminus labels clamped near it.
+    const xs = (svg: string) => [...svg.matchAll(/[ML]([\d.]+) /g)].map((m) => +m[1]).filter((x) => x > 10 && x < 290);
+    const span = (svg: string) => Math.max(...xs(svg)) - Math.min(...xs(svg));
+    const cls = (n: number) => Array(n).fill('hydrophobic');
+    const a = backboneSvg({ pts: short, classes: cls(12), source: 't', scale: s }, 'thumb');
+    const b = backboneSvg({ pts: long, classes: cls(30), source: 't', scale: s }, 'thumb');
+    expect(span(b)).toBeGreaterThan(span(a) * 1.8);
+  });
+
   it('letter ribbon: every residue, coloured, captioned', () => {
     const svg = letterRibbonSvg(['G', 'H', 'K'], 'thumb');
     expect(svg.match(/<text [^>]*>[GHK]<\/text>/g)).toHaveLength(3);
