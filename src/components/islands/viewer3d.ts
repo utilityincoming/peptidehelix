@@ -6,6 +6,8 @@
  * - Clean: disposes the viewer and releases the WebGL context on disconnect / pagehide.
  * All text is written with textContent; no HTML strings.
  */
+import rendererUrl from '3dmol/build/3Dmol.es6-min.js?url';
+
 type Viewer = {
   addModel: (data: string, format: string) => { selectedAtoms: (s: object) => unknown[] };
   setStyle: (sel: object, style: object) => void;
@@ -21,11 +23,11 @@ const ARM_EVENTS = ['scroll', 'wheel', 'pointerdown', 'keydown', 'touchstart'] a
 
 /** Side-chain colours match the residue-class legend (src/lib/ui/residue-class.ts). */
 const CLASS_COLOR: Record<string, string> = {
-  ALA: '#8a5a00', VAL: '#8a5a00', ILE: '#8a5a00', LEU: '#8a5a00', MET: '#8a5a00', PHE: '#8a5a00', TRP: '#8a5a00', CYS: '#8a5a00',
+  ALA: '#8a5a00', VAL: '#8a5a00', ILE: '#8a5a00', LEU: '#8a5a00', MET: '#8a5a00', PHE: '#8a5a00', TRP: '#8a5a00', TYR: '#8a5a00',
   ASP: '#bc2f32', GLU: '#bc2f32',
   LYS: '#2558c0', ARG: '#2558c0', HIS: '#2558c0',
   GLY: '#6a32b0', PRO: '#6a32b0',
-  SER: '#0b6e69', THR: '#0b6e69', ASN: '#0b6e69', GLN: '#0b6e69', TYR: '#0b6e69',
+  SER: '#0b6e69', THR: '#0b6e69', ASN: '#0b6e69', GLN: '#0b6e69', CYS: '#6a32b0',
 };
 const colorFor = (atom: { resn?: string }) => CLASS_COLOR[(atom.resn ?? '').toUpperCase()] ?? '#5b6478';
 
@@ -140,14 +142,14 @@ class PhViewer extends HTMLElement {
 
     let host: HTMLDivElement | null = null;
     try {
-      const mod = await import('3dmol');
-      const $3Dmol = ((mod as unknown as { default?: unknown }).default ?? mod) as { createViewer: (el: HTMLElement, cfg: object) => Viewer };
+      // Load the upstream browser distribution on demand as a same-origin module.
+      const renderer: { createViewer: (el: HTMLElement, cfg: object) => Viewer } = await import(/* @vite-ignore */ rendererUrl);
       const stage = this.querySelector<HTMLElement>('[data-role="stage"]')!;
       const status = this.querySelector<HTMLElement>('[data-role="status"]');
       host = document.createElement('div');
       host.className = 'viewer-host absolute inset-0';
       stage.prepend(host);
-      const v = $3Dmol.createViewer(host, { backgroundColor: 'white', antialias: true });
+      const v = renderer.createViewer(host, { backgroundColor: 'white', antialias: true });
       const model = v.addModel(text, 'pdb');
       if (!model || model.selectedAtoms({}).length === 0) throw new Error('the file contained no atoms');
       v.setStyle({}, { cartoon: { color: '#b9b3a4', opacity: 0.9 }, stick: { radius: 0.14, colorfunc: colorFor } });

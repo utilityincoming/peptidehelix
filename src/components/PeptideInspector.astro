@@ -1,0 +1,37 @@
+---
+import type { CompoundEntry } from '../lib/compounds';
+import { derive } from '../lib/compound';
+import PropertyPanel from './PropertyPanel.astro';
+import ProvenanceBadge from './ProvenanceBadge.astro';
+import CitationLink from './CitationLink.astro';
+interface Props { member: CompoundEntry }
+const { member: { data, id } } = Astro.props;
+const d = derive(data);
+const sources = [
+  data.sequenceCitation, ...data.references, ...data.modifications.map(m => m.citation),
+  ...(data.structure.source !== 'none' ? [data.structure.citation] : []),
+  ...(data.halfLife ? [data.halfLife.citation] : []),
+  ...(data.receptorProfile ? [data.receptorProfile.citation] : []),
+];
+const refs = [...new Map(sources.map(c => [c.url, c])).values()].sort((a,b) => Number(['doi','pmid'].includes(b.source)) - Number(['doi','pmid'].includes(a.source)));
+---
+<template data-inspector={id}>
+  <div class="panel-title"><span class="eyelabel">Peptide inspector</span><form method="dialog"><button class="control" autofocus>Close</button></form></div>
+  <h2 id="inspector-title">{data.name}</h2>
+  <p class="text-muted">{data.class}</p>
+  <ProvenanceBadge structure={data.structure}/>
+  {data.structure.note && <p class="mt-1 text-sm text-muted">{data.structure.note}</p>}
+  <PropertyPanel data={data} d={d} headingId="inspector-properties"/>
+  <h3>Terminal chemistry</h3>
+  <p>{d.charge.nTermBlocked ? 'Modified N-terminus' : 'Free N-terminus'} · {d.amidated ? 'C-terminal amide' : 'Free C-terminus'}</p>
+  <h3>Residue and modification notes</h3>
+  {data.modifications.length ? <ul class="mod-list">{data.modifications.map(m => <li><span class="mod-chip">{m.position ?? 'Terminal'} · {m.type}</span> {m.description} <CitationLink c={m.citation} compact /></li>)}</ul> : <p>No modifications annotated in this record.</p>}
+  <h3>Receptor selectivity</h3>
+  <p>{data.receptorProfile ? <>{data.receptorProfile.summary} <CitationLink c={data.receptorProfile.citation} compact /></> : 'Comparative selectivity is unreported in this record.'}</p>
+  {data.structure.source === 'pdb' && data.structure.method.includes('receptor') && <p>{data.structure.method}. <CitationLink c={data.structure.citation} compact /></p>}
+  <h3>Half-life</h3>
+  <p>{data.halfLife ? <>{data.halfLife.summary} <CitationLink c={data.halfLife.citation} compact /></> : 'No half-life measurement is curated for this record.'}</p>
+  <h3>Sources</h3>
+  <ul>{refs.map(c => <li><CitationLink c={c} compact /></li>)}</ul>
+  <a class="action-link" href={`/compounds/${id}`}>Open compound plate →</a>
+</template>

@@ -10,15 +10,15 @@ export const CLASS_INFO: Record<ResidueClass, { label: string; short: string; fi
   polar: { label: 'Polar, uncharged', short: 'P', fill: '#0b6e69', text: 'text-polar', border: 'border-polar' },
   acidic: { label: 'Acidic (−)', short: '−', fill: '#bc2f32', text: 'text-acidic', border: 'border-acidic' },
   basic: { label: 'Basic (+)', short: '+', fill: '#2558c0', text: 'text-basic', border: 'border-basic' },
-  special: { label: 'Gly / Pro', short: 'G/P', fill: '#6a32b0', text: 'text-special', border: 'border-special' },
+  special: { label: 'Structural', short: 'S', fill: '#6a32b0', text: 'text-special', border: 'border-special' },
   nonstandard: { label: 'Non-standard', short: '∗', fill: '#5b6478', text: 'text-nonstandard', border: 'border-nonstandard' },
 };
 
 export function residueClass(code: string): ResidueClass {
-  if ('AVILMFWC'.includes(code) && code.length === 1) return 'hydrophobic';
+  if ('AVILMFYW'.includes(code) && code.length === 1) return 'hydrophobic';
   if ('DE'.includes(code) && code.length === 1) return 'acidic';
   if ('KRH'.includes(code) && code.length === 1) return 'basic';
-  if ('GP'.includes(code) && code.length === 1) return 'special';
+  if ('CGP'.includes(code) && code.length === 1) return 'special';
   if (code.length === 1) return 'polar';
   return 'nonstandard';
 }

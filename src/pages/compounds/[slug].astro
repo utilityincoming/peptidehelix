@@ -40,7 +40,6 @@ const pI = isoelectricPoint(d.tokens, d.charge);
 const parent = c.derivedFrom ? all.find((x) => x.id === c.derivedFrom!.slug) : undefined;
 const children = all.filter((x) => x.data.derivedFrom?.slug === slug);
 const compared = c.comparedTo.map((r) => ({ ...r, entry: all.find((x) => x.id === r.slug)! }));
-const marks = Object.fromEntries(c.modifications.filter((m) => m.position !== null).map((m) => [m.position!, m.description]));
 const WHEEL_MAX = 36;
 const showWheel = c.helix.relevant && d.tokens.length <= WHEEL_MAX;
 const wheelReason = !c.helix.relevant
@@ -109,7 +108,7 @@ const embedCode = `<iframe src="${embedUrl}" title="${c.name.replace(/"/g, '&quo
       <h2 id="seq-h" class="text-xl font-semibold mb-2">Sequence</h2>
       <p class="font-mono break-all text-sm bg-surface border border-rule rounded p-2">{c.sequence}</p>
       <p class="text-xs text-muted mt-1">Source: <CitationLink c={c.sequenceCitation} /></p>
-      <SequenceStrip tokens={d.tokens} numbers={d.numbers} marks={marks} caption={`${c.name} sequence`} />
+      <SequenceStrip tokens={d.tokens} numbers={d.numbers} modifications={c.modifications} caption={`${c.name} sequence`} />
       <ResidueLegend />
     </section>
 
@@ -121,7 +120,7 @@ const embedCode = `<iframe src="${embedUrl}" title="${c.name.replace(/"/g, '&quo
           <>
             <Viewer3D src={structureSrc} label={s.source === 'pdb' ? `PDB ${s.id}${s.chain ? ' chain ' + s.chain : ''}` : `${s.model} prediction`} residues={d.tokens.length} poster={platePath(slug)} posterAlt={thumbnailAlt(c)}>
               <div slot="fallback">
-                <SequenceStrip tokens={d.tokens} numbers={d.numbers} marks={marks} caption={`${c.name} sequence`} />
+                <SequenceStrip tokens={d.tokens} numbers={d.numbers} modifications={c.modifications} caption={`${c.name} sequence`} />
                 {showWheel && <HelicalWheel tokens={d.tokens} numbers={d.numbers} id="wheel-fallback" />}
               </div>
             </Viewer3D>

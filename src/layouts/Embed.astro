@@ -23,7 +23,7 @@ const analytics = import.meta.env.PROD && process.env.VERCEL === '1';
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     {analytics && <script is:inline defer src="/_vercel/insights/script.js" />}
   </head>
-  <body class="font-sans antialiased bg-white">
+  <body class="font-sans antialiased bg-surface">
     <main class="p-3">
       <slot />
     </main>
@@ -33,3 +33,5 @@ const analytics = import.meta.env.PROD && process.env.VERCEL === '1';
     </footer>
   </body>
 </html>
+
+<script>import '../components/islands/theme';</script>

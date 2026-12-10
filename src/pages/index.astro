@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import PlateCard from '../components/PlateCard.astro';
-import PlateStamp from '../components/PlateStamp.astro';
 import FamilyBrief from '../components/FamilyBrief.astro';
 import { allCompounds, allFamilies, familyMembers } from '../lib/compounds';
 import { platePath, thumbnailAlt } from '../lib/ui/thumbnail';
@@ -16,7 +15,7 @@ const featured = familyMembers(all, 'glp-1');
 const hero = all.find((c) => c.id === 'semaglutide');
 const heroStruct = hero?.data.structure;
 const heroSource = heroStruct && heroStruct.source === 'pdb' ? `PDB ${heroStruct.id}${heroStruct.chain ? ` chain ${heroStruct.chain}` : ''}` : null;
-const principles = ['Structure first', 'Every number cited', 'Chemistry and nothing else'];
+
 const featuredFamily = families.find((f) => f.id === 'glp-1');
 ---
 <Base
@@ -24,29 +23,18 @@ const featuredFamily = families.find((f) => f.id === 'glp-1');
   description="Structure-first reference for research peptides. Each compound page shows a 3D model with its provenance, a helical wheel, and residue-level properties computed from cited sequences."
   path="/"
 >
-  <section class="mb-12 grid items-center gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] md:gap-8">
-    <div>
-      <h1 class="text-4xl font-bold tracking-tight max-w-xl">See the molecule, not just the monograph.</h1>
-      <p class="mt-4 text-lg text-muted max-w-xl">An atlas of peptide structure: every shape sourced, every number cited.</p>
-      <p class="mt-4 text-sm"><a href="/compounds">Browse all plates by family and class →</a></p>
+  <section class="family-hero home-hero">
+    <div class="hero-copy"><p class="eyelabel">Structure atlas</p>
+      <h1>Peptide workbench</h1>
+      <p>Explore cited peptide structures, compare aligned sequences and inspect the chemistry of each analog.</p>
+      <a class="action-link" href="/compounds">Browse compound atlas →</a>
     </div>
-    {hero && hero.data.plate !== undefined && (
-      <figure class="hero-plate -mx-4 md:mx-0">
-        <a href={`/compounds/${hero.id}`} class="no-underline block">
-          <img src={platePath(hero.id)} alt={thumbnailAlt(hero.data)} width="600" height="400" class="mx-auto block h-auto max-h-[200px] w-full object-contain md:max-h-none" loading="eager" fetchpriority="high" />
-        </a>
-        <figcaption class="mt-2 flex items-center gap-2 px-4 font-mono text-xs text-muted md:px-0">
-          <PlateStamp n={hero.data.plate} size={32} decorative eager />
-          <span>{plateLabel(hero.data.plate)} · {hero.data.name}{heroSource && <> · {heroSource}</>}</span>
-        </figcaption>
-      </figure>
-    )}
+    {hero && hero.data.plate !== undefined && <figure class="structure-plate">
+      <a href={`/compounds/${hero.id}`}><img src={platePath(hero.id)} alt={thumbnailAlt(hero.data)} width="600" height="400" fetchpriority="high"/></a>
+      <figcaption>{hero.data.name} · {heroSource}</figcaption>
+    </figure>}
   </section>
-
-  <ul class="mb-12 grid gap-4 sm:grid-cols-3" aria-label="Principles">
-    {principles.map((p) => <li class="border-t border-ink/30 pt-2 font-display text-lg text-ink">{p}</li>)}
-  </ul>
-
+  <section class="family-links" aria-label="Analog families">{families.map(f => <a href={`/analogs/${f.id}`}><span>{f.data.title}</span><small>{familyMembers(all,f.id).length} aligned peptides →</small></a>)}</section>
   <section aria-labelledby="search-h" class="mb-12">
     <h2 id="search-h" class="text-xl font-semibold mb-3">Plates</h2>
     <ph-search class="block">

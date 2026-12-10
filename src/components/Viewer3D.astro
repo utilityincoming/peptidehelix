@@ -17,7 +17,7 @@ const { src, label, residues, compact = false, poster, posterAlt = '' } = Astro.
     </div>
   </div>
   {compact
-    ? <p data-role="hint" class="mt-1 text-xs text-muted">Drag to rotate, scroll to zoom. Side chains: brown hydrophobic, teal polar, red acidic, blue basic, purple Gly/Pro.</p>
+    ? <p data-role="hint" class="mt-1 text-xs text-muted">Drag to rotate, scroll to zoom. Side chains: brown hydrophobic, teal polar, red acidic, blue basic, purple Cys/Gly/Pro.</p>
     : <p data-role="hint" class="mt-1 text-xs text-muted">Drag to rotate, scroll or pinch to zoom. Backbone drawn as a grey cartoon; side chains coloured by residue class as in the legend above.</p>}
   <template data-role="fallback"><slot name="fallback" /></template>
 </ph-viewer>

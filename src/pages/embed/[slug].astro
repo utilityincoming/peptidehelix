@@ -19,7 +19,6 @@ const c = entry.data;
 const d = derive(c);
 const s = c.structure;
 const src = structureFile(s);
-const marks = Object.fromEntries(c.modifications.filter((m) => m.position !== null).map((m) => [m.position!, m.description]));
 const showWheel = c.helix.relevant && d.tokens.length <= 36;
 ---
 <Embed title={c.name} canonicalPath={`/compounds/${entry.id}`}>
@@ -33,7 +32,7 @@ const showWheel = c.helix.relevant && d.tokens.length <= 36;
     <>
       <Viewer3D src={src} label={s.source === 'pdb' ? `PDB ${s.id}${s.chain ? ' chain ' + s.chain : ''}` : `${s.model} prediction`} residues={d.tokens.length} poster={platePath(entry.id)} posterAlt={thumbnailAlt(c)} compact>
         <div slot="fallback">
-          <SequenceStrip tokens={d.tokens} numbers={d.numbers} marks={marks} caption={`${c.name} sequence`} />
+          <SequenceStrip tokens={d.tokens} numbers={d.numbers} modifications={c.modifications} caption={`${c.name} sequence`} />
           {showWheel && <HelicalWheel tokens={d.tokens} numbers={d.numbers} id="embed-wheel-fallback" />}
         </div>
       </Viewer3D>
@@ -44,7 +43,7 @@ const showWheel = c.helix.relevant && d.tokens.length <= 36;
   ) : (
     <div>
       <p class="text-sm text-muted mb-2">No experimental or predicted structure is shown for this compound. Sequence:</p>
-      <SequenceStrip tokens={d.tokens} numbers={d.numbers} marks={marks} caption={`${c.name} sequence`} />
+      <SequenceStrip tokens={d.tokens} numbers={d.numbers} modifications={c.modifications} caption={`${c.name} sequence`} />
     </div>
   )}
   {c.plate !== undefined && (
