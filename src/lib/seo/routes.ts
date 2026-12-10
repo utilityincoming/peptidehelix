@@ -39,7 +39,7 @@ export async function indexableRoutes(): Promise<Route[]> {
       path: comparisonPath(cmp.slug),
       sources: [compoundFile(cmp.a.id), compoundFile(cmp.b.id)],
     })),
-    { path: '/tools/mass-check', sources: ['src/pages/tools/mass-check.astro'] },
+    { path: '/mass-check', sources: ['src/pages/mass-check.astro'] },
     { path: '/about', sources: ['src/pages/about.astro', ...all.map((c) => compoundFile(c.id))] },
   ];
 }

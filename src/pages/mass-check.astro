@@ -1,8 +1,8 @@
 ---
-import Base from '../../layouts/Base.astro';
-import { MAX_MASS_DA, MAX_SEQUENCE_LENGTH, RESIDUES, addFormulas, formatFormula, parseFormula } from '../../lib/chem';
-import { derive } from '../../lib/compound';
-import { allCompounds } from '../../lib/compounds';
+import Base from '../layouts/Base.astro';
+import { MAX_MASS_DA, MAX_SEQUENCE_LENGTH, RESIDUES, addFormulas, formatFormula, parseFormula } from '../lib/chem';
+import { derive } from '../lib/compound';
+import { allCompounds } from '../lib/compounds';
 
 const all = await allCompounds();
 const fills = all.map((c) => {
@@ -24,8 +24,8 @@ const nonStandardTokens = Object.values(RESIDUES).filter((r) => !r.standard).map
 <Base
   title="Peptide mass check: expected vs reported mass"
   description="Compare a reported peptide mass with the expected average and monoisotopic mass for a sequence, and list single-event mass shifts that could explain the difference."
-  path="/tools/mass-check"
-  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Mass check', path: '/tools/mass-check' }]}
+  path="/mass-check"
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Mass check', path: '/mass-check' }]}
 >
   <h1 class="text-3xl font-bold mb-2">Mass check</h1>
   <div role="note" class="mb-6 rounded-r border-l-4 border-signal bg-signal-soft p-3 text-sm text-ink max-w-3xl">
@@ -148,6 +148,6 @@ const nonStandardTokens = Object.values(RESIDUES).filter((r) => !r.standard).map
     </section>
   </noscript>
   <script>
-    import '../../components/islands/masscheck';
+    import '../components/islands/masscheck';
   </script>
 </Base>

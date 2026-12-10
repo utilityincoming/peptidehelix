@@ -1,5 +1,6 @@
 name: GIP (human)
 aliases: [Glucose-dependent insulinotropic polypeptide, Gastric inhibitory polypeptide, "GIP(1-42)"]
+nativeHormone: true
 class: Native incretin hormone
 sequence: YAEGTFISDYSIAMDKIHQQDFVNWLLAQKGKKNDWKHNITQ
 sequenceCitation:

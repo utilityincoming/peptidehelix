@@ -1,5 +1,6 @@
 name: Oxyntomodulin (human)
 aliases: [Glucagon-37, OXM]
+nativeHormone: true
 class: Native peptide (proglucagon-derived)
 sequence: HSQGTFTSDYSKYLDSRRAQDFVQWLMNTKRNRNNIA
 sequenceCitation:

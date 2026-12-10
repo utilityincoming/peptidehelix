@@ -93,6 +93,12 @@ export function compoundJsonLd(c: Compound, d: Derived, url: string, description
     name: c.name,
     ...(c.aliases.length ? { alternateName: c.aliases } : {}),
     description,
+    hasRepresentation: { '@type': 'PropertyValue', name: 'Amino acid sequence', value: c.sequence },
+    subjectOf: [...new Set([
+      c.sequenceCitation.url,
+      ...c.references.filter(r => r.source === 'uniprot' || r.source === 'pdb').map(r => r.url),
+      ...(c.structure.source === 'pdb' ? [`https://www.rcsb.org/structure/${c.structure.id}`, c.structure.citation.url] : []),
+    ])].map(source => ({ '@type': 'CreativeWork', url: source })),
     molecularFormula: d.formulaString,
     molecularWeight: { '@type': 'QuantitativeValue', value: Number(d.average.toFixed(2)), unitCode: 'D43', unitText: 'Da' },
     monoisotopicMolecularWeight: { '@type': 'QuantitativeValue', value: Number(d.monoisotopic.toFixed(4)), unitCode: 'D43', unitText: 'Da' },

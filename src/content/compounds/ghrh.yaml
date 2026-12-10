@@ -1,5 +1,6 @@
 name: GHRH (1-44)
 aliases: [Somatoliberin, Growth hormone-releasing hormone, GRF, Somatorelin, "GHRH(1-44)"]
+nativeHormone: true
 class: Native releasing hormone
 sequence: YADAIFTNSYRKVLGQLSARKLLQDIMSRQQGESNQERGARARL
 sequenceCitation:

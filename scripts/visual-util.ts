@@ -21,7 +21,7 @@ export const PAGES = [
   '/analogs/glp-1',
   '/analogs/ghrh',
   '/analogs/glp-2',
-  '/tools/mass-check',
+  '/mass-check',
   '/about',
   '/brand',
   '/embed/semaglutide',

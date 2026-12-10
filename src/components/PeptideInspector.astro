@@ -1,6 +1,7 @@
 ---
 import type { CompoundEntry } from '../lib/compounds';
 import { derive } from '../lib/compound';
+import ModificationSummary from './ModificationSummary.astro';
 import PropertyPanel from './PropertyPanel.astro';
 import ProvenanceBadge from './ProvenanceBadge.astro';
 import CitationLink from './CitationLink.astro';
@@ -25,7 +26,7 @@ const refs = [...new Map(sources.map(c => [c.url, c])).values()].sort((a,b) => N
   <h3>Terminal chemistry</h3>
   <p>{d.charge.nTermBlocked ? 'Modified N-terminus' : 'Free N-terminus'} · {d.amidated ? 'C-terminal amide' : 'Free C-terminus'}</p>
   <h3>Residue and modification notes</h3>
-  {data.modifications.length ? <ul class="mod-list">{data.modifications.map(m => <li><span class="mod-chip">{m.position ?? 'Terminal'} · {m.type}</span> {m.description} <CitationLink c={m.citation} compact /></li>)}</ul> : <p>No modifications annotated in this record.</p>}
+  {data.modifications.length ? <ModificationSummary modifications={data.modifications} sources /> : <p>No modifications annotated in this record.</p>}
   <h3>Receptor selectivity</h3>
   <p>{data.receptorProfile ? <>{data.receptorProfile.summary} <CitationLink c={data.receptorProfile.citation} compact /></> : 'Comparative selectivity is unreported in this record.'}</p>
   {data.structure.source === 'pdb' && data.structure.method.includes('receptor') && <p>{data.structure.method}. <CitationLink c={data.structure.citation} compact /></p>}

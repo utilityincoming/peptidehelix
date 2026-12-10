@@ -1,0 +1,14 @@
+---
+import type { Compound } from '../lib/schema';
+import { modificationGroups } from '../lib/ui/modifications';
+import CitationLink from './CitationLink.astro';
+interface Props { modifications: Compound['modifications']; sources?: boolean }
+const { modifications, sources } = Astro.props;
+---
+<ul class="edit-summary">
+  {modificationGroups(modifications).map(edit => <li>
+    <span class:list={['edit-label', edit.primary && 'primary']}>{edit.label}</span>
+    <span>{edit.description}</span>
+    {sources && edit.citations.map(c => <CitationLink c={c} compact />)}
+  </li>)}
+</ul>

@@ -17,7 +17,7 @@ const LIGHTHOUSE = 'lighthouse@12.8.2';
 const BUDGET = 95;
 const RUNS = 3;
 const PORT = 4398;
-const PAGES = ['/', '/compounds/semaglutide', '/analogs/glp-1', '/tools/mass-check'];
+const PAGES = ['/', '/compounds/semaglutide', '/analogs/glp-1', '/mass-check'];
 const OUT = join(process.cwd(), 'lighthouse-reports');
 
 const median = (xs: number[]) => [...xs].sort((a, b) => a - b)[Math.floor(xs.length / 2)];

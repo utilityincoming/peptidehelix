@@ -67,6 +67,8 @@ export const compoundSchema = z.strictObject({
   name: z.string(),
   receptorProfile: z.strictObject({ targets: z.array(z.string()).min(1), summary: z.string(), citation }).optional(),
   halfLife: z.strictObject({ summary: z.string(), citation }).optional(),
+  /** Endogenous human peptide hormone, including its native terminal chemistry. */
+  nativeHormone: z.boolean().optional(),
   aliases: z.array(z.string()).default([]),
   class: z.string(),
   /** One-letter codes; non-standard residues in brackets, e.g. "H[Aib]EG". */
