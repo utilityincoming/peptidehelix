@@ -87,3 +87,20 @@ todos:
     PubChem CID 71300624 also lists 34-residue synonyms ending ...KITDR (e.g.
     H-HADGSFSDEMNTILDNLAARDFINWLIQTKITDR-OH), which conflict with its 33-residue formula. This record
     follows UniProt (33 residues) and the formula.
+
+halfLife:
+  summary: "Short circulating half-life in humans, with rapid DPP-IV degradation and renal clearance."
+  citation:
+    source: pmid
+    id: "30040929"
+    url: https://pubmed.ncbi.nlm.nih.gov/30040929/
+    note: "Short circulating half-life in humans, with rapid DPP-IV degradation and renal clearance."
+
+receptorProfile:
+  targets: ["GLP-2"]
+  summary: "The deposited complex shows binding to the GLP-2 receptor."
+  citation:
+    source: pdb
+    id: "7D68"
+    url: https://www.rcsb.org/structure/7D68
+    note: "The deposited complex shows binding to the GLP-2 receptor."

@@ -72,3 +72,20 @@ summary: >-
   on which sermorelin, tesamorelin and CJC-1295 are built.
 todos:
   - No PubChem/label record was found giving an experimental mass for GHRH(1-44) amide; only the computed value is reported. GHRH(1-40)-OH is an alternative circulating form and is not modeled.
+
+receptorProfile:
+  targets: ["GHRH"]
+  summary: "Endogenous ligand of the GHRH receptor."
+  citation:
+    source: fda-label
+    id: "Tesamorelin prescribing information"
+    url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3d783378-b02d-4f19-99dd-0fc91a042224
+    note: "Endogenous ligand of the GHRH receptor."
+
+halfLife:
+  summary: "Plasma immunoreactive GHRH(1–44)-NH₂ in humans showed distribution and metabolic half-lives of 5.0 ± 1.0 and 29.6 ± 5.4 minutes, respectively (mean ± SE)."
+  citation:
+    source: pmid
+    id: "3107967"
+    url: https://pubmed.ncbi.nlm.nih.gov/3107967/
+    note: Biexponential disappearance measured by a C-terminal radioimmunoassay.

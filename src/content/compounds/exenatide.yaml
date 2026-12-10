@@ -93,3 +93,20 @@ summary: >-
   C184H282N50O60S.
 todos:
   - PubChem lists exenatide (CID 45588096) and exendin-4 (CID 56927919) as separate records with identical formula and mass; they are modeled as one compound.
+
+halfLife:
+  summary: Mean terminal half-life of 2.4 hours.
+  citation:
+    source: fda-label
+    id: Exenatide prescribing information
+    url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=53d03c03-ebf7-418d-88a8-533eabd2ee4f
+    note: Mean terminal half-life of 2.4 hours.
+
+receptorProfile:
+  targets: ["GLP-1"]
+  summary: "GLP-1 receptor agonist."
+  citation:
+    source: fda-label
+    id: "Exenatide prescribing information"
+    url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=53d03c03-ebf7-418d-88a8-533eabd2ee4f
+    note: "GLP-1 receptor agonist."

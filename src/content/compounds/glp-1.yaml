@@ -82,3 +82,20 @@ summary: >-
   GLP-1(7-37) is a 31-residue peptide cleaved from human proglucagon. Experimental
   structures show it largely helical, both in membrane-mimetic solvent and when bound to
   its receptor. UniProt also lists a C-terminally amidated 7-36 form.
+
+halfLife:
+  summary: 1.5–2 minutes for native GLP-1(7–37).
+  citation:
+    source: fda-label
+    id: Liraglutide prescribing information
+    url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a9ef4ea-c76a-4d34-a604-27c5b505f5a4
+    note: 1.5–2 minutes for native GLP-1(7–37).
+
+receptorProfile:
+  targets: ["GLP-1"]
+  summary: "Endogenous GLP-1 receptor ligand."
+  citation:
+    source: fda-label
+    id: "Liraglutide prescribing information"
+    url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a9ef4ea-c76a-4d34-a604-27c5b505f5a4
+    note: "Endogenous GLP-1 receptor ligand."

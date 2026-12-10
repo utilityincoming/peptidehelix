@@ -117,3 +117,20 @@ todos:
   - KEGG D12430 shows Leu (not α-methyl-Leu) at position 13; ChEMBL, PDB 8YW3 (2ML) and doi 10.1002/rcm.70179 give α-methyl-Leu, and the cited formula only matches with α-methyl-Leu. α-methyl-Leu is used.
   - PubChem titles CID 171390338 "Triple G"; it is identified as retatrutide only through linked substance records.
   - No approved label exists; registry entries were not consulted.
+
+halfLife:
+  summary: "Approximately 6 days in a phase 1b human study."
+  citation:
+    source: pmid
+    id: "36354040"
+    url: https://pubmed.ncbi.nlm.nih.gov/36354040/
+    note: "Approximately 6 days in a phase 1b human study."
+
+receptorProfile:
+  targets: ["GIP", "GLP-1", "Glucagon"]
+  summary: "Triple agonist at GIP, GLP-1 and glucagon receptors."
+  citation:
+    source: pmid
+    id: "36354040"
+    url: https://pubmed.ncbi.nlm.nih.gov/36354040/
+    note: "Triple agonist at GIP, GLP-1 and glucagon receptors."

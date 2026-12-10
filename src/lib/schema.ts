@@ -20,6 +20,8 @@ export const modification = z.strictObject({
   position: z.number().int().nullable(),
   type: z.enum(['substitution', 'deletion', 'extension', 'lipidation', 'amidation', 'cyclization', 'metal-complex', 'other']),
   description: z.string(),
+  /** Stereochemical display label when the mass model uses the parent residue. */
+  residueLabel: z.string().optional(),
   /** Change in elemental composition not already captured by `sequence`, e.g. "C35H61N3O12". */
   formulaDelta: z.string().regex(/^([A-Z][a-z]?-?\d*)+$/).optional(),
   /** The residue's side-chain ionizable group is consumed (e.g. acylated Lys ε-amine). */
@@ -63,6 +65,8 @@ export const citedMass = z.strictObject({
 
 export const compoundSchema = z.strictObject({
   name: z.string(),
+  receptorProfile: z.strictObject({ targets: z.array(z.string()).min(1), summary: z.string(), citation }).optional(),
+  halfLife: z.strictObject({ summary: z.string(), citation }).optional(),
   aliases: z.array(z.string()).default([]),
   class: z.string(),
   /** One-letter codes; non-standard residues in brackets, e.g. "H[Aib]EG". */

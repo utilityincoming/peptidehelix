@@ -76,6 +76,10 @@ citedMasses:
       id: CID 90472060
       url: https://pubchem.ncbi.nlm.nih.gov/compound/90472060
 references:
+  - source: pmid
+    id: "35411611"
+    url: https://pubmed.ncbi.nlm.nih.gov/35411611/
+    note: Pharmacokinetics of lixisenatide in children and adolescents with type 2 diabetes.
   - source: pubchem
     id: CID 90472060
     url: https://pubchem.ncbi.nlm.nih.gov/compound/90472060
@@ -88,3 +92,20 @@ summary: >-
 todos:
   - The stand-alone Adlyxin label was not found in openFDA; the Soliqua 100/33 combination label was used for length, amidation and mass.
   - No PDB structure; recheck RCSB.
+
+halfLife:
+  summary: Mean terminal half-life of approximately 3 hours in patients with type 2 diabetes.
+  citation:
+    source: fda-label
+    id: Lixisenatide prescribing information
+    url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4bba538b-cf7c-4310-ae8f-cb711ed21bcc
+    note: Mean terminal half-life of approximately 3 hours in patients with type 2 diabetes.
+
+receptorProfile:
+  targets: ["GLP-1"]
+  summary: "GLP-1 receptor agonist."
+  citation:
+    source: fda-label
+    id: "Lixisenatide prescribing information"
+    url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4bba538b-cf7c-4310-ae8f-cb711ed21bcc
+    note: "GLP-1 receptor agonist."

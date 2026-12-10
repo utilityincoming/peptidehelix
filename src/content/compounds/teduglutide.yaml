@@ -68,6 +68,10 @@ citedMasses:
       id: CID 16139605
       url: https://pubchem.ncbi.nlm.nih.gov/compound/16139605
 references:
+  - source: pmid
+    id: "34402197"
+    url: https://pubmed.ncbi.nlm.nih.gov/34402197/
+    note: Population pharmacokinetics of teduglutide in short bowel syndrome.
   - source: fda-label
     id: Gattex label, set ID 66b69c1e-b25c-44d3-b5ff-1c1de9a516fa
     url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=66b69c1e-b25c-44d3-b5ff-1c1de9a516fa
@@ -78,3 +82,20 @@ summary: >-
   Teduglutide is human GLP-2 with glycine in place of Ala2: a 33-residue peptide with free termini.
 todos:
   - The Gattex label gives the full residue name but no molecular formula; the formula is PubChem's only.
+
+halfLife:
+  summary: Mean terminal half-life of approximately 2 hours in healthy subjects and 1.3 hours in subjects with short bowel syndrome.
+  citation:
+    source: fda-label
+    id: Teduglutide prescribing information
+    url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=66b69c1e-b25c-44d3-b5ff-1c1de9a516fa
+    note: Mean terminal half-life of approximately 2 hours in healthy subjects and 1.3 hours in subjects with short bowel syndrome.
+
+receptorProfile:
+  targets: ["GLP-2"]
+  summary: "Binds intestinal GLP-2 receptors."
+  citation:
+    source: fda-label
+    id: "Teduglutide prescribing information"
+    url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=66b69c1e-b25c-44d3-b5ff-1c1de9a516fa
+    note: "Binds intestinal GLP-2 receptors."

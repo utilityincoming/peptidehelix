@@ -90,3 +90,20 @@ todos:
     (...KRNKNNIA per its IUPAC name), not the human Arg33 in UniProt P01275. This record uses
     CID 171991412, which matches the human sequence.
   - PDB 9N0E has no published primary citation yet; add the DOI when it appears.
+
+halfLife:
+  summary: "Short in vivo half-life and rapid renal clearance of the native peptide."
+  citation:
+    source: pmid
+    id: "26727558"
+    url: https://pubmed.ncbi.nlm.nih.gov/26727558/
+    note: "Short in vivo half-life and rapid renal clearance of the native peptide."
+
+receptorProfile:
+  targets: ["Glucagon", "GLP-1"]
+  summary: "Activates both the glucagon and GLP-1 receptors."
+  citation:
+    source: pmid
+    id: "36669563"
+    url: https://pubmed.ncbi.nlm.nih.gov/36669563/
+    note: "Activates both the glucagon and GLP-1 receptors."

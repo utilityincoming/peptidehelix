@@ -86,3 +86,20 @@ summary: >-
   Human glucagon is a 29-residue peptide cut from proglucagon (UniProt P01275, residues 53–81),
   with free termini. It is helical along almost its whole length when bound to its receptor.
 todos: []
+
+halfLife:
+  summary: Mean half-life of 8–18 minutes.
+  citation:
+    source: fda-label
+    id: Glucagon prescribing information
+    url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8cc40354-b5ac-45b6-a211-93b44444f2a3
+    note: Mean half-life of 8–18 minutes.
+
+receptorProfile:
+  targets: ["Glucagon"]
+  summary: "Activates the hepatic glucagon receptor."
+  citation:
+    source: fda-label
+    id: "Glucagon prescribing information"
+    url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8cc40354-b5ac-45b6-a211-93b44444f2a3
+    note: "Activates the hepatic glucagon receptor."

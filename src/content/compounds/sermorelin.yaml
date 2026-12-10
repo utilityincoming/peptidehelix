@@ -102,3 +102,20 @@ summary: >-
   molecular formula is C149H246N44O42S.
 todos:
   - No PDB structure for sermorelin; recheck RCSB.
+
+halfLife:
+  summary: "Approximately 10–20 minutes in human plasma for GRF(1–29)."
+  citation:
+    source: pmid
+    id: "14499707"
+    url: https://pubmed.ncbi.nlm.nih.gov/14499707/
+    note: "Approximately 10–20 minutes in human plasma for GRF(1–29)."
+
+receptorProfile:
+  targets: ["GHRH"]
+  summary: "The GHRH(1–29) fragment is resolved at the human GHRH receptor in the parent peptide complex."
+  citation:
+    source: pdb
+    id: "7CZ5"
+    url: https://www.rcsb.org/structure/7CZ5
+    note: "The GHRH(1–29) fragment is resolved at the human GHRH receptor in the parent peptide complex."

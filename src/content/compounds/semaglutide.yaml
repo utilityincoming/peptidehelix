@@ -118,3 +118,20 @@ summary: >-
   OEG spacers. Its molecular formula is C187H291N45O59.
 todos:
   - DrugBank entry not consulted (requires account); PubChem, FDA label and PDB were used instead.
+
+halfLife:
+  summary: Elimination half-life of approximately one week.
+  citation:
+    source: fda-label
+    id: Semaglutide prescribing information
+    url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=27f15fac-7d98-4114-a2ec-92494a91da98
+    note: Elimination half-life of approximately one week.
+
+receptorProfile:
+  targets: ["GLP-1"]
+  summary: "GLP-1 receptor agonist."
+  citation:
+    source: fda-label
+    id: "Semaglutide prescribing information"
+    url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=27f15fac-7d98-4114-a2ec-92494a91da98
+    note: "GLP-1 receptor agonist."

@@ -119,3 +119,20 @@ todos:
   - PubChem holds several untitled records with this formula (CIDs 166567236, 168009818, 163285897, 166639051, 172915556); CID 166567236 was used because it carries the tirzepatide synonyms.
   - The linker composition (two OEG + γ-Glu) is inferred from the cited formula; the primary paper's Figure 1A (an image) was not read residue by residue.
   - The label gives average mass 4813.53; KEGG D11360 gives 4813.45. The label value is used.
+
+halfLife:
+  summary: Elimination half-life of approximately 5 days.
+  citation:
+    source: fda-label
+    id: Tirzepatide prescribing information
+    url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0818426a-53eb-4db7-9609-bbae1e7a3964
+    note: Elimination half-life of approximately 5 days.
+
+receptorProfile:
+  targets: ["GIP", "GLP-1"]
+  summary: "Dual agonist at GIP and GLP-1 receptors."
+  citation:
+    source: fda-label
+    id: "Tirzepatide prescribing information"
+    url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0818426a-53eb-4db7-9609-bbae1e7a3964
+    note: "Dual agonist at GIP and GLP-1 receptors."
