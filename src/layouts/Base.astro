@@ -2,10 +2,9 @@
 import '../styles/global.css';
 import Footer from '../components/Footer.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
-import { allFamilies } from '../lib/compounds';
+import WorkbenchNav from '../components/WorkbenchNav.astro';
 import { breadcrumbNode, graph, organizationNode, serializeJsonLd, webPageNode, websiteNode, type Crumb, type PageNodeInput } from '../lib/seo/jsonld';
 import { SITE_NAME } from '../lib/seo/site';
-import mark from '../assets/brand/logo-mark.svg?raw';
 
 interface Props {
   title: string;
@@ -46,7 +45,6 @@ const ld = noindex ? null : graph([
   ...(breadcrumbs ? [breadcrumbNode(canonical, breadcrumbs)] : []),
   ...jsonLd,
 ]);
-const families = (await allFamilies()).sort((a, b) => a.data.title.localeCompare(b.data.title));
 ---
 <!doctype html>
 <html lang="en">
@@ -83,30 +81,8 @@ const families = (await allFamilies()).sort((a, b) => a.data.title.localeCompare
   </head>
   <body class="min-h-screen flex flex-col font-sans antialiased">
     <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:m-2 focus:p-2 focus:bg-surface">Skip to content</a>
-    <header class="border-b border-rule bg-surface">
-      <div class="mx-auto max-w-5xl px-4 h-16 flex items-center gap-4">
-        <a href="/" class="no-underline flex items-center gap-2 shrink-0" aria-label="PeptideHelix home">
-          <span class="block w-8 h-8 [&>svg]:w-full [&>svg]:h-full" aria-hidden="true" set:html={mark} />
-          <span class="font-display text-xl leading-none text-ink">Peptide<span class="italic text-accent">Helix</span></span>
-        </a>
-        <nav aria-label="Primary" class="ml-auto hidden md:flex items-center gap-6 text-sm">
-          <a href="/compounds">Compounds</a>
-          {families.map((f) => <a href={`/analogs/${f.id}`}>{f.data.title}</a>)}
-          <a href="/tools/mass-check">Mass check</a>
-          <a href="/about">About</a>
-        </nav>
-        <details class="ml-auto md:hidden relative">
-          <summary class="list-none cursor-pointer rounded border border-rule px-3 py-2 text-sm font-medium text-ink [&::-webkit-details-marker]:hidden">Menu</summary>
-          <nav aria-label="Primary" class="absolute right-0 top-full z-20 mt-1 w-48 flex flex-col rounded border border-rule bg-surface p-2 text-sm shadow-lg">
-            <a class="rounded px-2 py-2 hover:bg-bg" href="/compounds">Compounds</a>
-            {families.map((f) => <a class="rounded px-2 py-2 hover:bg-bg" href={`/analogs/${f.id}`}>{f.data.title}</a>)}
-            <a class="rounded px-2 py-2 hover:bg-bg" href="/tools/mass-check">Mass check</a>
-            <a class="rounded px-2 py-2 hover:bg-bg" href="/about">About</a>
-          </nav>
-        </details>
-      </div>
-    </header>
-    <main id="main" class="mx-auto w-full max-w-5xl px-4 py-8 flex-1">
+    <WorkbenchNav path={path} />
+    <main id="main" class="mx-auto w-full max-w-7xl px-4 py-8 flex-1">
       {breadcrumbs && <Breadcrumbs crumbs={breadcrumbs} />}
       <slot />
     </main>

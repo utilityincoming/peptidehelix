@@ -20,6 +20,7 @@ export const PAGES = [
   '/compounds/bpc-157',
   '/analogs/glp-1',
   '/analogs/ghrh',
+  '/analogs/glp-2',
   '/tools/mass-check',
   '/about',
   '/brand',
@@ -27,7 +28,7 @@ export const PAGES = [
 ];
 
 /** Viewport widths to test, in CSS px. */
-export const WIDTHS = [390, 768, 1280];
+export const WIDTHS = [320, 390, 768, 1280];
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export async function loadChromium(): Promise<any> {

@@ -102,3 +102,20 @@ summary: >-
   Gly35: a 30-residue peptide with a C-terminal Arg amide.
 todos:
   - No regulatory label exists to cross-check the PubChem sequence and formula.
+
+halfLife:
+  summary: "9.8 hours in an in vitro plasma assay. This measures plasma stability outside the body."
+  citation:
+    source: pmid
+    id: "20382695"
+    url: https://pubmed.ncbi.nlm.nih.gov/20382695/
+    note: "9.8 hours in an in vitro plasma assay. This measures plasma stability outside the body."
+
+receptorProfile:
+  targets: ["GLP-1"]
+  summary: "Binds the human GLP-1 receptor and stimulates cAMP in receptor-expressing cells."
+  citation:
+    source: pmid
+    id: "20382695"
+    url: https://pubmed.ncbi.nlm.nih.gov/20382695/
+    note: "Binds the human GLP-1 receptor and stimulates cAMP in receptor-expressing cells."

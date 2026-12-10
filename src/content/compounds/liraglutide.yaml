@@ -89,6 +89,10 @@ citedMasses:
       id: CID 16134956
       url: https://pubchem.ncbi.nlm.nih.gov/compound/16134956
 references:
+  - source: pmid
+    id: "40814845"
+    url: https://pubmed.ncbi.nlm.nih.gov/40814845/
+    note: LC-HRMS/MS study of liraglutide primary structure under thermal and photolytic stress.
   - source: pubchem
     id: CID 16134956
     url: https://pubchem.ncbi.nlm.nih.gov/compound/16134956
@@ -104,3 +108,20 @@ summary: >-
   C172H265N43O51.
 todos:
   - PDB 4APD has no primary citation recorded; find the publication describing the NMR structure.
+
+halfLife:
+  summary: Approximately 13 hours after subcutaneous administration.
+  citation:
+    source: fda-label
+    id: Liraglutide prescribing information
+    url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a9ef4ea-c76a-4d34-a604-27c5b505f5a4
+    note: Approximately 13 hours after subcutaneous administration.
+
+receptorProfile:
+  targets: ["GLP-1"]
+  summary: "GLP-1 receptor agonist."
+  citation:
+    source: fda-label
+    id: "Liraglutide prescribing information"
+    url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a9ef4ea-c76a-4d34-a604-27c5b505f5a4
+    note: "GLP-1 receptor agonist."

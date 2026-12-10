@@ -1,26 +1,33 @@
 ---
+import type { Compound } from '../lib/schema';
 import { CLASS_INFO, displayCode, residueClass } from '../lib/ui/residue-class';
 interface Props {
   tokens: string[];
   numbers: number[];
   /** Residue numbers carrying a modification, with a short label. */
-  marks?: Record<number, string>;
+  modifications?: Compound['modifications'];
   caption?: string;
 }
-const { tokens, numbers, marks = {}, caption = 'Sequence' } = Astro.props;
+const { tokens, numbers, modifications = [], caption = 'Sequence' } = Astro.props;
 ---
 <figure class="my-4">
   <figcaption class="sr-only">{caption}: {tokens.map(displayCode).join(' ')}</figcaption>
-  <ol class="flex flex-wrap gap-1 font-mono" aria-hidden="true">
+  <ol class="flex flex-wrap gap-1 font-mono">
     {tokens.map((t, i) => {
-      const cls = residueClass(t);
-      const mark = marks[numbers[i]];
+      const mods = modifications.filter(m => m.position === numbers[i]);
+      const label = mods.find(m => m.residueLabel)?.residueLabel ?? displayCode(t);
+      const cls = label !== displayCode(t) ? 'nonstandard' : residueClass(t);
+      const mark = mods.map(m => m.description).join(' · ');
       return (
-        <li class="flex flex-col items-center w-9" title={`${numbers[i]}: ${displayCode(t)} (${CLASS_INFO[cls].label})${mark ? ' — ' + mark : ''}`}>
+        <li class="sequence-token flex flex-col items-center w-10" title={`${numbers[i]}: ${displayCode(t)} (${CLASS_INFO[cls].label})${mark ? ' — ' + mark : ''}`}>
           <span class="text-[10px] text-muted leading-none mb-1">{numbers[i]}</span>
+          {(mark || cls === 'nonstandard') ?
+            <details class="sequence-detail"><summary class="mod-chip" aria-label={`Residue ${numbers[i]}, ${label}. Show notes`}>{label}</summary>
+              <p>{numbers[i]} · {label} · {CLASS_INFO[cls].label}{mark && ` · ${mark}`}</p>
+            </details> :
           <span
-            class:list={['w-9 h-9 flex items-center justify-center rounded text-sm font-semibold border-2 bg-surface', CLASS_INFO[cls].border, CLASS_INFO[cls].text, mark && 'ring-2 ring-offset-1 ring-signal']}
-          >{displayCode(t).length > 1 ? displayCode(t).slice(0, 3) : displayCode(t)}</span>
+            class:list={['w-9 h-9 flex items-center justify-center rounded text-sm font-semibold border-2 bg-surface', CLASS_INFO[cls].border, CLASS_INFO[cls].text]}
+          >{label}</span>}
           <span class:list={['text-[10px] leading-none mt-1', CLASS_INFO[cls].text]}>{CLASS_INFO[cls].short}</span>
           {mark && <span class="text-[10px] leading-none text-signal">◆</span>}
         </li>

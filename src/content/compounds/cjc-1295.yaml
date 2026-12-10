@@ -19,6 +19,7 @@ numbering:
 modifications:
   - position: 2
     type: other
+    residueLabel: D-Ala
     description: L-Ala -> D-Ala (stereochemistry only; no change in composition)
     citation: &cjc
       source: pubchem
@@ -112,3 +113,20 @@ todos:
     "CJC-1295" is also used in the literature for the same peptide without the linker (modified GRF(1-29));
     the two differ by the C7H5NO3 maleimidopropionyl group.
   - D-Ala2 is recorded as a stereochemistry-only modification; the mass model does not distinguish D- from L-alanine.
+
+halfLife:
+  summary: "Estimated half-life of 5.8–8.1 days in healthy adults for the albumin-binding form."
+  citation:
+    source: pmid
+    id: "16352683"
+    url: https://pubmed.ncbi.nlm.nih.gov/16352683/
+    note: "Estimated half-life of 5.8–8.1 days in healthy adults for the albumin-binding form."
+
+receptorProfile:
+  targets: ["GHRH"]
+  summary: "Active analog of human GHRH(1–29). Comparative receptor affinities are unreported in this record."
+  citation:
+    source: pmid
+    id: "15817669"
+    url: https://pubmed.ncbi.nlm.nih.gov/15817669/
+    note: "Active analog of human GHRH(1–29). Comparative receptor affinities are unreported in this record."

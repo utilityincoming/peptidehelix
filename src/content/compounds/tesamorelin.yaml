@@ -63,6 +63,10 @@ citedMasses:
       id: CID 16137828
       url: https://pubchem.ncbi.nlm.nih.gov/compound/16137828
 references:
+  - source: pmid
+    id: "27121785"
+    url: https://pubmed.ncbi.nlm.nih.gov/27121785/
+    note: Study of pharmacokinetic interactions with tesamorelin in healthy volunteers.
   - source: fda-label
     id: EGRIFTA SV, set ID 3d783378-b02d-4f19-99dd-0fc91a042224
     url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3d783378-b02d-4f19-99dd-0fc91a042224
@@ -74,3 +78,20 @@ summary: >-
   molecular formula is C221H366N72O67S.
 todos:
   - The label gives the free-base molecular weight 5135.9 Da; the monoisotopic mass is from PubChem CID 16137828.
+
+halfLife:
+  summary: Mean elimination half-life of 8 minutes in healthy subjects (EGRIFTA SV).
+  citation:
+    source: fda-label
+    id: Tesamorelin prescribing information
+    url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3d783378-b02d-4f19-99dd-0fc91a042224
+    note: Mean elimination half-life of 8 minutes in healthy subjects (EGRIFTA SV).
+
+receptorProfile:
+  targets: ["GHRH"]
+  summary: "Binds and activates the human GHRH receptor in vitro."
+  citation:
+    source: fda-label
+    id: "Tesamorelin prescribing information"
+    url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3d783378-b02d-4f19-99dd-0fc91a042224
+    note: "Binds and activates the human GHRH receptor in vitro."

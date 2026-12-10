@@ -74,3 +74,20 @@ summary: >-
   52–93), with a free C-terminal acid. Its molecular formula is C226H338N60O66S.
 todos:
   - PubChem gives the average mass only to the nearest dalton (4984).
+
+receptorProfile:
+  targets: ["GIP"]
+  summary: "Endogenous GIP receptor ligand."
+  citation:
+    source: fda-label
+    id: "Tirzepatide prescribing information"
+    url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0818426a-53eb-4db7-9609-bbae1e7a3964
+    note: "Endogenous GIP receptor ligand."
+
+halfLife:
+  summary: "Intact GIP is rapidly cleared in humans. The study reports 17.5–20.5 minutes for the GIP(3–42) metabolite and gives intact GIP clearance separately."
+  citation:
+    source: pmid
+    id: "16934887"
+    url: https://pubmed.ncbi.nlm.nih.gov/16934887/
+    note: The intact hormone and its DPP-IV metabolite were measured separately.

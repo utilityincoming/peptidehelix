@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./workbench.css";
 
 /* Self-hosted fonts (OFL), latin subset only, served same-origin (CSP 'self').
    Display: Source Serif 4 500 (+ italic for the wordmark). UI: Inter 400/500.
@@ -7,6 +8,8 @@
 @import "@fontsource/source-serif-4/latin-500-italic.css";
 @import "@fontsource/inter/latin-400.css";
 @import "@fontsource/inter/latin-500.css";
+@import "@fontsource/inter/latin-600.css";
+@import "@fontsource/inter/latin-700.css";
 @import "@fontsource/jetbrains-mono/latin-400.css";
 
 @theme {
@@ -15,14 +18,14 @@
   --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
   /* Direction A — lab notebook */
-  --color-bg: #faf8f3;
+  --color-bg: #f3f6f7;
   --color-surface: #ffffff;
   --color-ink: #14213d;
   --color-muted: #5b6478;
-  --color-rule: #e4e0d6;
+  --color-rule: #cbd5d8;
   --color-accent: #0b6e69;        /* links, focus */
   --color-accent-soft: #e3f2f1;
-  --color-signal: #c8553d;        /* modified positions, deltas */
+  --color-signal: #9b402d;        /* modified positions, deltas */
   --color-signal-soft: #f7e7e2;
 
   /* Residue classes — tuned for AA text on the light surfaces, hue kept.
@@ -37,9 +40,9 @@
 
 html { color: var(--color-ink); background: var(--color-bg); }
 body { font-family: var(--font-sans); }
-h1, h2, h3, .font-display { font-family: var(--font-serif); }
+h1, h2, h3, .font-display { font-family: var(--font-sans); letter-spacing: -.035em; }
 /* Clear the sticky in-page anchor nav when jumping to a section. */
-main :is(h1, h2, h3)[id] { scroll-margin-top: 4.5rem; }
+main :is(h1, h2, h3)[id] { scroll-margin-top: 8rem; }
 
 a { color: var(--color-accent); text-decoration: underline; text-underline-offset: 2px; }
 nav a, a.no-underline { text-decoration: none; }
@@ -80,4 +83,18 @@ main p { max-width: 68ch; }
   main a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; color: #5b6478; word-break: break-all; }
   [data-role="stage"] { border: 0; }
   [data-role="poster"] { position: static; }
+}
+
+
+/* Workbench surfaces and interaction tokens. */
+:root { color-scheme: light; --control-border: #738686; --header-height: 4rem; }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: #121c22; --color-surface: #1b2830; --color-ink: #e7f0f3;
+  --color-muted: #b1c2ca; --color-rule: #40545c; --control-border: #859b9e;
+  --color-accent: #7ed9cb; --color-accent-soft: #233f41;
+  --color-signal: #ffae95; --color-signal-soft: #462e2a;
+  --color-hydrophobic: #f0c271; --color-polar: #7ed9cb;
+  --color-basic: #a5c4ff; --color-acidic: #ffa9ac;
+  --color-special: #d2b3ff; --color-nonstandard: #d0d9df;
 }

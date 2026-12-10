@@ -1,67 +1,49 @@
 ---
-/**
- * Residue-by-residue alignment table plus its key. Used by family pages and comparison pages.
- * Rows come from alignFamily(); the first row is the reference.
- */
 import type { Alignment } from '../lib/align';
 import type { CompoundEntry } from '../lib/compounds';
-import { displayCode } from '../lib/ui/residue-class';
-interface Props { alignment: Alignment; refSlug: string; byId: Map<string, CompoundEntry> }
-const { alignment, refSlug, byId } = Astro.props;
-const { columns, rows } = alignment;
-const ref = { id: refSlug };
-const MOD_MARK: Record<string, string> = { lipidation: 'L', amidation: 'N', cyclization: 'C', 'metal-complex': 'M', other: '•' };
+import { CLASS_INFO, displayCode, residueClass } from '../lib/ui/residue-class';
+import ResidueLegend from './ResidueLegend.astro';
+interface Props { alignment: Alignment; refSlug: string; byId: Map<string, CompoundEntry>; canonical?: boolean }
+const { alignment: { columns, rows }, refSlug, byId, canonical = false } = Astro.props;
+const first = columns.find(c => c.refNumber !== null)!.refNumber!;
 ---
-  <p class="text-xs text-muted mb-1 lg:hidden" aria-hidden="true">Scroll the table sideways to see all positions →</p>
-  <div class="overflow-x-auto [contain:paint] border border-rule rounded bg-surface">
-    <table class="border-collapse font-mono text-xs">
-      <caption class="sr-only">Sequence alignment. Rows are compounds; columns are reference residue positions, with unlabelled columns for residues that have no counterpart in the reference.</caption>
-      <thead>
-        <tr>
-          <th scope="col" class="sticky left-0 bg-surface px-2 py-1 text-left font-sans text-sm">Compound</th>
-          {columns.map((c) => (
-            <th scope="col" class:list={['px-1 py-1 font-normal min-w-7', c.refNumber === null ? 'text-rule' : 'text-muted']}>
-              {c.refNumber === null ? <span aria-hidden="true">·</span><span class="sr-only">insertion</span> : c.label}
-            </th>
-          ))}
-        </tr>
-      </thead>
-      <tbody>
-        {rows.map((r) => (
-          <tr class="border-t border-rule">
-            <th scope="row" class="sticky left-0 bg-surface px-2 py-1 text-left font-sans text-sm font-medium whitespace-nowrap">
-              <a href={`/compounds/${r.slug}`}>{r.name}</a>
-              <span class="block text-xs font-normal text-muted">{r.method}{r.slug !== ref.id && ` · ${Math.round(r.identity * 100)}% identical to reference`}</span>
-              {byId.get(r.slug)?.data.modifications.some((m) => m.type === 'amidation') && <span class="block text-xs font-normal text-muted">C-terminal amide</span>}
-            </th>
-            {r.cells.map((c, i) => {
-              const col = columns[i];
-              const label = c.residue === null ? '–' : displayCode(c.residue);
-              const parts = [col.refNumber !== null ? `Reference position ${col.refNumber}` : 'Insertion relative to reference'];
-              parts.push(c.residue === null ? 'gap' : `${label}${c.number !== null ? ` (residue ${c.number})` : ''}`);
-              if (c.kind === 'substitution') parts.push('differs from reference');
-              for (const m of c.mods) parts.push(m);
-              return (
-                <td class="px-1 py-1 text-center align-top">
-                  <span
-                    class:list={['inline-block min-w-6 rounded px-1', c.kind === 'substitution' && 'font-bold border-2 border-signal bg-signal-soft', c.kind === 'insertion' && 'border-2 border-dashed border-accent bg-accent-soft', c.kind === 'gap' && 'text-muted']}
-                    title={parts.join('; ')}
-                  >
-                    <span aria-hidden="true">{label}</span><span class="sr-only">{parts.join('; ')}</span>
-                  </span>
-                  {c.mods.length > 0 && <span aria-hidden="true" class="block text-[10px] font-bold text-signal">{c.mods.map((m) => MOD_MARK[m] ?? '•').join('')}</span>}
-                </td>
-              );
-            })}
-          </tr>
-        ))}
-      </tbody>
-    </table>
+<ph-alignment>
+  <div class="alignment-controls">
+    <label hidden data-toggle><input type="checkbox"/> Highlight substitutions vs. {canonical ? 'canonical parent' : 'reference'}</label>
+    <span class="text-muted">Scroll to explore positions →</span>
   </div>
-  <ul class="mt-3 text-sm flex flex-wrap gap-x-6 gap-y-1">
-    <li><span class="inline-block font-mono font-bold border-2 border-signal bg-signal-soft rounded px-1">X</span> differs from the reference residue</li>
-    <li><span class="inline-block font-mono border-2 border-dashed border-accent bg-accent-soft rounded px-1">X</span> residue with no reference counterpart</li>
-    <li><span class="font-mono text-muted">–</span> gap</li>
-    <li><span class="font-mono font-bold text-signal">L</span> lipidation</li>
-    <li><span class="font-mono font-bold text-signal">N</span> amidation</li>
-  </ul>
+  <div class="track-frame">
+    <div class="track" role="region" tabindex="0" aria-label="Scrollable sequence alignment">
+      <table class="msa">
+        <caption class="sr-only">Reference sequence positions and published residue numbers. An empty reference column represents an insertion.</caption>
+        <thead>
+          <tr><th scope="row">Position</th>{columns.map(c => {
+            const n = c.refNumber === null ? null : c.refNumber - first + 1;
+            return <th class:list={['ruler', n && n % 5 === 0 && 'tick']}>{n === 1 || (n && n % 5 === 0) ? n : '·'}</th>;
+          })}</tr>
+          <tr><th scope="col">Peptide / residue</th>{columns.map(c => <th scope="col" class="number">{c.label || '·'}</th>)}</tr>
+        </thead>
+        <tbody>{rows.map(r => {
+          const mods = byId.get(r.slug)?.data.modifications ?? [];
+          return <tr data-row={r.slug}>
+            <th scope="row"><a data-peptide={r.slug} href={`/compounds/${r.slug}`}>{r.name}</a>
+              <small>{r.slug === refSlug ? (canonical ? 'Canonical' : 'Reference') : `${Math.round(r.identity * 100)}% identity`} · {r.method}</small>
+              {mods.filter(m => m.blocksNTerm || m.type === 'amidation').map(m => <a class="mod-chip" data-peptide={r.slug} href={`/compounds/${r.slug}`} title={m.description}>{m.blocksNTerm ? 'N-acyl' : 'C-amide'}</a>)}
+            </th>
+            {r.cells.map((c,i) => {
+              const residueLabel = mods.find(m => m.position === c.number && m.residueLabel)?.residueLabel;
+              const cls = residueLabel ? 'nonstandard' : c.residue ? residueClass(c.residue) : null;
+              const label = residueLabel ?? (c.residue ? displayCode(c.residue) : '–');
+              const descriptor = [r.name, columns[i].refNumber === null ? 'Insertion' : `Ref. ${columns[i].refNumber}`, c.residue ? `${label}${c.number} · ${CLASS_INFO[cls!].label}` : 'Gap', c.kind === 'substitution' ? 'Substitution' : '', ...mods.filter(m => m.position === c.number && c.mods.includes(m.type)).map(m => m.description)].filter(Boolean).join(' · ');
+              return <td><button type="button" tabindex="-1" class:list={['residue', cls && CLASS_INFO[cls].text]} data-modified={cls === 'nonstandard' || undefined} title={descriptor} data-kind={c.kind} data-note={descriptor} aria-label={descriptor}>{label}{c.mods.length > 0 && <sup>◆</sup>}</button></td>;
+            })}
+          </tr>;
+        })}</tbody>
+      </table>
+    </div>
+  </div>
+  <p class="residue-note" aria-live="polite">Focus a residue and use the arrow keys to inspect the alignment.</p>
+  <ResidueLegend />
+  <p class="text-xs text-muted mt-2">Solid outline · substitution &nbsp; Dashed outline · insertion &nbsp; – gap</p>
+</ph-alignment>
+<script>import './islands/alignment';</script>
