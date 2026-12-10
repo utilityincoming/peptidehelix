@@ -76,7 +76,7 @@ ph-alignment { display:block; }
 .residue { min-width:1.7rem; padding:.22rem; border:1px solid transparent; border-radius:.3rem; background:color-mix(in srgb,currentColor 8%,var(--color-surface)); }
 .residue[data-kind=substitution] { border-color:currentColor; font-weight:bold; }
 .residue[data-kind=insertion] { border:1px dashed currentColor; }
-.residue[data-kind=gap],.highlight .residue[data-kind=same] { color:var(--color-muted); background:transparent; }
+.residue[data-kind=gap],.highlight .residue[data-kind=same]:not([data-modified], [data-annotated]) { color:var(--color-muted); background:transparent; }
 .highlight .residue[data-kind=substitution] { box-shadow:inset 0 -3px currentColor; }
 .residue:hover,.residue:focus-visible { outline:2px solid currentColor; }
 .residue sup { font-size:.45rem; }
@@ -143,3 +143,21 @@ ph-alignment { display:block; }
   .msa td,.msa th { padding:0; }
   .residue { min-width:0; padding:0; }
 }
+
+.alignment-controls select { background:var(--color-surface); color:var(--color-ink); border:1px solid var(--control-border); border-radius:.3rem; padding:.2rem; }
+.compound-record { padding:.85rem; border:1px solid var(--color-rule); border-radius:.5rem; cursor:pointer; }
+.compound-record.selected { border-color:var(--color-accent); box-shadow:inset 3px 0 var(--color-accent); background:var(--color-accent-soft); }
+.lineage a.unrelated text { fill:var(--color-muted); }
+.lineage a.unrelated circle { stroke:var(--color-muted); fill:var(--color-surface); }
+.edit-summary { display:grid; gap:.4rem; margin-top:.65rem; font-size:.84rem; }
+.edit-label { display:inline-block; margin-inline-end:.35rem; font: .75rem var(--font-mono); color:var(--color-muted); }
+.edit-label.primary { color:var(--color-signal); background:var(--color-signal-soft); padding:.1rem .3rem; border-radius:.2rem; }
+
+.atlas-filters { display:grid; gap:.65rem; margin:1rem 0; }
+.atlas-filters legend { font-size:.8rem; font-weight:600; margin-bottom:.25rem; }
+.atlas-filters fieldset > div { display:flex; gap:.35rem; flex-wrap:wrap; }
+.atlas-filters label { position:relative; cursor:pointer; }
+.atlas-filters input { position:absolute; opacity:0; }
+.atlas-filters span { display:block; padding:.28rem .65rem; border:1px solid var(--control-border); border-radius:2rem; background:var(--color-surface); font-size:.82rem; }
+.atlas-filters input:checked + span { background:var(--color-accent); color:var(--color-surface); border-color:var(--color-accent); }
+.atlas-filters input:focus-visible + span { outline:3px solid var(--color-accent); outline-offset:2px; }

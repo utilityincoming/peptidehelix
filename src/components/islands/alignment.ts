@@ -16,6 +16,16 @@ class AlignmentViewer extends HTMLElement {
     this.querySelector('[data-toggle]')?.removeAttribute('hidden');
     this.querySelector('input')?.addEventListener('change', e => this.classList.toggle('highlight', (e.target as HTMLInputElement).checked));
     const rows = Array.from(this.querySelectorAll('tbody tr'), row => Array.from(row.querySelectorAll<HTMLButtonElement>('.residue')));
+    this.querySelector('[data-jump]')?.removeAttribute('hidden');
+    const jump = this.querySelector('select')!;
+    jump.addEventListener('change', () => {
+      if (!jump.value) return;
+      const header = this.querySelector<HTMLTableCellElement>(`th[data-ref="${jump.value}"]`)!;
+      const sticky = header.parentElement!.firstElementChild!;
+      track.scrollLeft += header.getBoundingClientRect().left - sticky.getBoundingClientRect().right - 4;
+      rows[0][header.cellIndex - 1].focus({ preventScroll: true });
+      jump.value = '';
+    });
     let active = rows[0][0];
     active.tabIndex = 0;
     const note = this.querySelector<HTMLElement>('.residue-note')!;

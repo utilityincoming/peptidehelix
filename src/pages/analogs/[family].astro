@@ -1,4 +1,5 @@
 ---
+import ModificationSummary from '../../components/ModificationSummary.astro';
 import PeptideInspector from '../../components/PeptideInspector.astro';
 import { platePath, thumbnailAlt } from '../../lib/ui/thumbnail';
 import { tokenize } from '../../lib/chem/parse';
@@ -10,7 +11,7 @@ import AlignmentTable from '../../components/AlignmentTable.astro';
 import { allCompounds, allFamilies, familyMembers, type CompoundEntry, type FamilyEntry } from '../../lib/compounds';
 import { alignFamily, NW_LABEL } from '../../lib/align';
 import { compoundListNode } from '../../lib/seo/jsonld';
-import { abs } from '../../lib/seo/site';
+import { abs, ORG_ID } from '../../lib/seo/site';
 
 export async function getStaticPaths() {
   const all = await allCompounds();
@@ -38,7 +39,16 @@ const { rows } = alignment;
 const anyPairwise = rows.some((r) => r.method === 'pairwise');
 const byId = new Map(members.map((m) => [m.id, m]));
 const listId = `${abs(`/analogs/${family.id}`)}#compounds`;
-const jsonLd = [compoundListNode(listId, members.map((m) => ({ name: m.data.name, path: `/compounds/${m.id}` })))];
+const datasetId = `${abs(`/analogs/${family.id}`)}#dataset`;
+const jsonLd = [{
+  '@type': 'Dataset', '@id': datasetId, url: abs(`/analogs/${family.id}`),
+  name: `${f.title} sequence alignment and lineage`, description: f.description,
+  mainEntityOfPage: { '@id': abs(`/analogs/${family.id}`) },
+  creator: { '@id': ORG_ID }, mainEntity: { '@id': listId },
+  variableMeasured: ['Amino acid sequence', 'Reference residue number', 'Sequence identity', 'Chemical modification'],
+  about: members.map(m => ({ '@id': `${abs(`/compounds/${m.id}`)}#molecule` })),
+  citation: [...new Set(members.map(m => m.data.sequenceCitation.url))],
+}, compoundListNode(listId, members.map((m) => ({ name: m.data.name, path: `/compounds/${m.id}` })))];
 const lengths = members.map(m => tokenize(m.data.sequence).length);
 const changes = new Map<string, number>();
 for (const member of members) {
@@ -52,7 +62,7 @@ const targets = [...new Set(members.flatMap(m => m.data.receptorProfile?.targets
   description={`${f.description} ${members.length} compounds aligned residue by residue, with derivations and comparisons marked.`}
   path={`/analogs/${family.id}`}
   pageType="CollectionPage"
-  mainEntityId={listId}
+  mainEntityId={datasetId}
   breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Compounds', path: '/compounds' }, { name: f.title, path: `/analogs/${family.id}` }]}
   jsonLd={jsonLd}
 >
@@ -94,14 +104,12 @@ const targets = [...new Set(members.flatMap(m => m.data.receptorProfile?.targets
     <section class="work-panel"><h2>Compound records</h2>
       <ul class="space-y-3">
         {members.map((m) => (
-          <li>
+          <li class="compound-record" data-card={m.id}>
             <a data-peptide={m.id} href={`/compounds/${m.id}`} class="font-semibold">{m.data.name}</a>
             <span class="text-sm text-muted"> · {m.data.class}</span>{' '}
             <ProvenanceBadge structure={m.data.structure} />
             {m.data.modifications.length > 0 && (
-              <details class="text-sm mt-1"><summary>{m.data.modifications.length} modification annotations</summary><ul class="list-disc pl-6 mt-1">
-                {m.data.modifications.map((x) => <li><span class="font-mono">{x.position ?? '—'}</span> {x.type}: {x.description}</li>)}
-              </ul></details>
+              <ModificationSummary modifications={m.data.modifications} />
             )}
           </li>
         ))}

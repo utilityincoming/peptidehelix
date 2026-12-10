@@ -1,5 +1,6 @@
 name: Glucagon (human)
 aliases: ["Proglucagon (33-61)", Hyperglycemic-glycogenolytic factor]
+nativeHormone: true
 class: Native pancreatic hormone (proglucagon-derived)
 sequence: HSQGTFTSDYSKYLDSRRAQDFVQWLMNT
 sequenceCitation:

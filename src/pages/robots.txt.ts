@@ -1,14 +1,8 @@
-# PeptideHelix robots.txt
-#
-# Policy: every public page is open to search engines and to AI / answer-engine crawlers.
-# Pages that must stay out of indexes (/embed/*, /brand, the 404 page) carry
-# <meta name="robots" content="noindex"> instead of a Disallow, so crawlers can read that directive.
-# CSS, JavaScript, fonts, images, structures (/structures/*.pdb) and OG images are never blocked:
-# they are needed to render pages.
-#
-# A crawler matching a named group below ignores the "*" group, so each group allows "/" explicitly.
+import type { APIRoute } from 'astro';
+import { abs } from '../lib/seo/site';
 
-# Search engines
+// All public assets are crawlable. Non-indexable pages carry a robots meta tag.
+export const GET: APIRoute = () => new Response(`# Search engines
 User-agent: Googlebot
 User-agent: Googlebot-Image
 User-agent: Bingbot
@@ -43,4 +37,5 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://peptidehelix.com/sitemap.xml
+Sitemap: ${abs('/sitemap.xml')}
+`, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });

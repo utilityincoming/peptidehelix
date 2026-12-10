@@ -52,7 +52,7 @@ export function llmsTxt(all: CompoundEntry[], families: FamilyEntry[]): string {
     '## Reference pages', '',
     `- ${link('All compounds', '/compounds')}: every compound grouped by family and class.`,
     `- ${link('About and data provenance', '/about')}: scope, sources, structure labels, computation methods and known data gaps.`,
-    `- ${link('Mass check', '/tools/mass-check')}: compare a reported mass with the expected average and monoisotopic mass of a sequence.`,
+    `- ${link('Mass check', '/mass-check')}: compare a reported mass with the expected average and monoisotopic mass of a sequence.`,
     '',
     '## Optional', '',
     `- ${link('Full text of every compound record', '/llms-full.txt')}: sequences, modifications, structures and citations in one Markdown file.`,

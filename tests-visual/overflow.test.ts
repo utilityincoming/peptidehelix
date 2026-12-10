@@ -63,3 +63,47 @@ it('keeps family selection, the inspector and keyboard focus synchronized', asyn
     await page.close();
   }
 });
+
+it('combines atlas filters with search and resets the full catalog', async () => {
+  const page = await browser.newPage();
+  try {
+    await page.goto(base);
+    const atlas = page.locator('ph-search[data-atlas]');
+    const results = atlas.locator('[data-search]:visible');
+    const total = await results.count();
+    await atlas.getByText('GHRH', { exact: true }).first().click();
+    await atlas.getByText('No deposited structure', { exact: true }).first().click();
+    await atlas.getByText('Non-canonical (D-AA / Aib)', { exact: true }).click();
+    await atlas.getByRole('searchbox').fill('GRF');
+    expect(await results.count()).toBe(1);
+    expect(await results.textContent()).toContain('CJC-1295');
+    await atlas.getByRole('searchbox').fill('no-such-plate');
+    expect(await results.count()).toBe(0);
+    await atlas.getByRole('button', { name: 'Reset filters' }).click();
+    expect(await results.count()).toBe(total);
+    expect(await atlas.locator('[role="status"], [data-role="status"]').textContent()).toBe(`Showing ${total} of ${total} plates`);
+  } finally {
+    await page.close();
+  }
+});
+
+it('groups parent deletions and jumps using published reference numbers', async () => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  try {
+    await page.goto(base + '/analogs/ghrh');
+    for (const id of ['cjc-1295', 'sermorelin']) {
+      const labels = page.locator(`[data-card="${id}"] .edit-label`);
+      const deletions = labels.filter({ hasText: 'deletion' });
+      expect(await deletions.count()).toBe(1);
+      expect(await deletions.textContent()).toBe('30–44 deletion');
+    }
+    await page.locator('[data-card="cjc-1295"] .edit-label').first().hover();
+    expect(await page.locator('.msa tr.selected').getAttribute('data-row')).toBe('cjc-1295');
+    await page.goto(base + '/analogs/glp-1');
+    await page.getByRole('combobox', { name: 'Jump to reference residue number' }).selectOption('37');
+    expect(await page.locator('.residue:focus').getAttribute('aria-label')).toContain('Ref. 37');
+    expect(await page.locator('.track').evaluate((track: HTMLElement) => track.scrollLeft)).toBeGreaterThan(0);
+  } finally {
+    await page.close();
+  }
+});

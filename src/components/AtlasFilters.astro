@@ -1,0 +1,15 @@
+---
+const facets = [
+  ['Family', 'family', [['all', 'All'], ['ghrh', 'GHRH'], ['glp-1', 'Incretin & glucagon'], ['glp-2', 'GLP-2'], ['other', 'Other']]],
+  ['3D structure', 'structure', [['all', 'All'], ['pdb', 'Has PDB structure'], ['none', 'No deposited structure']]],
+  ['Chemistry', 'chemistry', [['all', 'All'], ['lipidated', 'Lipidated'], ['noncanonical', 'Non-canonical (D-AA / Aib)'], ['native', 'Native']]],
+] as const;
+---
+<div class="atlas-filters">
+  {facets.map(([label, key, choices]) => <fieldset><legend>{label}</legend>
+    <div>{choices.map(([value, title]) => <label>
+      <input type="radio" name={key} value={value} checked={value === 'all'}/>
+      <span>{title}</span>
+    </label>)}</div>
+  </fieldset>)}
+</div>

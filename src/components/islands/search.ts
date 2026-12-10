@@ -11,16 +11,30 @@ class PhSearch extends HTMLElement {
     if (!input) return;
     this.querySelector<HTMLElement>('[data-role="controls"]')?.removeAttribute('hidden');
     const norm = (s: string) => s.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+    const atlas = this.hasAttribute('data-atlas');
+    const reset = this.querySelector<HTMLButtonElement>('[data-reset]');
+    const radios = [...this.querySelectorAll<HTMLInputElement>('input[type=radio]')];
     const update = () => {
+      const filters = radios.filter(radio => radio.checked && radio.value !== 'all');
       const q = norm(input.value.slice(0, 100));
       let shown = 0;
       for (const el of items) {
-        const hit = !q || q.split(' ').every((w) => norm(el.dataset.search ?? '').includes(w));
+        const matchesText = !q || q.split(' ').every(w => norm(el.dataset.search ?? '').includes(w));
+        const hit = matchesText && filters.every(f => el.dataset[f.name]?.split(' ').includes(f.value));
         el.hidden = !hit;
         if (hit) shown++;
       }
-      if (status) status.textContent = q ? `${shown} compound${shown === 1 ? '' : 's'} match` : '';
+      if (reset) reset.hidden = !input.value && filters.length === 0;
+      if (status && atlas) status.textContent = `Showing ${shown} of ${items.length} plates`;
+      else if (status) status.textContent = q ? `${shown} compound${shown === 1 ? '' : 's'} match` : '';
     };
+    reset?.addEventListener('click', () => {
+      input.value = '';
+      for (const radio of radios) radio.checked = radio.defaultChecked;
+      input.focus();
+      update();
+    });
+    for (const radio of radios) radio.addEventListener('change', update);
     input.addEventListener('input', update);
     update();
   }
