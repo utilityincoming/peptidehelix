@@ -82,6 +82,9 @@ summary: >-
   Teduglutide is human GLP-2 with glycine in place of Ala2: a 33-residue peptide with free termini.
 todos:
   - The Gattex label gives the full residue name but no molecular formula; the formula is PubChem's only.
+  - >-
+    Half-life in short bowel syndrome: the Gattex label gives 1.3 hours; the population PK analysis
+    (PMID 34402197) reports 1.47 hours. halfLife follows the label.
 
 halfLife:
   summary: Mean terminal half-life of approximately 2 hours in healthy subjects and 1.3 hours in subjects with short bowel syndrome.
