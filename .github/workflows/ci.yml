@@ -34,7 +34,7 @@ jobs:
 
   lighthouse:
     # Lighthouse budget (every category >= 95, median of 3 runs) on home, a compound
-    # page, an analog page and mass check, served with the vercel.json headers.
+    # page, an analog page, a comparison page and mass check, served with the vercel.json headers.
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -55,3 +55,23 @@ jobs:
           name: lighthouse-reports
           path: lighthouse-reports/
           retention-days: 14
+
+  visual:
+    # No horizontal overflow on any page at 320/390/768/1280 px (tests-visual/), in the runner's
+    # Chrome. Playwright is installed for this job only and is not a project dependency.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Install Playwright (library only, no browser download)
+        run: npm install --no-save playwright@1.63.0
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+      - name: Visual overflow tests
+        run: npm run test:visual
+        env:
+          CHROME_PATH: /usr/bin/google-chrome

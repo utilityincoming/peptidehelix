@@ -1,8 +1,8 @@
 /**
  * Fails if any page scrolls horizontally (documentElement.scrollWidth >
  * window.innerWidth) at each configured viewport width. Needs a built dist/ and
- * Playwright, so it is kept out of the default `npm test` glob and CI; run it
- * with `npm run test:visual` (which builds first).
+ * Playwright, so it is kept out of the default `npm test` glob; run it with
+ * `npm run test:visual` (which builds first). CI runs it in the `visual` job.
  */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { Server } from 'node:http';
