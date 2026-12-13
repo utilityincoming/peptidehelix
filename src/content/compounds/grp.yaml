@@ -22,17 +22,33 @@ comparedTo: []
 plate: 60
 family: grp
 structure:
-  source: none
-  sequenceOnly: true
-  note: Sequence record only. Structural coverage has not been reviewed for this plate.
+  source: pdb
+  id: 7W3Z
+  chain: L
+  method: Electron microscopy
+  note: This is a C-terminal fragment only, covering Pro16–Met27 and the terminal amide.
+  citation:
+    source: pdb
+    id: 7W3Z
+    url: https://www.rcsb.org/structure/7W3Z
+    note: Chain L. Electron microscopy.
 helix:
   relevant: false
-  note: No helical segment assigned in this sequence record.
+  note: No alpha-helix record for this chain in the deposited PDB file.
+  citation:
+    source: pdb
+    id: 7W3Z
+    url: https://www.rcsb.org/structure/7W3Z
+    note: Chain L. Electron microscopy.
 references:
 - source: uniprot
   id: P07492
   url: https://www.uniprot.org/uniprotkb/P07492/entry
   note: Human GRP, peptide feature “Gastrin-releasing peptide”, residues 24–50. Sequence version 2.
+- source: pdb
+  id: 7W3Z
+  url: https://www.rcsb.org/structure/7W3Z
+  note: Chain L. Electron microscopy.
 summary: Gastrin-releasing peptide spans residues 24–50 of the human GRP precursor. The 27-residue sequence
   begins with VPL and ends with HLM carrying a C-terminal amide.
 class: Human GRP precursor product

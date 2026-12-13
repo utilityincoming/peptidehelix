@@ -21,17 +21,33 @@ comparedTo:
 plate: 37
 family: prodynorphin
 structure:
-  source: none
-  sequenceOnly: true
-  note: Sequence record only. Structural coverage has not been reviewed for this plate.
+  source: pdb
+  id: 5E3A
+  chain: B
+  method: X-ray diffraction
+  note: All five residues are present in the enzyme-bound chain.
+  citation:
+    source: pdb
+    id: 5E3A
+    url: https://www.rcsb.org/structure/5E3A
+    note: Chain B. X-ray diffraction.
 helix:
   relevant: false
-  note: No helical segment assigned in this sequence record.
+  note: No alpha-helix record for this chain in the deposited PDB file.
+  citation:
+    source: pdb
+    id: 5E3A
+    url: https://www.rcsb.org/structure/5E3A
+    note: Chain B. X-ray diffraction.
 references:
 - source: uniprot
   id: P01213
   url: https://www.uniprot.org/uniprotkb/P01213/entry
   note: Human PDYN, peptide feature “Leu-enkephalin”, residues 175–179. Sequence version 1.
+- source: pdb
+  id: 5E3A
+  url: https://www.rcsb.org/structure/5E3A
+  note: Chain B. X-ray diffraction.
 summary: Leu-enkephalin spans residues 175–179 of the human PDYN precursor. The 5-residue sequence begins with
   YGG and ends with GFL.
 class: Human PDYN precursor product

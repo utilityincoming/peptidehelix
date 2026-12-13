@@ -32,18 +32,34 @@ comparedTo:
 plate: 55
 family: pacap
 structure:
-  source: none
-  sequenceOnly: true
-  note: Sequence record only. Structural coverage has not been reviewed for this plate.
+  source: pdb
+  id: 8E3X
+  chain: P
+  method: Electron microscopy
+  note: All 27 residues are present. The terminal amide is not a separate residue in the model.
+  citation:
+    source: pdb
+    id: 8E3X
+    url: https://www.rcsb.org/structure/8E3X
+    note: Chain P. Electron microscopy.
 helix:
-  relevant: false
-  note: No helical segment assigned in this sequence record.
+  relevant: true
+  note: PDB alpha-helix records at chain positions 2–27.
+  citation:
+    source: pdb
+    id: 8E3X
+    url: https://www.rcsb.org/structure/8E3X
+    note: Chain P. Electron microscopy.
 references:
 - source: uniprot
   id: P18509
   url: https://www.uniprot.org/uniprotkb/P18509/entry
   note: Human ADCYAP1, peptide feature “Pituitary adenylate cyclase-activating polypeptide 27”, residues 132–158.
     Sequence version 3.
+- source: pdb
+  id: 8E3X
+  url: https://www.rcsb.org/structure/8E3X
+  note: Chain P. Electron microscopy.
 summary: Pituitary adenylate cyclase-activating polypeptide 27 spans residues 132–158 of the human ADCYAP1
   precursor. The 27-residue sequence begins with HSD and ends with AVL carrying a C-terminal amide.
 class: Human ADCYAP1 precursor product

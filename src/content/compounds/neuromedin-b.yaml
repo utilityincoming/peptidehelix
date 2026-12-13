@@ -28,17 +28,33 @@ comparedTo:
 plate: 63
 family: neuromedin-b
 structure:
-  source: none
-  sequenceOnly: true
-  note: Sequence record only. Structural coverage has not been reviewed for this plate.
+  source: pdb
+  id: 1C98
+  chain: A
+  method: Solution NMR
+  note: All ten residues and the terminal amide are present. First ensemble model shown.
+  citation:
+    source: pdb
+    id: 1C98
+    url: https://www.rcsb.org/structure/1C98
+    note: Chain A. Solution NMR.
 helix:
-  relevant: false
-  note: No helical segment assigned in this sequence record.
+  relevant: true
+  note: PDB alpha-helix records at chain positions 4–9.
+  citation:
+    source: pdb
+    id: 1C98
+    url: https://www.rcsb.org/structure/1C98
+    note: Chain A. Solution NMR.
 references:
 - source: uniprot
   id: P08949
   url: https://www.uniprot.org/uniprotkb/P08949/entry
   note: Human NMB, peptide feature “Neuromedin-B”, residues 47–56. Sequence version 4.
+- source: pdb
+  id: 1C98
+  url: https://www.rcsb.org/structure/1C98
+  note: Chain A. Solution NMR.
 summary: Neuromedin-B spans residues 47–56 of the human NMB precursor. The 10-residue sequence begins with
   GNL and ends with HFM carrying a C-terminal amide.
 class: Human NMB precursor product

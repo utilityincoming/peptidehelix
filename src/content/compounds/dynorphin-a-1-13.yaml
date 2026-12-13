@@ -22,17 +22,33 @@ comparedTo:
 plate: 39
 family: prodynorphin
 structure:
-  source: none
-  sequenceOnly: true
-  note: Sequence record only. Structural coverage has not been reviewed for this plate.
+  source: pdb
+  id: 2N2F
+  chain: A
+  method: Solution NMR
+  note: All 13 residues are present. First ensemble model shown.
+  citation:
+    source: pdb
+    id: 2N2F
+    url: https://www.rcsb.org/structure/2N2F
+    note: Chain A. Solution NMR.
 helix:
   relevant: false
-  note: No helical segment assigned in this sequence record.
+  note: No alpha-helix record for this chain in the deposited PDB file.
+  citation:
+    source: pdb
+    id: 2N2F
+    url: https://www.rcsb.org/structure/2N2F
+    note: Chain A. Solution NMR.
 references:
 - source: uniprot
   id: P01213
   url: https://www.uniprot.org/uniprotkb/P01213/entry
   note: Human PDYN, peptide feature “Dynorphin A(1-13)”, residues 207–219. Sequence version 1.
+- source: pdb
+  id: 2N2F
+  url: https://www.rcsb.org/structure/2N2F
+  note: Chain A. Solution NMR.
 summary: Dynorphin A(1-13) spans residues 207–219 of the human PDYN precursor. The 13-residue sequence begins
   with YGG and ends with KLK.
 class: Human PDYN precursor product

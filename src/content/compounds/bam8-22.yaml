@@ -22,17 +22,34 @@ comparedTo:
 plate: 49
 family: proenkephalin
 structure:
-  source: none
-  sequenceOnly: true
-  note: Sequence record only. Structural coverage has not been reviewed for this plate.
+  source: pdb
+  id: 8JGF
+  chain: L
+  method: Electron microscopy
+  note: Chain positions 10–21 cover residues 3–14 of the 15-residue peptide.
+  citation:
+    source: pdb
+    id: 8JGF
+    url: https://www.rcsb.org/structure/8JGF
+    note: Chain L. Electron microscopy.
+  numberOffset: 7
 helix:
   relevant: false
-  note: No helical segment assigned in this sequence record.
+  note: No alpha-helix record for this chain in the deposited PDB file.
+  citation:
+    source: pdb
+    id: 8JGF
+    url: https://www.rcsb.org/structure/8JGF
+    note: Chain L. Electron microscopy.
 references:
 - source: uniprot
   id: P01210
   url: https://www.uniprot.org/uniprotkb/P01210/entry
   note: Human PENK, peptide feature “Neuropeptide BAM8-22”, residues 217–231. Sequence version 1.
+- source: pdb
+  id: 8JGF
+  url: https://www.rcsb.org/structure/8JGF
+  note: Chain L. Electron microscopy.
 summary: Neuropeptide BAM8-22 spans residues 217–231 of the human PENK precursor. The 15-residue sequence begins
   with VGR and ends with RYG.
 class: Human PENK precursor product

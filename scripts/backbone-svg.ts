@@ -20,6 +20,20 @@ const THREE_TO_ONE: Record<string, string> = {
   ALA: 'A', ARG: 'R', ASN: 'N', ASP: 'D', CYS: 'C', GLN: 'Q', GLU: 'E', GLY: 'G', HIS: 'H',
   ILE: 'I', LEU: 'L', LYS: 'K', MET: 'M', PHE: 'F', PRO: 'P', SER: 'S', THR: 'T', TRP: 'W', TYR: 'Y', VAL: 'V',
 };
+// The viewer uses the same offset to translate deposited residue IDs to plate numbers.
+function verifyPositions(file: string, sequence: string, start: number, offset: number) {
+  const tokens = tokenize(sequence);
+  const codes: Record<string, string> = { ...THREE_TO_ONE, AIB: '[Aib]', '2ML': '[aMeL]' };
+  for (const line of readFileSync(file, 'utf8').split('\n')) {
+    if (!/^(ATOM  |HETATM)/.test(line) || line.slice(12, 16).trim() !== 'CA') continue;
+    const number = Number(line.slice(22, 26)) - offset;
+    const residue = codes[line.slice(17, 20)];
+    if (!residue || tokens[number - start] !== residue) {
+      throw new Error(`${file}: coordinate mismatch at plate residue ${number}`);
+    }
+  }
+}
+
 const classOfResName = (res: string): ResidueClass => {
   const one = THREE_TO_ONE[res];
   return one ? residueClass(one) : 'nonstandard';
@@ -53,6 +67,7 @@ function main() {
     if (d.structure?.source !== 'pdb') continue;
     const chain = d.structure.chain ?? '';
     const file = join(STRUCT, `${String(d.structure.id).toLowerCase()}${chain ? '-' + chain : ''}.pdb`);
+    verifyPositions(file, d.sequence, d.numbering?.start ?? 1, d.structure.numberOffset ?? 0);
     const { pts, classes } = readCalpha(file, chain);
     if (pts.length < 2) throw new Error(`${slug}: structure ${d.structure.id} chain ${chain} yielded ${pts.length} Cα atoms; cannot build a backbone SVG`);
     traces.set(slug, { pts, classes, source: `PDB ${d.structure.id}${chain ? ` chain ${chain}` : ''}` });

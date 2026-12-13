@@ -22,17 +22,34 @@ comparedTo:
 plate: 40
 family: prodynorphin
 structure:
-  source: none
-  sequenceOnly: true
-  note: Sequence record only. Structural coverage has not been reviewed for this plate.
+  source: pdb
+  id: 8F7W
+  chain: P
+  method: Electron microscopy
+  note: Chain positions 208–215 correspond to residues 1–8.
+  citation:
+    source: pdb
+    id: 8F7W
+    url: https://www.rcsb.org/structure/8F7W
+    note: Chain P. Electron microscopy.
+  numberOffset: 207
 helix:
   relevant: false
-  note: No helical segment assigned in this sequence record.
+  note: No alpha-helix record for this chain in the deposited PDB file.
+  citation:
+    source: pdb
+    id: 8F7W
+    url: https://www.rcsb.org/structure/8F7W
+    note: Chain P. Electron microscopy.
 references:
 - source: uniprot
   id: P01213
   url: https://www.uniprot.org/uniprotkb/P01213/entry
   note: Human PDYN, peptide feature “Dynorphin A(1-8)”, residues 207–214. Sequence version 1.
+- source: pdb
+  id: 8F7W
+  url: https://www.rcsb.org/structure/8F7W
+  note: Chain P. Electron microscopy.
 summary: Dynorphin A(1-8) spans residues 207–214 of the human PDYN precursor. The 8-residue sequence begins
   with YGG and ends with RRI.
 class: Human PDYN precursor product
