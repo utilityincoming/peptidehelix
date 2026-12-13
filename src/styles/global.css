@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./workbench.css";
+@import "./atlas.css";
 
 /* Self-hosted fonts (OFL), latin subset only, served same-origin (CSP 'self').
    Display: Source Serif 4 500 (+ italic for the wordmark). UI: Inter 400/500.
@@ -17,14 +18,20 @@
   --font-serif: "Source Serif 4", ui-serif, Georgia, "Times New Roman", serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
-  /* Direction A — lab notebook */
-  --color-bg: #f3f6f7;
+  /* Instrument surfaces */
+  --spacing: .25rem;
+  --radius-control: .625rem;
+  --radius-panel: 1rem;
+  --shadow-panel: 0 2px 4px #082b2906, 0 8px 24px #082b2906;
+  --color-forest: #0a3d3a;
+  --color-mint: #5eead4;
+  --color-bg: #f5f8f8;
   --color-surface: #ffffff;
-  --color-ink: #14213d;
-  --color-muted: #5b6478;
-  --color-rule: #cbd5d8;
-  --color-accent: #0b6e69;        /* links, focus */
-  --color-accent-soft: #e3f2f1;
+  --color-ink: #0f172a;
+  --color-muted: #506268;
+  --color-rule: #d4e1df;
+  --color-accent: #096961;        /* links, focus */
+  --color-accent-soft: #def6f0;
   --color-signal: #9b402d;        /* modified positions, deltas */
   --color-signal-soft: #f7e7e2;
 
@@ -35,7 +42,7 @@
   --color-acidic: #bc2f32;        /* hue of #C9373A, darkened for AA text */
   --color-polar: #0b6e69;         /* hue of #0E8C7E, darkened for AA text */
   --color-special: #6a32b0;       /* Gly/Pro, hue of #7A3FC4, darkened for AA text */
-  --color-nonstandard: #5b6478;   /* non-standard: neutral outline */
+  --color-nonstandard: #506268;   /* non-standard: neutral outline */
 }
 
 html { color: var(--color-ink); background: var(--color-bg); }
@@ -80,7 +87,7 @@ main p { max-width: 68ch; }
   .plate-card, figure, table, .glance, svg { break-inside: avoid; }
   h1, h2, h3 { break-after: avoid; }
   a { color: inherit; }
-  main a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; color: #5b6478; word-break: break-all; }
+  main a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; color: #506268; word-break: break-all; }
   [data-role="stage"] { border: 0; }
   [data-role="poster"] { position: static; }
 }

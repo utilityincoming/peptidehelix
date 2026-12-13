@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 import PlateCard from '../components/PlateCard.astro';
 import FamilyBrief from '../components/FamilyBrief.astro';
 import { allCompounds, allFamilies, familyMembers } from '../lib/compounds';
-import { platePath, thumbnailAlt } from '../lib/ui/thumbnail';
+import InstrumentIcon from '../components/InstrumentIcon.astro';
 import { plateLabel } from '../lib/plate';
 
 const all = await allCompounds();
@@ -28,23 +28,28 @@ const featuredFamily = families.find((f) => f.id === 'glp-1');
     <div class="hero-copy"><p class="eyelabel">Structure atlas</p>
       <h1>Peptide workbench</h1>
       <p>Explore cited peptide structures, compare aligned sequences and inspect the chemistry of each analog.</p>
-      <a class="action-link" href="/compounds">Browse compound atlas →</a>
+      <a class="action-link" href="/compounds">Browse compound atlas <InstrumentIcon name="arrow" /></a>
     </div>
-    {hero && hero.data.plate !== undefined && <figure class="structure-plate">
-      <a href={`/compounds/${hero.id}`}><img src={platePath(hero.id)} alt={thumbnailAlt(hero.data)} width="600" height="400" fetchpriority="high"/></a>
+    {hero && hero.data.plate !== undefined && <figure class="ribbon-stage">
+      <a href={`/compounds/${hero.id}`}><img src="/semaglutide-ribbon.webp" alt="Semaglutide backbone ribbon from PDB 4ZGM chain B" width="1200" height="720" fetchpriority="high"/></a>
       <figcaption>{hero.data.name} · {heroSource}</figcaption>
     </figure>}
   </section>
-  <section class="family-links" aria-label="Analog families">{families.map(f => <a href={`/analogs/${f.id}`}><span>{f.data.title}</span><small>{familyMembers(all,f.id).length} aligned peptides →</small></a>)}</section>
+  <section class="family-links" aria-label="Analog families">{families.map(f => <a href={`/analogs/${f.id}`}><span>{f.data.title}</span><small>{familyMembers(all,f.id).length} aligned peptides</small><InstrumentIcon name="arrow" /></a>)}</section>
   <section aria-labelledby="search-h" class="mb-12">
     <h2 id="search-h" class="text-xl font-semibold mb-3">Plates</h2>
     <ph-search class="block" data-atlas>
       <div data-role="controls" hidden>
-        <label for="q" class="block text-sm font-medium">Search by name, alias, class, sequence or plate number</label>
-        <input id="q" type="search" autocomplete="off" maxlength="100" class="mt-1 w-full max-w-md rounded border border-rule bg-surface p-2" />
+        <label for="q" class="min-[761px]:sr-only">Search by name, alias, class, sequence or plate number</label>
+        <div class="atlas-query">
+          <InstrumentIcon name="search" />
+          <input id="q" placeholder="Search by name, alias, class, sequence or plate number" type="search" autocomplete="off" maxlength="100" />
+        </div>
         <AtlasFilters />
-        <button hidden type="button" class="control" data-reset>Reset filters</button>
-        <p data-role="status" class="text-sm text-muted mt-1" aria-live="polite"></p>
+        <div class="atlas-count">
+          <button hidden type="button" class="control" data-reset>Reset filters</button>
+          <p data-role="status" aria-live="polite">Showing {plates.length} of {plates.length} plates</p>
+        </div>
       </div>
       <ul class="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {plates.map((c) => (
