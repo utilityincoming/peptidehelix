@@ -1,0 +1,37 @@
+name: Beta-neoendorphin
+aliases:
+- PDYN 175–183
+nativeHormone: true
+sequence: YGGFLRKYP
+sequenceCitation:
+  source: uniprot
+  id: P01213
+  url: https://www.uniprot.org/uniprotkb/P01213/entry
+  note: Human PDYN, peptide feature “Beta-neoendorphin”, residues 175–183. Sequence version 1.
+modifications: []
+comparedTo:
+- slug: dynorphin-a-1-17
+  reason: Both are annotated in human PDYN. Beta-neoendorphin spans positions 175–183 and Dynorphin A(1-17)
+    spans 207–223.
+  citation:
+    source: uniprot
+    id: P01213
+    url: https://www.uniprot.org/uniprotkb/P01213/entry
+    note: Human PDYN, peptide feature “Beta-neoendorphin”, residues 175–183. Sequence version 1.
+plate: 36
+family: prodynorphin
+structure:
+  source: none
+  sequenceOnly: true
+  note: Sequence record only. Structural coverage has not been reviewed for this plate.
+helix:
+  relevant: false
+  note: No helical segment assigned in this sequence record.
+references:
+- source: uniprot
+  id: P01213
+  url: https://www.uniprot.org/uniprotkb/P01213/entry
+  note: Human PDYN, peptide feature “Beta-neoendorphin”, residues 175–183. Sequence version 1.
+summary: Beta-neoendorphin spans residues 175–183 of the human PDYN precursor. The 9-residue sequence begins
+  with YGG and ends with KYP.
+class: Human PDYN precursor product

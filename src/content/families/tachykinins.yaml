@@ -1,0 +1,10 @@
+title: TAC1 peptides
+description: Compare substance P with neurokinin A and its longer precursor segment, neuropeptide K.
+numbering:
+  label: Substance P residue numbering from 1
+  reference: substance-p
+  citation:
+    source: uniprot
+    id: P20366
+    url: https://www.uniprot.org/uniprotkb/P20366/entry
+    note: Human TAC1, peptide feature “Substance P”, residues 58–68. Sequence version 1.

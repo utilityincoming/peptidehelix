@@ -1,0 +1,38 @@
+name: PACAP-related peptide
+aliases:
+- PACAP-RELATED-PEPTIDE
+- ADCYAP1 82–129
+nativeHormone: true
+sequence: DVAHGILNEAYRKVLDQLSAGKHLQSLVARGVGGSLGGGAGDDAEPLS
+sequenceCitation:
+  source: uniprot
+  id: P18509
+  url: https://www.uniprot.org/uniprotkb/P18509/entry
+  note: Human ADCYAP1, peptide feature “PACAP-related peptide”, residues 82–129. Sequence version 3.
+modifications: []
+comparedTo:
+- slug: pacap-38
+  reason: Both are annotated in human ADCYAP1. PACAP-related peptide spans positions 82–129 and PACAP-38 spans
+    132–169.
+  citation:
+    source: uniprot
+    id: P18509
+    url: https://www.uniprot.org/uniprotkb/P18509/entry
+    note: Human ADCYAP1, peptide feature “PACAP-related peptide”, residues 82–129. Sequence version 3.
+plate: 56
+family: pacap
+structure:
+  source: none
+  sequenceOnly: true
+  note: Sequence record only. Structural coverage has not been reviewed for this plate.
+helix:
+  relevant: false
+  note: No helical segment assigned in this sequence record.
+references:
+- source: uniprot
+  id: P18509
+  url: https://www.uniprot.org/uniprotkb/P18509/entry
+  note: Human ADCYAP1, peptide feature “PACAP-related peptide”, residues 82–129. Sequence version 3.
+summary: PACAP-related peptide spans residues 82–129 of the human ADCYAP1 precursor. The 48-residue sequence
+  begins with DVA and ends with PLS.
+class: Human ADCYAP1 precursor product

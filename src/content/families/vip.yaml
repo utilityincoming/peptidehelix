@@ -1,0 +1,11 @@
+title: VIP peptides
+description: Explore the distinct regions of the VIP precursor that encode vasoactive intestinal peptide, PHM-27
+  and PHV-42.
+numbering:
+  label: VIP residue numbering from 1
+  reference: vip
+  citation:
+    source: uniprot
+    id: P01282
+    url: https://www.uniprot.org/uniprotkb/P01282/entry
+    note: Human VIP, peptide feature “Vasoactive intestinal peptide”, residues 125–152. Sequence version 1.

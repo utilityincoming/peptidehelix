@@ -1,0 +1,41 @@
+name: PACAP-38
+aliases:
+- Pituitary adenylate cyclase-activating polypeptide 38
+- ADCYAP1 132–169
+nativeHormone: true
+sequence: HSDGIFTDSYSRYRKQMAVKKYLAAVLGKRYKQRVKNK
+sequenceCitation:
+  source: uniprot
+  id: P18509
+  url: https://www.uniprot.org/uniprotkb/P18509/entry
+  note: Human ADCYAP1, peptide feature “Pituitary adenylate cyclase-activating polypeptide 38”, residues 132–169.
+    Sequence version 3.
+modifications:
+- position: null
+  type: amidation
+  description: C-terminal amide at residue 38.
+  citation:
+    source: uniprot
+    id: P18509
+    url: https://www.uniprot.org/uniprotkb/P18509/entry
+    note: Human ADCYAP1, peptide feature “Pituitary adenylate cyclase-activating polypeptide 38”, residues
+      132–169. Sequence version 3.
+comparedTo: []
+plate: 54
+family: pacap
+structure:
+  source: none
+  sequenceOnly: true
+  note: Sequence record only. Structural coverage has not been reviewed for this plate.
+helix:
+  relevant: false
+  note: No helical segment assigned in this sequence record.
+references:
+- source: uniprot
+  id: P18509
+  url: https://www.uniprot.org/uniprotkb/P18509/entry
+  note: Human ADCYAP1, peptide feature “Pituitary adenylate cyclase-activating polypeptide 38”, residues 132–169.
+    Sequence version 3.
+summary: Pituitary adenylate cyclase-activating polypeptide 38 spans residues 132–169 of the human ADCYAP1
+  precursor. The 38-residue sequence begins with HSD and ends with KNK carrying a C-terminal amide.
+class: Human ADCYAP1 precursor product

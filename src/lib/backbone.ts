@@ -309,7 +309,8 @@ export function ribbonLayout(tokens: string[]): RibbonLayout {
  * letter ribbon wrapping inside the 3:2 frame, letters coloured by residue class, with
  * the caption "No deposited structure".
  */
-export function letterRibbonSvg(tokens: string[], variant: Variant): string {
+export function letterRibbonSvg(tokens: string[], variant: Variant, sequenceOnly = false): string {
+  const caption = sequenceOnly ? 'Sequence only' : 'No deposited structure';
   const { fs, cw, lh, x0, y0, rows } = ribbonLayout(tokens);
   const out: string[] = [];
   rows.forEach((row, r) => {
@@ -324,7 +325,7 @@ export function letterRibbonSvg(tokens: string[], variant: Variant): string {
     }
   });
   const capFs = variant === 'plate' ? 10 : 12;
-  return svgOpen(`backbone v2 · letter ribbon · ${tokens.length} residues · no deposited structure · ${variant}`, `Sequence of ${tokens.length} residues set as a letter ribbon; no deposited structure`)
+  return svgOpen(`backbone v2 · letter ribbon · ${tokens.length} residues · ${caption.toLowerCase()} · ${variant}`, `Sequence of ${tokens.length} residues set as a letter ribbon; ${caption.toLowerCase()}`)
     + `<g font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="${r1(fs)}" font-weight="500">${out.join('')}</g>`
-    + `<text x="${VIEW_W / 2}" y="${VIEW_H - 12}" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="${capFs}" fill="${MUTED}">No deposited structure</text></svg>\n`;
+    + `<text x="${VIEW_W / 2}" y="${VIEW_H - 12}" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="${capFs}" fill="${MUTED}">${caption}</text></svg>\n`;
 }

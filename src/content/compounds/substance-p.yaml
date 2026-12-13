@@ -1,0 +1,38 @@
+name: Substance P
+aliases:
+- SUBSTANCE-P
+- TAC1 58–68
+nativeHormone: true
+sequence: RPKPQQFFGLM
+sequenceCitation:
+  source: uniprot
+  id: P20366
+  url: https://www.uniprot.org/uniprotkb/P20366/entry
+  note: Human TAC1, peptide feature “Substance P”, residues 58–68. Sequence version 1.
+modifications:
+- position: null
+  type: amidation
+  description: C-terminal amide at residue 11.
+  citation:
+    source: uniprot
+    id: P20366
+    url: https://www.uniprot.org/uniprotkb/P20366/entry
+    note: Human TAC1, peptide feature “Substance P”, residues 58–68. Sequence version 1.
+comparedTo: []
+plate: 57
+family: tachykinins
+structure:
+  source: none
+  sequenceOnly: true
+  note: Sequence record only. Structural coverage has not been reviewed for this plate.
+helix:
+  relevant: false
+  note: No helical segment assigned in this sequence record.
+references:
+- source: uniprot
+  id: P20366
+  url: https://www.uniprot.org/uniprotkb/P20366/entry
+  note: Human TAC1, peptide feature “Substance P”, residues 58–68. Sequence version 1.
+summary: Substance P spans residues 58–68 of the human TAC1 precursor. The 11-residue sequence begins with
+  RPK and ends with GLM carrying a C-terminal amide.
+class: Human TAC1 precursor product

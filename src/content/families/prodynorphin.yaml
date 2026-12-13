@@ -1,0 +1,10 @@
+title: Prodynorphin peptides
+description: Compare the lengths of dynorphin A peptides and the overlapping regions of big dynorphin and rimorphin.
+numbering:
+  label: Dynorphin A(1-17) residue numbering from 1
+  reference: dynorphin-a-1-17
+  citation:
+    source: uniprot
+    id: P01213
+    url: https://www.uniprot.org/uniprotkb/P01213/entry
+    note: Human PDYN, peptide feature “Dynorphin A(1-17)”, residues 207–223. Sequence version 1.

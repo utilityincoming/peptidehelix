@@ -1,0 +1,10 @@
+title: Proenkephalin peptides
+description: Map the Met-enkephalin motif across PENK products, including the BAM peptides and extended enkephalins.
+numbering:
+  label: Met-enkephalin residue numbering from 1
+  reference: met-enkephalin
+  citation:
+    source: uniprot
+    id: P01210
+    url: https://www.uniprot.org/uniprotkb/P01210/entry
+    note: Human PENK, peptide feature “Met-enkephalin”, residues 100–104. Sequence version 1.

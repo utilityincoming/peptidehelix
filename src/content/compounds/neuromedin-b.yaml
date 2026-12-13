@@ -1,0 +1,44 @@
+name: Neuromedin-B
+aliases:
+- NMB 47–56
+nativeHormone: true
+sequence: GNLWATGHFM
+sequenceCitation:
+  source: uniprot
+  id: P08949
+  url: https://www.uniprot.org/uniprotkb/P08949/entry
+  note: Human NMB, peptide feature “Neuromedin-B”, residues 47–56. Sequence version 4.
+modifications:
+- position: null
+  type: amidation
+  description: C-terminal amide at residue 10.
+  citation:
+    source: uniprot
+    id: P08949
+    url: https://www.uniprot.org/uniprotkb/P08949/entry
+    note: Human NMB, peptide feature “Neuromedin-B”, residues 47–56. Sequence version 4.
+comparedTo:
+- slug: neuromedin-b-32
+  reason: Both are annotated in human NMB. Neuromedin-B spans positions 47–56 and Neuromedin-B-32 spans 25–56.
+  citation:
+    source: uniprot
+    id: P08949
+    url: https://www.uniprot.org/uniprotkb/P08949/entry
+    note: Human NMB, peptide feature “Neuromedin-B”, residues 47–56. Sequence version 4.
+plate: 63
+family: neuromedin-b
+structure:
+  source: none
+  sequenceOnly: true
+  note: Sequence record only. Structural coverage has not been reviewed for this plate.
+helix:
+  relevant: false
+  note: No helical segment assigned in this sequence record.
+references:
+- source: uniprot
+  id: P08949
+  url: https://www.uniprot.org/uniprotkb/P08949/entry
+  note: Human NMB, peptide feature “Neuromedin-B”, residues 47–56. Sequence version 4.
+summary: Neuromedin-B spans residues 47–56 of the human NMB precursor. The 10-residue sequence begins with
+  GNL and ends with HFM carrying a C-terminal amide.
+class: Human NMB precursor product

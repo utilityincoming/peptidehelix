@@ -1,0 +1,46 @@
+name: Neuropeptide NPSF
+aliases:
+- NPSF
+- NPVF 56–92
+nativeHormone: true
+sequence: SLNFEELKDWGPKNVIKMSTPAVNKMPHSFANLPLRF
+sequenceCitation:
+  source: uniprot
+  id: Q9HCQ7
+  url: https://www.uniprot.org/uniprotkb/Q9HCQ7/entry
+  note: Human NPVF, peptide feature “Neuropeptide NPSF”, residues 56–92. Sequence version 3.
+modifications:
+- position: null
+  type: amidation
+  description: C-terminal amide at residue 37.
+  citation:
+    source: uniprot
+    id: Q9HCQ7
+    url: https://www.uniprot.org/uniprotkb/Q9HCQ7/entry
+    note: Human NPVF, peptide feature “Neuropeptide NPSF”, residues 56–92. Sequence version 3.
+comparedTo:
+- slug: npvf
+  reason: Both are annotated in human NPVF. Neuropeptide NPSF spans positions 56–92 and Neuropeptide NPVF spans
+    124–131.
+  citation:
+    source: uniprot
+    id: Q9HCQ7
+    url: https://www.uniprot.org/uniprotkb/Q9HCQ7/entry
+    note: Human NPVF, peptide feature “Neuropeptide NPSF”, residues 56–92. Sequence version 3.
+plate: 65
+family: npvf
+structure:
+  source: none
+  sequenceOnly: true
+  note: Sequence record only. Structural coverage has not been reviewed for this plate.
+helix:
+  relevant: false
+  note: No helical segment assigned in this sequence record.
+references:
+- source: uniprot
+  id: Q9HCQ7
+  url: https://www.uniprot.org/uniprotkb/Q9HCQ7/entry
+  note: Human NPVF, peptide feature “Neuropeptide NPSF”, residues 56–92. Sequence version 3.
+summary: Neuropeptide NPSF spans residues 56–92 of the human NPVF precursor. The 37-residue sequence begins
+  with SLN and ends with LRF carrying a C-terminal amide.
+class: Human NPVF precursor product

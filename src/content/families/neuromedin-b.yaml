@@ -1,0 +1,10 @@
+title: Neuromedin B peptides
+description: Examine the shared amidated terminus of neuromedin-B and the longer neuromedin-B-32 peptide.
+numbering:
+  label: Neuromedin-B-32 residue numbering from 1
+  reference: neuromedin-b-32
+  citation:
+    source: uniprot
+    id: P08949
+    url: https://www.uniprot.org/uniprotkb/P08949/entry
+    note: Human NMB, peptide feature “Neuromedin-B-32”, residues 25–56. Sequence version 4.

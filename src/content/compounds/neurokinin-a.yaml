@@ -1,0 +1,45 @@
+name: Neurokinin A
+aliases:
+- NEUROKININ-A
+- TAC1 98–107
+nativeHormone: true
+sequence: HKTDSFVGLM
+sequenceCitation:
+  source: uniprot
+  id: P20366
+  url: https://www.uniprot.org/uniprotkb/P20366/entry
+  note: Human TAC1, peptide feature “Neurokinin A”, residues 98–107. Sequence version 1.
+modifications:
+- position: null
+  type: amidation
+  description: C-terminal amide at residue 10.
+  citation:
+    source: uniprot
+    id: P20366
+    url: https://www.uniprot.org/uniprotkb/P20366/entry
+    note: Human TAC1, peptide feature “Neurokinin A”, residues 98–107. Sequence version 1.
+comparedTo:
+- slug: substance-p
+  reason: Both are annotated in human TAC1. Neurokinin A spans positions 98–107 and Substance P spans 58–68.
+  citation:
+    source: uniprot
+    id: P20366
+    url: https://www.uniprot.org/uniprotkb/P20366/entry
+    note: Human TAC1, peptide feature “Neurokinin A”, residues 98–107. Sequence version 1.
+plate: 58
+family: tachykinins
+structure:
+  source: none
+  sequenceOnly: true
+  note: Sequence record only. Structural coverage has not been reviewed for this plate.
+helix:
+  relevant: false
+  note: No helical segment assigned in this sequence record.
+references:
+- source: uniprot
+  id: P20366
+  url: https://www.uniprot.org/uniprotkb/P20366/entry
+  note: Human TAC1, peptide feature “Neurokinin A”, residues 98–107. Sequence version 1.
+summary: Neurokinin A spans residues 98–107 of the human TAC1 precursor. The 10-residue sequence begins with
+  HKT and ends with GLM carrying a C-terminal amide.
+class: Human TAC1 precursor product

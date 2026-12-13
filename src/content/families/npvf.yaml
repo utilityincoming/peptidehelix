@@ -1,0 +1,10 @@
+title: NPVF peptides
+description: Compare the overlapping NPSF and RFRP-1 regions with the separate RFRP-2 and NPVF regions.
+numbering:
+  label: Neuropeptide NPVF residue numbering from 1
+  reference: npvf
+  citation:
+    source: uniprot
+    id: Q9HCQ7
+    url: https://www.uniprot.org/uniprotkb/Q9HCQ7/entry
+    note: Human NPVF, peptide feature “Neuropeptide NPVF”, residues 124–131. Sequence version 3.

@@ -54,7 +54,7 @@ export const structure = z.discriminatedUnion('source', [
     note: z.string().optional(),
     citation,
   }),
-  z.strictObject({ source: z.literal('none'), note: z.string().optional() }),
+  z.strictObject({ source: z.literal('none'), sequenceOnly: z.boolean().optional(), note: z.string().optional() }),
 ]);
 
 export const citedMass = z.strictObject({
@@ -67,7 +67,7 @@ export const compoundSchema = z.strictObject({
   name: z.string(),
   receptorProfile: z.strictObject({ targets: z.array(z.string()).min(1), summary: z.string(), citation }).optional(),
   halfLife: z.strictObject({ summary: z.string(), citation }).optional(),
-  /** Endogenous human peptide hormone, including its native terminal chemistry. */
+  /** Endogenous human peptide, including its native terminal chemistry. */
   nativeHormone: z.boolean().optional(),
   aliases: z.array(z.string()).default([]),
   class: z.string(),

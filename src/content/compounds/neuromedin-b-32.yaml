@@ -1,0 +1,37 @@
+name: Neuromedin-B-32
+aliases:
+- NMB 25–56
+nativeHormone: true
+sequence: APLSWDLPEPRSRASKIRVHSRGNLWATGHFM
+sequenceCitation:
+  source: uniprot
+  id: P08949
+  url: https://www.uniprot.org/uniprotkb/P08949/entry
+  note: Human NMB, peptide feature “Neuromedin-B-32”, residues 25–56. Sequence version 4.
+modifications:
+- position: null
+  type: amidation
+  description: C-terminal amide at residue 32.
+  citation:
+    source: uniprot
+    id: P08949
+    url: https://www.uniprot.org/uniprotkb/P08949/entry
+    note: Human NMB, peptide feature “Neuromedin-B-32”, residues 25–56. Sequence version 4.
+comparedTo: []
+plate: 62
+family: neuromedin-b
+structure:
+  source: none
+  sequenceOnly: true
+  note: Sequence record only. Structural coverage has not been reviewed for this plate.
+helix:
+  relevant: false
+  note: No helical segment assigned in this sequence record.
+references:
+- source: uniprot
+  id: P08949
+  url: https://www.uniprot.org/uniprotkb/P08949/entry
+  note: Human NMB, peptide feature “Neuromedin-B-32”, residues 25–56. Sequence version 4.
+summary: Neuromedin-B-32 spans residues 25–56 of the human NMB precursor. The 32-residue sequence begins with
+  APL and ends with HFM carrying a C-terminal amide.
+class: Human NMB precursor product

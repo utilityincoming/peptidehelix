@@ -1,0 +1,38 @@
+name: PENK(114-133)
+aliases:
+- PENK-114-133
+- PENK 114–133
+nativeHormone: true
+sequence: MDELYPMEPEEEANGSEILA
+sequenceCitation:
+  source: uniprot
+  id: P01210
+  url: https://www.uniprot.org/uniprotkb/P01210/entry
+  note: Human PENK, peptide feature “PENK(114-133)”, residues 114–133. Sequence version 1.
+modifications: []
+comparedTo:
+- slug: met-enkephalin
+  reason: Both are annotated in human PENK. PENK(114-133) spans positions 114–133 and Met-enkephalin spans
+    100–104.
+  citation:
+    source: uniprot
+    id: P01210
+    url: https://www.uniprot.org/uniprotkb/P01210/entry
+    note: Human PENK, peptide feature “PENK(114-133)”, residues 114–133. Sequence version 1.
+plate: 44
+family: proenkephalin
+structure:
+  source: none
+  sequenceOnly: true
+  note: Sequence record only. Structural coverage has not been reviewed for this plate.
+helix:
+  relevant: false
+  note: No helical segment assigned in this sequence record.
+references:
+- source: uniprot
+  id: P01210
+  url: https://www.uniprot.org/uniprotkb/P01210/entry
+  note: Human PENK, peptide feature “PENK(114-133)”, residues 114–133. Sequence version 1.
+summary: PENK(114-133) spans residues 114–133 of the human PENK precursor. The 20-residue sequence begins with
+  MDE and ends with ILA.
+class: Human PENK precursor product
