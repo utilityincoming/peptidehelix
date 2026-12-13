@@ -1,5 +1,6 @@
 import type { CompoundEntry, FamilyEntry } from '../compounds';
 import { familyMembers } from '../family-order';
+import { classes } from '../classes';
 import { derive, structureLabel } from '../compound';
 import { plateLabel } from '../plate';
 import { comparisonPath, comparisons } from '../compare';
@@ -31,7 +32,7 @@ const HEADER = (all: CompoundEntry[]) => [
   '',
   `> ${SITE_DESCRIPTION}`,
   '',
-  `${SITE_NAME} covers chemistry and structure: sequences, modifications, formulas, masses, experimental or predicted 3D structures and residue-level properties, plus receptor targets and reported half-lives where a primary source gives them. Every sequence, structure, formula, cited mass and pharmacology value links to its primary source (UniProt, PubChem, PDB, FDA labels, DOI/PMID). Structures are labelled "Experimental (PDB id)", "Predicted (model, confidence)" or "No structure available". ${DISCLAIMER}`,
+  `${SITE_NAME} covers chemistry and structure: sequences, modifications, formulas, masses, experimental or predicted 3D structures and residue-level properties, plus receptor targets and reported half-lives where a primary source gives them. Every sequence, structure, formula, cited mass and pharmacology value links to its primary source (UniProt, PubChem, PDB, FDA labels, DOI/PMID). Structures are labelled "Experimental (PDB id)", "Predicted (model, confidence)" "Sequence only" (structural coverage unreviewed) or "No structure available". ${DISCLAIMER}`,
   '',
   `The reference currently has ${all.length} compounds.`,
 ];
@@ -50,6 +51,8 @@ export function llmsTxt(all: CompoundEntry[], families: FamilyEntry[]): string {
   }
   out.push(
     '## Reference pages', '',
+    link('Compare peptides', '/compare'),
+    ...classes.map(group => link(group.title, '/classes/' + group.id)),
     `- ${link('All compounds', '/compounds')}: every compound grouped by family and class.`,
     `- ${link('About and data provenance', '/about')}: scope, sources, structure labels, computation methods and known data gaps.`,
     `- ${link('Mass check', '/mass-check')}: compare a reported mass with the expected average and monoisotopic mass of a sequence.`,

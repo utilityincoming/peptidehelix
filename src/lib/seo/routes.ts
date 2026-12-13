@@ -1,4 +1,5 @@
 import { allCompounds, allFamilies, familyMembers, type CompoundEntry } from '../compounds';
+import { classes } from '../classes';
 import { lastModified } from './lastmod';
 import { comparisonPath, comparisons } from '../compare';
 
@@ -39,6 +40,8 @@ export async function indexableRoutes(): Promise<Route[]> {
       path: comparisonPath(cmp.slug),
       sources: [compoundFile(cmp.a.id), compoundFile(cmp.b.id)],
     })),
+    { path: '/compare', sources: ['src/pages/compare/index.astro', ...allData] },
+    ...classes.map(group => ({ path: '/classes/' + group.id, sources: ['src/pages/classes/[id].astro', ...allData] })),
     { path: '/mass-check', sources: ['src/pages/mass-check.astro'] },
     { path: '/about', sources: ['src/pages/about.astro', ...all.map((c) => compoundFile(c.id))] },
   ];

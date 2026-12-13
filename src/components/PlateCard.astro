@@ -18,7 +18,7 @@ const H = headingLevel;
 const n = c.data.plate;
 const { tokens, average } = derive(c.data);
 const tube = c.data.structure.source === 'pdb';
-const ribbon = tube ? '' : letterRibbonSvg(tokens, 'thumb')
+const ribbon = tube ? '' : letterRibbonSvg(tokens, 'thumb', c.data.structure.source === 'none' && c.data.structure.sequenceOnly)
   .replace(/ role="img" aria-label="[^"]*"/, ' aria-hidden="true" focusable="false"');
 ---
 <a href={`/compounds/${c.id}`} class="plate-card no-underline">
@@ -42,3 +42,6 @@ const ribbon = tube ? '' : letterRibbonSvg(tokens, 'thumb')
     <InstrumentIcon name="mass" />{average.toFixed(2)} Da
   </span>
 </a>
+<label hidden class="plate-choice">
+  <input type="checkbox" value={c.id} data-compare={c.data.name} aria-label={`Compare ${c.data.name}`} /> Compare
+</label>

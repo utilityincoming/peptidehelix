@@ -1,0 +1,10 @@
+title: Gastrin-releasing peptide peptides
+description: Locate the ten residues of neuromedin-C at the C terminus of gastrin-releasing peptide.
+numbering:
+  label: Gastrin-releasing peptide residue numbering from 1
+  reference: grp
+  citation:
+    source: uniprot
+    id: P07492
+    url: https://www.uniprot.org/uniprotkb/P07492/entry
+    note: Human GRP, peptide feature “Gastrin-releasing peptide”, residues 24–50. Sequence version 2.

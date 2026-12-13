@@ -1,0 +1,11 @@
+title: PACAP peptides
+description: Compare the two amidated PACAP lengths with the separately encoded PACAP-related peptide.
+numbering:
+  label: PACAP-38 residue numbering from 1
+  reference: pacap-38
+  citation:
+    source: uniprot
+    id: P18509
+    url: https://www.uniprot.org/uniprotkb/P18509/entry
+    note: Human ADCYAP1, peptide feature “Pituitary adenylate cyclase-activating polypeptide 38”, residues
+      132–169. Sequence version 3.

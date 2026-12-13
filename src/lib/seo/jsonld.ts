@@ -85,7 +85,7 @@ export const moleculeId = (pageUrl: string) => `${pageUrl}#molecule`;
  * values; sameAs lists the cited database records.
  */
 export function compoundJsonLd(c: Compound, d: Derived, url: string, description: string): Node {
-  const sameAs = [...new Set(c.references.filter((r) => ['pubchem', 'uniprot', 'pdb'].includes(r.source)).map((r) => r.url))];
+  const sameAs = [...new Set(c.references.filter((r) => r.source === 'pubchem').map((r) => r.url))];
   return {
     '@type': 'MolecularEntity',
     '@id': moleculeId(url),

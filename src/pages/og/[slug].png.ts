@@ -31,6 +31,7 @@ export const GET: APIRoute = async ({ props }) => {
         plateLine: entry.data.plate !== undefined ? `${plateLabel(entry.data.plate)} · ${familyTitle}` : familyTitle,
         legend: plateLegend(entry.data),
         tokens: derive(entry.data).tokens,
+        sequenceOnly: entry.data.structure.source === 'none' && entry.data.structure.sequenceOnly,
         hasStructure: entry.data.structure.source === 'pdb',
       })
     : await renderDefaultOg(DEFAULT_ROW);

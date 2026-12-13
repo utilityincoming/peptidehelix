@@ -1,0 +1,38 @@
+name: PENK(143-183)
+aliases:
+- PENK-143-183
+- PENK 143–183
+nativeHormone: true
+sequence: DAEEDDSLANSSDLLKELLETGDNRERSHHQDGSDNEEEVS
+sequenceCitation:
+  source: uniprot
+  id: P01210
+  url: https://www.uniprot.org/uniprotkb/P01210/entry
+  note: Human PENK, peptide feature “PENK(143-183)”, residues 143–183. Sequence version 1.
+modifications: []
+comparedTo:
+- slug: met-enkephalin
+  reason: Both are annotated in human PENK. PENK(143-183) spans positions 143–183 and Met-enkephalin spans
+    100–104.
+  citation:
+    source: uniprot
+    id: P01210
+    url: https://www.uniprot.org/uniprotkb/P01210/entry
+    note: Human PENK, peptide feature “PENK(143-183)”, residues 143–183. Sequence version 1.
+plate: 45
+family: proenkephalin
+structure:
+  source: none
+  sequenceOnly: true
+  note: Sequence record only. Structural coverage has not been reviewed for this plate.
+helix:
+  relevant: false
+  note: No helical segment assigned in this sequence record.
+references:
+- source: uniprot
+  id: P01210
+  url: https://www.uniprot.org/uniprotkb/P01210/entry
+  note: Human PENK, peptide feature “PENK(143-183)”, residues 143–183. Sequence version 1.
+summary: PENK(143-183) spans residues 143–183 of the human PENK precursor. The 41-residue sequence begins with
+  DAE and ends with EVS.
+class: Human PENK precursor product

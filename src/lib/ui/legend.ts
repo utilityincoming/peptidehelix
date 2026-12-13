@@ -5,7 +5,7 @@ import { derive } from '../compound';
 export function structureLegend(s: Compound['structure']): string {
   if (s.source === 'pdb') return `PDB ${s.id}`;
   if (s.source === 'predicted') return `predicted (${s.model})`;
-  return 'no deposited structure';
+  return s.sequenceOnly ? 'Sequence only' : 'no deposited structure';
 }
 
 /** One-line mono legend for plate cards and OG images: "31 res · 4113.58 Da · PDB 4ZGM". */

@@ -1,0 +1,38 @@
+name: Neuropeptide BAM8-22
+aliases:
+- BAM8-22
+- PENK 217–231
+nativeHormone: true
+sequence: VGRPEWWMDYQKRYG
+sequenceCitation:
+  source: uniprot
+  id: P01210
+  url: https://www.uniprot.org/uniprotkb/P01210/entry
+  note: Human PENK, peptide feature “Neuropeptide BAM8-22”, residues 217–231. Sequence version 1.
+modifications: []
+comparedTo:
+- slug: met-enkephalin
+  reason: Both are annotated in human PENK. Neuropeptide BAM8-22 spans positions 217–231 and Met-enkephalin
+    spans 100–104.
+  citation:
+    source: uniprot
+    id: P01210
+    url: https://www.uniprot.org/uniprotkb/P01210/entry
+    note: Human PENK, peptide feature “Neuropeptide BAM8-22”, residues 217–231. Sequence version 1.
+plate: 49
+family: proenkephalin
+structure:
+  source: none
+  sequenceOnly: true
+  note: Sequence record only. Structural coverage has not been reviewed for this plate.
+helix:
+  relevant: false
+  note: No helical segment assigned in this sequence record.
+references:
+- source: uniprot
+  id: P01210
+  url: https://www.uniprot.org/uniprotkb/P01210/entry
+  note: Human PENK, peptide feature “Neuropeptide BAM8-22”, residues 217–231. Sequence version 1.
+summary: Neuropeptide BAM8-22 spans residues 217–231 of the human PENK precursor. The 15-residue sequence begins
+  with VGR and ends with RYG.
+class: Human PENK precursor product

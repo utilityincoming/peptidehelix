@@ -1,0 +1,46 @@
+name: Neuropeptide RFRP-1
+aliases:
+- RFRP-1
+- NPVF 81–92
+nativeHormone: true
+sequence: MPHSFANLPLRF
+sequenceCitation:
+  source: uniprot
+  id: Q9HCQ7
+  url: https://www.uniprot.org/uniprotkb/Q9HCQ7/entry
+  note: Human NPVF, peptide feature “Neuropeptide RFRP-1”, residues 81–92. Sequence version 3.
+modifications:
+- position: null
+  type: amidation
+  description: C-terminal amide at residue 12.
+  citation:
+    source: uniprot
+    id: Q9HCQ7
+    url: https://www.uniprot.org/uniprotkb/Q9HCQ7/entry
+    note: Human NPVF, peptide feature “Neuropeptide RFRP-1”, residues 81–92. Sequence version 3.
+comparedTo:
+- slug: npvf
+  reason: Both are annotated in human NPVF. Neuropeptide RFRP-1 spans positions 81–92 and Neuropeptide NPVF
+    spans 124–131.
+  citation:
+    source: uniprot
+    id: Q9HCQ7
+    url: https://www.uniprot.org/uniprotkb/Q9HCQ7/entry
+    note: Human NPVF, peptide feature “Neuropeptide RFRP-1”, residues 81–92. Sequence version 3.
+plate: 66
+family: npvf
+structure:
+  source: none
+  sequenceOnly: true
+  note: Sequence record only. Structural coverage has not been reviewed for this plate.
+helix:
+  relevant: false
+  note: No helical segment assigned in this sequence record.
+references:
+- source: uniprot
+  id: Q9HCQ7
+  url: https://www.uniprot.org/uniprotkb/Q9HCQ7/entry
+  note: Human NPVF, peptide feature “Neuropeptide RFRP-1”, residues 81–92. Sequence version 3.
+summary: Neuropeptide RFRP-1 spans residues 81–92 of the human NPVF precursor. The 12-residue sequence begins
+  with MPH and ends with LRF carrying a C-terminal amide.
+class: Human NPVF precursor product

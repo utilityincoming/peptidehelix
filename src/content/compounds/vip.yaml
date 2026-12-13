@@ -1,0 +1,38 @@
+name: VIP
+aliases:
+- Vasoactive intestinal peptide
+- VIP 125–152
+nativeHormone: true
+sequence: HSDAVFTDNYTRLRKQMAVKKYLNSILN
+sequenceCitation:
+  source: uniprot
+  id: P01282
+  url: https://www.uniprot.org/uniprotkb/P01282/entry
+  note: Human VIP, peptide feature “Vasoactive intestinal peptide”, residues 125–152. Sequence version 1.
+modifications:
+- position: null
+  type: amidation
+  description: C-terminal amide at residue 28.
+  citation:
+    source: uniprot
+    id: P01282
+    url: https://www.uniprot.org/uniprotkb/P01282/entry
+    note: Human VIP, peptide feature “Vasoactive intestinal peptide”, residues 125–152. Sequence version 1.
+comparedTo: []
+plate: 51
+family: vip
+structure:
+  source: none
+  sequenceOnly: true
+  note: Sequence record only. Structural coverage has not been reviewed for this plate.
+helix:
+  relevant: false
+  note: No helical segment assigned in this sequence record.
+references:
+- source: uniprot
+  id: P01282
+  url: https://www.uniprot.org/uniprotkb/P01282/entry
+  note: Human VIP, peptide feature “Vasoactive intestinal peptide”, residues 125–152. Sequence version 1.
+summary: Vasoactive intestinal peptide spans residues 125–152 of the human VIP precursor. The 28-residue sequence
+  begins with HSD and ends with ILN carrying a C-terminal amide.
+class: Human VIP precursor product

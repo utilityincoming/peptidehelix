@@ -1,4 +1,5 @@
 ---
+import { classes, classIds } from '../../lib/classes';
 import Base from '../../layouts/Base.astro';
 import ProvenanceBadge from '../../components/ProvenanceBadge.astro';
 import Viewer3D from '../../components/Viewer3D.astro';
@@ -86,6 +87,10 @@ const embedCode = `<iframe src="${embedUrl}" title="${c.name.replace(/"/g, '&quo
       {pairs.length > 0 && (
         <p class="mt-1 text-sm">Side by side: {pairs.map((x, i) => <>{i > 0 && ' · '}<a href={comparisonPath(x.slug)}>vs {x.other.data.name}</a></>)}</p>
       )}
+      <nav aria-label="Explore this compound" class="flex flex-wrap gap-3 my-4">
+        <a class="control" href={`/compare?ids=${slug}`}>Compare with…</a>
+        {classes.filter(group => classIds(c).includes(group.id)).map(group => <a class="control" href={'/classes/' + group.id}>{group.title}</a>)}
+      </nav>
       <p class="mt-3 max-w-3xl">{c.summary}</p>
     </header>
 

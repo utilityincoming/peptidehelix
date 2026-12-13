@@ -1,0 +1,45 @@
+name: Intestinal peptide PHM-27
+aliases:
+- PHM-27
+- VIP 81–107
+nativeHormone: true
+sequence: HADGVFTSDFSKLLGQLSAKKYLESLM
+sequenceCitation:
+  source: uniprot
+  id: P01282
+  url: https://www.uniprot.org/uniprotkb/P01282/entry
+  note: Human VIP, peptide feature “Intestinal peptide PHM-27”, residues 81–107. Sequence version 1.
+modifications:
+- position: null
+  type: amidation
+  description: C-terminal amide at residue 27.
+  citation:
+    source: uniprot
+    id: P01282
+    url: https://www.uniprot.org/uniprotkb/P01282/entry
+    note: Human VIP, peptide feature “Intestinal peptide PHM-27”, residues 81–107. Sequence version 1.
+comparedTo:
+- slug: vip
+  reason: Both are annotated in human VIP. Intestinal peptide PHM-27 spans positions 81–107 and VIP spans 125–152.
+  citation:
+    source: uniprot
+    id: P01282
+    url: https://www.uniprot.org/uniprotkb/P01282/entry
+    note: Human VIP, peptide feature “Intestinal peptide PHM-27”, residues 81–107. Sequence version 1.
+plate: 52
+family: vip
+structure:
+  source: none
+  sequenceOnly: true
+  note: Sequence record only. Structural coverage has not been reviewed for this plate.
+helix:
+  relevant: false
+  note: No helical segment assigned in this sequence record.
+references:
+- source: uniprot
+  id: P01282
+  url: https://www.uniprot.org/uniprotkb/P01282/entry
+  note: Human VIP, peptide feature “Intestinal peptide PHM-27”, residues 81–107. Sequence version 1.
+summary: Intestinal peptide PHM-27 spans residues 81–107 of the human VIP precursor. The 27-residue sequence
+  begins with HAD and ends with SLM carrying a C-terminal amide.
+class: Human VIP precursor product

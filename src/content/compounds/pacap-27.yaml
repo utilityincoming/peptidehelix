@@ -1,0 +1,49 @@
+name: PACAP-27
+aliases:
+- Pituitary adenylate cyclase-activating polypeptide 27
+- ADCYAP1 132–158
+nativeHormone: true
+sequence: HSDGIFTDSYSRYRKQMAVKKYLAAVL
+sequenceCitation:
+  source: uniprot
+  id: P18509
+  url: https://www.uniprot.org/uniprotkb/P18509/entry
+  note: Human ADCYAP1, peptide feature “Pituitary adenylate cyclase-activating polypeptide 27”, residues 132–158.
+    Sequence version 3.
+modifications:
+- position: null
+  type: amidation
+  description: C-terminal amide at residue 27.
+  citation:
+    source: uniprot
+    id: P18509
+    url: https://www.uniprot.org/uniprotkb/P18509/entry
+    note: Human ADCYAP1, peptide feature “Pituitary adenylate cyclase-activating polypeptide 27”, residues
+      132–158. Sequence version 3.
+comparedTo:
+- slug: pacap-38
+  reason: Both are annotated in human ADCYAP1. PACAP-27 spans positions 132–158 and PACAP-38 spans 132–169.
+  citation:
+    source: uniprot
+    id: P18509
+    url: https://www.uniprot.org/uniprotkb/P18509/entry
+    note: Human ADCYAP1, peptide feature “Pituitary adenylate cyclase-activating polypeptide 27”, residues
+      132–158. Sequence version 3.
+plate: 55
+family: pacap
+structure:
+  source: none
+  sequenceOnly: true
+  note: Sequence record only. Structural coverage has not been reviewed for this plate.
+helix:
+  relevant: false
+  note: No helical segment assigned in this sequence record.
+references:
+- source: uniprot
+  id: P18509
+  url: https://www.uniprot.org/uniprotkb/P18509/entry
+  note: Human ADCYAP1, peptide feature “Pituitary adenylate cyclase-activating polypeptide 27”, residues 132–158.
+    Sequence version 3.
+summary: Pituitary adenylate cyclase-activating polypeptide 27 spans residues 132–158 of the human ADCYAP1
+  precursor. The 27-residue sequence begins with HSD and ends with AVL carrying a C-terminal amide.
+class: Human ADCYAP1 precursor product

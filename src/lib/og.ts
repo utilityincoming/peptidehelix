@@ -63,7 +63,7 @@ function lockup(size: number): Node {
  * The letter-ribbon fallback drawn natively in satori (which has the mono face loaded),
  * from the same layout as the SVG, scaled from the 300 × 200 frame to `width`.
  */
-function ribbonNode(tokens: string[], width: number): Node {
+function ribbonNode(tokens: string[], width: number, sequenceOnly?: boolean): Node {
   const k = width / VIEW_W;
   const L = ribbonLayout(tokens);
   const rows = L.rows.map((row) => h('div', {
@@ -72,7 +72,7 @@ function ribbonNode(tokens: string[], width: number): Node {
   }, row.map((t) => h('span', { display: 'flex', width: L.cw * t.cells * k, color: CLASS_INFO[t.cls].fill }, t.text))));
   return h('div', { display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', width, height: VIEW_H * k, fontFamily: 'JetBrains Mono', fontSize: L.fs * k }, [
     h('div', { display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }, rows),
-    h('div', { display: 'flex', marginTop: 18 * k, fontSize: 12 * k, color: MUTED }, 'No deposited structure'),
+    h('div', { display: 'flex', marginTop: 18 * k, fontSize: 12 * k, color: MUTED }, sequenceOnly ? 'Sequence only' : 'No deposited structure'),
   ]);
 }
 
@@ -87,6 +87,7 @@ export interface OgCompound {
   legend: string;
   /** Sequence tokens, for the ribbon when there is no plate drawing of a structure. */
   tokens: string[];
+  sequenceOnly?: boolean;
   hasStructure: boolean;
 }
 
@@ -99,7 +100,7 @@ export async function renderCompoundOg(c: OgCompound): Promise<Uint8Array> {
   const art = c.hasStructure ? plateUri(c.slug, RIGHT * 2) : null;
   const right = art
     ? img(art, RIGHT, Math.round((RIGHT * VIEW_H) / VIEW_W), { position: 'absolute', right: 0, top: 105 })
-    : h('div', { position: 'absolute', right: 0, top: 105, display: 'flex' }, [ribbonNode(c.tokens, RIGHT)]);
+    : h('div', { position: 'absolute', right: 0, top: 105, display: 'flex' }, [ribbonNode(c.tokens, RIGHT, c.sequenceOnly)]);
   const tree = h('div', { position: 'relative', display: 'flex', width: 1200, height: 630, background: BG, fontFamily: 'Inter', color: INK }, [
     right,
     h('div', { position: 'absolute', top: 0, bottom: 0, left: 0, width: 600, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', boxSizing: 'border-box', padding: 56 }, [

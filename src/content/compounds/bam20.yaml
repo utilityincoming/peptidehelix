@@ -1,0 +1,38 @@
+name: Neuropeptide BAM20
+aliases:
+- BAM20
+- PENK 210–229
+nativeHormone: true
+sequence: YGGFMRRVGRPEWWMDYQKR
+sequenceCitation:
+  source: uniprot
+  id: P01210
+  url: https://www.uniprot.org/uniprotkb/P01210/entry
+  note: Human PENK, peptide feature “Neuropeptide BAM20”, residues 210–229. Sequence version 1.
+modifications: []
+comparedTo:
+- slug: met-enkephalin
+  reason: Both are annotated in human PENK. Neuropeptide BAM20 spans positions 210–229 and Met-enkephalin spans
+    100–104.
+  citation:
+    source: uniprot
+    id: P01210
+    url: https://www.uniprot.org/uniprotkb/P01210/entry
+    note: Human PENK, peptide feature “Neuropeptide BAM20”, residues 210–229. Sequence version 1.
+plate: 48
+family: proenkephalin
+structure:
+  source: none
+  sequenceOnly: true
+  note: Sequence record only. Structural coverage has not been reviewed for this plate.
+helix:
+  relevant: false
+  note: No helical segment assigned in this sequence record.
+references:
+- source: uniprot
+  id: P01210
+  url: https://www.uniprot.org/uniprotkb/P01210/entry
+  note: Human PENK, peptide feature “Neuropeptide BAM20”, residues 210–229. Sequence version 1.
+summary: Neuropeptide BAM20 spans residues 210–229 of the human PENK precursor. The 20-residue sequence begins
+  with YGG and ends with QKR.
+class: Human PENK precursor product

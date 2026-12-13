@@ -1,0 +1,45 @@
+name: Neuromedin-C
+aliases:
+- GRP 41–50
+nativeHormone: true
+sequence: GNHWAVGHLM
+sequenceCitation:
+  source: uniprot
+  id: P07492
+  url: https://www.uniprot.org/uniprotkb/P07492/entry
+  note: Human GRP, peptide feature “Neuromedin-C”, residues 41–50. Sequence version 2.
+modifications:
+- position: null
+  type: amidation
+  description: C-terminal amide at residue 10.
+  citation:
+    source: uniprot
+    id: P07492
+    url: https://www.uniprot.org/uniprotkb/P07492/entry
+    note: Human GRP, peptide feature “Neuromedin-C”, residues 41–50. Sequence version 2.
+comparedTo:
+- slug: grp
+  reason: Both are annotated in human GRP. Neuromedin-C spans positions 41–50 and Gastrin-releasing peptide
+    spans 24–50.
+  citation:
+    source: uniprot
+    id: P07492
+    url: https://www.uniprot.org/uniprotkb/P07492/entry
+    note: Human GRP, peptide feature “Neuromedin-C”, residues 41–50. Sequence version 2.
+plate: 61
+family: grp
+structure:
+  source: none
+  sequenceOnly: true
+  note: Sequence record only. Structural coverage has not been reviewed for this plate.
+helix:
+  relevant: false
+  note: No helical segment assigned in this sequence record.
+references:
+- source: uniprot
+  id: P07492
+  url: https://www.uniprot.org/uniprotkb/P07492/entry
+  note: Human GRP, peptide feature “Neuromedin-C”, residues 41–50. Sequence version 2.
+summary: Neuromedin-C spans residues 41–50 of the human GRP precursor. The 10-residue sequence begins with
+  GNH and ends with HLM carrying a C-terminal amide.
+class: Human GRP precursor product

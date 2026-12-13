@@ -1,0 +1,37 @@
+name: Alpha-neoendorphin
+aliases:
+- PDYN 175–184
+nativeHormone: true
+sequence: YGGFLRKYPK
+sequenceCitation:
+  source: uniprot
+  id: P01213
+  url: https://www.uniprot.org/uniprotkb/P01213/entry
+  note: Human PDYN, peptide feature “Alpha-neoendorphin”, residues 175–184. Sequence version 1.
+modifications: []
+comparedTo:
+- slug: dynorphin-a-1-17
+  reason: Both are annotated in human PDYN. Alpha-neoendorphin spans positions 175–184 and Dynorphin A(1-17)
+    spans 207–223.
+  citation:
+    source: uniprot
+    id: P01213
+    url: https://www.uniprot.org/uniprotkb/P01213/entry
+    note: Human PDYN, peptide feature “Alpha-neoendorphin”, residues 175–184. Sequence version 1.
+plate: 35
+family: prodynorphin
+structure:
+  source: none
+  sequenceOnly: true
+  note: Sequence record only. Structural coverage has not been reviewed for this plate.
+helix:
+  relevant: false
+  note: No helical segment assigned in this sequence record.
+references:
+- source: uniprot
+  id: P01213
+  url: https://www.uniprot.org/uniprotkb/P01213/entry
+  note: Human PDYN, peptide feature “Alpha-neoendorphin”, residues 175–184. Sequence version 1.
+summary: Alpha-neoendorphin spans residues 175–184 of the human PDYN precursor. The 10-residue sequence begins
+  with YGG and ends with YPK.
+class: Human PDYN precursor product

@@ -52,7 +52,7 @@ export { addFormulas };
 export function structureLabel(s: Compound['structure']): string {
   if (s.source === 'pdb') return `Experimental (PDB ${s.id})`;
   if (s.source === 'predicted') return `Predicted (${s.model}, ${s.confidence})`;
-  return 'No structure available';
+  return s.sequenceOnly ? 'Sequence only' : 'No structure available';
 }
 
 /** Served path of the structure file for a compound, or null. */

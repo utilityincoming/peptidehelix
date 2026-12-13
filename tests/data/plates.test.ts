@@ -37,7 +37,7 @@ describe('plate lock', () => {
     expect(m).toMatch(/never renumbered/);
   });
   it('unlocked number fails', () => {
-    const cs = [...current(), { slug: 'new-thing', plate: 40 }];
+    const cs = [...current(), { slug: 'new-thing', plate: Math.max(...Object.keys(lock.plates).map(Number)) + 1 }];
     expect(checkPlates(cs, lock).map((e) => e.message).join('\n')).toMatch(/not in plates\.lock\.json/);
   });
   it('a retired slug keeps its number reserved', () => {

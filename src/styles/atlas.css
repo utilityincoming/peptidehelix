@@ -144,3 +144,18 @@ li:has(> .plate-card) { min-width: 0; }
   .atlas-count { flex-wrap: wrap; padding-block: .5rem; gap: .5rem; }
   .family-links a:is(:first-child,:last-child) { border-radius: 0; }
 }
+
+li:has(> .plate-card) { position: relative; }
+.plate-card:has(+ .plate-choice:not([hidden])) { padding-bottom: 3.75rem; }
+.plate-choice { position: absolute; bottom: .25rem; left: 1.25rem; display: flex; align-items: center; gap: .5rem; min-height: 2.75rem; font-size: .875rem; cursor: pointer; }
+.plate-choice input { width: 1rem; height: 1rem; }
+.plate-choice:has(:disabled) { color: var(--color-muted); cursor: default; }
+.plate-card:has(+ label input:checked) { border-color: var(--color-accent); box-shadow: inset 0 0 0 1px var(--color-accent); }
+.compare-tray { position: sticky; bottom: .5rem; z-index: 10; display: flex; align-items: center; gap: .75rem; margin-top: 1rem; padding: .75rem 1rem; border-radius: var(--radius-panel); background: var(--color-forest); color: white; font-size: .875rem; }
+.compare-tray span { flex: 1; }
+.compare-tray .action-link { margin: 0; background: var(--color-mint); color: var(--color-forest); }
+.compare-tray :focus-visible { outline-color: white; }
+@media (max-width: 540px) {
+  .compare-tray { flex-wrap: wrap; }
+  .compare-tray span { flex-basis: 100%; }
+}

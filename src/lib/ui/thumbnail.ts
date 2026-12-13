@@ -16,5 +16,6 @@ export function thumbnailAlt(c: Compound): string {
   if (s.source === 'pdb') {
     return `2D projection of the Cα trace from PDB ${s.id}${s.chain ? ` chain ${s.chain}` : ''}, rotated about the long axis`;
   }
+  if (s.source === 'none' && s.sequenceOnly) return `Sequence of ${tokenize(c.sequence).length} residues`;
   return `Sequence of ${tokenize(c.sequence).length} residues set as a letter ribbon; no deposited structure`;
 }

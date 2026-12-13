@@ -69,8 +69,8 @@ function main() {
       tubes++;
     } else {
       const tokens = tokenize(d.sequence);
-      thumb = letterRibbonSvg(tokens, 'thumb');
-      plate = letterRibbonSvg(tokens, 'plate');
+      thumb = letterRibbonSvg(tokens, 'thumb', d.structure.sequenceOnly);
+      plate = letterRibbonSvg(tokens, 'plate', d.structure.sequenceOnly);
       ribbons++;
     }
     writeFileSync(join(OUT, `${slug}.svg`), thumb);

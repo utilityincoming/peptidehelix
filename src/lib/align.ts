@@ -42,7 +42,7 @@ export interface Cell { residue: string | null; number: number | null; kind: Cel
 export interface AlignedRow { slug: string; name: string; method: 'numbering' | 'pairwise'; identity: number; cells: Cell[] }
 export interface Alignment { columns: Column[]; rows: AlignedRow[] }
 
-export interface Member { slug: string; data: Compound; sharesNumbering: boolean }
+export interface Member { slug: string; data: Pick<Compound, 'name' | 'sequence' | 'numbering' | 'modifications'>; sharesNumbering: boolean }
 
 /** Column key for a reference position, or for the k-th residue inserted after reference position n. */
 const refKey = (n: number) => `r${String(n).padStart(4, '0')}`;

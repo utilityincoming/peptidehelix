@@ -1,0 +1,37 @@
+name: Leumorphin
+aliases:
+- PDYN 226–254
+nativeHormone: true
+sequence: YGGFLRRQFKVVTRSQEDPNAYSGELFDA
+sequenceCitation:
+  source: uniprot
+  id: P01213
+  url: https://www.uniprot.org/uniprotkb/P01213/entry
+  note: Human PDYN, peptide feature “Leumorphin”, residues 226–254. Sequence version 1.
+modifications: []
+comparedTo:
+- slug: dynorphin-a-1-17
+  reason: Both are annotated in human PDYN. Leumorphin spans positions 226–254 and Dynorphin A(1-17) spans
+    207–223.
+  citation:
+    source: uniprot
+    id: P01213
+    url: https://www.uniprot.org/uniprotkb/P01213/entry
+    note: Human PDYN, peptide feature “Leumorphin”, residues 226–254. Sequence version 1.
+plate: 41
+family: prodynorphin
+structure:
+  source: none
+  sequenceOnly: true
+  note: Sequence record only. Structural coverage has not been reviewed for this plate.
+helix:
+  relevant: false
+  note: No helical segment assigned in this sequence record.
+references:
+- source: uniprot
+  id: P01213
+  url: https://www.uniprot.org/uniprotkb/P01213/entry
+  note: Human PDYN, peptide feature “Leumorphin”, residues 226–254. Sequence version 1.
+summary: Leumorphin spans residues 226–254 of the human PDYN precursor. The 29-residue sequence begins with
+  YGG and ends with FDA.
+class: Human PDYN precursor product

@@ -1,0 +1,38 @@
+name: Neuropeptide NPVF
+aliases:
+- NPVF
+- NPVF 124–131
+nativeHormone: true
+sequence: VPNLPQRF
+sequenceCitation:
+  source: uniprot
+  id: Q9HCQ7
+  url: https://www.uniprot.org/uniprotkb/Q9HCQ7/entry
+  note: Human NPVF, peptide feature “Neuropeptide NPVF”, residues 124–131. Sequence version 3.
+modifications:
+- position: null
+  type: amidation
+  description: C-terminal amide at residue 8.
+  citation:
+    source: uniprot
+    id: Q9HCQ7
+    url: https://www.uniprot.org/uniprotkb/Q9HCQ7/entry
+    note: Human NPVF, peptide feature “Neuropeptide NPVF”, residues 124–131. Sequence version 3.
+comparedTo: []
+plate: 64
+family: npvf
+structure:
+  source: none
+  sequenceOnly: true
+  note: Sequence record only. Structural coverage has not been reviewed for this plate.
+helix:
+  relevant: false
+  note: No helical segment assigned in this sequence record.
+references:
+- source: uniprot
+  id: Q9HCQ7
+  url: https://www.uniprot.org/uniprotkb/Q9HCQ7/entry
+  note: Human NPVF, peptide feature “Neuropeptide NPVF”, residues 124–131. Sequence version 3.
+summary: Neuropeptide NPVF spans residues 124–131 of the human NPVF precursor. The 8-residue sequence begins
+  with VPN and ends with QRF carrying a C-terminal amide.
+class: Human NPVF precursor product

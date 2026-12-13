@@ -11,6 +11,9 @@ import rendererUrl from '3dmol/build/3Dmol.es6-min.js?url';
 type Viewer = {
   addModel: (data: string, format: string) => { selectedAtoms: (s: object) => unknown[] };
   setStyle: (sel: object, style: object) => void;
+  getView: () => number[];
+  setView: (view: number[], noLink: boolean) => void;
+  setViewChangeCallback: (callback: ((view: number[]) => void) | null) => void;
   zoomTo: () => void;
   render: () => void;
   clear: () => void;
@@ -49,6 +52,25 @@ class PhViewer extends HTMLElement {
   private viewer: Viewer | null = null;
   private io: IntersectionObserver | null = null;
   private started = false;
+  private syncing = false;
+
+  // Copy only the rotation quaternion. Each PDB chain has its own origin and scale.
+  private linkRotation(viewer: Viewer) {
+    const group = this.closest('#models');
+    if (!group) return;
+    viewer.setViewChangeCallback(view => {
+      if (this.syncing || !document.querySelector('#rotation input:checked')) return;
+      for (const peer of group.querySelectorAll<PhViewer>('ph-viewer')) {
+        if (peer === this || !peer.viewer) continue;
+        peer.syncing = true;
+        try {
+          peer.viewer.setView([...peer.viewer.getView().slice(0, 4), ...view.slice(4)], true);
+        } finally {
+          peer.syncing = false;
+        }
+      }
+    });
+  }
   private onPageHide = () => this.dispose();
   /** Restored from the back/forward cache after pagehide disposed the viewer: reset to the idle state. */
   private onPageShow = (e: PageTransitionEvent) => {
@@ -121,7 +143,7 @@ class PhViewer extends HTMLElement {
     this.io?.disconnect();
 
     if (!hasWebGL()) {
-      this.showFallback('3D view unavailable: this browser has WebGL turned off or unsupported. Showing the sequence and helical wheel instead.');
+      this.showFallback('3D view unavailable: this browser has WebGL turned off or unsupported. See the static reference below.');
       return;
     }
     const src = this.dataset.src ?? '';
@@ -144,6 +166,7 @@ class PhViewer extends HTMLElement {
     try {
       // Load the upstream browser distribution on demand as a same-origin module.
       const renderer: { createViewer: (el: HTMLElement, cfg: object) => Viewer } = await import(/* @vite-ignore */ rendererUrl);
+      if (!this.isConnected) return;
       const stage = this.querySelector<HTMLElement>('[data-role="stage"]')!;
       const status = this.querySelector<HTMLElement>('[data-role="status"]');
       host = document.createElement('div');
@@ -156,6 +179,7 @@ class PhViewer extends HTMLElement {
       v.zoomTo();
       v.render();
       this.viewer = v;
+      this.linkRotation(v);
       if (status) status.hidden = true;
       // Fade the canvas in over the poster (CSS: 150 ms, none under reduced motion).
       const shown = host;
@@ -178,6 +202,7 @@ class PhViewer extends HTMLElement {
     if (!v) return;
     try {
       const canvas = v.getCanvas?.() ?? this.querySelector('canvas');
+      v.setViewChangeCallback(null);
       v.clear();
       const gl = canvas?.getContext('webgl2') ?? canvas?.getContext('webgl');
       gl?.getExtension('WEBGL_lose_context')?.loseContext();
