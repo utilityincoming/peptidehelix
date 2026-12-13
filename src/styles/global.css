@@ -7,10 +7,6 @@
    Data: JetBrains Mono 400. */
 @import "@fontsource/source-serif-4/latin-500.css";
 @import "@fontsource/source-serif-4/latin-500-italic.css";
-@import "@fontsource/inter/latin-400.css";
-@import "@fontsource/inter/latin-500.css";
-@import "@fontsource/inter/latin-600.css";
-@import "@fontsource/inter/latin-700.css";
 @import "@fontsource/jetbrains-mono/latin-400.css";
 
 @theme {
@@ -104,4 +100,12 @@ main p { max-width: 68ch; }
   --color-hydrophobic: #f0c271; --color-polar: #7ed9cb;
   --color-basic: #a5c4ff; --color-acidic: #ffa9ac;
   --color-special: #d2b3ff; --color-nonstandard: #d0d9df;
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2");
 }

@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import inter from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 import Footer from '../components/Footer.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import WorkbenchNav from '../components/WorkbenchNav.astro';
@@ -49,6 +50,7 @@ const ld = noindex ? null : graph([
 <!doctype html>
 <html lang="en">
   <head>
+    <link rel="preload" href={inter} as="font" type="font/woff2" crossorigin />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>

@@ -6,7 +6,6 @@ import type { CompoundEntry } from '../lib/compounds';
 import { plateLabel } from '../lib/plate';
 import { structureLegend } from '../lib/ui/legend';
 import { thumbnailPath } from '../lib/ui/thumbnail';
-import { letterRibbonSvg } from '../lib/backbone';
 
 interface Props {
   c: CompoundEntry;
@@ -18,8 +17,6 @@ const H = headingLevel;
 const n = c.data.plate;
 const { tokens, average } = derive(c.data);
 const tube = c.data.structure.source === 'pdb';
-const ribbon = tube ? '' : letterRibbonSvg(tokens, 'thumb', c.data.structure.source === 'none' && c.data.structure.sequenceOnly)
-  .replace(/ role="img" aria-label="[^"]*"/, ' aria-hidden="true" focusable="false"');
 ---
 <a href={`/compounds/${c.id}`} class="plate-card no-underline">
   <span class="plate-meta">
@@ -28,9 +25,7 @@ const ribbon = tube ? '' : letterRibbonSvg(tokens, 'thumb', c.data.structure.sou
     <span class="ml-auto truncate text-muted">{familyTitle}</span>
   </span>
   <span class="plate-art">
-    {tube
-      ? <img src={thumbnailPath(c.id)} alt="" width="300" height="200" loading="lazy" decoding="async" />
-      : <span set:html={ribbon} />}
+    <img src={thumbnailPath(c.id)} alt="" width="300" height="200" loading="lazy" decoding="async" />
   </span>
   <span class:list={['structure-tag', { deposited: tube }]}>
     <InstrumentIcon name={tube ? 'structure' : 'sequence'} />{structureLegend(c.data.structure)}

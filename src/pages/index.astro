@@ -34,7 +34,7 @@ const featuredFamily = families.find((f) => f.id === 'glp-1');
       <a class="action-link" href="/compounds">Browse compound atlas <InstrumentIcon name="arrow" /></a>
     </div>
     {hero && hero.data.plate !== undefined && <figure class="ribbon-stage">
-      <a href={`/compounds/${hero.id}`}><img src="/semaglutide-ribbon.webp" alt="Semaglutide backbone ribbon from PDB 4ZGM chain B" width="1200" height="720" fetchpriority="high"/></a>
+      <a href={`/compounds/${hero.id}`}><img src="/semaglutide-ribbon.webp" srcset="/semaglutide-ribbon-small.webp 640w, /semaglutide-ribbon.webp 1200w" sizes="(max-width: 760px) min(88vw, 373px), min(42vw, 580px)" alt="Semaglutide backbone ribbon from PDB 4ZGM chain B" width="1200" height="720" fetchpriority="high"/></a>
       <figcaption>{hero.data.name} · {heroSource}</figcaption>
     </figure>}
   </section>

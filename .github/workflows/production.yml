@@ -1,0 +1,27 @@
+name: Production browser checks
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '27 9 * * 2'
+permissions:
+  contents: read
+jobs:
+  production:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Install Playwright (library only, no browser download)
+        run: npm install --no-save playwright@1.63.0
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+      - name: Check live pages and interactions
+        run: npx vitest run --config vitest.visual.config.ts
+        env:
+          CHECK_PRODUCTION: '1'
+          CHROME_PATH: /usr/bin/google-chrome
