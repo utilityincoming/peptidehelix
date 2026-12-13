@@ -16,6 +16,9 @@ import { join, extname, normalize } from 'node:path';
 export const PAGES = [
   '/',
   '/compounds',
+  '/compare',
+  '/classes/amidated',
+  '/analogs/proenkephalin',
   '/compounds/semaglutide',
   '/compounds/bpc-157',
   '/analogs/glp-1',

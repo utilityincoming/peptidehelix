@@ -1,4 +1,6 @@
 ---
+import CompareTray from '../../components/CompareTray.astro';
+import { classes } from '../../lib/classes';
 import Base from '../../layouts/Base.astro';
 import PlateCard from '../../components/PlateCard.astro';
 import { allCompounds, allFamilies, familyMembers } from '../../lib/compounds';
@@ -40,6 +42,10 @@ const jsonLd = [compoundListNode(listId, listed.map((c) => ({ name: c.data.name,
     structure. Backbone drawings share one scale, so a longer drawing is a longer chain.
   </p>
 
+  <nav class="my-6 flex flex-wrap gap-3" aria-label="Browse by chemistry">
+    <a class="control" href="/compare">Compare peptides →</a>
+    {classes.map(group => <a class="control" href={'/classes/' + group.id}>{group.title}</a>)}
+  </nav>
   {families.map((f) => {
     const members = familyMembers(all, f.id);
     return (
@@ -73,4 +79,5 @@ const jsonLd = [compoundListNode(listId, listed.map((c) => ({ name: c.data.name,
       ))}
     </section>
   )}
+  <CompareTray />
 </Base>

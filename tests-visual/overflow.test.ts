@@ -107,3 +107,30 @@ it('groups parent deletions and jumps using published reference numbers', async 
     await page.close();
   }
 });
+
+it('keeps four atlas choices in order across reload and exports a vector comparison', async () => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  try {
+    await page.goto(base);
+    const ids = ['ghrh', 'cjc-1295', 'vip', 'pacap-38'];
+    for (const slug of ids) await page.locator(`[data-compare][value="${slug}"]`).check();
+    expect(await page.locator('[data-compare]:enabled').count()).toBe(4);
+    await page.locator('.compare-tray a').click();
+    await page.waitForSelector('#alignment .residue');
+    await page.reload();
+    await page.waitForSelector('#alignment .residue');
+    expect(new URL(page.url()).searchParams.get('ids')).toBe(ids.join(','));
+    expect(await page.locator('#alignment tbody tr').count()).toBe(4);
+    expect(await page.locator('#alignment [data-modified]').first().textContent()).toContain('D-Ala');
+    expect(await page.locator('#charts output').count()).toBe(24);
+    expect(await page.locator('#models article').count()).toBe(4);
+    const download = page.waitForEvent('download');
+    await page.locator('#save-chart').click();
+    expect((await download).suggestedFilename()).toBe('peptidehelix-comparison.svg');
+    await page.getByLabel('Peptide 4', { exact: true }).selectOption('');
+    expect(await page.locator('#alignment tbody tr').count()).toBe(3);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  } finally {
+    await page.close();
+  }
+});

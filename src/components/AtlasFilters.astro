@@ -1,8 +1,10 @@
 ---
+import { allFamilies } from '../lib/compounds';
+const families = await allFamilies();
 const facets = [
-  ['Family', 'family', [['all', 'All'], ['ghrh', 'GHRH'], ['glp-1', 'Incretin & glucagon'], ['glp-2', 'GLP-2'], ['other', 'Other']]],
-  ['3D structure', 'structure', [['all', 'All'], ['pdb', 'Has PDB structure'], ['none', 'No deposited structure']]],
-  ['Chemistry', 'chemistry', [['all', 'All'], ['lipidated', 'Lipidated'], ['noncanonical', 'Non-canonical (D-AA / Aib)'], ['native', 'Native']]],
+  ['Family', 'family', [['all', 'All'], ['ghrh', 'GHRH'], ['glp-1', 'Incretin & glucagon'], ['glp-2', 'GLP-2'], ...families.filter(f => !['ghrh','glp-1','glp-2'].includes(f.id)).map(f => [f.id, f.data.title.replace(/ peptides$/, '')] as const), ['other', 'Other']]],
+  ['3D structure', 'structure', [['all', 'All'], ['pdb', 'Has PDB structure'], ['none', 'No deposited structure'], ['sequence', 'Sequence only']]],
+  ['Chemistry', 'chemistry', [['all', 'All'], ['amidated', 'C-terminal amide'], ['lipidated', 'Lipidated'], ['noncanonical', 'Non-canonical (D-AA / Aib)'], ['native', 'Native']]],
 ] as const;
 ---
 <div class="atlas-filters">

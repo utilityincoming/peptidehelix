@@ -11,8 +11,8 @@ const active = families.find(f => path === `/analogs/${f.id}`);
   <nav aria-label="Primary" class="nav-inner">
     <a href="/" class="wordmark" aria-label="PeptideHelix home"><span aria-hidden="true" set:html={mark}/>Peptide<b>Helix</b></a>
     <details class="family-menu">
-      <summary>{active?.id.toUpperCase() ?? 'Explore'} <span aria-hidden="true">⌄</span></summary>
-      <div class="nav-pop"><a href="/compounds">Compound atlas</a>{families.map(f => <a href={`/analogs/${f.id}`} aria-current={active?.id === f.id ? 'page' : undefined}>{f.data.title}</a>)}<a href="/mass-check">Mass check</a><a href="/about">About</a></div>
+      <summary>{active && active.id.length <= 5 ? active.id.toUpperCase() : 'Explore'} <span aria-hidden="true">⌄</span></summary>
+      <div class="nav-pop"><a href="/compounds">Compound atlas</a><a href="/compare">Compare peptides</a>{families.map(f => <a href={`/analogs/${f.id}`} aria-current={active?.id === f.id ? 'page' : undefined}>{f.data.title}</a>)}<a href="/mass-check">Mass check</a><a href="/about">About</a></div>
     </details>
     <a class="desktop-link" href="/compounds">Compound atlas</a><a class="desktop-link" href="/mass-check"><InstrumentIcon name="mass" />Mass check</a>
     <button hidden class="search-launch" aria-label="Search peptides" aria-haspopup="dialog"><InstrumentIcon name="search" /><span>Search peptides</span><kbd>⌘ K</kbd></button>

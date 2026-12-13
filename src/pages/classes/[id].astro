@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import { classes, classIds } from '../../lib/classes';
+import { allCompounds, allFamilies } from '../../lib/compounds';
+import { compoundListNode } from '../../lib/seo/jsonld';
+import { abs } from '../../lib/seo/site';
+import PlateCard from '../../components/PlateCard.astro';
+import CompareTray from '../../components/CompareTray.astro';
+
+export function getStaticPaths() {
+  return classes.map(group => ({ params: { id: group.id }, props: { group } }));
+}
+interface Props { group: typeof classes[number] }
+const { group } = Astro.props;
+const path = '/classes/' + group.id;
+const members = (await allCompounds()).filter(c => classIds(c.data).includes(group.id));
+const families = await allFamilies();
+const list = abs(path) + '#plates';
+---
+<Base title={group.title} description={group.description} path={path} pageType="CollectionPage"
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Compounds', path: '/compounds' }, { name: group.title, path }]}
+  mainEntityId={list} jsonLd={[compoundListNode(list, members.map(c => ({ name: c.data.name, path: '/compounds/' + c.id })))]}>
+  <h1 class="text-3xl">{group.title}</h1>
+  <p class="my-4 text-muted">{group.description}</p>
+  <h2 class="text-xl font-semibold">{members.length} plates</h2>
+  <ul class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    {members.map(c => <li><PlateCard c={c} familyTitle={families.find(f => f.id === c.data.family)?.data.title ?? 'Other compounds'} /></li>)}
+  </ul>
+  <CompareTray />
+</Base>

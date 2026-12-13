@@ -1,0 +1,114 @@
+---
+import Base from '../../layouts/Base.astro';
+import Viewer3D from '../../components/Viewer3D.astro';
+import ModificationSummary from '../../components/ModificationSummary.astro';
+import ResidueLegend from '../../components/ResidueLegend.astro';
+import CitationLink from '../../components/CitationLink.astro';
+import { allCompounds } from '../../lib/compounds';
+import { comparisons } from '../../lib/compare';
+import { structureFile, structureLabel, derive } from '../../lib/compound';
+import { NW_LABEL } from '../../lib/align';
+import { platePath, thumbnailAlt } from '../../lib/ui/thumbnail';
+import { gravy, isoelectricPoint, netChargeAtPH } from '../../lib/chem';
+import { compoundListNode } from '../../lib/seo/jsonld';
+import { abs } from '../../lib/seo/site';
+
+const all = await allCompounds();
+const pairs = comparisons(all);
+const list = abs('/compare') + '#pairs';
+const records = all.map(({id, data}) => {
+  const { name, sequence, numbering, modifications } = data;
+  const d = derive(data);
+  return {
+    slug: id, data: { name, sequence, numbering, modifications },
+    parent: data.derivedFrom?.slug,
+    values: [d.tokens.length, d.average, d.monoisotopic, netChargeAtPH(d.tokens, 7.4, d.charge), isoelectricPoint(d.tokens, d.charge), gravy(d.tokens)],
+    source: data.sequenceCitation.url,
+  };
+});
+---
+<Base path="/compare" title="Compare peptide sequences, structures and properties"
+  description="Align two to four peptides, compare molecular masses, charge, pI and hydropathy, explore linked 3D structures and export a vector figure."
+  pageType="CollectionPage" mainEntityId={list}
+  jsonLd={[compoundListNode(list, pairs.map(p => ({ name: p.b.data.name + ' vs ' + p.a.data.name, path: '/compare/' + p.slug })))]}>
+  <h1 class="text-3xl">Compare peptides</h1>
+  <p class="my-3 text-muted">Choose two to four plates. The first peptide sets the reference for every row.</p>
+  <div id="comparison" hidden data-records={JSON.stringify(records)}>
+    <section class="work-panel">
+      <div class="comparison-grid">
+        {['Reference', 'Peptide 2', 'Peptide 3', 'Peptide 4'].map(label =>
+          <label class="text-sm font-semibold">{label}
+            <select class="control mt-2 w-full" aria-label={label}>
+              <option value="">Select peptide</option>
+              {all.map(c => <option value={c.id}>{c.data.name}</option>)}
+            </select>
+          </label>)}
+      </div>
+      <div class="mt-4 flex flex-wrap items-center gap-3">
+        <button id="copy-url" class="control">Copy link</button>
+        <button id="save-chart" class="control">Export SVG</button>
+        <a href="/compounds" class="text-sm">Browse plates</a>
+        <span role="status" class="text-sm text-muted"></span>
+      </div>
+    </section>
+    <div id="results" class="mt-4 space-y-4">
+      <section class="work-panel">
+        <h2>Aligned sequences</h2>
+        <div id="alignment"></div>
+        <ResidueLegend />
+        <details class="methods"><summary>How to read this alignment</summary>
+          Derived rows sharing the reference numbering use published positions. Other rows use {NW_LABEL} against the first sequence.
+          A dash marks a gap, an outlined residue marks a substitution or insertion, and ◆ marks an annotation.
+          Computed similarities do not establish ancestry. Identity counts matching sequence tokens divided by reference length.
+        </details>
+      </section>
+      <section class="work-panel">
+        <h2>Physicochemical properties</h2>
+        <div id="charts"></div>
+        <p class="mt-3 text-xs text-muted">Bars share a scale within each property. Charge and GRAVY extend left of zero for negative values. See each plate for calculation methods.</p>
+      </section>
+      <section class="work-panel">
+        <h2>Structures and modifications</h2>
+        <p class="mb-3 text-sm text-muted">Each model retains its deposited coordinate frame. Linked rotation does not superimpose the structures.</p>
+        <label id="rotation" class="mb-4 block text-sm"><input type="checkbox" checked /> Link rotation across loaded models</label>
+        <div id="models" class="comparison-grid"></div>
+      </section>
+    </div>
+  </div>
+  <template id="track-template">
+    <ph-alignment class="highlight">
+      <div class="alignment-controls">
+        <label data-toggle><input type="checkbox" checked /> Show differences only</label>
+        <label data-jump>Jump to residue # <select><option value="">Choose residue</option></select></label>
+      </div>
+      <div class="track-frame">
+        <div class="track" tabindex="0" role="region" aria-label="Scrollable sequence alignment">
+          <table class="msa"><thead><tr><th>Reference</th></tr></thead><tbody></tbody></table>
+        </div>
+      </div>
+      <p class="residue-note" aria-live="polite">Use arrow keys to inspect residues across rows.</p>
+    </ph-alignment>
+  </template>
+  {all.map(({id, data}) => {
+    const src = structureFile(data.structure);
+    return <template id={'model-' + id}>
+      <article>
+        <h3 class="font-semibold"><a href={'/compounds/' + id}>{data.name}</a></h3>
+        <p class="my-2 text-sm text-muted">{structureLabel(data.structure)}</p>
+        {src && <Viewer3D src={src} label={data.name} residues={derive(data).tokens.length} compact poster={platePath(id)} posterAlt={thumbnailAlt(data)}>
+          <span slot="fallback" class="font-mono break-all">{data.sequence}</span>
+        </Viewer3D>}
+        {data.structure.note && <p class="my-2 text-xs text-muted">{data.structure.note}</p>}
+        <p class="text-sm">Sequence · <CitationLink c={data.sequenceCitation} compact /></p>
+        {data.modifications.length ? <ModificationSummary modifications={data.modifications} sources /> : <p class="mt-2 text-sm">No annotated modifications.</p>}
+      </article>
+    </template>;
+  })}
+  <section class="work-panel mt-6">
+    <h2>Cited comparisons</h2>
+    <ul class="grid gap-3 sm:grid-cols-2 text-sm">
+      {pairs.map(p => <li><a href={'/compare/' + p.slug}>{p.b.data.name} vs {p.a.data.name}</a></li>)}
+    </ul>
+  </section>
+</Base>
+<script>import '../../components/islands/comparison';</script>

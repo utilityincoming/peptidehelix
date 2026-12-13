@@ -54,6 +54,7 @@ const changes = new Map<string, number>();
 for (const member of members) {
   for (const type of new Set(member.data.modifications.map(m => m.type))) changes.set(type, (changes.get(type) ?? 0) + 1);
 }
+const hasDerivations = members.some(m => m.data.derivedFrom);
 const primary = [...changes].sort((a,b) => b[1] - a[1]).slice(0, 3).map(([name]) => name);
 const targets = [...new Set(members.flatMap(m => m.data.receptorProfile?.targets ?? []))];
 ---
@@ -70,7 +71,7 @@ const targets = [...new Set(members.flatMap(m => m.data.receptorProfile?.targets
     <div class="hero-copy">
       <p class="eyelabel">Analog workbench</p>
       <h1>{f.title}</h1><p>{f.description}</p>
-        <div class="hero-tags"><a data-peptide={ref.id} href={`/compounds/${ref.id}`}>Canonical · {ref.data.name}</a>{targets.map(t => <span>{t} receptor</span>)}</div>
+        <div class="hero-tags"><a data-peptide={ref.id} href={`/compounds/${ref.id}`}>{hasDerivations ? 'Canonical' : 'Reference'} · {ref.data.name}</a>{targets.map(t => <span>{t} receptor</span>)}</div>
     </div>
     <figure class="structure-plate">
       <img src={platePath(ref.id)} alt={thumbnailAlt(ref.data)} width="600" height="400"/>
@@ -84,8 +85,11 @@ const targets = [...new Set(members.flatMap(m => m.data.receptorProfile?.targets
     <div><dt>Primary modifications</dt><dd>{primary.join(' · ') || 'None recorded'}</dd></div>
   </dl>
   <section class="work-panel">
-    <h2>Multiple sequence alignment</h2>
-    <AlignmentTable alignment={alignment} refSlug={ref.id} byId={byId} canonical />
+    <div class="flex flex-wrap gap-x-4 justify-between items-baseline mb-2">
+      <h2>Multiple sequence alignment</h2>
+      <a class="text-sm mb-3" href={`/compare?ids=${ordered.slice(0, 4).map(m => m.id).join(',')}`}>Compare {ordered.length > 4 ? 'first four' : 'these'} peptides →</a>
+    </div>
+    <AlignmentTable alignment={alignment} refSlug={ref.id} byId={byId} canonical={hasDerivations} />
     <details class="methods"><summary>Alignment method and numbering</summary>
       <div class="text-sm text-muted max-w-3xl mb-3 space-y-1">
     <p>
