@@ -57,6 +57,7 @@ These rules apply to every change. When a request conflicts with them, stop and 
 | `npm ci` | Install exact dependencies |
 | `npm run dev` | Local dev server |
 | `npm test` | Vitest: chemistry, validators, URL-state fuzzing, data integrity |
+| `npm run test:visual` | Build, then check every page for horizontal overflow at 320/390/768/1280 px (needs Playwright) |
 | `npm run lint` | ESLint (bans `innerHTML`, `eval` and friends) |
 | `npm run typecheck` | `astro check` |
 | `npm run check:data` | Strict schema + cross-record checks; warns on >0.05% mass deviation |

@@ -2,8 +2,8 @@
  * Shared helpers for the visual tooling (screenshots and the overflow check).
  * Playwright is not a project dependency; it is resolved from wherever it is
  * installed (a local node_modules, or this environment's global tools) and
- * imported by path so the scripts run anywhere Playwright exists. None of this
- * runs in CI (it is kept out of the default `npm test` glob).
+ * imported by path so the scripts run anywhere Playwright exists. CI's `visual` job installs it
+ * for that job only; the default `npm test` glob never loads it.
  */
 import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
@@ -21,6 +21,7 @@ export const PAGES = [
   '/analogs/glp-1',
   '/analogs/ghrh',
   '/analogs/glp-2',
+  '/compare/semaglutide-vs-glp-1',
   '/mass-check',
   '/about',
   '/brand',
