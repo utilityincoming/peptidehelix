@@ -1,5 +1,6 @@
 ---
 import { allCompounds, allFamilies } from '../lib/compounds';
+import InstrumentIcon from './InstrumentIcon.astro';
 import mark from '../assets/brand/logo-mark.svg?raw';
 const [compounds, families] = await Promise.all([allCompounds(), allFamilies()]);
 interface Props { path: string }
@@ -13,8 +14,8 @@ const active = families.find(f => path === `/analogs/${f.id}`);
       <summary>{active?.id.toUpperCase() ?? 'Explore'} <span aria-hidden="true">⌄</span></summary>
       <div class="nav-pop"><a href="/compounds">Compound atlas</a>{families.map(f => <a href={`/analogs/${f.id}`} aria-current={active?.id === f.id ? 'page' : undefined}>{f.data.title}</a>)}<a href="/mass-check">Mass check</a><a href="/about">About</a></div>
     </details>
-    <a class="desktop-link" href="/compounds">Compound atlas</a><a class="desktop-link" href="/mass-check">Mass check</a>
-    <button hidden class="search-launch" aria-label="Search peptides" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><span>Search peptides</span><kbd>⌘ K</kbd></button>
+    <a class="desktop-link" href="/compounds">Compound atlas</a><a class="desktop-link" href="/mass-check"><InstrumentIcon name="mass" />Mass check</a>
+    <button hidden class="search-launch" aria-label="Search peptides" aria-haspopup="dialog"><InstrumentIcon name="search" /><span>Search peptides</span><kbd>⌘ K</kbd></button>
     <button hidden class="theme-switch" aria-label="Dark theme" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14a8 8 0 0 1-10-10 8.5 8.5 0 1 0 10 10Z"/></svg></button>
   </nav>
 </header>
