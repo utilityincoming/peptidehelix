@@ -25,7 +25,7 @@ function verifyPositions(file: string, sequence: string, start: number, offset: 
   const tokens = tokenize(sequence);
   const codes: Record<string, string> = { ...THREE_TO_ONE, AIB: '[Aib]', '2ML': '[aMeL]' };
   for (const line of readFileSync(file, 'utf8').split('\n')) {
-    if (!/^(ATOM  |HETATM)/.test(line) || line.slice(12, 16).trim() !== 'CA') continue;
+    if (!/^(ATOM {2}|HETATM)/.test(line) || line.slice(12, 16).trim() !== 'CA') continue;
     const number = Number(line.slice(22, 26)) - offset;
     const residue = codes[line.slice(17, 20)];
     if (!residue || tokens[number - start] !== residue) {

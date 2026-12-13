@@ -62,6 +62,7 @@ function drawAlignment(alignment: Alignment, plates: Plate[]) {
       button.className = 'residue ' + CLASS_INFO[cls].text;
       button.tabIndex = -1;
       button.dataset.kind = cell.kind;
+      if (cell.number !== null) button.dataset.position = String(cell.number);
       if (cls === 'nonstandard' && cell.residue) button.dataset.modified = '';
       button.textContent = label;
       if (cell.mods.length) {

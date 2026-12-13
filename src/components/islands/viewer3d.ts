@@ -7,17 +7,12 @@
  * All text is written with textContent; no HTML strings.
  */
 import rendererUrl from '3dmol/build/3Dmol.es6-min.js?url';
+import { setupModel, type InteractiveViewer } from './model-controls';
 
-type Viewer = {
+type Viewer = InteractiveViewer & {
   addModel: (data: string, format: string) => { selectedAtoms: (s: object) => unknown[] };
-  setStyle: (sel: object, style: object) => void;
-  getView: () => number[];
-  setView: (view: number[], noLink: boolean) => void;
   setViewChangeCallback: (callback: ((view: number[]) => void) | null) => void;
-  zoomTo: () => void;
-  render: () => void;
   clear: () => void;
-  resize: () => void;
   getCanvas?: () => HTMLCanvasElement;
 };
 
@@ -52,6 +47,7 @@ class PhViewer extends HTMLElement {
   private viewer: Viewer | null = null;
   private io: IntersectionObserver | null = null;
   private started = false;
+  private cleanup?: () => void;
   private syncing = false;
 
   // Copy only the rotation quaternion. Each PDB chain has its own origin and scale.
@@ -165,8 +161,10 @@ class PhViewer extends HTMLElement {
     let host: HTMLDivElement | null = null;
     try {
       // Load the upstream browser distribution on demand as a same-origin module.
-      const renderer: { createViewer: (el: HTMLElement, cfg: object) => Viewer } = await import(/* @vite-ignore */ rendererUrl);
+      const renderer: { setSyncSurface: (sync: boolean) => void; createViewer: (el: HTMLElement, cfg: object) => Viewer } = await import(/* @vite-ignore */ rendererUrl);
       if (!this.isConnected) return;
+      // Avoid blob workers under the site's same-origin content security policy.
+      renderer.setSyncSurface(true);
       const stage = this.querySelector<HTMLElement>('[data-role="stage"]')!;
       const status = this.querySelector<HTMLElement>('[data-role="status"]');
       host = document.createElement('div');
@@ -175,10 +173,10 @@ class PhViewer extends HTMLElement {
       const v = renderer.createViewer(host, { backgroundColor: 'white', antialias: true });
       const model = v.addModel(text, 'pdb');
       if (!model || model.selectedAtoms({}).length === 0) throw new Error('the file contained no atoms');
-      v.setStyle({}, { cartoon: { color: '#b9b3a4', opacity: 0.9 }, stick: { radius: 0.14, colorfunc: colorFor } });
+      this.viewer = v;
+      this.cleanup = setupModel(this, v, colorFor);
       v.zoomTo();
       v.render();
-      this.viewer = v;
       this.linkRotation(v);
       if (status) status.hidden = true;
       // Fade the canvas in over the poster (CSS: 150 ms, none under reduced motion).
@@ -198,6 +196,8 @@ class PhViewer extends HTMLElement {
   dispose() {
     this.io?.disconnect();
     const v = this.viewer;
+    this.cleanup?.();
+    this.cleanup = undefined;
     this.viewer = null;
     if (!v) return;
     try {
@@ -206,7 +206,7 @@ class PhViewer extends HTMLElement {
       v.clear();
       const gl = canvas?.getContext('webgl2') ?? canvas?.getContext('webgl');
       gl?.getExtension('WEBGL_lose_context')?.loseContext();
-      canvas?.parentElement?.remove();
+      this.querySelector('.viewer-host')?.remove();
     } catch {
       /* best effort */
     }

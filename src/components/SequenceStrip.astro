@@ -19,7 +19,7 @@ const { tokens, numbers, modifications = [], caption = 'Sequence' } = Astro.prop
       const cls = label !== displayCode(t) ? 'nonstandard' : residueClass(t);
       const mark = mods.map(m => m.description).join(' · ');
       return (
-        <li class="sequence-token flex flex-col items-center w-10" title={`${numbers[i]}: ${displayCode(t)} (${CLASS_INFO[cls].label})${mark ? ' — ' + mark : ''}`}>
+        <li data-position={numbers[i]} class="sequence-token flex flex-col items-center w-10" title={`${numbers[i]}: ${displayCode(t)} (${CLASS_INFO[cls].label})${mark ? ' — ' + mark : ''}`}>
           <span class="text-[10px] text-muted leading-none mb-1">{numbers[i]}</span>
           {(mark || cls === 'nonstandard') ?
             <details class="sequence-detail"><summary class="mod-chip" aria-label={`Residue ${numbers[i]}, ${label}. Show notes`}>{label}</summary>
