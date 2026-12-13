@@ -14,7 +14,8 @@ let base: string;
 let browser: any;
 
 beforeAll(async () => {
-  ({ server, base } = await serveDist());
+  if (process.env.CHECK_PRODUCTION === '1') base = 'https://peptidehelix.com';
+  else ({ server, base } = await serveDist());
   browser = await (await loadChromium()).launch({ executablePath: process.env.CHROME_PATH });
 }, 120_000);
 

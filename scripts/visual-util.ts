@@ -58,7 +58,7 @@ export function serveDist(port = 0): Promise<{ server: Server; base: string }> {
   const cfg = JSON.parse(readFileSync('vercel.json', 'utf8'));
   const TYPES: Record<string, string> = {
     '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css',
-    '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon', '.webmanifest': 'application/manifest+json',
+    '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.ico': 'image/x-icon', '.webmanifest': 'application/manifest+json',
     '.xml': 'application/xml', '.txt': 'text/plain', '.pdb': 'chemical/x-pdb', '.json': 'application/json',
     '.woff2': 'font/woff2', '.woff': 'font/woff',
   };

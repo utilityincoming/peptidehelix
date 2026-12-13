@@ -12,7 +12,7 @@ import { setupModel, type InteractiveViewer } from './model-controls';
 type Viewer = InteractiveViewer & {
   addModel: (data: string, format: string) => { selectedAtoms: (s: object) => unknown[] };
   setViewChangeCallback: (callback: ((view: number[]) => void) | null) => void;
-  clear: () => void;
+  destroy: () => void;
   getCanvas?: () => HTMLCanvasElement;
 };
 
@@ -171,9 +171,9 @@ class PhViewer extends HTMLElement {
       host.className = 'viewer-host absolute inset-0';
       stage.prepend(host);
       const v = renderer.createViewer(host, { backgroundColor: 'white', antialias: true });
+      this.viewer = v;
       const model = v.addModel(text, 'pdb');
       if (!model || model.selectedAtoms({}).length === 0) throw new Error('the file contained no atoms');
-      this.viewer = v;
       this.cleanup = setupModel(this, v, colorFor);
       v.zoomTo();
       v.render();
@@ -203,7 +203,7 @@ class PhViewer extends HTMLElement {
     try {
       const canvas = v.getCanvas?.() ?? this.querySelector('canvas');
       v.setViewChangeCallback(null);
-      v.clear();
+      v.destroy();
       const gl = canvas?.getContext('webgl2') ?? canvas?.getContext('webgl');
       gl?.getExtension('WEBGL_lose_context')?.loseContext();
       this.querySelector('.viewer-host')?.remove();
