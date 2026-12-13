@@ -1,0 +1,62 @@
+---
+import type { CompoundEntry, FamilyEntry } from '../lib/compounds';
+import { derive } from '../lib/compound';
+import { gravy, isoelectricPoint, netChargeAtPH } from '../lib/chem';
+import { structureLegend } from '../lib/ui/legend';
+import { platePath } from '../lib/ui/thumbnail';
+
+interface Props { plates: CompoundEntry[]; families: FamilyEntry[] }
+const { plates, families } = Astro.props;
+const records = plates.map(({ id, data }) => {
+  const d = derive(data);
+  const family = families.find(f => f.id === data.family);
+  return {
+    id, name: data.name, family: family?.id ?? 'other',
+    group: family?.data.title.replace(/ peptides$/, '') ?? 'Other',
+    reference: family?.data.numbering?.reference === id,
+    parent: data.derivedFrom?.slug,
+    compared: data.comparedTo.map(r => r.slug),
+    source: structureLegend(data.structure), image: platePath(id),
+    values: [d.average, netChargeAtPH(d.tokens, 7.4, d.charge), isoelectricPoint(d.tokens, d.charge), gravy(d.tokens)],
+  };
+});
+const properties = ['Mass (Da)', 'Charge at pH 7.4', 'Isoelectric point', 'Hydropathy (GRAVY)'];
+---
+<section id="explorer" hidden data-plates={JSON.stringify(records)} aria-label="Atlas explorer">
+  <div class="explorer-switch" role="group" aria-label="Atlas view">
+    <button type="button" data-view="cards" aria-pressed="true">Plates</button>
+    <button type="button" data-view="plot" aria-pressed="false">Property map</button>
+    <button type="button" data-view="network" aria-pressed="false">Lineage</button>
+  </div>
+  <div class="explorer-panel work-panel" hidden>
+    <div class="explorer-layout">
+      <div class="plot-frame min-w-0">
+        <div class="plot-controls">
+          {['X','Y'].map((axis, index) => <label>{axis}
+            <select class="control" aria-label={axis + ' axis'}>
+              {properties.map((property,i) => <option value={i} selected={i===index}>{property}</option>)}
+            </select>
+          </label>)}
+        </div>
+        <p class="network-key text-sm text-muted" hidden>Solid lines show derivation. Dashed lines show cited comparisons.</p>
+        <div class="plot-area"><svg role="group" aria-label="Matching peptides"></svg></div>
+      </div>
+      <aside class="plot-preview">
+        <label class="text-xs text-muted">Inspect plate
+          <select class="control mt-1 w-full" aria-label="Inspect plate"></select>
+        </label>
+        <a class="preview-link" href="/compounds">
+          <img width="300" height="200" alt="" />
+          <span></span>
+        </a>
+        <p class="preview-source"></p>
+        <dl>{properties.map(name => <div><dt>{name}</dt><dd></dd></div>)}</dl>
+        <button class="control" type="button" data-find>Show card ↓</button>
+        <div class="relations"></div>
+      </aside>
+      <div class="family-key" aria-label="Filter by family"></div>
+    </div>
+    <p data-empty hidden>No matching plates. Change the search or reset the filters.</p>
+  </div>
+</section>
+<script>import './islands/explorer';</script>

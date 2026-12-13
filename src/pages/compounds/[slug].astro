@@ -118,12 +118,12 @@ const embedCode = `<iframe src="${embedUrl}" title="${c.name.replace(/"/g, '&quo
     </section>
 
     <div class="grid gap-8 lg:grid-cols-2 mb-8">
-      <section aria-labelledby="struct-h">
+      <section aria-labelledby="struct-h" class="min-w-0">
         <h2 id="struct-h" class="text-xl font-semibold mb-2">Structure</h2>
         <p class="mb-2"><ProvenanceBadge structure={s} /></p>
         {s.source !== 'none' && structureSrc ? (
           <>
-            <Viewer3D src={structureSrc} label={s.source === 'pdb' ? `PDB ${s.id}${s.chain ? ' chain ' + s.chain : ''}` : `${s.model} prediction`} residues={d.tokens.length} poster={platePath(slug)} posterAlt={thumbnailAlt(c)}>
+            <Viewer3D compound={c} slug={slug} src={structureSrc} label={s.source === 'pdb' ? `PDB ${s.id}${s.chain ? ' chain ' + s.chain : ''}` : `${s.model} prediction`} residues={d.tokens.length} poster={platePath(slug)} posterAlt={thumbnailAlt(c)}>
               <div slot="fallback">
                 <SequenceStrip tokens={d.tokens} numbers={d.numbers} modifications={c.modifications} caption={`${c.name} sequence`} />
                 {showWheel && <HelicalWheel tokens={d.tokens} numbers={d.numbers} id="wheel-fallback" />}

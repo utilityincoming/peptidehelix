@@ -29,17 +29,34 @@ comparedTo:
 plate: 61
 family: grp
 structure:
-  source: none
-  sequenceOnly: true
-  note: Sequence record only. Structural coverage has not been reviewed for this plate.
+  source: pdb
+  id: 2N0B
+  chain: A
+  method: Solution NMR
+  note: All ten residues are present. The terminal amide is listed in SEQRES without separate coordinates.
+    First ensemble model shown.
+  citation:
+    source: pdb
+    id: 2N0B
+    url: https://www.rcsb.org/structure/2N0B
+    note: Chain A. Solution NMR.
 helix:
   relevant: false
-  note: No helical segment assigned in this sequence record.
+  note: No alpha-helix record for this chain in the deposited PDB file.
+  citation:
+    source: pdb
+    id: 2N0B
+    url: https://www.rcsb.org/structure/2N0B
+    note: Chain A. Solution NMR.
 references:
 - source: uniprot
   id: P07492
   url: https://www.uniprot.org/uniprotkb/P07492/entry
   note: Human GRP, peptide feature “Neuromedin-C”, residues 41–50. Sequence version 2.
+- source: pdb
+  id: 2N0B
+  url: https://www.rcsb.org/structure/2N0B
+  note: Chain A. Solution NMR.
 summary: Neuromedin-C spans residues 41–50 of the human GRP precursor. The 10-residue sequence begins with
   GNH and ends with HLM carrying a C-terminal amide.
 class: Human GRP precursor product

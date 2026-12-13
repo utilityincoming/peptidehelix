@@ -41,6 +41,8 @@ export const structure = z.discriminatedUnion('source', [
     id: z.string().regex(/^[0-9][A-Za-z0-9]{3}$/),
     /** Chain(s) holding this compound within the entry; others are drawn faded. */
     chain: z.string().optional(),
+    /** PDB residue number minus plate number. */
+    numberOffset: z.number().int().optional(),
     method: z.string(),
     /** How the deposited molecule differs from this compound, if at all. */
     note: z.string().optional(),

@@ -29,17 +29,35 @@ comparedTo:
 plate: 58
 family: tachykinins
 structure:
-  source: none
-  sequenceOnly: true
-  note: Sequence record only. Structural coverage has not been reviewed for this plate.
+  source: pdb
+  id: 7XWO
+  chain: D
+  method: Electron microscopy
+  note: Chain positions 20–29 cover residues 1–10. The following Ala30 is represented by a single nitrogen
+    atom.
+  citation:
+    source: pdb
+    id: 7XWO
+    url: https://www.rcsb.org/structure/7XWO
+    note: Chain D. Electron microscopy.
+  numberOffset: 19
 helix:
   relevant: false
-  note: No helical segment assigned in this sequence record.
+  note: No alpha-helix record for this chain in the deposited PDB file.
+  citation:
+    source: pdb
+    id: 7XWO
+    url: https://www.rcsb.org/structure/7XWO
+    note: Chain D. Electron microscopy.
 references:
 - source: uniprot
   id: P20366
   url: https://www.uniprot.org/uniprotkb/P20366/entry
   note: Human TAC1, peptide feature “Neurokinin A”, residues 98–107. Sequence version 1.
+- source: pdb
+  id: 7XWO
+  url: https://www.rcsb.org/structure/7XWO
+  note: Chain D. Electron microscopy.
 summary: Neurokinin A spans residues 98–107 of the human TAC1 precursor. The 10-residue sequence begins with
   HKT and ends with GLM carrying a C-terminal amide.
 class: Human TAC1 precursor product

@@ -24,7 +24,7 @@ family: proenkephalin
 structure:
   source: none
   sequenceOnly: true
-  note: Sequence record only. Structural coverage has not been reviewed for this plate.
+  note: Sequence record only. No matching chain verified in the UniProt precursor’s PDB links.
 helix:
   relevant: false
   note: No helical segment assigned in this sequence record.

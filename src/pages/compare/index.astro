@@ -95,7 +95,7 @@ const records = all.map(({id, data}) => {
       <article>
         <h3 class="font-semibold"><a href={'/compounds/' + id}>{data.name}</a></h3>
         <p class="my-2 text-sm text-muted">{structureLabel(data.structure)}</p>
-        {src && <Viewer3D src={src} label={data.name} residues={derive(data).tokens.length} compact poster={platePath(id)} posterAlt={thumbnailAlt(data)}>
+        {src && <Viewer3D compound={data} slug={id} src={src} label={data.name} residues={derive(data).tokens.length} compact poster={platePath(id)} posterAlt={thumbnailAlt(data)}>
           <span slot="fallback" class="font-mono break-all">{data.sequence}</span>
         </Viewer3D>}
         {data.structure.note && <p class="my-2 text-xs text-muted">{data.structure.note}</p>}

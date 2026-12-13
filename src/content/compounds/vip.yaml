@@ -22,17 +22,33 @@ comparedTo: []
 plate: 51
 family: vip
 structure:
-  source: none
-  sequenceOnly: true
-  note: Sequence record only. Structural coverage has not been reviewed for this plate.
+  source: pdb
+  id: 8E3Z
+  chain: P
+  method: Electron microscopy
+  note: All 28 residues are present. The terminal amide is not a separate residue in the model.
+  citation:
+    source: pdb
+    id: 8E3Z
+    url: https://www.rcsb.org/structure/8E3Z
+    note: Chain P. Electron microscopy.
 helix:
-  relevant: false
-  note: No helical segment assigned in this sequence record.
+  relevant: true
+  note: PDB alpha-helix records at chain positions 2–26.
+  citation:
+    source: pdb
+    id: 8E3Z
+    url: https://www.rcsb.org/structure/8E3Z
+    note: Chain P. Electron microscopy.
 references:
 - source: uniprot
   id: P01282
   url: https://www.uniprot.org/uniprotkb/P01282/entry
   note: Human VIP, peptide feature “Vasoactive intestinal peptide”, residues 125–152. Sequence version 1.
+- source: pdb
+  id: 8E3Z
+  url: https://www.rcsb.org/structure/8E3Z
+  note: Chain P. Electron microscopy.
 summary: Vasoactive intestinal peptide spans residues 125–152 of the human VIP precursor. The 28-residue sequence
   begins with HSD and ends with ILN carrying a C-terminal amide.
 class: Human VIP precursor product

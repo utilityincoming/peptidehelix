@@ -14,17 +14,33 @@ comparedTo: []
 plate: 34
 family: prodynorphin
 structure:
-  source: none
-  sequenceOnly: true
-  note: Sequence record only. Structural coverage has not been reviewed for this plate.
+  source: pdb
+  id: 9CCE
+  chain: C
+  method: X-ray diffraction
+  note: Coordinates cover Phe4–Trp14 of the 17-residue peptide.
+  citation:
+    source: pdb
+    id: 9CCE
+    url: https://www.rcsb.org/structure/9CCE
+    note: Chain C. X-ray diffraction.
 helix:
   relevant: false
-  note: No helical segment assigned in this sequence record.
+  note: No alpha-helix record for this chain in the deposited PDB file.
+  citation:
+    source: pdb
+    id: 9CCE
+    url: https://www.rcsb.org/structure/9CCE
+    note: Chain C. X-ray diffraction.
 references:
 - source: uniprot
   id: P01213
   url: https://www.uniprot.org/uniprotkb/P01213/entry
   note: Human PDYN, peptide feature “Dynorphin A(1-17)”, residues 207–223. Sequence version 1.
+- source: pdb
+  id: 9CCE
+  url: https://www.rcsb.org/structure/9CCE
+  note: Chain C. X-ray diffraction.
 summary: Dynorphin A(1-17) spans residues 207–223 of the human PDYN precursor. The 17-residue sequence begins
   with YGG and ends with DNQ.
 class: Human PDYN precursor product

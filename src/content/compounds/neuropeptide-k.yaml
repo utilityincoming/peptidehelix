@@ -29,17 +29,34 @@ comparedTo:
 plate: 59
 family: tachykinins
 structure:
-  source: none
-  sequenceOnly: true
-  note: Sequence record only. Structural coverage has not been reviewed for this plate.
+  source: pdb
+  id: 2B19
+  chain: A
+  method: Solution NMR
+  note: All 36 residues are present. The terminal amide is not a separate residue in the model. First ensemble
+    model shown.
+  citation:
+    source: pdb
+    id: 2B19
+    url: https://www.rcsb.org/structure/2B19
+    note: Chain A. Solution NMR.
 helix:
-  relevant: false
-  note: No helical segment assigned in this sequence record.
+  relevant: true
+  note: PDB alpha-helix records at chain positions 9–18, 20–25, 26–31.
+  citation:
+    source: pdb
+    id: 2B19
+    url: https://www.rcsb.org/structure/2B19
+    note: Chain A. Solution NMR.
 references:
 - source: uniprot
   id: P20366
   url: https://www.uniprot.org/uniprotkb/P20366/entry
   note: Human TAC1, peptide feature “Neuropeptide K”, residues 72–107. Sequence version 1.
+- source: pdb
+  id: 2B19
+  url: https://www.rcsb.org/structure/2B19
+  note: Chain A. Solution NMR.
 summary: Neuropeptide K spans residues 72–107 of the human TAC1 precursor. The 36-residue sequence begins with
   DAD and ends with GLM carrying a C-terminal amide.
 class: Human TAC1 precursor product

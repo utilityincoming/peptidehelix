@@ -1,5 +1,6 @@
 ---
 import { classIds } from '../lib/classes';
+import AtlasExplorer from '../components/AtlasExplorer.astro';
 import AtlasFilters from '../components/AtlasFilters.astro';
 import CompareTray from '../components/CompareTray.astro';
 import Base from '../layouts/Base.astro';
@@ -56,9 +57,10 @@ const featuredFamily = families.find((f) => f.id === 'glp-1');
           <p data-role="status" aria-live="polite">Showing {plates.length} of {plates.length} plates</p>
         </div>
       </div>
+      <AtlasExplorer plates={plates} families={families} />
       <ul class="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {plates.map((c) => (
-          <li data-family={c.data.family ?? 'other'} data-structure={c.data.structure.source === 'pdb' ? 'pdb' : c.data.structure.source === 'none' && c.data.structure.sequenceOnly ? 'sequence' : 'none'}
+          <li data-plate={c.id} data-family={c.data.family ?? 'other'} data-structure={c.data.structure.source === 'pdb' ? 'pdb' : c.data.structure.source === 'none' && c.data.structure.sequenceOnly ? 'sequence' : 'none'}
             data-chemistry={classIds(c.data).join(' ')}
             data-search={[c.data.name, ...c.data.aliases, c.data.class, c.data.sequence, c.data.plate !== undefined ? plateLabel(c.data.plate) : ''].join(' ')} class="list-none">
             <PlateCard c={c} familyTitle={familyTitle(c.data.family)} />

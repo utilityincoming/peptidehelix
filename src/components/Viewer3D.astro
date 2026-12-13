@@ -5,10 +5,26 @@
  * loads 3Dmol.js only after the user scrolls or interacts (and the viewer is near the
  * viewport), or presses the button. Without WebGL, the 2D fallback slot is shown instead.
  */
-interface Props { src: string; label: string; residues: number; compact?: boolean; poster?: string; posterAlt?: string }
-const { src, label, residues, compact = false, poster, posterAlt = '' } = Astro.props;
+import type { Compound } from '../lib/schema';
+import { tokenize } from '../lib/chem/parse';
+import { displayCode } from '../lib/ui/residue-class';
+interface Props { compound: Compound; slug: string; src: string; label: string; residues: number; compact?: boolean; poster?: string; posterAlt?: string }
+const { compound, slug, src, label, residues, compact = false, poster, posterAlt = '' } = Astro.props;
+const offset = compound.structure.source === 'pdb' ? compound.structure.numberOffset ?? 0 : 0;
+const tokens = tokenize(compound.sequence);
 ---
-<ph-viewer data-src={src} data-label={label} class="block">
+<ph-viewer data-slug={slug} data-offset={offset} data-src={src} data-label={label} class="block">
+  <div class="model-tools" hidden>
+    <select class="control" aria-label={`Representation of ${compound.name}`}>
+      <option value="mixed">Ribbon + sticks</option>
+      <option value="ribbon">Ribbon</option>
+      <option value="atoms">Ball and stick</option>
+      <option value="surface">Molecular surface</option>
+    </select>
+    <button type="button" class="control" data-fit>Reset</button>
+    <button type="button" class="control" data-full>Fullscreen</button>
+    <button type="button" class="control" data-png title="Download high-resolution PNG">PNG ↓</button>
+  </div>
   <div data-role="stage" class:list={['relative w-full rounded border border-rule bg-surface overflow-hidden', compact ? 'h-60' : 'h-80']} aria-label={`3D model: ${label}`} role="region">
     {poster && <img data-role="poster" src={poster} alt={posterAlt} class="pointer-events-none absolute inset-0 h-full w-full object-contain p-3" />}
     <div data-role="status" class="absolute inset-x-0 bottom-0 flex flex-col items-center gap-2 bg-surface/90 p-3 text-center text-sm text-muted" aria-live="polite">
@@ -16,9 +32,17 @@ const { src, label, residues, compact = false, poster, posterAlt = '' } = Astro.
       <button type="button" data-role="load" class="rounded bg-accent px-3 py-2 text-surface font-medium hover:opacity-90">Load 3D model</button>
     </div>
   </div>
-  {compact
-    ? <p data-role="hint" class="mt-1 text-xs text-muted">Drag to rotate, scroll to zoom. Side chains: brown hydrophobic, teal polar, red acidic, blue basic, purple Cys/Gly/Pro.</p>
-    : <p data-role="hint" class="mt-1 text-xs text-muted">Drag to rotate, scroll or pinch to zoom. Backbone drawn as a grey cartoon; side chains coloured by residue class as in the legend above.</p>}
+  <div class="model-inspect" hidden>
+    <div class="model-sequence" role="group" aria-label={`${compound.name} residue selector`}>
+      {tokens.map((token, i) => {
+        const n = i + compound.numbering.start;
+        const code = compound.modifications.find(m => m.position === n && m.residueLabel)?.residueLabel ?? displayCode(token);
+        return <button type="button" data-position={n} aria-pressed="false" title={`${code}${n}`}>{code}<small>{n}</small></button>;
+      })}
+    </div>
+    <output class="model-note"></output>
+  </div>
+  <p data-role="hint" class="mt-2 text-xs text-muted">Drag to rotate, scroll or pinch to zoom. Select a residue or atom to inspect it.</p>
   <template data-role="fallback"><slot name="fallback" /></template>
 </ph-viewer>
 <script>
