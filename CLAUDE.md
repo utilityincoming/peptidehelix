@@ -4,8 +4,15 @@ A structure-first reference for research peptides (Astro static + TypeScript + T
 These rules apply to every change. When a request conflicts with them, stop and ask.
 
 ## Scope
-- Chemistry and structure only. No dosing, protocols, cycles, reconstitution, sourcing, prices,
-  vendor links or benefit/effect claims, anywhere: page copy, data files, meta tags, alt text.
+- Chemistry and structure, plus two cited pharmacology facts per compound (both optional):
+  - `receptorProfile`: the receptor(s) the compound binds or activates, as the source states it
+    ("GLP-1 receptor agonist").
+  - `halfLife`: a reported half-life, with the population or assay it was measured in
+    ("in healthy subjects", "in an in vitro plasma assay"), worded as the source words it.
+  Both follow the Data rules below: primary citation, value read from the source, quoted in `note`.
+  They are reported values, never framed as a benefit, indication or reason to use a compound.
+- No dosing, protocols, cycles, reconstitution, sourcing, prices, vendor links, efficacy or
+  benefit/effect claims, anywhere: page copy, data files, meta tags, alt text.
 - `npm run lint:scope` enforces this at build time. Legitimate scientific uses of a flagged word go in
   `scope-allowlist.json` with a one-line justification; never weaken the term list to pass.
 - Site-wide footer: "For research and educational reference. Not medical advice."
@@ -27,8 +34,14 @@ These rules apply to every change. When a request conflicts with them, stop and 
   Write untrusted text with `textContent`.
 - Strict CSP from `vercel.json`: no inline scripts, no inline `style` attributes, no third-party
   hosts. Self-host every asset (structures in `public/structures/`, fonts from npm).
-- JavaScript only in islands (`src/components/islands/`). Pages without islands ship no JS, except
-  the Vercel Web Analytics tag in Vercel builds.
+- JavaScript only in islands (`src/components/islands/`), loaded through an Astro `<script>` import,
+  never inline.
+  - Every page loads the site navigation island (`WorkbenchNav`: search dialog and theme switch,
+    under 1 KB).
+  - Every page must stay fully usable without JavaScript: controls that need it start `hidden` and
+    the island reveals them.
+  - Other islands load only on pages that use them.
+  - The only other script is the Vercel Web Analytics tag, in Vercel builds only.
 - All user and URL input goes through the validators in `src/lib/chem/parse.ts`.
 - Lighthouse budget: ≥ 95 in every category on home and compound pages.
 

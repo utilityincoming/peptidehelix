@@ -31,7 +31,7 @@ const HEADER = (all: CompoundEntry[]) => [
   '',
   `> ${SITE_DESCRIPTION}`,
   '',
-  `${SITE_NAME} covers chemistry and structure only: sequences, modifications, formulas, masses, experimental or predicted 3D structures and residue-level properties. Every sequence, structure, formula and cited mass links to its primary source (UniProt, PubChem, PDB, FDA labels, DOI/PMID). Structures are labelled "Experimental (PDB id)", "Predicted (model, confidence)" or "No structure available". ${DISCLAIMER}`,
+  `${SITE_NAME} covers chemistry and structure: sequences, modifications, formulas, masses, experimental or predicted 3D structures and residue-level properties, plus receptor targets and reported half-lives where a primary source gives them. Every sequence, structure, formula, cited mass and pharmacology value links to its primary source (UniProt, PubChem, PDB, FDA labels, DOI/PMID). Structures are labelled "Experimental (PDB id)", "Predicted (model, confidence)" or "No structure available". ${DISCLAIMER}`,
   '',
   `The reference currently has ${all.length} compounds.`,
 ];
