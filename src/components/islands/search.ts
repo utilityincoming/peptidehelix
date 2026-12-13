@@ -25,6 +25,7 @@ class PhSearch extends HTMLElement {
         if (hit) shown++;
       }
       if (reset) reset.hidden = !input.value && filters.length === 0;
+      if (atlas) this.dispatchEvent(new Event('atlas-filter'));
       if (status && atlas) status.textContent = `Showing ${shown} of ${items.length} plates`;
       else if (status) status.textContent = q ? `${shown} compound${shown === 1 ? '' : 's'} match` : '';
     };

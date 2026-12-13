@@ -134,3 +134,45 @@ it('keeps four atlas choices in order across reload and exports a vector compari
     await page.close();
   }
 });
+
+it('keeps both explorer views and the plate grid in sync with family and text filters', async () => {
+  const page = await browser.newPage({ viewport: { width: 320, height: 840 } });
+  try {
+    await page.goto(base);
+    await page.click('[data-view="plot"]');
+    const points = page.locator('.plot-area circle');
+    const cards = page.locator('.plate-card:visible');
+    expect(await points.count()).toBe(await cards.count());
+    await page.getByLabel('X axis').selectOption('3');
+    await page.getByLabel('Inspect plate').selectOption('vip');
+    expect(await page.locator('.preview-link').getAttribute('href')).toBe('/compounds/vip');
+    await page.click('[data-view="network"]');
+    expect(await page.locator('[data-edge="glp-1 glp-2"]').count()).toBe(1);
+    await page.locator('.family-key button').filter({ hasText: 'VIP' }).click();
+    expect(await points.count()).toBe(3);
+    await page.fill('#q', 'PHM-27');
+    expect(await points.count()).toBe(1);
+    expect(await cards.count()).toBe(1);
+    expect(await page.locator('.preview-link').getAttribute('href')).toBe('/compounds/phm-27');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+    await page.fill('#q', 'unmatched');
+    expect(await page.locator('[data-empty]').isVisible()).toBe(true);
+    await page.click('[data-reset]');
+    expect(await points.count()).toBe(await cards.count());
+  } finally {
+    await page.close();
+  }
+});
+
+it('contains the full model residue strip on a narrow compound page', async () => {
+  const page = await browser.newPage({ viewport: { width: 320, height: 844 } });
+  try {
+    await page.goto(base + '/compounds/pacap-38');
+    // Exercise post-load layout even on runners without WebGL.
+    await page.locator('.model-inspect').evaluate((el: HTMLElement) => { el.hidden = false; });
+    expect(await page.locator('.model-sequence button').count()).toBe(38);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  } finally {
+    await page.close();
+  }
+});
