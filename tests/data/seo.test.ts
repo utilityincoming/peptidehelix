@@ -9,6 +9,7 @@ describe('sitemapXml', () => {
     const xml = sitemapXml([{ loc: 'https://peptidehelix.com/a?b=1&c=2' }, { loc: 'https://peptidehelix.com/x', lastmod: '2026-01-02T00:00:00.000Z' }]);
     expect(xml).toContain('<loc>https://peptidehelix.com/a?b=1&amp;c=2</loc>');
     expect(xml.match(/<lastmod>/g)).toHaveLength(1);
+    expect(xml).toContain('<lastmod>2026-01-02T00:00:00Z</lastmod>');
     expect(xml.startsWith('<?xml version="1.0" encoding="UTF-8"?>')).toBe(true);
   });
 });
