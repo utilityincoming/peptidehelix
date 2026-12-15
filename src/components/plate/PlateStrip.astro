@@ -1,0 +1,57 @@
+---
+import type { PlateResidue } from '../../lib/plate/model';
+interface Props {
+  id: string;
+  label: string;
+  residues: PlateResidue[];
+  pdbId: string;
+  legendId: string;
+  legend: string;
+}
+const { id, label, residues, pdbId, legendId, legend } = Astro.props;
+const swatches = [
+  ['hydrophobic', 'H', 'hydrophobic'],
+  ['polar', 'P', 'polar uncharged'],
+  ['acidic', '−', 'acidic'],
+  ['basic', '+', 'basic'],
+  ['structural', 'S', 'structural'],
+  ['nonstandard', '*', 'non-standard'],
+] as const;
+---
+<div class="strip-block">
+  <div class="strip-scroll">
+    <ol id={id} class="strip" data-role="strip" aria-label={label}>
+      {residues.map((r, i) => {
+        const modeled = !r.pin.includes(`not in ${pdbId}`);
+        return (
+          <li>
+            <button
+              type="button"
+              tabindex={i === 0 ? 0 : -1}
+              class:list={['cell', r.tint]}
+              data-position={r.index}
+              data-pin={r.pin}
+              data-modeled={modeled ? 'true' : 'false'}
+              data-oxide={r.nonstandard || r.modified ? 'true' : undefined}
+              aria-pressed="false"
+              aria-label={r.aria}
+            >
+              <span class="idx">{r.index}</span>
+              <span class:list={['glyph', r.glyph.length > 1 && 'long', !modeled && 'unmodeled']}>{r.glyph}</span>
+              {(r.nonstandard || r.modified) && <span class="mark">{r.nonstandard ? '*' : '◆'}{r.nonstandard && r.modified ? '◆' : ''}</span>}
+            </button>
+          </li>
+        );
+      })}
+    </ol>
+  </div>
+  <p class="pinned" data-role="pinned" aria-live="polite"></p>
+  <ul class="legend" aria-describedby={legendId}>
+    {swatches.map(([tint, glyph, name]) => (
+      <li><span class:list={['key', tint]}>{glyph}</span> {name}</li>
+    ))}
+    <li><span class="mark">◆</span> modified position</li>
+    <li><span class="glyph unmodeled">A</span> not in {pdbId}</li>
+  </ul>
+  <p id={legendId} class="sr-only">{legend}</p>
+</div>

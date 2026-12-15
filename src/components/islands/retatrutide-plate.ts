@@ -7,13 +7,18 @@ import rendererUrl from '3dmol/build/3Dmol.es6-min.js?url';
 
 const MAX_BYTES = 5_000_000;
 
-function bindStrip(root: ParentNode) {
-  const list = root.querySelector<HTMLOListElement>('[data-role="strip"]');
-  const note = root.querySelector<HTMLElement>('[data-role="pinned"]');
-  if (!list || !note) return;
+function bindStrip(list: HTMLOListElement) {
+  const note = list.parentElement?.querySelector<HTMLElement>('[data-role="pinned"]')
+    ?? list.closest('.strip-block')?.querySelector<HTMLElement>('[data-role="pinned"]');
+  if (!note) return;
   const buttons = () => [...list.querySelectorAll<HTMLButtonElement>('button')];
 
+  const focusOnly = (button: HTMLButtonElement) => {
+    for (const other of buttons()) other.tabIndex = other === button ? 0 : -1;
+  };
+
   const pin = (button: HTMLButtonElement) => {
+    focusOnly(button);
     for (const other of buttons()) other.setAttribute('aria-pressed', String(other === button));
     note.textContent = button.dataset.pin ?? '';
     button.dispatchEvent(new CustomEvent('inspect-residue', { bubbles: true, detail: Number(button.dataset.position) }));
@@ -40,6 +45,7 @@ function bindStrip(root: ParentNode) {
             : -1;
     if (next < 0) return;
     event.preventDefault();
+    focusOnly(items[next]);
     items[next].focus();
   });
 }
@@ -64,16 +70,16 @@ function cssVar(el: HTMLElement, name: string, fallback: string): string {
 class PlateViewer extends HTMLElement {
   private started = false;
   private viewer: Viewer | null = null;
+  private strip: HTMLElement | null = null;
 
   private onResidue = (event: Event) => {
     if (!this.viewer) return;
     const position = (event as CustomEvent<number>).detail;
-    const cell = document.querySelector<HTMLButtonElement>(`[data-role="strip"] button[data-position="${position}"]`);
+    const cell = event.target instanceof HTMLButtonElement ? event.target : null;
     const out = this.querySelector<HTMLElement>('[data-role="inspect"]');
     const pin = cell?.dataset.pin ?? `Position ${position}`;
     const modeled = cell?.dataset.modeled === 'true';
-    const sentence = pin.endsWith('.') ? pin : `${pin}.`;
-    if (out) out.textContent = modeled ? sentence : `${sentence} No coordinates in PDB 8YW3.`;
+    if (out) out.textContent = pin;
     const ink = cssVar(this, '--ink', '#16150f');
     this.viewer.setStyle({}, { cartoon: { color: ink, thickness: 0.45 }, stick: { radius: 0.12, color: ink } });
     if (modeled) this.viewer.addStyle({ resi: position }, { sphere: { scale: 0.5, color: ink } });
@@ -82,15 +88,19 @@ class PlateViewer extends HTMLElement {
 
   connectedCallback() {
     const button = this.querySelector<HTMLButtonElement>('[data-role="load"]');
+    const note = this.querySelector<HTMLElement>('[data-role="fallback-note"]');
+    if (note) note.hidden = true;
     if (button) {
       button.hidden = false;
+      button.setAttribute('aria-expanded', 'false');
       button.addEventListener('click', () => this.start());
     }
-    document.addEventListener('inspect-residue', this.onResidue);
+    this.strip = this.dataset.strip ? document.getElementById(this.dataset.strip) : null;
+    this.strip?.addEventListener('inspect-residue', this.onResidue);
   }
 
   disconnectedCallback() {
-    document.removeEventListener('inspect-residue', this.onResidue);
+    this.strip?.removeEventListener('inspect-residue', this.onResidue);
     this.dispose();
   }
 
@@ -118,9 +128,10 @@ class PlateViewer extends HTMLElement {
 
   private inspect(atom: Atom) {
     const out = this.querySelector<HTMLElement>('[data-role="inspect"]');
-    const cell = document.querySelector<HTMLButtonElement>(`[data-role="strip"] button[data-position="${atom.resi}"]`);
+    const pdb = this.dataset.pdb ?? '';
+    const cell = this.strip?.querySelector<HTMLButtonElement>(`button[data-position="${atom.resi}"]`);
     const pin = cell?.dataset.pin;
-    if (out) out.textContent = pin ? `${pin} (${atom.resn} ${atom.resi} in PDB 8YW3)` : `${atom.resn} ${atom.resi}`;
+    if (out) out.textContent = pin ? `${pin} (${atom.resn} ${atom.resi} in PDB ${pdb})` : `${atom.resn} ${atom.resi}`;
     const ink = cssVar(this, '--ink', '#16150f');
     this.viewer?.setStyle({}, { cartoon: { color: ink, thickness: 0.45 }, stick: { radius: 0.12, color: ink } });
     this.viewer?.addStyle({ resi: atom.resi }, { sphere: { scale: 0.5, color: ink } });
@@ -143,6 +154,11 @@ class PlateViewer extends HTMLElement {
     })();
     if (!gl) {
       this.started = false;
+      const button = this.querySelector<HTMLButtonElement>('[data-role="load"]');
+      if (button) {
+        button.hidden = false;
+        button.setAttribute('aria-expanded', 'false');
+      }
       this.note('3D view unavailable: this browser has WebGL turned off or unsupported. The 2D projection above is unchanged.');
       return;
     }
@@ -157,7 +173,10 @@ class PlateViewer extends HTMLElement {
       if (!/^(ATOM {2}|HETATM)/m.test(text)) throw new Error('the structure file is not a valid PDB file');
     } catch (err) {
       this.started = false;
-      if (button) button.hidden = false;
+      if (button) {
+        button.hidden = false;
+        button.setAttribute('aria-expanded', 'false');
+      }
       this.note(`Could not load the 3D model: ${(err as Error).message}. The 2D projection is unchanged.`);
       return;
     }
@@ -184,20 +203,24 @@ class PlateViewer extends HTMLElement {
       viewer.render();
       const hint = this.querySelector<HTMLElement>('[data-role="hint"]');
       if (hint) hint.hidden = false;
+      button?.setAttribute('aria-expanded', 'true');
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (reduce) host.classList.add('is-shown');
       else requestAnimationFrame(() => host.classList.add('is-shown'));
     } catch (err) {
       this.started = false;
       this.dispose();
-      if (button) button.hidden = false;
+      if (button) {
+        button.hidden = false;
+        button.setAttribute('aria-expanded', 'false');
+      }
       this.note(`Could not display the 3D model: ${(err as Error).message}. The 2D projection is unchanged.`);
     }
   }
 }
 
 if (typeof document !== 'undefined') {
-  bindStrip(document);
+  for (const list of document.querySelectorAll<HTMLOListElement>('[data-role="strip"]')) bindStrip(list);
   if (typeof customElements !== 'undefined' && !customElements.get('ph-plate-viewer')) {
     customElements.define('ph-plate-viewer', PlateViewer);
   }

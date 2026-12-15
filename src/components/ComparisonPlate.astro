@@ -1,0 +1,312 @@
+---
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import CitationLink from './CitationLink.astro';
+import Formula from './Formula.astro';
+import LinkerFigure from './plate/LinkerFigure.astro';
+import PlateCharge from './plate/PlateCharge.astro';
+import PlateStrip from './plate/PlateStrip.astro';
+import PlateTrace from './plate/PlateTrace.astro';
+import PlateWheels from './plate/PlateWheels.astro';
+import { NW_LABEL } from '../lib/align';
+import { derive, structureFile } from '../lib/compound';
+import { plateDigits } from '../lib/plate';
+import type { CompoundEntry } from '../lib/compounds';
+import type { Comparison } from '../lib/compare';
+import { alignedRows, citeLine, lipidLinker, sideProperties, type ComparedSide } from '../lib/plate/compare';
+import { buildChargeChart, buildResidues, LEGEND, referenceLabel, segmentWheels } from '../lib/plate/model';
+import { WHEEL_NOTE } from '../lib/plate/retatrutide';
+import { projectCa, retrievalDate, type TracePoint } from '../lib/plate/trace';
+import type { Compound } from '../lib/schema';
+import '../styles/plate.css';
+
+interface Props { cmp: Comparison }
+const { cmp } = Astro.props;
+const { a, b } = cmp;
+const reason = (cmp.reason ?? '').replace(/\.\s*$/, '');
+
+interface Side extends ComparedSide {
+  trace: TracePoint[];
+  pdbId: string;
+  chain: string;
+  pdbPath: string;
+  retrieved: string;
+  caveat: string;
+  method: string;
+  citationUrl: string;
+  citationId: string;
+  pmid: string;
+}
+
+function load(entry: CompoundEntry): Side {
+  const data = entry.data;
+  const structure = data.structure;
+  if (structure.source !== 'pdb' || !structure.chain) throw new Error(`${entry.id} needs a PDB chain`);
+  const pdbPath = structureFile(structure);
+  if (!pdbPath) throw new Error(`${entry.id} structure file is missing`);
+  const text = readFileSync(join(process.cwd(), 'public', pdbPath.replace(/^\//, '')), 'utf8');
+  const trace = projectCa(text);
+  if (trace.length < 2) throw new Error(`${structure.id} has no Cα trace`);
+  const retrieved = retrievalDate(text);
+  if (!retrieved) throw new Error(`${structure.id} has no retrieval date`);
+  const pmid = structure.citation.note?.match(/PMID\s+(\d+)/)?.[1];
+  if (!pmid) throw new Error(`${structure.id} citation note does not name a PMID`);
+  const derived = derive(data);
+  const modeled = new Set(trace.map((point) => point.resi));
+  const residues = buildResidues(data, derived, modeled, structure.id);
+  const modified = new Set(residues.filter((r) => r.modified).map((r) => r.index));
+  const pins = new Map(residues.map((r) => [r.index, r.pin]));
+  return {
+    entry,
+    derived,
+    residues,
+    wheels: segmentWheels(derived.tokens, derived.numbers, modified, pins, modeled),
+    charge: buildChargeChart(derived.tokens, derived.charge),
+    modeled,
+    trace,
+    pdbId: structure.id,
+    chain: structure.chain,
+    pdbPath,
+    retrieved,
+    caveat: structure.note ?? '',
+    method: structure.method,
+    citationUrl: structure.citation.url,
+    citationId: structure.citation.id,
+    pmid,
+  };
+}
+
+const reference = load(a);
+const other = load(b);
+const props = sideProperties(reference, other);
+const alignment = alignedRows(reference, other, cmp.kind === 'derived');
+const linkers = [
+  lipidLinker(other.entry.data.name, other.entry.data.modifications),
+  lipidLinker(reference.entry.data.name, reference.entry.data.modifications),
+];
+const plates = [other, reference]
+  .map((side) => side.entry.data.plate)
+  .filter((n): n is number => n !== undefined)
+  .sort((x, y) => x - y);
+if (plates.length !== 2) throw new Error('both peptides need a plate number');
+const stamp = plates.map(plateDigits).join(' · ');
+const retrieved = reference.retrieved === other.retrieved
+  ? reference.retrieved
+  : `${reference.retrieved} and ${other.retrieved}`;
+const citation = citeLine(
+  [other, reference]
+    .filter((side) => side.entry.data.plate !== undefined)
+    .sort((x, y) => x.entry.data.plate! - y.entry.data.plate!)
+    .map((side) => ({ name: side.entry.data.name, plate: side.entry.data.plate! })),
+  retrieved,
+);
+const seen = new Set<string>();
+const references = [...reference.entry.data.references, ...other.entry.data.references]
+  .filter((r) => (seen.has(r.url) ? false : seen.add(r.url)));
+const sides = [reference, other];
+const MOD_TYPE: Record<string, string> = {
+  lipidation: 'Lipidation',
+  amidation: 'Amidation',
+  substitution: 'Substitution',
+  deletion: 'Deletion',
+  extension: 'Extension',
+  cyclization: 'Cyclization',
+  'metal-complex': 'Metal complex',
+  other: 'Other',
+};
+const modLabel = (m: Compound['modifications'][number]) => MOD_TYPE[m.type] ?? m.type;
+---
+<article class="plate">
+  <header class="plate-head">
+    <div class="stamp comparison">
+      <svg width="128" height="96" viewBox="0 0 128 96" role="img" aria-label={`Comparison, plates ${stamp}`}>
+        <rect x="1.5" y="1.5" width="125" height="93" fill="none" stroke="currentColor" stroke-width="1.5" />
+        <rect x="5.5" y="5.5" width="117" height="85" fill="none" stroke="currentColor" stroke-width="0.6" />
+        <text x="64" y="40" text-anchor="middle" font-size="11" letter-spacing="1.6">COMPARISON</text>
+        <text x="64" y="64" text-anchor="middle" font-size="16" font-family="ui-monospace, monospace">{stamp}</text>
+      </svg>
+    </div>
+    <div>
+      <p class="plate-kicker plain">Sequence and structure compared</p>
+      <h1>{b.data.name} vs {a.data.name}</h1>
+      <p data-answer>
+        <a href={`/compounds/${b.id}`}>{b.data.name}</a> is compared with <a href={`/compounds/${a.id}`}>{a.data.name}</a>:{' '}
+        {reason} (<CitationLink c={cmp.citation} compact />). Neither is derived from the other on this site. With a {NW_LABEL}, {alignment.identity}% of {a.data.name}'s {reference.derived.tokens.length} positions carry the same residue
+        ({other.derived.tokens.length} residues vs {reference.derived.tokens.length}).
+      </p>
+      <a class="action-link" href={`/compare?ids=${a.id},${b.id}`}>Open in comparison workbench →</a>
+    </div>
+  </header>
+
+  <section aria-labelledby="props-h">
+    <h2 id="props-h">Side by side</h2>
+    <div class="table-scroll">
+      <table>
+        <caption>Class, length, computed mass, charge, formula and structure source for each peptide.</caption>
+        <thead>
+          <tr>
+            <th scope="col">Property</th>
+            <th scope="col"><a href={`/compounds/${reference.entry.id}`}>{reference.entry.data.name}</a></th>
+            <th scope="col"><a href={`/compounds/${other.entry.id}`}>{other.entry.data.name}</a></th>
+          </tr>
+        </thead>
+        <tbody>
+          {props.map((row) => (
+            <tr>
+              <th scope="row">{row.label}</th>
+              <td class:list={[row.mono && 'mono']}>{row.formula ? <Formula value={row.a} /> : row.a}</td>
+              <td class:list={[row.mono && 'mono']}>{row.formula ? <Formula value={row.b} /> : row.b}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="muted">Computed on this site from each cited sequence and its listed modifications. <a href="/about#methods-h">Mass, pI and charge methods</a>.</p>
+  </section>
+
+  <section aria-labelledby="align-h">
+    <h2 id="align-h">Aligned sequences</h2>
+    <p class="muted">Reference row: {a.data.name}. {b.data.name} was aligned to the reference by {NW_LABEL}; treat its column placement as computed, not curated.</p>
+    <ul class="legend" aria-describedby="align-key">
+      <li><span class="sample" aria-hidden="true"></span> solid outline · substitution</li>
+      <li><span class="sample dashed" aria-hidden="true"></span> dashed outline · insertion</li>
+      <li><span aria-hidden="true">–</span> gap</li>
+      <li>identity carries no mark</li>
+    </ul>
+    <p id="align-key" class="sr-only">Solid outline marks a substitution. Dashed outline marks an insertion. A dash is a gap. An identical residue carries no mark.</p>
+    <div class="align-scroll">
+      <table class="align">
+        <caption>Pairwise alignment, {alignment.rows[0].cells.length} columns. {a.data.name} is the reference row.</caption>
+        <thead>
+          <tr>
+            <th scope="col">Peptide</th>
+            {alignment.rows[0].cells.map((_, i) => <th scope="col">{i + 1}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {alignment.rows.map((row) => (
+            <tr>
+              <th scope="row">{row.name}<span class="row-note">{row.note}</span></th>
+              {row.cells.map((cell) => (
+                <td>
+                  <span
+                    class:list={['cell', cell.tint, `mark-${cell.mark}`]}
+                    data-position={cell.position ?? undefined}
+                    data-pin={cell.pin}
+                    data-modeled={String(cell.modeled)}
+                  >
+                    <span class:list={['glyph', cell.mark === 'none' && !cell.modeled && 'unmodeled']}>{cell.glyph}</span>
+                  </span>
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="linker-h">
+    <h2 id="linker-h">Lipid linkers</h2>
+    <LinkerFigure rows={linkers} captionId="linker-title" />
+  </section>
+
+  <section aria-labelledby="mods-h">
+    <h2 id="mods-h">Modifications</h2>
+    {sides.map((side) => (
+      <div>
+        <h3 id={`mods-${side.entry.id}`}>{side.entry.data.name}</h3>
+        <div class="table-scroll">
+          <table>
+            <caption>Cited modifications of {side.entry.data.name}, with the source for each row.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Position</th>
+                <th scope="col">Type</th>
+                <th scope="col">Description</th>
+                <th scope="col">Source</th>
+              </tr>
+            </thead>
+            <tbody>
+              {side.entry.data.modifications.map((m) => (
+                <tr>
+                  <th scope="row" class="mono">{m.position ?? '—'}</th>
+                  <td>{modLabel(m)}</td>
+                  <td>{m.description}</td>
+                  <td><a href={m.citation.url}>{referenceLabel(m.citation.source, m.citation.id)}</a></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    ))}
+  </section>
+
+  {sides.map((side) => (
+    <div>
+      <section aria-labelledby={`seq-${side.entry.id}`}>
+        <h2 id={`seq-${side.entry.id}`}>{side.entry.data.name} sequence</h2>
+        <PlateStrip
+          id={`strip-${side.entry.id}`}
+          label={`${side.entry.data.name} sequence, ${side.residues.length} residues`}
+          residues={side.residues}
+          pdbId={side.pdbId}
+          legendId={`legend-${side.entry.id}`}
+          legend={LEGEND}
+        />
+      </section>
+      <section aria-labelledby={`struct-${side.entry.id}`}>
+        <h2 id={`struct-${side.entry.id}`}>{side.entry.data.name} structure</h2>
+        <PlateTrace
+          pdbPath={side.pdbPath}
+          pdbId={side.pdbId}
+          chain={side.chain}
+          slug={side.entry.id}
+          stripId={`strip-${side.entry.id}`}
+          stageId={`stage-${side.entry.id}`}
+          trace={side.trace}
+          residues={side.residues}
+          caveat={side.caveat}
+          caveatId={`trace-caveat-${side.entry.id}`}
+          method={side.method}
+          citationUrl={side.citationUrl}
+          citationId={side.citationId}
+          pmid={side.pmid}
+        />
+        <PlateWheels
+          wheels={side.wheels}
+          note={WHEEL_NOTE}
+          noteId={`wheel-note-${side.entry.id}`}
+          pdbId={side.pdbId}
+          name={side.entry.data.name}
+        />
+      </section>
+      <section aria-labelledby={`charge-${side.entry.id}`}>
+        <h2 id={`charge-${side.entry.id}`}>{side.entry.data.name} net charge vs pH</h2>
+        <PlateCharge chart={side.charge} titleId={`charge-title-${side.entry.id}`} noteId={`charge-note-${side.entry.id}`} />
+      </section>
+    </div>
+  ))}
+
+  <section aria-labelledby="cite-h">
+    <h2 id="cite-h">Cite this page</h2>
+    <label for="cite-line">Citation</label>
+    <textarea id="cite-line" class="cite-line" readonly rows="3">{citation}</textarea>
+  </section>
+
+  <section aria-labelledby="refs-h">
+    <h2 id="refs-h">References</h2>
+    <ol>
+      {references.map((r) => (
+        <li><a href={r.url}>{referenceLabel(r.source, r.id)}</a></li>
+      ))}
+    </ol>
+  </section>
+
+  <p>Full records: <a href={`/compounds/${b.id}`}>{b.data.name}</a> · <a href={`/compounds/${a.id}`}>{a.data.name}</a></p>
+</article>
+
+<script>
+  import './islands/retatrutide-plate';
+</script>

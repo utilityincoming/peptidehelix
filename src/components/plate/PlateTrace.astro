@@ -1,0 +1,65 @@
+---
+import type { PlateResidue } from '../../lib/plate/model';
+import type { TracePoint } from '../../lib/plate/trace';
+interface Props {
+  pdbPath: string;
+  pdbId: string;
+  chain: string;
+  slug: string;
+  stripId: string;
+  stageId: string;
+  trace: TracePoint[];
+  residues: PlateResidue[];
+  caveat: string;
+  caveatId: string;
+  method: string;
+  citationUrl: string;
+  citationId: string;
+  pmid: string;
+}
+const { pdbPath, pdbId, chain, slug, stripId, stageId, trace, residues, caveat, caveatId, method, citationUrl, citationId, pmid } = Astro.props;
+const byIndex = new Map(residues.map((r) => [r.index, r]));
+const first = trace[0];
+const last = trace[trace.length - 1];
+const titleId = `${stageId}-title`;
+---
+<figure>
+  <ph-plate-viewer data-src={pdbPath} data-slug={slug} data-strip={stripId} data-pdb={pdbId}>
+    <div class="stage" id={stageId} data-role="stage">
+      <svg viewBox="0 0 300 200" role="img" aria-labelledby={titleId} aria-describedby={caveatId}>
+        <title id={titleId}>Cα trace, PDB {pdbId} chain {chain}, residues {first.resi}–{last.resi}</title>
+        <polyline points={trace.map((p) => `${p.x},${p.y}`).join(' ')} fill="none" stroke="currentColor" stroke-width="1" />
+        {trace.map((p) => {
+          const residue = byIndex.get(p.resi);
+          const oxide = !!residue && (residue.nonstandard || residue.modified);
+          const tint = residue?.tint ?? 'polar';
+          return (
+            <circle
+              cx={p.x}
+              cy={p.y}
+              r="4"
+              data-position={p.resi}
+              data-pin={residue?.pin ?? ''}
+              data-modeled="true"
+              fill={`var(--tint-${tint})`}
+              stroke={oxide ? 'var(--oxide)' : 'var(--ink)'}
+              stroke-width={oxide ? 1.5 : 1}
+            />
+          );
+        })}
+        <text x={first.x} y={Math.max(11, first.y - 8)} text-anchor="middle" font-size="10" font-family="ui-monospace, monospace" fill="currentColor">{first.resi}</text>
+        <text x={last.x} y={Math.max(11, last.y - 8)} text-anchor="middle" font-size="10" font-family="ui-monospace, monospace" fill="currentColor">{last.resi}</text>
+      </svg>
+    </div>
+    <p data-role="fallback-note">3D view needs JavaScript; the projection above is static</p>
+    <button type="button" data-role="load" hidden aria-expanded="false" aria-controls={stageId}>Load 3D model</button>
+    <p data-role="hint" hidden>Drag to rotate, scroll or pinch to zoom, click a residue or atom to inspect it.</p>
+    <output data-role="inspect" aria-live="polite"></output>
+  </ph-plate-viewer>
+  <figcaption>
+    <p>2D projection; load the 3D model to rotate it.</p>
+    <p>Experimental (PDB {pdbId}). {method}.</p>
+    <p id={caveatId} class="caveat">{caveat}</p>
+    <p>Source: <a href={citationUrl}>DOI {citationId}</a>, <a href={`https://pubmed.ncbi.nlm.nih.gov/${pmid}/`}>PMID {pmid}</a>.</p>
+  </figcaption>
+</figure>

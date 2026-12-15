@@ -1,0 +1,36 @@
+---
+import type { PlateWheel } from '../../lib/plate/model';
+interface Props { wheels: PlateWheel[]; note: string; noteId: string; pdbId: string; name: string }
+const { wheels, note, noteId, pdbId, name } = Astro.props;
+---
+{wheels.map((wheel, i) => {
+  const unmodeled = wheel.points.some((p) => !p.modeled);
+  return (
+    <figure>
+      <figcaption>{wheel.label}</figcaption>
+      <svg class="wheel" viewBox={`${wheel.view.x} ${wheel.view.y} ${wheel.view.w} ${wheel.view.h}`} role="img" aria-labelledby={`wheel-t-${noteId}-${i}`} aria-describedby={noteId}>
+        <title id={`wheel-t-${noteId}-${i}`}>{name} helical wheel, {wheel.label.toLowerCase()}</title>
+        {wheel.polylines.map((points) => (
+          <polyline points={points} fill="none" stroke="var(--rule)" stroke-width="1" />
+        ))}
+        {wheel.continuations.map((c) => (
+          <g>
+            {c.arc && <path d={c.arc} fill="none" stroke="var(--oxide)" stroke-width="1" />}
+            <text x={c.lx} y={c.ly} text-anchor="middle" font-size="9" font-family="ui-monospace, monospace" fill="var(--oxide)">{c.label}</text>
+          </g>
+        ))}
+        {wheel.points.map((p) => (
+          <g data-position={p.n} data-pin={p.pin} data-modeled={p.modeled ? 'true' : 'false'}>
+            <circle cx={p.cx} cy={p.cy} r="13" fill={`var(--tint-${p.tint})`} stroke={p.oxide ? 'var(--oxide)' : 'var(--ink)'} stroke-width="1" />
+            <text x={p.cx} y={p.cy + (p.glyph.length > 1 ? 3 : 4)} text-anchor="middle" class:list={[!p.modeled && 'unmodeled']} font-size={p.glyph.length > 1 ? 8 : 12} font-family="ui-monospace, monospace" fill="var(--ink)">{p.glyph}</text>
+            {!p.modeled && <line x1={p.cx - 7} x2={p.cx + 7} y1={p.cy + 8} y2={p.cy + 8} stroke="var(--ink)" stroke-dasharray="1.6 1.3" />}
+            <text x={p.lx} y={p.ly} text-anchor="middle" dominant-baseline="middle" font-size="8" font-family="ui-monospace, monospace" fill="var(--muted)">{p.n}</text>
+          </g>
+        ))}
+      </svg>
+      {wheel.continuations.map((c) => <p class="legend">{c.legend}</p>)}
+      {unmodeled && <p class="legend">Dashed underline: not in {pdbId}.</p>}
+    </figure>
+  );
+})}
+<p id={noteId}>{note}</p>

@@ -3,7 +3,8 @@ import { parse } from 'yaml';
 import { describe, expect, it } from 'vitest';
 import { derive } from '../../src/lib/compound';
 import { buildRetatrutidePlate, GLOSSARY, LEGEND, WHEEL_NOTE } from '../../src/lib/plate/retatrutide';
-import { projectCa } from '../../src/lib/plate/trace';
+import { bareAccession, signed } from '../../src/lib/plate/model';
+import { projectCa, retrievalDate } from '../../src/lib/plate/trace';
 import type { Compound } from '../../src/lib/schema';
 
 const record = parse(readFileSync('src/content/compounds/retatrutide.yaml', 'utf8')) as Compound;
@@ -30,6 +31,10 @@ describe('retatrutide plate', () => {
       '1 +2.00', '2 +1.98', '3 +1.77', '4 +0.53', '5 −1.36', '6 −1.95', '7 −2.24',
       '7.4 −2.45', '8 −2.80', '9 −3.33', '10 −5.00', '11 −6.64', '12 −6.96', '13 −7.00',
     ]);
+    expect(plate.charge.yTicks.map((tick) => tick.label)).toEqual(expect.arrayContaining(['0', '+1', '+2']));
+    expect(plate.charge.yTicks.map((tick) => tick.label)).not.toContain('+0');
+    expect(plate.charge.yTicks.filter((tick) => tick.zero)).toHaveLength(1);
+    expect(signed(0, 0)).toBe('0');
     expect(plate.charge.caption).toBe(
       'Net charge falls from +2.0 at pH 0 to −7.0 at pH 14, crossing zero at pH 4.25. Henderson–Hasselbalch estimate using the Bjellqvist (Expasy) pKa set.',
     );
@@ -61,6 +66,33 @@ describe('retatrutide plate', () => {
     expect(plate.wheels.map((w) => w.label)).toEqual(['Residues 1–18', 'Residues 19–39']);
     expect(plate.wheels[0].points).toHaveLength(18);
     expect(plate.wheels[1].points).toHaveLength(21);
+    expect(plate.wheels[0].continuations).toEqual([]);
+    expect(plate.wheels[0].polylines).toHaveLength(1);
+    const outer = plate.wheels[1];
+    expect(outer.continuations.map((c) => c.legend)).toEqual(['outer ring, second turn']);
+    expect(outer.polylines).toHaveLength(2);
+    const ring0 = outer.points.filter((p) => p.ring === 0);
+    const ring1 = outer.points.filter((p) => p.ring === 1);
+    expect(ring0).toHaveLength(18);
+    expect(ring1.map((p) => p.n)).toEqual([37, 38, 39]);
+    expect(Math.min(...ring1.map((p) => p.radius))).toBeGreaterThan(Math.max(...ring0.map((p) => p.radius)));
+    for (const line of outer.polylines) {
+      const radii = line.split(' ').map((pair) => {
+        const [x, y] = pair.split(',').map(Number);
+        return Math.hypot(x, y);
+      });
+      expect(Math.max(...radii) - Math.min(...radii)).toBeLessThan(0.2);
+    }
+    for (const wheel of plate.wheels) {
+      for (const p of wheel.points) {
+        const clearance = Math.hypot(p.lx, p.ly) - Math.hypot(p.cx, p.cy) - 13;
+        expect(clearance).toBeGreaterThanOrEqual(4);
+        expect(p.lx).toBeGreaterThanOrEqual(wheel.view.x);
+        expect(p.lx).toBeLessThanOrEqual(wheel.view.x + wheel.view.w);
+        expect(p.ly).toBeGreaterThanOrEqual(wheel.view.y);
+        expect(p.ly).toBeLessThanOrEqual(wheel.view.y + wheel.view.h);
+      }
+    }
     expect(WHEEL_NOTE).toMatch(/36-residue/);
     expect(JSON.stringify(plate)).not.toMatch(/derived from GIP|substitution list/i);
     expect(record.derivedFrom).toBeNull();
@@ -70,5 +102,13 @@ describe('retatrutide plate', () => {
     const trace = projectCa(readFileSync('public/structures/8yw3-P.pdb', 'utf8'));
     expect(trace.map((p) => p.resi)).toEqual(Array.from({ length: 30 }, (_, i) => i + 1));
     expect(record.structure.source === 'pdb' && record.structure.note).toMatch(/residues 1–30 only/);
+    const pdb = readFileSync('public/structures/8yw3-P.pdb', 'utf8');
+    expect(retrievalDate(pdb)).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    const modeled = buildRetatrutidePlate(record, derived, new Set(trace.map((p) => p.resi)), '8YW3');
+    expect(modeled.residues[0].pin).not.toContain('not in 8YW3');
+    expect(modeled.residues[30].pin).toContain('not in 8YW3');
+    expect(bareAccession('ChEMBL', 'ChEMBL CHEMBL5095485')).toBe('CHEMBL5095485');
+    expect(bareAccession('PubChem', 'CID 171390338')).toBe('171390338');
+    expect(bareAccession('PDB', '8YW3')).toBe('8YW3');
   });
 });

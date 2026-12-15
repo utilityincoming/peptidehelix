@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import ComparisonPlate from '../../components/ComparisonPlate.astro';
 import AlignmentTable from '../../components/AlignmentTable.astro';
 import CitationLink from '../../components/CitationLink.astro';
 import Formula from '../../components/Formula.astro';
@@ -13,6 +14,8 @@ import { isoelectricPoint, netChargeAtPH } from '../../lib/chem';
 import { plateLabel } from '../../lib/plate';
 import { moleculeId } from '../../lib/seo/jsonld';
 import { abs } from '../../lib/seo/site';
+import { comparisonCopy } from '../../lib/plate/compare';
+import { registryIdentifiers } from '../../lib/plate/model';
 
 export async function getStaticPaths() {
   const all = await allCompounds();
@@ -34,9 +37,21 @@ const byId = new Map<string, CompoundEntry>([[a.id, a], [b.id, b]]);
 
 const title = `${b.data.name} vs ${a.data.name}`;
 const deltaAvg = db.average - da.average;
-const description = derived
+const plate = cmp.slug === 'retatrutide-vs-tirzepatide';
+const copy = plate ? comparisonCopy(a.data.name, b.data.name) : null;
+const description = copy?.meta ?? (derived
   ? `${b.data.name} is derived from ${a.data.name}. Sequences aligned residue by residue, with each cited modification, formulas, masses and structure sources side by side.`
-  : `${b.data.name} and ${a.data.name} side by side: aligned sequences, formulas, masses and structure sources, with the cited reason for the comparison.`;
+  : `${b.data.name} and ${a.data.name} side by side: aligned sequences, formulas, masses and structure sources, with the cited reason for the comparison.`);
+const pageUrl = new URL(comparisonPath(cmp.slug), Astro.site).href;
+const jsonLd = plate
+  ? [a, b].map((entry) => ({
+      '@type': 'ChemicalSubstance',
+      '@id': `${pageUrl}#${entry.id}`,
+      name: entry.data.name,
+      molecularFormula: (entry.id === a.id ? da : db).formulaString,
+      identifier: registryIdentifiers(entry.data),
+    }))
+  : [];
 
 const pI = (d: typeof da) => isoelectricPoint(d.tokens, d.charge).toFixed(2);
 const z = (d: typeof da) => netChargeAtPH(d.tokens, 7.4, d.charge).toFixed(2);
@@ -53,10 +68,17 @@ const rows: { label: string; a: string; b: string; mono?: boolean }[] = [
 <Base
   title={`${title}: sequence and structure compared`}
   description={description}
+  ogDescription={copy?.og}
+  twitterDescription={copy?.twitter}
+  ldDescription={copy?.ld}
+  jsonLd={jsonLd}
   path={comparisonPath(cmp.slug)}
   breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Compounds', path: '/compounds' }, { name: title, path: comparisonPath(cmp.slug) }]}
   aboutIds={[moleculeId(abs(`/compounds/${a.id}`)), moleculeId(abs(`/compounds/${b.id}`))]}
 >
+  {plate ? (
+    <ComparisonPlate cmp={cmp} />
+  ) : (
   <article>
     <header class="mb-6">
       <h1 class="text-3xl font-bold">{title}</h1>
@@ -140,4 +162,5 @@ const rows: { label: string; a: string; b: string; mono?: boolean }[] = [
 
     <p class="text-sm">Full records: <a href={`/compounds/${a.id}`}>{a.data.name}</a> · <a href={`/compounds/${b.id}`}>{b.data.name}</a></p>
   </article>
+  )}
 </Base>

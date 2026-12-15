@@ -11,6 +11,11 @@ export interface TracePoint {
  * the first axis that keeps the most of the chain in the plane. Y is flipped into
  * SVG coordinates. Only atoms present in the file are returned.
  */
+/** Retrieval date recorded in a PeptideHelix PDB extract, or null when the remark is absent. */
+export function retrievalDate(pdb: string): string | null {
+  return pdb.match(/^REMARK\s+\d+\s+RETRIEVED\s+(\d{4}-\d{2}-\d{2})/m)?.[1] ?? null;
+}
+
 export function projectCa(pdb: string, width = 300, height = 200, pad = 18): TracePoint[] {
   const raw: { resi: number; p: Vec3 }[] = [];
   for (const line of pdb.split(/\r?\n/)) {
