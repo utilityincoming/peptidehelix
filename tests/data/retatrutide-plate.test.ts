@@ -1,0 +1,74 @@
+import { readFileSync } from 'node:fs';
+import { parse } from 'yaml';
+import { describe, expect, it } from 'vitest';
+import { derive } from '../../src/lib/compound';
+import { buildRetatrutidePlate, GLOSSARY, LEGEND, WHEEL_NOTE } from '../../src/lib/plate/retatrutide';
+import { projectCa } from '../../src/lib/plate/trace';
+import type { Compound } from '../../src/lib/schema';
+
+const record = parse(readFileSync('src/content/compounds/retatrutide.yaml', 'utf8')) as Compound;
+record.numbering = { start: 1 };
+const derived = derive(record);
+const plate = buildRetatrutidePlate(record, derived);
+
+describe('retatrutide plate', () => {
+  it('computes the published properties from the sequence and modifications', () => {
+    const byLabel = Object.fromEntries(plate.properties.map((row) => [row.label, row.value]));
+    expect(byLabel).toEqual({
+      Residues: '39',
+      'Average mass': '4731.35 Da',
+      'Monoisotopic mass': '4728.4718 Da',
+      pI: '4.25',
+      'Net charge at pH 7.4': '−2.45',
+      Formula: 'C221H342N46O68',
+    });
+    expect(plate.lede[2]).toBe('Its molecular formula is C221H342N46O68.');
+  });
+
+  it('keeps the charge table and the pI caption on the same Henderson–Hasselbalch curve', () => {
+    expect(plate.charge.rows.map((row) => `${row.pH} ${row.charge}`)).toEqual([
+      '1 +2.00', '2 +1.98', '3 +1.77', '4 +0.53', '5 −1.36', '6 −1.95', '7 −2.24',
+      '7.4 −2.45', '8 −2.80', '9 −3.33', '10 −5.00', '11 −6.64', '12 −6.96', '13 −7.00',
+    ]);
+    expect(plate.charge.caption).toBe(
+      'Net charge falls from +2.0 at pH 0 to −7.0 at pH 14, crossing zero at pH 4.25. Henderson–Hasselbalch estimate using the Bjellqvist (Expasy) pKa set.',
+    );
+  });
+
+  it('marks only the non-standard residues and the two cited modifications', () => {
+    const marks = plate.residues.map((r) => {
+      const flags = `${r.nonstandard ? '*' : ''}${r.modified ? '◆' : ''}`;
+      return `${r.index} ${r.glyph} ${r.tint}${flags ? ' ' + flags : ''}`;
+    });
+    expect(marks).toEqual([
+      '1 Y hydrophobic', '2 Aib nonstandard *', '3 Q polar', '4 G structural', '5 T polar',
+      '6 F hydrophobic', '7 T polar', '8 S polar', '9 D acidic', '10 Y hydrophobic',
+      '11 S polar', '12 I hydrophobic', '13 aMeL nonstandard *', '14 L hydrophobic', '15 D acidic',
+      '16 K basic', '17 K basic ◆', '18 A hydrophobic', '19 Q polar', '20 Aib nonstandard *',
+      '21 A hydrophobic', '22 F hydrophobic', '23 I hydrophobic', '24 E acidic', '25 Y hydrophobic',
+      '26 L hydrophobic', '27 L hydrophobic', '28 E acidic', '29 G structural', '30 G structural',
+      '31 P structural', '32 S polar', '33 S polar', '34 G structural', '35 A hydrophobic',
+      '36 P structural', '37 P structural', '38 P structural', '39 S polar ◆',
+    ]);
+    expect(plate.residues[16].aria).toBe('position 17, lysine, basic, modified');
+    expect(plate.residues[16].note).toBe('Lys ε-amine acylated with a C20 fatty diacid via a γ-Glu and one AEEA spacer');
+    expect(plate.residues[38].note).toBe('C-terminal Ser amide');
+    expect(LEGEND).toContain('* non-standard');
+    expect(GLOSSARY).toContain('α-methyl-leucine');
+  });
+
+  it('splits the wheel at 18 and 19 without inventing a GIP substitution list', () => {
+    expect(plate.wheels.map((w) => w.label)).toEqual(['Residues 1–18', 'Residues 19–39']);
+    expect(plate.wheels[0].points).toHaveLength(18);
+    expect(plate.wheels[1].points).toHaveLength(21);
+    expect(WHEEL_NOTE).toMatch(/36-residue/);
+    expect(JSON.stringify(plate)).not.toMatch(/derived from GIP|substitution list/i);
+    expect(record.derivedFrom).toBeNull();
+  });
+
+  it('projects only the Cα atoms deposited in PDB 8YW3 chain P', () => {
+    const trace = projectCa(readFileSync('public/structures/8yw3-P.pdb', 'utf8'));
+    expect(trace.map((p) => p.resi)).toEqual(Array.from({ length: 30 }, (_, i) => i + 1));
+    expect(record.structure.source === 'pdb' && record.structure.note).toMatch(/residues 1–30 only/);
+  });
+});
