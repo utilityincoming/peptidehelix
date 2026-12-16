@@ -24,4 +24,24 @@ describe('brand assets', () => {
   it('stroke text covers every label character', () => {
     expect(() => strokeText('No.0123456789', 0, 0, 6, '#000')).not.toThrow();
   });
+  it('states the Direction A ladder and the shipped paper', () => {
+    const page = readFileSync('src/pages/brand.astro', 'utf8');
+    expect(page).toContain('Source Serif 4 — headings');
+    expect(page).toContain('Source Serif 4 — section titles');
+    expect(page).toContain('Source Serif 4 italic — captions');
+    expect(page).toContain('Inter — body text.');
+    expect(page).toContain('Inter — labels');
+    expect(page).toContain('JetBrains Mono — data:');
+    expect(page).toContain('not a seventh interface size');
+    expect(page).not.toContain('Inter — headings');
+    expect(page).toContain('#F1EDE4');
+    expect(page).toContain('#FAF7F0');
+    expect(page).toContain('#C9C2B2');
+    const css = readFileSync('src/styles/direction-a.css', 'utf8');
+    expect(css).toMatch(/main p\.type-h1 \{[^}]*font-size: var\(--h1\)/);
+    expect(css).toMatch(/main p\.type-h2 \{[^}]*font-size: 26px/);
+    expect(css).toMatch(/main p\.type-caption \{[^}]*font-size: 13px/);
+    expect(css).toMatch(/main p\.type-label \{[^}]*font-size: 11px/);
+    expect(css).toMatch(/main p\.type-data \{[^}]*font-size: 13px/);
+  });
 });

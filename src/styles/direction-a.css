@@ -81,6 +81,15 @@ main { padding: 32px 32px 48px; }
   background: var(--paper);
   border-bottom: 0;
   backdrop-filter: none;
+  max-width: 100%;
+}
+.nav-inner {
+  flex-wrap: wrap;
+  height: auto;
+  min-height: var(--header-height);
+  row-gap: 8px;
+  padding-block: 8px;
+  max-width: 100%;
 }
 .work-nav::after, footer::before {
   content: "";
@@ -431,7 +440,10 @@ ul:has(> li > .plate-card) > li {
   display: grid;
   place-items: center;
 }
-.plate-art img { width: 100%; height: 200px; object-fit: contain; opacity: 0.92; }
+.plate-card, .plate-art, .plate-art img { min-width: 0; max-width: 100%; }
+.plate-art { width: 100%; }
+.plate-art img { width: 100%; height: 200px; max-width: 100%; object-fit: contain; opacity: 0.92; }
+img, svg { max-width: 100%; }
 .plate-card:hover { border: 2px solid var(--ink); margin: -1px; transform: none; box-shadow: none; }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {
   .plate-card:hover { transform: none; }
@@ -624,6 +636,14 @@ input[type="radio"], input[type="checkbox"] {
   vertical-align: -2px;
 }
 input[type="radio"]:checked, input[type="checkbox"]:checked { background: var(--ink); }
+
+.type-scale { display: grid; gap: 12px; }
+main p.type-h1 { font-family: var(--font-serif); font-weight: 400; font-size: var(--h1); line-height: 1.05; letter-spacing: -0.01em; font-style: normal; color: var(--ink); max-width: none; }
+main p.type-h2 { font-family: var(--font-serif); font-weight: 400; font-size: 26px; line-height: 1.2; letter-spacing: 0; font-style: normal; color: var(--ink); max-width: none; }
+main p.type-caption { font-family: var(--font-serif); font-style: italic; font-weight: 400; font-size: 13px; line-height: 1.5; letter-spacing: 0; text-transform: none; color: var(--muted); }
+main p.type-body { font-family: var(--font-sans); font-style: normal; font-weight: 400; font-size: 16px; line-height: 1.6; letter-spacing: 0; text-transform: none; color: var(--ink); }
+main p.type-label { font-family: var(--font-sans); font-style: normal; font-weight: 500; font-size: 11px; line-height: 1; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+main p.type-data { font-family: var(--font-mono); font-style: normal; font-weight: 400; font-size: 13px; line-height: 1.4; letter-spacing: 0; text-transform: none; font-variant-numeric: tabular-nums; color: var(--ink); }
 
 .ft-1 { --ft: "001"; }
 .ft-2 { --ft: "002"; }
