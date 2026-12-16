@@ -4,7 +4,7 @@ export const SITE_NAME = 'PeptideHelix';
 /** Same wording as the footer, so the Organization description matches visible text. */
 export const SITE_DESCRIPTION =
   'A structure-first reference for research peptides: 3D models, helical wheels and residue-level properties computed from cited sequences.';
-export const DISCLAIMER = 'For research and educational reference. Not medical advice.';
+export const DISCLAIMER = 'Written for research and education.';
 
 /** Stable JSON-LD node ids. Never change these once published. */
 export const ORG_ID = `${SITE_URL}/#organization`;
