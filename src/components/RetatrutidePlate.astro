@@ -35,6 +35,7 @@ interface Props {
 }
 const { c, d, familyTitle, compared, updated, embedCode, embedHref, massHref, familyHref } = Astro.props;
 if (c.structure.source !== 'pdb' || !c.structure.chain) throw new Error('Retatrutide plate requires a PDB chain');
+const chain = c.structure.chain;
 if (d.charge.nTermBlocked || !d.amidated) throw new Error('Retatrutide terminal chemistry is not a free N-terminus and a C-terminal amide');
 const receptor = c.receptorProfile;
 const halfLife = c.halfLife;
@@ -140,7 +141,7 @@ const MOD_TYPE: Record<string, string> = {
     <PlateTrace
       pdbPath={pdbPath}
       pdbId={structure.id}
-      chain={structure.chain}
+      chain={chain}
       slug="retatrutide"
       stripId="reta-strip"
       stageId="reta-stage"

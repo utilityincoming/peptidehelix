@@ -20,6 +20,8 @@ export const PAGES = [
   '/classes/amidated',
   '/analogs/proenkephalin',
   '/compounds/semaglutide',
+  '/compounds/retatrutide',
+  '/compare/retatrutide-vs-tirzepatide',
   '/compounds/bpc-157',
   '/analogs/glp-1',
   '/analogs/ghrh',
