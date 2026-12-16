@@ -27,7 +27,7 @@
     "@resvg/resvg-js": "^2.6.2",
     "@tailwindcss/vite": "^4.3.5",
     "3dmol": "^3.0.0",
-    "astro": "^7.5.1",
+    "astro": "^7.5.2",
     "satori": "^0.65.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^5.9.3",
@@ -44,7 +44,7 @@
     "eslint-plugin-astro": "^3.2.3",
     "globals": "^17.15.0",
     "tsx": "^4.23.16",
-    "typescript-eslint": "^8.75.0",
+    "typescript-eslint": "^8.76.0",
     "vitest": "^5.1.2",
     "yaml": "^2.9.1"
   },
