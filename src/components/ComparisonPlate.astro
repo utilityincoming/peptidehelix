@@ -18,8 +18,6 @@ import { buildChargeChart, buildResidues, LEGEND, referenceLabel, segmentWheels 
 import { WHEEL_NOTE } from '../lib/plate/retatrutide';
 import { projectCa, retrievalDate, type TracePoint } from '../lib/plate/trace';
 import type { Compound } from '../lib/schema';
-import '../styles/plate.css';
-
 interface Props { cmp: Comparison }
 const { cmp } = Astro.props;
 const { a, b } = cmp;
@@ -139,7 +137,7 @@ const modLabel = (m: Compound['modifications'][number]) => MOD_TYPE[m.type] ?? m
   </header>
 
   <section aria-labelledby="props-h">
-    <h2 id="props-h">Side by side</h2>
+    <h2 id="props-h">01 · Side by side</h2>
     <div class="table-scroll">
       <table>
         <caption>Class, length, computed mass, charge, formula and structure source for each peptide.</caption>
@@ -165,7 +163,7 @@ const modLabel = (m: Compound['modifications'][number]) => MOD_TYPE[m.type] ?? m
   </section>
 
   <section aria-labelledby="align-h">
-    <h2 id="align-h">Aligned sequences</h2>
+    <h2 id="align-h">02 · Aligned sequences</h2>
     <p class="muted">Reference row: {a.data.name}. {b.data.name} was aligned to the reference by {NW_LABEL}; treat its column placement as computed, not curated.</p>
     <ul class="legend" aria-describedby="align-key">
       <li><span class="sample" aria-hidden="true"></span> solid outline · substitution</li>
@@ -207,12 +205,12 @@ const modLabel = (m: Compound['modifications'][number]) => MOD_TYPE[m.type] ?? m
   </section>
 
   <section aria-labelledby="linker-h">
-    <h2 id="linker-h">Lipid linkers</h2>
+    <h2 id="linker-h">03 · Lipid linkers</h2>
     <LinkerFigure rows={linkers} captionId="linker-title" />
   </section>
 
   <section aria-labelledby="mods-h">
-    <h2 id="mods-h">Modifications</h2>
+    <h2 id="mods-h">04 · Modifications</h2>
     {sides.map((side) => (
       <div>
         <h3 id={`mods-${side.entry.id}`}>{side.entry.data.name}</h3>
@@ -243,10 +241,11 @@ const modLabel = (m: Compound['modifications'][number]) => MOD_TYPE[m.type] ?? m
     ))}
   </section>
 
-  {sides.map((side) => (
-    <div>
+  {sides.map((side, sideIndex) => (
+    <section aria-labelledby={`compound-${side.entry.id}`}>
+      <h3 id={`compound-${side.entry.id}`}>{side.entry.data.name}</h3>
       <section aria-labelledby={`seq-${side.entry.id}`}>
-        <h2 id={`seq-${side.entry.id}`}>{side.entry.data.name} sequence</h2>
+        <h2 id={`seq-${side.entry.id}`}>{String(5 + sideIndex * 3).padStart(2, '0')} · Sequence</h2>
         <PlateStrip
           id={`strip-${side.entry.id}`}
           label={`${side.entry.data.name} sequence, ${side.residues.length} residues`}
@@ -257,7 +256,7 @@ const modLabel = (m: Compound['modifications'][number]) => MOD_TYPE[m.type] ?? m
         />
       </section>
       <section aria-labelledby={`struct-${side.entry.id}`}>
-        <h2 id={`struct-${side.entry.id}`}>{side.entry.data.name} structure</h2>
+        <h2 id={`struct-${side.entry.id}`}>{String(6 + sideIndex * 3).padStart(2, '0')} · Structure</h2>
         <PlateTrace
           pdbPath={side.pdbPath}
           pdbId={side.pdbId}
@@ -280,23 +279,24 @@ const modLabel = (m: Compound['modifications'][number]) => MOD_TYPE[m.type] ?? m
           noteId={`wheel-note-${side.entry.id}`}
           pdbId={side.pdbId}
           name={side.entry.data.name}
+          total={side.residues.length}
         />
       </section>
       <section aria-labelledby={`charge-${side.entry.id}`}>
-        <h2 id={`charge-${side.entry.id}`}>{side.entry.data.name} net charge vs pH</h2>
+        <h2 id={`charge-${side.entry.id}`}>{String(7 + sideIndex * 3).padStart(2, '0')} · Net charge vs pH</h2>
         <PlateCharge chart={side.charge} titleId={`charge-title-${side.entry.id}`} noteId={`charge-note-${side.entry.id}`} />
       </section>
-    </div>
+    </section>
   ))}
 
   <section aria-labelledby="cite-h">
-    <h2 id="cite-h">Cite this page</h2>
+    <h2 id="cite-h">{String(5 + sides.length * 3).padStart(2, '0')} · Cite this page</h2>
     <label for="cite-line">Citation</label>
     <textarea id="cite-line" class="cite-line" readonly rows="3">{citation}</textarea>
   </section>
 
   <section aria-labelledby="refs-h">
-    <h2 id="refs-h">References</h2>
+    <h2 id="refs-h">{String(6 + sides.length * 3).padStart(2, '0')} · References</h2>
     <ol>
       {references.map((r) => (
         <li><a href={r.url}>{referenceLabel(r.source, r.id)}</a></li>

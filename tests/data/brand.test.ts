@@ -39,7 +39,7 @@ describe('brand assets', () => {
     expect(page).toContain('#C9C2B2');
     const css = readFileSync('src/styles/direction-a.css', 'utf8');
     expect(css).toMatch(/main p\.type-h1 \{[^}]*font-size: var\(--h1\)/);
-    expect(css).toMatch(/main p\.type-h2 \{[^}]*font-size: 26px/);
+    expect(css).toMatch(/main p\.type-h2 \{[^}]*font-size: 22px/);
     expect(css).toMatch(/main p\.type-caption \{[^}]*font-size: 13px/);
     expect(css).toMatch(/main p\.type-label \{[^}]*font-size: 11px/);
     expect(css).toMatch(/main p\.type-data \{[^}]*font-size: 13px/);

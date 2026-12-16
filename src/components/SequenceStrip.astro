@@ -7,12 +7,13 @@ interface Props {
   /** Residue numbers carrying a modification, with a short label. */
   modifications?: Compound['modifications'];
   caption?: string;
+  id?: string;
 }
-const { tokens, numbers, modifications = [], caption = 'Sequence' } = Astro.props;
+const { tokens, numbers, modifications = [], caption = 'Sequence', id } = Astro.props;
 ---
 <figure class="my-4">
   <figcaption class="sr-only">{caption}: {tokens.map(displayCode).join(' ')}</figcaption>
-  <ol class="flex flex-wrap gap-1 font-mono">
+  <ol id={id} class="flex flex-wrap gap-1 font-mono">
     {tokens.map((t, i) => {
       const mods = modifications.filter(m => m.position === numbers[i]);
       const label = mods.find(m => m.residueLabel)?.residueLabel ?? displayCode(t);

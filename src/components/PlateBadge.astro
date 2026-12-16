@@ -15,7 +15,7 @@ const Tag = href ? 'a' : 'span';
   href={href}
   target={href && newTab ? '_blank' : undefined}
   rel={href && newTab ? 'noopener' : undefined}
-  class:list={['plate-badge no-underline inline-flex items-center gap-2 rounded border border-ink/80 bg-surface py-1 pl-1 pr-3 text-xs text-ink', mono ? 'font-mono' : 'font-sans font-medium']}
+  class:list={['plate-badge no-underline', mono ? 'font-mono' : 'font-sans']}
 >
   <PlateStamp n={n} size={32} decorative />
   <span>{plateLabel(n)} · PeptideHelix</span>

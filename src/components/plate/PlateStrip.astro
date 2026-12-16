@@ -20,7 +20,7 @@ const swatches = [
 ---
 <div class="strip-block">
   <div class="strip-scroll">
-    <ol id={id} class="strip" data-role="strip" aria-label={label}>
+    <ol id={id} class="strip" data-role="strip" aria-label={label} aria-describedby={legendId}>
       {residues.map((r, i) => {
         const modeled = !r.pin.includes(`not in ${pdbId}`);
         return (
@@ -32,7 +32,7 @@ const swatches = [
               data-position={r.index}
               data-pin={r.pin}
               data-modeled={modeled ? 'true' : 'false'}
-              data-oxide={r.nonstandard || r.modified ? 'true' : undefined}
+              data-modified={r.nonstandard || r.modified ? 'true' : undefined}
               aria-pressed="false"
               aria-label={r.aria}
             >
@@ -46,7 +46,7 @@ const swatches = [
     </ol>
   </div>
   <p class="pinned" data-role="pinned" aria-live="polite"></p>
-  <ul class="legend" aria-describedby={legendId}>
+  <ul class="legend">
     {swatches.map(([tint, glyph, name]) => (
       <li><span class:list={['key', tint]}>{glyph}</span> {name}</li>
     ))}

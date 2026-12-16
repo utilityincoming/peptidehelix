@@ -95,6 +95,7 @@ const embedCode = `<iframe src="${embedUrl}" title="${c.name.replace(/"/g, '&quo
   jsonLd={jsonLd}
   mainEntityId={moleculeId(pageUrl)}
   dateModified={updated}
+  folioTotal={slug === 'retatrutide' ? 12 : undefined}
   breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Compounds', path: '/compounds' }, { name: c.name, path: `/compounds/${slug}` }]}
 >
   {slug === 'retatrutide' ? (
@@ -107,11 +108,10 @@ const embedCode = `<iframe src="${embedUrl}" title="${c.name.replace(/"/g, '&quo
       embedCode={embedCode}
       embedHref={`/embed/${slug}`}
       massHref={massHref}
-      catalogSize={all.length}
       familyHref={c.family ? `/analogs/${c.family}` : '/compounds'}
     />
   ) : (
-  <article class={`ft-${all.length}`} data-folio={c.plate !== undefined ? plateDigits(c.plate) : undefined}>
+  <article data-folio={c.plate !== undefined ? plateDigits(c.plate) : undefined}>
     <header class="mb-6">
       {c.plate !== undefined && (
         <p class="mb-3 flex items-center gap-3 font-mono text-sm text-muted">
@@ -156,7 +156,7 @@ const embedCode = `<iframe src="${embedUrl}" title="${c.name.replace(/"/g, '&quo
       <h2 id="seq-h" class="text-xl font-semibold mb-2">Sequence</h2>
       <p class="font-mono break-all text-sm bg-surface border border-rule rounded p-2">{c.sequence}</p>
       <p class="text-xs text-muted mt-1">Source: <CitationLink c={c.sequenceCitation} /></p>
-      <SequenceStrip tokens={d.tokens} numbers={d.numbers} modifications={c.modifications} caption={`${c.name} sequence`} />
+      <SequenceStrip id="sequence" tokens={d.tokens} numbers={d.numbers} modifications={c.modifications} caption={`${c.name} sequence`} />
       <ResidueLegend />
     </section>
 

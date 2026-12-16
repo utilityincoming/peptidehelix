@@ -54,9 +54,10 @@ export function lipidLinker(name: string, mods: Compound['modifications']): Link
   return { name, position: lipid.position, spacers };
 }
 
-export function citeLine(parts: { name: string; plate: number }[], retrieved: string): string {
+export function citeLine(parts: { name: string; plate: number }[], retrieved: string, revised?: string | null): string {
+  const date = revised && !retrieved.includes(' ') && revised > retrieved ? revised : retrieved;
   const names = parts.map((p) => `${p.name} (Plate ${plateDigits(p.plate)})`).join(' and ');
-  return `${names}. PeptideHelix. Retrieved ${retrieved}.`;
+  return `${names}. PeptideHelix. Retrieved ${date}.`;
 }
 
 export interface ComparedSide {
