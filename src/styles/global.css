@@ -1,12 +1,13 @@
 @import "tailwindcss";
 @import "./workbench.css";
 @import "./atlas.css";
+@import "./direction-a.css";
 
 /* Self-hosted fonts (OFL), latin subset only, served same-origin (CSP 'self').
    Display: Source Serif 4 500 (+ italic for the wordmark). UI: Inter 400/500.
    Data: JetBrains Mono 400. */
-@import "@fontsource/source-serif-4/latin-500.css";
-@import "@fontsource/source-serif-4/latin-500-italic.css";
+@import "@fontsource/source-serif-4/latin-400.css";
+@import "@fontsource/source-serif-4/latin-400-italic.css";
 @import "@fontsource/jetbrains-mono/latin-400.css";
 
 @theme {
@@ -14,22 +15,22 @@
   --font-serif: "Source Serif 4", ui-serif, Georgia, "Times New Roman", serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
-  /* Instrument surfaces */
+  /* Direction A. Frame is the workbench; plate is the object. */
   --spacing: .25rem;
-  --radius-control: .625rem;
-  --radius-panel: 1rem;
-  --shadow-panel: 0 2px 4px #082b2906, 0 8px 24px #082b2906;
-  --color-forest: #0a3d3a;
-  --color-mint: #5eead4;
-  --color-bg: #f5f8f8;
-  --color-surface: #ffffff;
-  --color-ink: #0f172a;
-  --color-muted: #506268;
-  --color-rule: #d4e1df;
-  --color-accent: #096961;        /* links, focus */
-  --color-accent-soft: #def6f0;
-  --color-signal: #9b402d;        /* modified positions, deltas */
-  --color-signal-soft: #f7e7e2;
+  --radius-control: 0;
+  --radius-panel: 0;
+  --shadow-panel: 0 0 #0000;
+  --color-forest: #14213d;
+  --color-mint: #0b6e69;
+  --color-bg: #f1ede4;            /* --paper */
+  --color-surface: #faf7f0;       /* plate interiors */
+  --color-ink: #14213d;
+  --color-muted: #5b6478;
+  --color-rule: #c9c2b2;          /* --rule-hair */
+  --color-accent: #0b6e69;        /* links, focus, interactive */
+  --color-accent-soft: #f1ede4;
+  --color-signal: #9b402d;        /* modified positions, compare marks */
+  --color-signal-soft: color-mix(in srgb, #9b402d 16%, #faf7f0);
 
   /* Residue classes — tuned for AA text on the light surfaces, hue kept.
      Letters and markers always accompany colour; colour is never the only signal. */
@@ -42,8 +43,9 @@
 }
 
 html { color: var(--color-ink); background: var(--color-bg); }
-body { font-family: var(--font-sans); }
-h1, h2, h3, .font-display { font-family: var(--font-sans); letter-spacing: -.035em; }
+body { font-family: var(--font-sans); font-size: 16px; line-height: 1.6; }
+h1, h2, .font-display { font-family: var(--font-serif); font-weight: 400; letter-spacing: -0.01em; }
+h3, h4 { font-family: var(--font-serif); font-weight: 400; letter-spacing: 0; }
 /* Clear the sticky in-page anchor nav when jumping to a section. */
 main :is(h1, h2, h3)[id] { scroll-margin-top: 8rem; }
 
@@ -55,14 +57,14 @@ a:hover { text-decoration-thickness: 2px; }
 /* Native form controls (radios, checkboxes) adopt the accent. */
 :root { accent-color: var(--color-accent); }
 
-:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; border-radius: 2px; }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; border-radius: 0; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 
 /* Prose measure. */
 main p { max-width: 68ch; }
 
 /* Formula subscripts without disturbing line height. */
-.formula sub { font-size: 0.72em; line-height: 0; vertical-align: -0.2em; }
+.formula sub { font-size: 11px; line-height: 0; vertical-align: -0.2em; }
 
 /* 3D viewer: the canvas fades in over the poster (150 ms); no motion when reduced. */
 .viewer-host { opacity: 0; transition: opacity 150ms ease-out; }
@@ -90,13 +92,47 @@ main p { max-width: 68ch; }
 
 
 /* Workbench surfaces and interaction tokens. */
-:root { color-scheme: light; --control-border: #738686; --header-height: 4rem; }
+:root {
+  color-scheme: light;
+  --header-height: 4rem;
+  --paper: #f1ede4;
+  --paper-deep: #e8e3d7;
+  --surface: #faf7f0;
+  --ink: #14213d;
+  --rule-hair: #c9c2b2;
+  --rule-struct: rgba(20, 33, 61, 0.28);
+  --muted: #5b6478;
+  --accent: #0b6e69;
+  --signal: #9b402d;
+  --control-border: var(--rule-struct);
+  --color-bg: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-rule: var(--rule-hair);
+  --color-accent: var(--accent);
+  --color-signal: var(--signal);
+}
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --color-bg: #121c22; --color-surface: #1b2830; --color-ink: #e7f0f3;
-  --color-muted: #b1c2ca; --color-rule: #40545c; --control-border: #859b9e;
-  --color-accent: #7ed9cb; --color-accent-soft: #233f41;
-  --color-signal: #ffae95; --color-signal-soft: #462e2a;
+  --paper: #15171c;
+  --paper-deep: #1c1f26;
+  --surface: #1e2129;
+  --ink: #edeae2;
+  --rule-hair: #333845;
+  --rule-struct: rgba(237, 234, 226, 0.22);
+  --muted: #8b93a3; /* #5B6478 is 3.0:1 on --paper; this is the same slate lifted to 4.5:1 */
+  --accent: #6fb3ad;
+  --signal: #d4755f;
+  --color-bg: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-rule: var(--rule-hair);
+  --color-accent: var(--accent);
+  --color-signal: var(--signal);
+  --color-accent-soft: var(--paper-deep);
+  --color-signal-soft: color-mix(in srgb, var(--signal) 16%, var(--surface));
   --color-hydrophobic: #f0c271; --color-polar: #7ed9cb;
   --color-basic: #a5c4ff; --color-acidic: #ffa9ac;
   --color-special: #d2b3ff; --color-nonstandard: #d0d9df;

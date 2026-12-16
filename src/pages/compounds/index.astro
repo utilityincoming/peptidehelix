@@ -34,6 +34,7 @@ const jsonLd = [compoundListNode(listId, listed.map((c) => ({ name: c.data.name,
   mainEntityId={listId}
   breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Compounds', path: '/compounds' }]}
   jsonLd={jsonLd}
+  folioTotal={families.length + (classGroups.length > 0 ? 1 : 0)}
 >
   <h1 class="text-3xl font-bold tracking-tight">Compounds</h1>
   <p class="mt-2 text-muted max-w-2xl">

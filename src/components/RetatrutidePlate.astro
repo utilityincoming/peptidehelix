@@ -28,12 +28,13 @@ interface Props {
   familyTitle: string;
   compared: ComparedLink[];
   updated: string | null;
+  catalogSize?: number;
   embedCode: string;
   embedHref: string;
   massHref: string;
   familyHref: string;
 }
-const { c, d, familyTitle, compared, updated, embedCode, embedHref, massHref, familyHref } = Astro.props;
+const { c, d, familyTitle, compared, updated, catalogSize, embedCode, embedHref, massHref, familyHref } = Astro.props;
 if (c.structure.source !== 'pdb' || !c.structure.chain) throw new Error('Retatrutide plate requires a PDB chain');
 const chain = c.structure.chain;
 if (d.charge.nTermBlocked || !d.amidated) throw new Error('Retatrutide terminal chemistry is not a free N-terminus and a C-terminal amide');
@@ -66,14 +67,14 @@ const MOD_TYPE: Record<string, string> = {
   other: 'Other',
 };
 ---
-<article class="plate">
+<article class:list={['plate', catalogSize ? `ft-${catalogSize}` : '']} data-folio={digits}>
   <header class="plate-head">
     <div class="stamp">
       <svg width="96" height="96" viewBox="0 0 96 96" role="img" aria-label={`Plate ${digits}`}>
         <rect x="1.5" y="1.5" width="93" height="93" fill="none" stroke="currentColor" stroke-width="1" />
         <rect x="5.5" y="5.5" width="85" height="85" fill="none" stroke="currentColor" stroke-width="1" />
-        <text x="48" y="40" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" letter-spacing="0.18em">PLATE</text>
-        <text x="48" y="64" text-anchor="middle" font-family="ui-monospace, monospace" font-size="26">{digits}</text>
+        <text x="48" y="40" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" letter-spacing="0.14em">PLATE</text>
+        <text x="48" y="64" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13">{digits}</text>
       </svg>
       <p>{familyTitle}</p>
     </div>

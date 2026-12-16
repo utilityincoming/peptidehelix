@@ -28,6 +28,8 @@ interface Props {
   /** Visible breadcrumb trail, starting at Home. Omit on the home page. */
   breadcrumbs?: Crumb[];
   noindex?: boolean;
+  /** How many top-level sheets this page numbers, as "001 / N". */
+  folioTotal?: number;
   /** When set, these differ from `description`, which stays the one canonical sentence. */
   ogDescription?: string;
   twitterDescription?: string;
@@ -36,8 +38,9 @@ interface Props {
 const {
   title, description, path, ogImage = '/og/default.png', ogImageAlt, jsonLd = [], pageType = 'WebPage',
   mainEntityId, aboutIds, dateModified, breadcrumbs, noindex = false,
-  ogDescription, twitterDescription, ldDescription,
+  ogDescription, twitterDescription, ldDescription, folioTotal,
 } = Astro.props;
+const folioClass = folioTotal ? `ft-${folioTotal}` : '';
 const ogText = ogDescription ?? description;
 const twitterText = twitterDescription ?? description;
 const ldText = ldDescription ?? description;
@@ -92,7 +95,7 @@ const ld = noindex ? null : graph([
   <body class="min-h-screen flex flex-col font-sans antialiased">
     <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:m-2 focus:p-2 focus:bg-surface">Skip to content</a>
     <WorkbenchNav path={path} />
-    <main id="main" class="mx-auto w-full max-w-7xl px-4 py-8 flex-1">
+    <main id="main" class:list={['mx-auto w-full flex-1', folioClass]}>
       {breadcrumbs && <Breadcrumbs crumbs={breadcrumbs} />}
       <slot />
     </main>
