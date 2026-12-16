@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { DISCLAIMER } from '../lib/seo/site';
 
 /**
  * Minimal layout for /embed/* pages, which are designed to be framed by other
@@ -28,7 +29,7 @@ const analytics = import.meta.env.PROD && process.env.VERCEL === '1';
       <slot />
     </main>
     <footer class="px-3 pb-3 text-xs text-muted flex flex-wrap justify-between gap-2">
-      <p>For research and educational reference. Not medical advice.</p>
+      <p>{DISCLAIMER}</p>
       <p><a href={canonical} target="_blank" rel="noopener">View on PeptideHelix</a></p>
     </footer>
   </body>

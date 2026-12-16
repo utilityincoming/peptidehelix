@@ -1,7 +1,7 @@
 # PeptideHelix
 
 A structure-first reference for research peptides: **see the molecule, not just the monograph.**
-Chemistry and structure, with cited receptor targets and half-lives. For research and educational reference. Not medical advice.
+Chemistry and structure, with cited receptor targets and half-lives. Written for research and education.
 
 Astro (static) + TypeScript + Tailwind, deployed on Vercel.
 

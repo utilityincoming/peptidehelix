@@ -15,7 +15,7 @@ These rules apply to every change. When a request conflicts with them, stop and 
   benefit/effect claims, anywhere: page copy, data files, meta tags, alt text.
 - `npm run lint:scope` enforces this at build time. Legitimate scientific uses of a flagged word go in
   `scope-allowlist.json` with a one-line justification; never weaken the term list to pass.
-- Site-wide footer: "For research and educational reference. Not medical advice."
+- Site-wide footer: "Written for research and education." The About page keeps the fuller scope note, including that pages are not medical advice.
 
 ## Data
 - Every sequence, modification, structure, formula, mass and relationship carries a citation

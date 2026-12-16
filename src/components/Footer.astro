@@ -1,27 +1,42 @@
 ---
 import mark from '../assets/brand/logo-mark.svg?raw';
+import { allCompounds } from '../lib/compounds';
+import { DISCLAIMER } from '../lib/seo/site';
+
+const featuredIds = ['tirzepatide', 'retatrutide', 'semaglutide', 'bpc-157', 'ghk-cu'] as const;
+const compounds = await allCompounds();
+const featured = featuredIds.map((id) => {
+  const compound = compounds.find((c) => c.id === id);
+  if (!compound) throw new Error(`footer compound missing: ${id}`);
+  return compound;
+});
 ---
 <footer class="mt-16 border-t border-rule bg-surface text-sm text-muted">
-  <div class="mx-auto max-w-7xl px-4 py-12 flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
-    <div class="max-w-sm">
+  <div class="footer-grid mx-auto max-w-7xl px-4 py-12">
+    <div>
       <a href="/" class="wordmark no-underline" aria-label="PeptideHelix home">
-        <span class="block w-7 h-7 [&>svg]:w-full [&>svg]:h-full" aria-hidden="true" set:html={mark} />
-        <span class="font-display text-lg leading-none text-ink">Peptide<span class="text-accent">Helix</span></span>
+        <span aria-hidden="true" set:html={mark} />
+        Peptide<b>Helix</b>
       </a>
-      <p class="mt-3">A structure-first reference for research peptides: 3D models, helical wheels and residue-level properties computed from cited sequences.</p>
-      <p class="mt-3 text-ink">For research and educational reference. Not medical advice.</p>
+      <div class="footer-id">
+        <p class="mt-3">An atlas of peptide structure: every shape sourced, every number cited.</p>
+        <p>{DISCLAIMER}</p>
+      </div>
     </div>
-    <nav aria-label="Workbench" class="flex flex-col gap-2">
-      <strong class="text-ink">Workbench</strong>
-      <a href="/compounds">Compound atlas</a>
-      <a href="/compare">Compare peptides</a>
-      <a href="/mass-check">Mass check</a>
+    <nav aria-label="Workbench">
+      <p class="eyelabel">Workbench</p>
+      <div class="footer-links">
+        <a href="/compounds">Compound atlas</a>
+        <a href="/compare">Compare peptides</a>
+        <a href="/mass-check">Mass check</a>
+        <a href="/about">About</a>
+      </div>
     </nav>
-    <nav aria-label="Footer" class="flex flex-col gap-2">
-      <strong class="text-ink">Reference</strong>
-      <a href="/about">About</a>
-      <a href="/about#provenance">Data provenance</a>
-      <a href="/brand">Brand</a>
+    <nav aria-label="Compounds">
+      <p class="eyelabel">Compounds</p>
+      <div class="footer-links">
+        {featured.map((c) => <a href={`/compounds/${c.id}`}>{c.data.name}</a>)}
+      </div>
     </nav>
   </div>
 </footer>
