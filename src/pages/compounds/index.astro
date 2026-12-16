@@ -36,7 +36,7 @@ const jsonLd = [compoundListNode(listId, listed.map((c) => ({ name: c.data.name,
   jsonLd={jsonLd}
   folioTotal={families.length + (classGroups.length > 0 ? 1 : 0)}
 >
-  <h1 class="text-3xl font-bold tracking-tight">Compounds</h1>
+  <h1 class="sheet-title" data-folio="12">Compounds</h1>
   <p class="mt-2 text-muted max-w-2xl">
     Every compound in the reference, grouped by family and then by class. Each plate shows the
     residue count, the average mass computed from the cited sequence, and the source of its
@@ -51,7 +51,7 @@ const jsonLd = [compoundListNode(listId, listed.map((c) => ({ name: c.data.name,
     const members = familyMembers(all, f.id);
     return (
       <section class="mt-8" aria-labelledby={`fam-${f.id}`}>
-        <h2 id={`fam-${f.id}`} class="text-xl font-semibold">
+        <h2 id={`fam-${f.id}`} data-count={members.length}>
           <a href={`/analogs/${f.id}`}>{f.data.title}</a>
         </h2>
         <p class="text-sm text-muted">{f.data.description}</p>
@@ -73,7 +73,7 @@ const jsonLd = [compoundListNode(listId, listed.map((c) => ({ name: c.data.name,
           <h3 class="text-base font-medium text-ink">{cls}</h3>
           <ul class="mt-2 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {cs.map((c) => (
-              <li class="list-none"><PlateCard c={c} familyTitle="Other compounds" headingLevel="h4" /></li>
+              <li class="list-none"><PlateCard c={c} familyTitle="Other compounds" /></li>
             ))}
           </ul>
         </div>

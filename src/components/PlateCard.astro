@@ -10,10 +10,9 @@ import { thumbnailPath } from '../lib/ui/thumbnail';
 interface Props {
   c: CompoundEntry;
   familyTitle: string;
-  headingLevel?: 'h3' | 'h4';
 }
-const { c, familyTitle, headingLevel = 'h3' } = Astro.props;
-const H = headingLevel;
+const { c, familyTitle } = Astro.props;
+const H = 'h3' as const;
 const n = c.data.plate;
 const { tokens, average } = derive(c.data);
 const tube = c.data.structure.source === 'pdb';

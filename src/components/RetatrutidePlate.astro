@@ -1,5 +1,4 @@
 ---
-import '../styles/plate.css';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import Formula from './Formula.astro';
@@ -28,13 +27,12 @@ interface Props {
   familyTitle: string;
   compared: ComparedLink[];
   updated: string | null;
-  catalogSize?: number;
   embedCode: string;
   embedHref: string;
   massHref: string;
   familyHref: string;
 }
-const { c, d, familyTitle, compared, updated, catalogSize, embedCode, embedHref, massHref, familyHref } = Astro.props;
+const { c, d, familyTitle, compared, updated, embedCode, embedHref, massHref, familyHref } = Astro.props;
 if (c.structure.source !== 'pdb' || !c.structure.chain) throw new Error('Retatrutide plate requires a PDB chain');
 const chain = c.structure.chain;
 if (d.charge.nTermBlocked || !d.amidated) throw new Error('Retatrutide terminal chemistry is not a free N-terminus and a C-terminal amide');
@@ -55,7 +53,7 @@ if (c.plate === undefined) throw new Error('Retatrutide plate number is missing'
 const model = buildRetatrutidePlate(c, d, new Set(trace.map((p) => p.resi)), structure.id);
 const digits = plateDigits(c.plate);
 const quote = (s: string) => s.replace(/\.$/, '');
-const citation = citeLine([{ name: c.name, plate: c.plate }], retrieved);
+const citation = citeLine([{ name: c.name, plate: c.plate }], retrieved, updated ? dateOnly(updated) : null);
 const MOD_TYPE: Record<string, string> = {
   lipidation: 'Lipidation',
   amidation: 'Amidation',
@@ -67,7 +65,7 @@ const MOD_TYPE: Record<string, string> = {
   other: 'Other',
 };
 ---
-<article class:list={['plate', catalogSize ? `ft-${catalogSize}` : '']} data-folio={digits}>
+<article class="plate" data-folio={digits}>
   <header class="plate-head">
     <div class="stamp">
       <svg width="96" height="96" viewBox="0 0 96 96" role="img" aria-label={`Plate ${digits}`}>
@@ -159,7 +157,7 @@ const MOD_TYPE: Record<string, string> = {
 
   <section aria-labelledby="wheel-h">
     <h2 id="wheel-h">06 · Helical wheel</h2>
-    <PlateWheels wheels={model.wheels} note={model.wheelNote} noteId="wheel-note" pdbId={structure.id} name={c.name} />
+    <PlateWheels wheels={model.wheels} note={model.wheelNote} noteId="wheel-note" pdbId={structure.id} name={c.name} total={d.tokens.length} />
   </section>
 
   <section aria-labelledby="charge-h">
@@ -204,13 +202,13 @@ const MOD_TYPE: Record<string, string> = {
   </section>
 
   <section aria-labelledby="cite-h">
-    <h2 id="cite-h">Cite this page</h2>
+    <h2 id="cite-h">10 · Cite this page</h2>
     <label for="cite-line">Citation</label>
     <textarea id="cite-line" class="cite-line" readonly rows="2">{citation}</textarea>
   </section>
 
   <section aria-labelledby="refs-h">
-    <h2 id="refs-h">10 · References</h2>
+    <h2 id="refs-h">11 · References</h2>
     <ol>
       {c.references.map((ref) => (
         <li><a href={ref.url}>{referenceLabel(ref.source, ref.id)}</a></li>
@@ -222,7 +220,7 @@ const MOD_TYPE: Record<string, string> = {
   </section>
 
   <section aria-labelledby="tools-h">
-    <h2 id="tools-h">11 · Tools and embed</h2>
+    <h2 id="tools-h">12 · Tools and embed</h2>
     <p><a href={massHref}>Check a reported mass against this sequence</a></p>
     <pre><code>{embedCode}</code></pre>
     <p><a href={embedHref}>Preview the embed</a></p>

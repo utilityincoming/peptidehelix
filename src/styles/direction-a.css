@@ -20,7 +20,7 @@ h1, main h1.text-3xl, .text-4xl {
 h2, main h2.text-xl {
   font-family: var(--font-serif);
   font-weight: 400;
-  font-size: 26px;
+  font-size: 22px;
   line-height: 1.2;
   letter-spacing: 0;
   color: var(--ink);
@@ -474,8 +474,8 @@ img, svg { max-width: 100%; }
   font-family: var(--font-serif);
   font-style: normal;
   font-weight: 400;
-  font-size: 16px;
-  line-height: 1.2;
+  font-size: 22px;
+  line-height: 1.25;
   letter-spacing: 0;
   color: var(--ink);
 }
@@ -578,7 +578,7 @@ article[data-folio]::after {
 
 /* Clamp leftovers onto the six-size ladder. */
 .search-launch kbd, kbd { font-size: 11px; }
-.panel-title h2, .work-panel h2, #inspector h2, #global-search h2 { font-family: var(--font-serif); font-size: 26px; font-weight: 400; letter-spacing: 0; text-transform: none; }
+.panel-title h2, .work-panel h2, #inspector h2, #global-search h2 { font-family: var(--font-serif); font-size: 22px; font-weight: 400; letter-spacing: 0; text-transform: none; }
 .text-lg, .font-display { font-size: 16px; line-height: 1.2; }
 .family-links small, .msa small, .model-sequence small, .mod-chip, .residue-note, .model-note,
 .atlas-count p, .atlas-filters legend, .text-\[10px\] {
@@ -639,89 +639,8 @@ input[type="radio"]:checked, input[type="checkbox"]:checked { background: var(--
 
 .type-scale { display: grid; gap: 12px; }
 main p.type-h1 { font-family: var(--font-serif); font-weight: 400; font-size: var(--h1); line-height: 1.05; letter-spacing: -0.01em; font-style: normal; color: var(--ink); max-width: none; }
-main p.type-h2 { font-family: var(--font-serif); font-weight: 400; font-size: 26px; line-height: 1.2; letter-spacing: 0; font-style: normal; color: var(--ink); max-width: none; }
+main p.type-h2 { font-family: var(--font-serif); font-weight: 400; font-size: 22px; line-height: 1.2; letter-spacing: 0; font-style: normal; color: var(--ink); max-width: none; }
 main p.type-caption { font-family: var(--font-serif); font-style: italic; font-weight: 400; font-size: 13px; line-height: 1.5; letter-spacing: 0; text-transform: none; color: var(--muted); }
 main p.type-body { font-family: var(--font-sans); font-style: normal; font-weight: 400; font-size: 16px; line-height: 1.6; letter-spacing: 0; text-transform: none; color: var(--ink); }
 main p.type-label { font-family: var(--font-sans); font-style: normal; font-weight: 500; font-size: 11px; line-height: 1; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
 main p.type-data { font-family: var(--font-mono); font-style: normal; font-weight: 400; font-size: 13px; line-height: 1.4; letter-spacing: 0; text-transform: none; font-variant-numeric: tabular-nums; color: var(--ink); }
-
-.ft-1 { --ft: "001"; }
-.ft-2 { --ft: "002"; }
-.ft-3 { --ft: "003"; }
-.ft-4 { --ft: "004"; }
-.ft-5 { --ft: "005"; }
-.ft-6 { --ft: "006"; }
-.ft-7 { --ft: "007"; }
-.ft-8 { --ft: "008"; }
-.ft-9 { --ft: "009"; }
-.ft-10 { --ft: "010"; }
-.ft-11 { --ft: "011"; }
-.ft-12 { --ft: "012"; }
-.ft-13 { --ft: "013"; }
-.ft-14 { --ft: "014"; }
-.ft-15 { --ft: "015"; }
-.ft-16 { --ft: "016"; }
-.ft-17 { --ft: "017"; }
-.ft-18 { --ft: "018"; }
-.ft-19 { --ft: "019"; }
-.ft-20 { --ft: "020"; }
-.ft-21 { --ft: "021"; }
-.ft-22 { --ft: "022"; }
-.ft-23 { --ft: "023"; }
-.ft-24 { --ft: "024"; }
-.ft-25 { --ft: "025"; }
-.ft-26 { --ft: "026"; }
-.ft-27 { --ft: "027"; }
-.ft-28 { --ft: "028"; }
-.ft-29 { --ft: "029"; }
-.ft-30 { --ft: "030"; }
-.ft-31 { --ft: "031"; }
-.ft-32 { --ft: "032"; }
-.ft-33 { --ft: "033"; }
-.ft-34 { --ft: "034"; }
-.ft-35 { --ft: "035"; }
-.ft-36 { --ft: "036"; }
-.ft-37 { --ft: "037"; }
-.ft-38 { --ft: "038"; }
-.ft-39 { --ft: "039"; }
-.ft-40 { --ft: "040"; }
-.ft-41 { --ft: "041"; }
-.ft-42 { --ft: "042"; }
-.ft-43 { --ft: "043"; }
-.ft-44 { --ft: "044"; }
-.ft-45 { --ft: "045"; }
-.ft-46 { --ft: "046"; }
-.ft-47 { --ft: "047"; }
-.ft-48 { --ft: "048"; }
-.ft-49 { --ft: "049"; }
-.ft-50 { --ft: "050"; }
-.ft-51 { --ft: "051"; }
-.ft-52 { --ft: "052"; }
-.ft-53 { --ft: "053"; }
-.ft-54 { --ft: "054"; }
-.ft-55 { --ft: "055"; }
-.ft-56 { --ft: "056"; }
-.ft-57 { --ft: "057"; }
-.ft-58 { --ft: "058"; }
-.ft-59 { --ft: "059"; }
-.ft-60 { --ft: "060"; }
-.ft-61 { --ft: "061"; }
-.ft-62 { --ft: "062"; }
-.ft-63 { --ft: "063"; }
-.ft-64 { --ft: "064"; }
-.ft-65 { --ft: "065"; }
-.ft-66 { --ft: "066"; }
-.ft-67 { --ft: "067"; }
-.ft-68 { --ft: "068"; }
-.ft-69 { --ft: "069"; }
-.ft-70 { --ft: "070"; }
-.ft-71 { --ft: "071"; }
-.ft-72 { --ft: "072"; }
-.ft-73 { --ft: "073"; }
-.ft-74 { --ft: "074"; }
-.ft-75 { --ft: "075"; }
-.ft-76 { --ft: "076"; }
-.ft-77 { --ft: "077"; }
-.ft-78 { --ft: "078"; }
-.ft-79 { --ft: "079"; }
-.ft-80 { --ft: "080"; }

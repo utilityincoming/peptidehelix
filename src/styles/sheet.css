@@ -1,0 +1,341 @@
+/* Global sheet. Workbench is the frame; the plate is the object. */
+[data-sheet] body { background: var(--paper); color: var(--ink); }
+
+  [data-sheet] {
+    --paper: #f1ede4;
+    --surface: #faf7f0;
+    --ink: #14213d;
+    --rule: #c9c2b2;
+    --muted: #5b6478;
+    --oxide: #9b402d;
+    --tint-hydrophobic: color-mix(in srgb, #8a5a00 16%, var(--surface));
+    --tint-polar: color-mix(in srgb, #0b6e69 16%, var(--surface));
+    --tint-acidic: color-mix(in srgb, #bc2f32 16%, var(--surface));
+    --tint-basic: color-mix(in srgb, #2558c0 16%, var(--surface));
+    --tint-structural: color-mix(in srgb, #6a32b0 16%, var(--surface));
+    --tint-nonstandard: color-mix(in srgb, #5b6478 16%, var(--surface));
+    min-width: 0;
+    max-width: 100%;
+    color: var(--ink);
+    background: var(--paper);
+    font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  html[data-sheet][data-theme="dark"] {
+    --paper: #15171c;
+    --surface: #1e2129;
+    --ink: #edeae2;
+    --rule: #333845;
+    --muted: #8b93a3;
+    --oxide: #d4755f;
+    --tint-hydrophobic: color-mix(in srgb, #f0c271 16%, var(--surface));
+    --tint-polar: color-mix(in srgb, #7ed9cb 16%, var(--surface));
+    --tint-acidic: color-mix(in srgb, #ffa9ac 16%, var(--surface));
+    --tint-basic: color-mix(in srgb, #a5c4ff 16%, var(--surface));
+    --tint-structural: color-mix(in srgb, #d2b3ff 16%, var(--surface));
+    --tint-nonstandard: color-mix(in srgb, #d0d9df 16%, var(--surface));
+  }
+  @media (prefers-color-scheme: dark) {
+    html[data-sheet]:not([data-theme="light"]) {
+      --paper: #15171c;
+      --surface: #1e2129;
+      --ink: #edeae2;
+      --rule: #333845;
+      --muted: #8b93a3;
+      --oxide: #d4755f;
+      --tint-hydrophobic: color-mix(in srgb, #f0c271 16%, var(--surface));
+      --tint-polar: color-mix(in srgb, #7ed9cb 16%, var(--surface));
+      --tint-acidic: color-mix(in srgb, #ffa9ac 16%, var(--surface));
+      --tint-basic: color-mix(in srgb, #a5c4ff 16%, var(--surface));
+      --tint-structural: color-mix(in srgb, #d2b3ff 16%, var(--surface));
+      --tint-nonstandard: color-mix(in srgb, #d0d9df 16%, var(--surface));
+    }
+  }
+
+  [data-sheet] :is(h1, h2, p, li, caption) { font-family: inherit; }
+  [data-sheet] h3 { margin: 1rem 0 0.4rem; font-family: "Source Serif 4", ui-serif, Georgia, serif; font-size: 22px; line-height: 1.25; font-weight: 400; letter-spacing: 0; text-transform: none; }
+  [data-sheet] h1 {
+    margin: 0.15rem 0 0.35rem;
+    font-family: "Source Serif 4", ui-serif, Georgia, serif;
+    font-size: 44px;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    line-height: 1.05;
+    text-transform: none;
+  }
+  @media (min-width: 900px) { [data-sheet] h1 { font-size: 64px; } }
+  [data-sheet] h2, [data-sheet] .plate-kicker {
+    margin: 1.75rem 0 0.75rem;
+    padding-top: 0.7rem;
+    border-top: 1px solid var(--rule);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+  [data-sheet] .plate-kicker { margin-top: 0; }
+  [data-sheet] .plate-kicker.plain { border: 0; padding: 0; letter-spacing: 0; font-family: "Source Serif 4", ui-serif, Georgia, serif; font-style: italic; font-size: 13px; font-weight: 400; line-height: 1.5; text-transform: none; color: var(--muted); }
+  [data-sheet] :is(a) { color: var(--ink); text-decoration-color: var(--ink); }
+  [data-sheet] :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 0; }
+  [data-sheet] .muted { color: var(--muted); }
+  [data-sheet] .mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 13px; font-variant-numeric: tabular-nums; }
+  [data-sheet] .plate-head { display: flex; gap: 1.25rem; align-items: flex-start; }
+  [data-sheet] .plate-head > div:last-child { min-width: 0; flex: 1; }
+  [data-sheet] .stamp { width: 96px; flex: none; color: var(--ink); }
+  [data-sheet] .stamp.comparison { width: 128px; }
+  [data-sheet] .stamp p {
+    max-width: 100%;
+    margin: 0.4rem 0 0;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.35;
+    letter-spacing: 0.12em;
+    text-align: center;
+    text-transform: uppercase;
+  }
+  [data-sheet] .compared { margin: 0.8rem 0; padding: 0; list-style: none; }
+  [data-sheet] .compared li { max-width: 68ch; }
+  [data-sheet] .seq-scroll, [data-sheet] .strip-scroll, [data-sheet] .table-scroll, [data-sheet] .align-scroll { max-width: 100%; overflow-x: auto; }
+  [data-sheet] .seq { width: max-content; max-width: none; margin: 0; white-space: nowrap; }
+  [data-sheet] .strip { display: flex; flex-wrap: nowrap; width: max-content; margin: 0; padding: 4px 2px; list-style: none; }
+  [data-sheet] .strip li { width: 34px; flex: 0 0 34px; }
+  [data-sheet] .cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    width: 34px;
+    min-height: 48px;
+    margin-left: 0;
+    padding: 2px 0 1px;
+    border: 1px solid var(--rule);
+    border-right: 0;
+    border-radius: 0;
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    cursor: pointer;
+  }
+  [data-sheet] .strip li:last-child .cell { border-right: 1px solid var(--rule); }
+  [data-sheet] .cell.hydrophobic { background: var(--tint-hydrophobic); }
+  [data-sheet] .cell.polar { background: var(--tint-polar); }
+  [data-sheet] .cell.acidic { background: var(--tint-acidic); }
+  [data-sheet] .cell.basic { background: var(--tint-basic); }
+  [data-sheet] .cell.structural { background: var(--tint-structural); }
+  [data-sheet] .cell.nonstandard { background: var(--tint-nonstandard); }
+  [data-sheet] .idx { color: var(--muted); font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11px; line-height: 1; }
+  [data-sheet] .glyph { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 13px; line-height: 1; }
+  [data-sheet] .glyph.long { font-size: 11px; letter-spacing: -0.04em; }
+  [data-sheet] .mark { color: var(--oxide); font-size: 11px; line-height: 1; }
+  [data-sheet] .legend { font-size: 11px; line-height: 1.7; }
+  [data-sheet] .key {
+    display: inline-block;
+    min-width: 1.15em;
+    padding: 0 0.15em;
+    border: 1px solid var(--rule);
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    text-align: center;
+  }
+  [data-sheet] .key.hydrophobic { background: var(--tint-hydrophobic); }
+  [data-sheet] .key.polar { background: var(--tint-polar); }
+  [data-sheet] .key.acidic { background: var(--tint-acidic); }
+  [data-sheet] .key.basic { background: var(--tint-basic); }
+  [data-sheet] .key.structural { background: var(--tint-structural); }
+  [data-sheet] .key.nonstandard { background: var(--tint-nonstandard); color: var(--oxide); }
+  [data-sheet] .glossary { font-size: 13px; }
+  [data-sheet] .stage { position: relative; max-width: 520px; overflow: hidden; border: 1px solid var(--rule); background: var(--paper); }
+  [data-sheet] .stage svg, [data-sheet] .chart, [data-sheet] .wheel { display: block; width: 100%; height: auto; }
+  [data-sheet] .wheel { max-width: 440px; }
+  [data-sheet] [data-role="load"] {
+    margin-top: 0.6rem;
+    padding: 0.2rem 0.55rem;
+    border: 1px solid var(--ink);
+    border-radius: 0;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    cursor: pointer;
+  }
+  [data-sheet] .caveat {
+    max-width: 68ch;
+    margin: 0.8rem 0;
+    padding: 0.65rem 0;
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+    color: var(--ink);
+  }
+  [data-sheet] table { width: 100%; border-collapse: collapse; }
+  [data-sheet] caption { margin: 0 0 0.5rem; padding: 0; text-align: left; caption-side: top; }
+  [data-sheet] :is(th, td) {
+    padding: 0.35rem 0.75rem 0.35rem 0;
+    border-bottom: 1px solid var(--rule);
+    font-weight: 400;
+    text-align: left;
+    vertical-align: top;
+  }
+  [data-sheet] th[scope="row"] { font-weight: 600; }
+  [data-sheet] pre {
+    max-width: 100%;
+    overflow-x: auto;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid var(--rule);
+    border-radius: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 13px;
+    font-size: 13px;
+  }
+  [data-sheet] .viewer-host { position: absolute; inset: 0; background: var(--paper); }
+  [data-sheet] .pinned:empty { display: none; }
+  [data-sheet] .cell[data-modified="true"] { border-color: var(--oxide); }
+  [data-sheet] .unmodeled { text-decoration-line: underline; text-decoration-style: dashed; text-underline-offset: 2px; }
+  [data-sheet] .legend { display: flex; flex-wrap: wrap; gap: 0.15rem 0.8rem; margin: 0.6rem 0; padding: 0; list-style: none; }
+  [data-sheet] .align { border-collapse: separate; border-spacing: 2px 0; width: max-content; }
+  [data-sheet] .align th { position: sticky; left: 0; background: var(--paper); font-size: 11px; min-width: 9rem; }
+  [data-sheet] .align td { padding: 0; border: 0; }
+  [data-sheet] .align .cell { width: 28px; min-height: 32px; margin: 0; cursor: default; }
+  [data-sheet] .align .cell.mark-none { border-color: transparent; }
+  [data-sheet] .align .cell.mark-solid { border-color: var(--oxide); }
+  [data-sheet] .align .cell.mark-dashed { border-style: dashed; border-color: var(--oxide); }
+  [data-sheet] .align .cell.mark-dash { border-color: transparent; color: var(--muted); background: transparent; }
+  [data-sheet] .sample { display: inline-block; width: 0.7em; height: 0.7em; border: 1px solid var(--oxide); vertical-align: -0.05em; }
+  [data-sheet] .sample.dashed { border-style: dashed; }
+  [data-sheet] .row-note { display: block; font-weight: 400; color: var(--muted); font-size: 11px; }
+  [data-sheet] .cite-line { width: 100%; max-width: 68ch; min-height: 4.5rem; padding: 0.5rem 0.6rem; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 13px; }
+  [data-sheet] .linker { max-width: 640px; }
+  [data-sheet] .linker text { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11px; fill: var(--ink); }
+  [data-sheet] .bead-glu { fill: var(--tint-acidic); stroke: var(--ink); }
+  [data-sheet] .bead-aeea { fill: var(--tint-nonstandard); stroke: var(--oxide); }
+  [data-sheet] .bead-oeg { fill: var(--paper); stroke: var(--oxide); }
+  [data-sheet] .bead-tail { fill: var(--tint-hydrophobic); stroke: var(--ink); }
+  [data-sheet] .pair { display: grid; gap: 1.5rem; }
+  @media (min-width: 800px) {
+    [data-sheet] .pair { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 420px) {
+    [data-sheet] .plate-head { flex-direction: column; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-sheet] .viewer-host { transition: none; }
+  }
+
+[data-sheet] .plate {
+  padding: 24px;
+  border: 1px solid var(--rule-struct);
+  background: var(--paper);
+}
+[data-sheet] figcaption {
+  font-family: "Source Serif 4", ui-serif, Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+[data-sheet] main {
+  max-width: 1280px;
+  margin-inline: auto;
+  padding: 32px 32px 48px;
+}
+[data-sheet] .nav-inner,
+[data-sheet] .footer-grid {
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: 32px;
+}
+@media (max-width: 599px) {
+  [data-sheet] main,
+  [data-sheet] .nav-inner,
+  [data-sheet] .footer-grid { padding-inline: 24px; }
+}
+[data-sheet] footer { background: var(--paper); border-top: 0; }
+[data-sheet] .plate-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--rule-struct);
+  background: var(--surface);
+  padding: 4px 12px 4px 4px;
+  color: var(--ink);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 11px;
+  text-decoration: none;
+}
+[data-sheet] article.plate > section {
+  counter-increment: folio;
+}
+[data-sheet] article.plate > section::after {
+  content: counter(folio, decimal-leading-zero) " / " var(--ft, "01");
+  display: block;
+  margin-top: 12px;
+  text-align: right;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--muted);
+}
+@media print {
+  @page { size: A4; margin: 12mm; }
+  [data-sheet], [data-sheet] body { background: #fff; color: #000; }
+  [data-sheet] .work-nav, [data-sheet] .theme-switch, [data-sheet] .search-launch,
+  [data-sheet] [data-role="controls"], [data-sheet] .compare-tray,
+  [data-sheet] [data-role="load"], [data-sheet] [data-role="hint"] { display: none !important; }
+  [data-sheet] .plate-art img { opacity: 1; }
+  [data-sheet] .plate, [data-sheet] .plate-card, [data-sheet] .cell { border-color: #000; border-width: 0.6pt; }
+  [data-sheet] .atlas-filters { display: none !important; }
+  [data-sheet] .plate-card, [data-sheet] .atlas-sheet > ul > li { break-after: page; }
+}
+
+html[data-folio="1"] { --ft: "01"; }
+html[data-folio="2"] { --ft: "02"; }
+html[data-folio="3"] { --ft: "03"; }
+html[data-folio="4"] { --ft: "04"; }
+html[data-folio="5"] { --ft: "05"; }
+html[data-folio="6"] { --ft: "06"; }
+html[data-folio="7"] { --ft: "07"; }
+html[data-folio="8"] { --ft: "08"; }
+html[data-folio="9"] { --ft: "09"; }
+html[data-folio="10"] { --ft: "10"; }
+html[data-folio="11"] { --ft: "11"; }
+html[data-folio="12"] { --ft: "12"; }
+html[data-folio="13"] { --ft: "13"; }
+html[data-folio="14"] { --ft: "14"; }
+html[data-folio="15"] { --ft: "15"; }
+html[data-folio="16"] { --ft: "16"; }
+html[data-folio="17"] { --ft: "17"; }
+html[data-folio="18"] { --ft: "18"; }
+html[data-folio="19"] { --ft: "19"; }
+html[data-folio="20"] { --ft: "20"; }
+[data-sheet] h1.sheet-title {
+  font-family: "Source Serif 4", ui-serif, Georgia, serif;
+  font-size: 44px;
+  font-weight: 400;
+  line-height: 1.05;
+}
+[data-sheet] main > section > h2[data-count] {
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-bottom: 1px solid var(--rule);
+}
+[data-sheet] main > section > h2[data-count] a { color: inherit; text-decoration: none; }
+[data-sheet] main > section > h2[data-count]::after {
+  content: attr(data-count);
+  margin-left: auto;
+  border: 0;
+  transform: none;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--muted);
+}

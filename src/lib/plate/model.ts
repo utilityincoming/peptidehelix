@@ -6,7 +6,7 @@ import { displayCode, residueClass } from '../ui/residue-class';
 import type { Compound } from '../schema';
 
 export const LEGEND =
-  'H hydrophobic, P polar uncharged, − acidic, + basic, S structural, * non-standard, ◆ modified position. Dashed underline: residue not in the deposited structure.';
+  'H hydrophobic, P polar uncharged, − acidic, + basic, S structural, * non-standard, ◆ modified position. Dashed underline: not in the PDB.';
 
 const CLASS_LABEL = {
   hydrophobic: 'hydrophobic',
@@ -148,6 +148,8 @@ const CIRCLE_R = 13;
 const LABEL_OUT = 25;
 const RING_R0 = 86;
 const RING_STEP = 56;
+/** Index labels sit on one radius so both wheels in a pair share a scale. */
+const INDEX_R = 168;
 
 export function buildChargeChart(tokens: string[], charge: ChargeOptions): ChargeChart {
   const W = 640;
@@ -237,7 +239,7 @@ export function layoutWheel(
     const radius = RING_R0 + ring * RING_STEP;
     const n = numbers[p.index];
     const tint = tintOf(p.residue);
-    const labelR = radius + LABEL_OUT;
+    const labelR = INDEX_R;
     const isModeled = modeled ? modeled.has(n) : true;
     return {
       cx: +(p.x * radius).toFixed(1),
@@ -300,7 +302,7 @@ export function layoutWheel(
     points,
     polylines,
     continuations,
-    view: { x: +minX.toFixed(1), y: +minY.toFixed(1), w: +(maxX - minX).toFixed(1), h: +(maxY - minY).toFixed(1) },
+    view: { x: -180, y: -180, w: 360, h: 360 },
   };
 }
 

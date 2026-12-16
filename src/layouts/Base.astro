@@ -40,7 +40,7 @@ const {
   mainEntityId, aboutIds, dateModified, breadcrumbs, noindex = false,
   ogDescription, twitterDescription, ldDescription, folioTotal,
 } = Astro.props;
-const folioClass = folioTotal ? `ft-${folioTotal}` : '';
+const folio = folioTotal ? String(folioTotal) : '1';
 const ogText = ogDescription ?? description;
 const twitterText = twitterDescription ?? description;
 const ldText = ldDescription ?? description;
@@ -59,7 +59,7 @@ const ld = noindex ? null : graph([
 ]);
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" data-sheet data-folio={folio}>
   <head>
     <link rel="preload" href={inter} as="font" type="font/woff2" crossorigin />
     <meta charset="utf-8" />
@@ -72,7 +72,8 @@ const ld = noindex ? null : graph([
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <meta name="theme-color" content="#14213d" />
+    <meta name="theme-color" content="#f1ede4" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#15171c" media="(prefers-color-scheme: dark)" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="PeptideHelix" />
     <meta property="og:locale" content="en_US" />
@@ -95,7 +96,7 @@ const ld = noindex ? null : graph([
   <body class="min-h-screen flex flex-col font-sans antialiased">
     <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:m-2 focus:p-2 focus:bg-surface">Skip to content</a>
     <WorkbenchNav path={path} />
-    <main id="main" class:list={['mx-auto w-full flex-1', folioClass]}>
+    <main id="main" class="w-full flex-1" data-folio={folio}>
       {breadcrumbs && <Breadcrumbs crumbs={breadcrumbs} />}
       <slot />
     </main>
