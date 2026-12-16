@@ -21,7 +21,8 @@ import { platePath, thumbnailAlt } from '../../lib/ui/thumbnail';
 import { compoundDescription, compoundTitle } from '../../lib/seo/meta';
 import { compoundJsonLd, moleculeId } from '../../lib/seo/jsonld';
 import RetatrutidePlate from '../../components/RetatrutidePlate.astro';
-import { META_DESCRIPTION } from '../../lib/plate/retatrutide';
+import { retatrutideCopy } from '../../lib/plate/retatrutide';
+import { registryIdentifiers } from '../../lib/plate/model';
 import { compoundSources } from '../../lib/seo/routes';
 import { comparisonPath, comparisons, comparisonsFor } from '../../lib/compare';
 import { dateOnly, lastModified } from '../../lib/seo/lastmod';
@@ -49,31 +50,23 @@ const wheelReason = !c.helix.relevant
   ? c.helix.note
   : `Not shown: ${d.tokens.length} residues exceeds the ${WHEEL_MAX}-residue limit for a readable wheel.`;
 const s = c.structure;
-const description = slug === 'retatrutide' ? META_DESCRIPTION : compoundDescription(c, d);
+const copy = slug === 'retatrutide' ? retatrutideCopy(c.summary) : null;
+const description = copy?.meta ?? compoundDescription(c, d);
 const pageUrl = new URL(`/compounds/${slug}`, Astro.site).href;
-const jsonLd: Record<string, unknown>[] = [compoundJsonLd(c, d, pageUrl, description)];
+const jsonLd: Record<string, unknown>[] = [compoundJsonLd(c, d, pageUrl, copy?.molecule ?? description)];
 if (slug === 'retatrutide') {
   const known = new Set(comparisons(all).map((x) => x.slug));
   for (const r of c.comparedTo) {
     const pair = `${slug}-vs-${r.slug}`;
     if (!known.has(pair)) throw new Error(`missing comparison page ${pair}`);
   }
-  const ident = (pred: (r: (typeof c.references)[number]) => boolean, propertyID: string) => {
-    const hit = c.references.find(pred);
-    if (!hit) throw new Error(`retatrutide JSON-LD missing ${propertyID}`);
-    return { '@type': 'PropertyValue', propertyID, value: hit.id, url: hit.url };
-  };
   jsonLd.push({
     '@type': 'ChemicalSubstance',
     '@id': `${pageUrl}#substance`,
     name: c.name,
     alternateName: c.aliases[0],
     molecularFormula: d.formulaString,
-    identifier: [
-      ident((r) => r.id.startsWith('ChEMBL'), 'ChEMBL'),
-      ident((r) => r.source === 'pubchem', 'PubChem'),
-      ident((r) => r.source === 'pdb', 'PDB'),
-    ],
+    identifier: registryIdentifiers(c),
   });
 }
 const plateCompared = c.comparedTo.map((r) => ({
@@ -93,6 +86,9 @@ const embedCode = `<iframe src="${embedUrl}" title="${c.name.replace(/"/g, '&quo
 <Base
   title={compoundTitle(c)}
   description={description}
+  ogDescription={copy?.og}
+  twitterDescription={copy?.twitter}
+  ldDescription={copy?.ld}
   path={`/compounds/${slug}`}
   ogImage={`/og/${slug}.png`}
   ogImageAlt={`${c.name} plate: ${thumbnailAlt(c)}`}

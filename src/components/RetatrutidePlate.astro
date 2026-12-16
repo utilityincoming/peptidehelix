@@ -1,12 +1,18 @@
 ---
+import '../styles/plate.css';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import Formula from './Formula.astro';
 import PlateBadge from './PlateBadge.astro';
+import PlateCharge from './plate/PlateCharge.astro';
+import PlateStrip from './plate/PlateStrip.astro';
+import PlateTrace from './plate/PlateTrace.astro';
+import PlateWheels from './plate/PlateWheels.astro';
 import { structureFile, type Derived } from '../lib/compound';
 import { plateDigits } from '../lib/plate';
 import { buildRetatrutidePlate, referenceLabel } from '../lib/plate/retatrutide';
-import { projectCa } from '../lib/plate/trace';
+import { citeLine } from '../lib/plate/compare';
+import { projectCa, retrievalDate } from '../lib/plate/trace';
 import { dateOnly } from '../lib/seo/lastmod';
 import type { Compound } from '../lib/schema';
 
@@ -29,6 +35,7 @@ interface Props {
 }
 const { c, d, familyTitle, compared, updated, embedCode, embedHref, massHref, familyHref } = Astro.props;
 if (c.structure.source !== 'pdb' || !c.structure.chain) throw new Error('Retatrutide plate requires a PDB chain');
+const chain = c.structure.chain;
 if (d.charge.nTermBlocked || !d.amidated) throw new Error('Retatrutide terminal chemistry is not a free N-terminus and a C-terminal amide');
 const receptor = c.receptorProfile;
 const halfLife = c.halfLife;
@@ -38,15 +45,16 @@ const pdbPath = structureFile(structure);
 if (!pdbPath) throw new Error('Retatrutide structure file is missing');
 const pmid = structure.citation.note?.match(/PMID\s+(\d+)/)?.[1];
 if (!pmid) throw new Error('PDB citation note does not name a PMID');
-const trace = projectCa(readFileSync(join(process.cwd(), 'public', pdbPath.replace(/^\//, '')), 'utf8'));
+const pdbText = readFileSync(join(process.cwd(), 'public', pdbPath.replace(/^\//, '')), 'utf8');
+const trace = projectCa(pdbText);
 if (trace.length < 2) throw new Error('PDB extract has no Cα trace');
-const model = buildRetatrutidePlate(c, d);
-const digits = c.plate === undefined ? '' : plateDigits(c.plate);
-const marked = new Set(model.residues.filter((r) => r.nonstandard || r.modified).map((r) => r.index));
-const modeled = new Set(trace.map((p) => p.resi));
-const first = trace[0];
-const last = trace[trace.length - 1];
+const retrieved = retrievalDate(pdbText);
+if (!retrieved) throw new Error('PDB extract has no retrieval date');
+if (c.plate === undefined) throw new Error('Retatrutide plate number is missing');
+const model = buildRetatrutidePlate(c, d, new Set(trace.map((p) => p.resi)), structure.id);
+const digits = plateDigits(c.plate);
 const quote = (s: string) => s.replace(/\.$/, '');
+const citation = citeLine([{ name: c.name, plate: c.plate }], retrieved);
 const MOD_TYPE: Record<string, string> = {
   lipidation: 'Lipidation',
   amidation: 'Amidation',
@@ -60,17 +68,15 @@ const MOD_TYPE: Record<string, string> = {
 ---
 <article class="plate">
   <header class="plate-head">
-    {digits && (
-      <div class="stamp">
-        <svg width="96" height="96" viewBox="0 0 96 96" role="img" aria-label={`Plate ${digits}`}>
-          <rect x="1.5" y="1.5" width="93" height="93" fill="none" stroke="currentColor" stroke-width="1" />
-          <rect x="5.5" y="5.5" width="85" height="85" fill="none" stroke="currentColor" stroke-width="1" />
-          <text x="48" y="40" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" letter-spacing="0.18em">PLATE</text>
-          <text x="48" y="64" text-anchor="middle" font-family="ui-monospace, monospace" font-size="26">{digits}</text>
-        </svg>
-        <p>{familyTitle}</p>
-      </div>
-    )}
+    <div class="stamp">
+      <svg width="96" height="96" viewBox="0 0 96 96" role="img" aria-label={`Plate ${digits}`}>
+        <rect x="1.5" y="1.5" width="93" height="93" fill="none" stroke="currentColor" stroke-width="1" />
+        <rect x="5.5" y="5.5" width="85" height="85" fill="none" stroke="currentColor" stroke-width="1" />
+        <text x="48" y="40" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" letter-spacing="0.18em">PLATE</text>
+        <text x="48" y="64" text-anchor="middle" font-family="ui-monospace, monospace" font-size="26">{digits}</text>
+      </svg>
+      <p>{familyTitle}</p>
+    </div>
     <div>
       <p class="plate-kicker">01 · Header</p>
       <h1>{c.name}</h1>
@@ -123,38 +129,7 @@ const MOD_TYPE: Record<string, string> = {
       <p class="mono seq">{c.sequence}</p>
     </div>
     <p>Source: <a href={c.sequenceCitation.url}>{c.sequenceCitation.id}</a> — {c.sequenceCitation.note}</p>
-    <div class="strip-scroll">
-      <ol class="strip" data-role="strip" aria-label={`${c.name} sequence, ${model.residues.length} residues`}>
-        {model.residues.map((r) => (
-          <li>
-            <button
-              type="button"
-              class:list={['cell', r.tint]}
-              data-position={r.index}
-              data-pin={r.pin}
-              data-modeled={modeled.has(r.index) ? 'true' : 'false'}
-              aria-pressed="false"
-              aria-label={r.aria}
-            >
-              <span class="idx">{r.index}</span>
-              <span class:list={['glyph', r.glyph.length > 1 && 'long']}>{r.glyph}</span>
-              {(r.nonstandard || r.modified) && <span class="mark">{r.nonstandard ? '*' : '◆'}{r.nonstandard && r.modified ? '◆' : ''}</span>}
-            </button>
-          </li>
-        ))}
-      </ol>
-    </div>
-    <p class="pinned" data-role="pinned" aria-live="polite"></p>
-    <p class="legend" aria-hidden="true">
-      <span class="key hydrophobic">H</span> hydrophobic,
-      <span class="key polar">P</span> polar uncharged,
-      <span class="key acidic">−</span> acidic,
-      <span class="key basic">+</span> basic,
-      <span class="key structural">S</span> structural,
-      <span class="key nonstandard">*</span> non-standard,
-      <span class="mark">◆</span> modified position.
-    </p>
-    <p class="sr-only">{model.legend}</p>
+    <PlateStrip id="reta-strip" label={`${c.name} sequence, ${model.residues.length} residues`} residues={model.residues} pdbId={structure.id} legendId="reta-legend" legend={model.legend} />
     {model.residues.filter((r) => r.note).map((r) => (
       <p>Position {r.index}. {r.note}</p>
     ))}
@@ -163,100 +138,39 @@ const MOD_TYPE: Record<string, string> = {
 
   <section aria-labelledby="struct-h">
     <h2 id="struct-h">05 · Structure</h2>
-    <figure>
-      <ph-plate-viewer data-src={pdbPath} data-slug="retatrutide">
-        <div class="stage" data-role="stage">
-          <svg viewBox="0 0 300 200" role="img" aria-labelledby="trace-title" aria-describedby="struct-caveat">
-            <title id="trace-title">Cα trace, PDB {structure.id} chain {structure.chain}, residues {first.resi}–{last.resi}</title>
-            <polyline points={trace.map((p) => `${p.x},${p.y}`).join(' ')} fill="none" stroke="currentColor" stroke-width="1" />
-            {trace.map((p) => (
-              <circle cx={p.x} cy={p.y} r="2.6" fill={marked.has(p.resi) ? 'var(--oxide)' : 'currentColor'} />
-            ))}
-            <text x={first.x} y={Math.max(11, first.y - 8)} text-anchor="middle" font-size="10" font-family="ui-monospace, monospace" fill="currentColor">{first.resi}</text>
-            <text x={last.x} y={Math.max(11, last.y - 8)} text-anchor="middle" font-size="10" font-family="ui-monospace, monospace" fill="currentColor">{last.resi}</text>
-          </svg>
-        </div>
-        <p data-role="fallback-note" hidden></p>
-        <button type="button" data-role="load" hidden>Load 3D model</button>
-        <p data-role="hint" hidden>Drag to rotate, scroll or pinch to zoom, click a residue or atom to inspect it.</p>
-        <output data-role="inspect" aria-live="polite"></output>
-      </ph-plate-viewer>
-      <figcaption>
-        <p>2D projection; load the 3D model to rotate it.</p>
-        <p>Experimental (PDB {structure.id}). {structure.method}.</p>
-        <p id="struct-caveat" class="caveat">{structure.note}</p>
-        <p>Source: <a href={structure.citation.url}>DOI {structure.citation.id}</a>, <a href={`https://pubmed.ncbi.nlm.nih.gov/${pmid}/`}>PMID {pmid}</a>.</p>
-      </figcaption>
-    </figure>
+    <PlateTrace
+      pdbPath={pdbPath}
+      pdbId={structure.id}
+      chain={chain}
+      slug="retatrutide"
+      stripId="reta-strip"
+      stageId="reta-stage"
+      trace={trace}
+      residues={model.residues}
+      caveat={structure.note ?? ''}
+      caveatId="struct-caveat"
+      method={structure.method}
+      citationUrl={structure.citation.url}
+      citationId={structure.citation.id}
+      pmid={pmid}
+    />
   </section>
 
   <section aria-labelledby="wheel-h">
     <h2 id="wheel-h">06 · Helical wheel</h2>
-    {model.wheels.map((wheel, i) => (
-      <figure>
-        <figcaption>{wheel.label}</figcaption>
-        <svg class="wheel" viewBox="0 0 320 320" role="img" aria-labelledby={`wheel-t-${i}`} aria-describedby="wheel-note">
-          <title id={`wheel-t-${i}`}>Helical wheel, {wheel.label}</title>
-          <polyline points={wheel.points.map((p) => `${p.cx},${p.cy}`).join(' ')} fill="none" stroke="var(--rule)" stroke-width="1" />
-          {wheel.points.map((p) => (
-            <g>
-              <circle cx={p.cx} cy={p.cy} r="13" fill={`var(--tint-${p.tint})`} stroke={p.oxide ? 'var(--oxide)' : 'var(--ink)'} stroke-width="1" />
-              <text x={p.cx} y={p.cy + (p.glyph.length > 1 ? 3 : 4)} text-anchor="middle" font-size={p.glyph.length > 1 ? 8 : 12} font-family="ui-monospace, monospace" fill="var(--ink)">{p.glyph}</text>
-              <text x={p.lx} y={p.ly} text-anchor="middle" font-size="8" font-family="ui-monospace, monospace" fill="var(--muted)">{p.n}</text>
-            </g>
-          ))}
-        </svg>
-      </figure>
-    ))}
-    <p id="wheel-note">{model.wheelNote}</p>
+    <PlateWheels wheels={model.wheels} note={model.wheelNote} noteId="wheel-note" pdbId={structure.id} name={c.name} />
   </section>
 
   <section aria-labelledby="charge-h">
     <h2 id="charge-h">07 · Net charge vs pH</h2>
-    <figure>
-      <svg class="chart" viewBox={`0 0 ${model.charge.width} ${model.charge.height}`} role="img" aria-labelledby="charge-title charge-note">
-        <title id="charge-title">Net charge versus pH</title>
-        {model.charge.yTicks.map((tick) => (
-          <g>
-            <line x1={model.charge.left} x2={model.charge.right} y1={tick.y} y2={tick.y} stroke="var(--rule)" stroke-width="1" />
-            <text x={model.charge.left - 6} y={tick.y + 3} text-anchor="end" font-size="11" font-family="ui-monospace, monospace" fill="var(--muted)">{tick.label}</text>
-          </g>
-        ))}
-        <line x1={model.charge.left} x2={model.charge.right} y1={model.charge.zeroY} y2={model.charge.zeroY} stroke="var(--ink)" stroke-width="1" />
-        {model.charge.xTicks.map((tick) => (
-          <text x={tick.x} y={model.charge.bottom + 16} text-anchor="middle" font-size="11" font-family="ui-monospace, monospace" fill="var(--muted)">{tick.label}</text>
-        ))}
-        <text x={(model.charge.left + model.charge.right) / 2} y={model.charge.height - 6} text-anchor="middle" font-size="11" fill="var(--ink)">pH</text>
-        <text x="14" y={(model.charge.top + model.charge.bottom) / 2} text-anchor="middle" font-size="11" fill="var(--ink)" transform={`rotate(-90 14 ${(model.charge.top + model.charge.bottom) / 2})`}>Net charge</text>
-        <path d={model.charge.path} fill="none" stroke="var(--ink)" stroke-width="1.5" />
-        <line x1={model.charge.pI.x} x2={model.charge.pI.x} y1={model.charge.top} y2={model.charge.bottom} stroke="var(--ink)" stroke-dasharray="3 3" />
-        <text x={model.charge.pI.x + 4} y={model.charge.pI.y} font-size="11" font-family="ui-monospace, monospace" fill="var(--ink)">{model.charge.pI.label}</text>
-      </svg>
-      <figcaption id="charge-note">{model.charge.caption}</figcaption>
-      <div class="table-scroll">
-        <table>
-          <caption>Net charge versus pH</caption>
-          <thead>
-            <tr><th scope="col">pH</th><th scope="col">Net charge</th></tr>
-          </thead>
-          <tbody>
-            {model.charge.rows.map((row) => (
-              <tr>
-                <th scope="row" class="mono">{row.pH}</th>
-                <td class="mono">{row.charge}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </figure>
+    <PlateCharge chart={model.charge} titleId="charge-title" noteId="charge-note" />
   </section>
 
   <section aria-labelledby="mods-h">
     <h2 id="mods-h">08 · Modifications</h2>
     <div class="table-scroll">
       <table>
-        <caption>Modifications</caption>
+        <caption>Position, type, composition change and source for each cited modification.</caption>
         <thead>
           <tr>
             <th scope="col">Position</th>
@@ -288,6 +202,12 @@ const MOD_TYPE: Record<string, string> = {
     <p>Half-life: "{quote(halfLife.summary)}" (<a href={halfLife.citation.url}>PMID {halfLife.citation.id}</a>).</p>
   </section>
 
+  <section aria-labelledby="cite-h">
+    <h2 id="cite-h">Cite this page</h2>
+    <label for="cite-line">Citation</label>
+    <textarea id="cite-line" class="cite-line" readonly rows="2">{citation}</textarea>
+  </section>
+
   <section aria-labelledby="refs-h">
     <h2 id="refs-h">10 · References</h2>
     <ol>
@@ -305,205 +225,10 @@ const MOD_TYPE: Record<string, string> = {
     <p><a href={massHref}>Check a reported mass against this sequence</a></p>
     <pre><code>{embedCode}</code></pre>
     <p><a href={embedHref}>Preview the embed</a></p>
-    {c.plate !== undefined && <p><PlateBadge n={c.plate} /></p>}
+    <p><PlateBadge n={c.plate} /></p>
   </section>
 </article>
 
 <script>
   import './islands/retatrutide-plate';
 </script>
-
-<style>
-  :global(body:has(.plate)) { background: #f7f5ef; }
-  :global(html[data-theme="dark"] body:has(.plate)) { background: #14140f; color: #ece8dc; }
-  @media (prefers-color-scheme: dark) {
-    :global(html:not([data-theme="light"]) body:has(.plate)) { background: #14140f; color: #ece8dc; }
-  }
-
-  .plate {
-    --paper: #f7f5ef;
-    --ink: #16150f;
-    --rule: #c9c4b6;
-    --muted: #6b6656;
-    --oxide: #8a3324;
-    --tint-hydrophobic: #e6dfcf;
-    --tint-polar: #dce4d8;
-    --tint-acidic: #f0dcd6;
-    --tint-basic: #dcdfec;
-    --tint-structural: #e4deea;
-    --tint-nonstandard: #f3e4df;
-    min-width: 0;
-    max-width: 100%;
-    color: var(--ink);
-    background: var(--paper);
-    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    font-size: 16px;
-    line-height: 1.6;
-  }
-  :global(html[data-theme="dark"]) .plate {
-    --paper: #14140f;
-    --ink: #ece8dc;
-    --rule: #4a463c;
-    --muted: #b7b1a1;
-    --oxide: #d4755f;
-    --tint-hydrophobic: #3a3428;
-    --tint-polar: #243028;
-    --tint-acidic: #3a2824;
-    --tint-basic: #242833;
-    --tint-structural: #2c2836;
-    --tint-nonstandard: #3a2824;
-  }
-  @media (prefers-color-scheme: dark) {
-    :global(html:not([data-theme="light"])) .plate {
-      --paper: #14140f;
-      --ink: #ece8dc;
-      --rule: #4a463c;
-      --muted: #b7b1a1;
-      --oxide: #d4755f;
-      --tint-hydrophobic: #3a3428;
-      --tint-polar: #243028;
-      --tint-acidic: #3a2824;
-      --tint-basic: #242833;
-      --tint-structural: #2c2836;
-      --tint-nonstandard: #3a2824;
-    }
-  }
-
-  .plate :is(h1, h2, p, li, figcaption, caption) { font-family: inherit; }
-  .plate h1 {
-    margin: 0.15rem 0 0.35rem;
-    font-size: 2.25rem;
-    font-weight: 600;
-    letter-spacing: 0;
-    line-height: 1.15;
-    text-transform: none;
-  }
-  .plate h2, .plate-kicker {
-    margin: 1.75rem 0 0.75rem;
-    padding-top: 0.7rem;
-    border-top: 1px solid var(--rule);
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    line-height: 1.4;
-    text-transform: uppercase;
-  }
-  .plate-kicker { margin-top: 0; }
-  .plate :is(a) { color: var(--ink); text-decoration-color: var(--ink); }
-  .plate :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 0; }
-  .muted { color: var(--muted); }
-  .mono { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace; }
-  .plate-head { display: flex; gap: 1.25rem; align-items: flex-start; }
-  .plate-head > div:last-child { min-width: 0; flex: 1; }
-  .stamp { width: 96px; flex: none; color: var(--ink); }
-  .stamp p {
-    max-width: 96px;
-    margin: 0.4rem 0 0;
-    color: var(--muted);
-    font-size: 9px;
-    line-height: 1.35;
-    letter-spacing: 0.12em;
-    text-align: center;
-    text-transform: uppercase;
-  }
-  .compared { margin: 0.8rem 0; padding: 0; list-style: none; }
-  .compared li { max-width: 68ch; }
-  .seq-scroll, .strip-scroll, .table-scroll { max-width: 100%; overflow-x: auto; }
-  .seq { width: max-content; max-width: none; margin: 0; white-space: nowrap; }
-  .strip { display: flex; flex-wrap: nowrap; width: max-content; margin: 0; padding: 4px 2px; list-style: none; }
-  .strip li { width: 34px; flex: 0 0 34px; }
-  .cell {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 1px;
-    width: 34px;
-    min-height: 48px;
-    margin-left: -1px;
-    padding: 2px 0 1px;
-    border: 1px solid var(--rule);
-    border-radius: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font: inherit;
-    cursor: pointer;
-  }
-  .strip li:first-child .cell { margin-left: 0; }
-  .cell.hydrophobic { background: var(--tint-hydrophobic); }
-  .cell.polar { background: var(--tint-polar); }
-  .cell.acidic { background: var(--tint-acidic); }
-  .cell.basic { background: var(--tint-basic); }
-  .cell.structural { background: var(--tint-structural); }
-  .cell.nonstandard { background: var(--tint-nonstandard); }
-  .idx { color: var(--muted); font-family: ui-monospace, monospace; font-size: 9px; line-height: 1; }
-  .glyph { font-family: ui-monospace, monospace; font-size: 12px; line-height: 1; }
-  .glyph.long { font-size: 8px; letter-spacing: -0.04em; }
-  .mark { color: var(--oxide); font-size: 9px; line-height: 1; }
-  .legend { font-size: 11px; line-height: 1.7; }
-  .key {
-    display: inline-block;
-    min-width: 1.15em;
-    padding: 0 0.15em;
-    border: 1px solid var(--rule);
-    font-family: ui-monospace, monospace;
-    text-align: center;
-  }
-  .key.hydrophobic { background: var(--tint-hydrophobic); }
-  .key.polar { background: var(--tint-polar); }
-  .key.acidic { background: var(--tint-acidic); }
-  .key.basic { background: var(--tint-basic); }
-  .key.structural { background: var(--tint-structural); }
-  .key.nonstandard { background: var(--tint-nonstandard); color: var(--oxide); }
-  .glossary { font-size: 12px; }
-  .stage { position: relative; max-width: 520px; overflow: hidden; border: 1px solid var(--rule); background: var(--paper); }
-  .stage svg, .chart, .wheel { display: block; width: 100%; height: auto; }
-  .wheel { max-width: 320px; }
-  .plate [data-role="load"] {
-    margin-top: 0.6rem;
-    padding: 0.2rem 0.55rem;
-    border: 1px solid var(--ink);
-    border-radius: 0;
-    background: transparent;
-    color: var(--ink);
-    font: inherit;
-    cursor: pointer;
-  }
-  .caveat {
-    max-width: 68ch;
-    margin: 0.8rem 0;
-    padding: 0.65rem 0;
-    border-top: 1px solid var(--ink);
-    border-bottom: 1px solid var(--ink);
-    color: var(--ink);
-  }
-  .plate table { width: 100%; border-collapse: collapse; }
-  .plate caption { margin: 0 0 0.5rem; padding: 0; text-align: left; caption-side: top; }
-  .plate :is(th, td) {
-    padding: 0.35rem 0.75rem 0.35rem 0;
-    border-bottom: 1px solid var(--rule);
-    font-weight: 400;
-    text-align: left;
-    vertical-align: top;
-  }
-  .plate th[scope="row"] { font-weight: 600; }
-  .plate pre {
-    max-width: 100%;
-    overflow-x: auto;
-    padding: 0.6rem 0.75rem;
-    border: 1px solid var(--rule);
-    border-radius: 0;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-    font-size: 12px;
-  }
-  :global(.plate .viewer-host) { position: absolute; inset: 0; background: var(--paper); }
-  .pinned:empty { display: none; }
-  @media (max-width: 420px) {
-    .plate-head { flex-direction: column; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    :global(.plate .viewer-host) { transition: none; }
-  }
-</style>

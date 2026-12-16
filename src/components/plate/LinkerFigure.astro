@@ -1,0 +1,49 @@
+---
+import type { LinkerRow } from '../../lib/plate/compare';
+interface Props { rows: LinkerRow[]; captionId: string }
+const { rows, captionId } = Astro.props;
+const rowY = [36, 92];
+const named = (kind: 'aeea' | 'oeg') => rows.filter((row) => row.spacers.some((s) => s.kind === kind)).map((row) => row.name);
+const title = `${named('aeea').join(' and ')} has one AEEA spacer. ${named('oeg').join(' and ')} has two OEG spacers.`;
+---
+<figure class="linker">
+  <svg viewBox="0 0 560 130" role="img" aria-labelledby={captionId}>
+    <title id={captionId}>Lipid linkers. {title}</title>
+    {rows.map((row, i) => {
+      const y = rowY[i];
+      let x = 118;
+      const beads: { x: number; kind: string; label: string; w: number }[] = [
+        { x, kind: 'glu', label: 'γ-Glu', w: 54 },
+      ];
+      x += 70;
+      for (const spacer of row.spacers) {
+        beads.push({ x, kind: spacer.kind, label: spacer.label, w: spacer.kind === 'oeg' ? 36 : 54 });
+        x += spacer.kind === 'oeg' ? 48 : 70;
+      }
+      const tailX = x;
+      return (
+        <g>
+          <text x="0" y={y + 4} font-size="12">{row.name}</text>
+          <text x="0" y={y + 20} font-size="11" fill="var(--muted)">Lys{row.position}</text>
+          {beads.map((bead, n) => (
+            <g>
+              {n > 0 && <line x1={beads[n - 1].x + beads[n - 1].w} y1={y} x2={bead.x} y2={y} stroke="var(--ink)" stroke-width="1" />}
+              {bead.kind === 'oeg' ? (
+                <polygon points={`${bead.x + 18},${y - 16} ${bead.x + 36},${y} ${bead.x + 18},${y + 16} ${bead.x},${y}`} class="bead-oeg" stroke-width="1.5" />
+              ) : (
+                <rect x={bead.x} y={y - 16} width={bead.w} height="32" rx={bead.kind === 'aeea' ? 4 : 16} class={bead.kind === 'aeea' ? 'bead-aeea' : 'bead-glu'} stroke-width="1.5" />
+              )}
+              <text x={bead.x + bead.w / 2} y={y + 4} text-anchor="middle" font-size="10">{bead.label}</text>
+            </g>
+          ))}
+          <line x1={beads[beads.length - 1].x + beads[beads.length - 1].w} y1={y} x2={tailX} y2={y} stroke="var(--ink)" stroke-width="1" />
+          <rect x={tailX} y={y - 10} width="108" height="20" rx="2" class="bead-tail" stroke-width="1.5" />
+          <text x={tailX + 54} y={y + 4} text-anchor="middle" font-size="10">C20</text>
+        </g>
+      );
+    })}
+  </svg>
+  <figcaption>
+    <p>γ-Glu and the C20 diacid are drawn the same on both rows. The spacer run is not: one rounded AEEA on Lys17, two diamond OEG units on Lys20.</p>
+  </figcaption>
+</figure>

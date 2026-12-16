@@ -28,11 +28,19 @@ interface Props {
   /** Visible breadcrumb trail, starting at Home. Omit on the home page. */
   breadcrumbs?: Crumb[];
   noindex?: boolean;
+  /** When set, these differ from `description`, which stays the one canonical sentence. */
+  ogDescription?: string;
+  twitterDescription?: string;
+  ldDescription?: string;
 }
 const {
   title, description, path, ogImage = '/og/default.png', ogImageAlt, jsonLd = [], pageType = 'WebPage',
   mainEntityId, aboutIds, dateModified, breadcrumbs, noindex = false,
+  ogDescription, twitterDescription, ldDescription,
 } = Astro.props;
+const ogText = ogDescription ?? description;
+const twitterText = twitterDescription ?? description;
+const ldText = ldDescription ?? description;
 const canonical = new URL(path, Astro.site).href;
 const ogUrl = new URL(ogImage, Astro.site).href;
 const fullTitle = path === '/' ? title : `${title} · PeptideHelix`;
@@ -42,7 +50,7 @@ const imageAlt = ogImageAlt ?? `${SITE_NAME}: ${title}`;
 const ld = noindex ? null : graph([
   organizationNode(),
   websiteNode(),
-  webPageNode({ type: pageType, url: canonical, name: fullTitle, description, image: ogUrl, hasBreadcrumb: !!breadcrumbs, mainEntityId, aboutIds, dateModified }),
+  webPageNode({ type: pageType, url: canonical, name: fullTitle, description: ldText, image: ogUrl, hasBreadcrumb: !!breadcrumbs, mainEntityId, aboutIds, dateModified }),
   ...(breadcrumbs ? [breadcrumbNode(canonical, breadcrumbs)] : []),
   ...jsonLd,
 ]);
@@ -66,7 +74,7 @@ const ld = noindex ? null : graph([
     <meta property="og:site_name" content="PeptideHelix" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:title" content={fullTitle} />
-    <meta property="og:description" content={description} />
+    <meta property="og:description" content={ogText} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogUrl} />
     <meta property="og:image:width" content="1200" />
@@ -74,7 +82,7 @@ const ld = noindex ? null : graph([
     <meta property="og:image:alt" content={imageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
-    <meta name="twitter:description" content={description} />
+    <meta name="twitter:description" content={twitterText} />
     <meta name="twitter:image" content={ogUrl} />
     <meta name="twitter:image:alt" content={imageAlt} />
     <link rel="alternate" type="text/markdown" href="/llms.txt" title="PeptideHelix overview for language models" />

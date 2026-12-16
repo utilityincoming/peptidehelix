@@ -1,0 +1,42 @@
+---
+import type { ChargeChart } from '../../lib/plate/model';
+interface Props { chart: ChargeChart; titleId: string; noteId: string; heading?: string }
+const { chart, titleId, noteId } = Astro.props;
+---
+<figure>
+  <svg class="chart" viewBox={`0 0 ${chart.width} ${chart.height}`} role="img" aria-labelledby={titleId} aria-describedby={noteId}>
+    <title id={titleId}>Net charge versus pH</title>
+    {chart.yTicks.map((tick) => (
+      <g>
+        {!tick.zero && <line x1={chart.left} x2={chart.right} y1={tick.y} y2={tick.y} stroke="var(--rule)" stroke-width="1" />}
+        <text x={chart.left - 6} y={tick.y + 3} text-anchor="end" font-size="11" font-family="ui-monospace, monospace" fill="var(--muted)">{tick.label}</text>
+      </g>
+    ))}
+    <line x1={chart.left} x2={chart.right} y1={chart.zeroY} y2={chart.zeroY} stroke="var(--ink)" stroke-width="1" />
+    {chart.xTicks.map((tick) => (
+      <text x={tick.x} y={chart.bottom + 16} text-anchor="middle" font-size="11" font-family="ui-monospace, monospace" fill="var(--muted)">{tick.label}</text>
+    ))}
+    <text x={(chart.left + chart.right) / 2} y={chart.height - 6} text-anchor="middle" font-size="11" fill="var(--ink)">pH</text>
+    <text x="14" y={(chart.top + chart.bottom) / 2} text-anchor="middle" font-size="11" fill="var(--ink)" transform={`rotate(-90 14 ${(chart.top + chart.bottom) / 2})`}>Net charge</text>
+    <path d={chart.path} fill="none" stroke="var(--ink)" stroke-width="1.5" />
+    <line x1={chart.pI.x} x2={chart.pI.x} y1={chart.top} y2={chart.bottom} stroke="var(--ink)" stroke-dasharray="3 3" />
+    <text x={chart.pI.x + 4} y={chart.pI.y} font-size="11" font-family="ui-monospace, monospace" fill="var(--ink)">{chart.pI.label}</text>
+  </svg>
+  <figcaption id={noteId}>{chart.caption}</figcaption>
+  <div class="table-scroll">
+    <table>
+      <caption>Net charge at each whole pH unit and at pH 7.4</caption>
+      <thead>
+        <tr><th scope="col">pH</th><th scope="col">Net charge</th></tr>
+      </thead>
+      <tbody>
+        {chart.rows.map((row) => (
+          <tr>
+            <th scope="row" class="mono">{row.pH}</th>
+            <td class="mono">{row.charge}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</figure>
