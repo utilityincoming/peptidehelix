@@ -14,7 +14,7 @@ import CitationLink from '../../components/CitationLink.astro';
 import PlateStamp from '../../components/PlateStamp.astro';
 import PlateBadge from '../../components/PlateBadge.astro';
 import { allCompounds, allFamilies, type CompoundEntry } from '../../lib/compounds';
-import { plateLabel } from '../../lib/plate';
+import { plateDigits, plateLabel } from '../../lib/plate';
 import { derive, structureFile } from '../../lib/compound';
 import { isoelectricPoint } from '../../lib/chem';
 import { platePath, thumbnailAlt } from '../../lib/ui/thumbnail';
@@ -107,10 +107,11 @@ const embedCode = `<iframe src="${embedUrl}" title="${c.name.replace(/"/g, '&quo
       embedCode={embedCode}
       embedHref={`/embed/${slug}`}
       massHref={massHref}
+      catalogSize={all.length}
       familyHref={c.family ? `/analogs/${c.family}` : '/compounds'}
     />
   ) : (
-  <article>
+  <article class={`ft-${all.length}`} data-folio={c.plate !== undefined ? plateDigits(c.plate) : undefined}>
     <header class="mb-6">
       {c.plate !== undefined && (
         <p class="mb-3 flex items-center gap-3 font-mono text-sm text-muted">
