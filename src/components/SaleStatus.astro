@@ -1,0 +1,10 @@
+---
+import type { Compound } from '../lib/schema';
+interface Props { k: NonNullable<Compound['commerce']> }
+const { k } = Astro.props;
+const stock = { in_stock: 'In stock', out_of_stock: 'Out of stock', preorder: 'Preorder' }[k.availability];
+const amount = new Intl.NumberFormat('en', { style: 'currency', currency: k.price.currency }).format(k.price.amount);
+---
+<!-- commerce:start -->
+<p class="text-sm text-muted" data-sale-status>{amount} · {stock}</p>
+<!-- commerce:end -->

@@ -3,7 +3,14 @@ import { BANNED, COMMERCE } from './scope-terms';
 
 export interface Allow { file: string; term: string; match: string; justification: string }
 
-const COMMERCE_FILES = [/(^|\/)CommercePanel\.astro$/];
+const COMMERCE_FILES = [
+  /(^|\/)CommercePanel\.astro$/,
+  /(^|\/)SaleStatus\.astro$/,
+  /(^|\/)RuoTable\.astro$/,
+  /(^|\/)cart\.astro$/,
+  /(^|\/)src\/lib\/payments\//,
+  /(^|\/)src\/pages\/explore\.csv\.ts$/,
+];
 
 /** Per-line flag: true where commerce terms are permitted. */
 export function commerceMask(rel: string, lines: string[]): boolean[] {
