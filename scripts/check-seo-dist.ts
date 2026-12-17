@@ -64,7 +64,11 @@ for (const file of pages) {
     if (new Set(ids).size !== ids.length) fail(`${rel}: duplicate @id in JSON-LD graph`);
     for (const n of nodes) {
       const type = n['@type'];
-      if (['Product', 'Offer', 'AggregateRating', 'Review', 'FAQPage', 'MedicalWebPage'].includes(String(type))) fail(`${rel}: ${type} JSON-LD is not backed by page content on this site`);
+      if (['AggregateRating', 'Review', 'FAQPage', 'MedicalWebPage'].includes(String(type))) fail(`${rel}: ${type} JSON-LD is not backed by page content on this site`);
+      if (type === 'Product') {
+        const offer = n.offers as { price?: string } | undefined;
+        if (!offer?.price || !visible.includes(String(offer.price))) fail(`${rel}: Product offer price is not visible on the page`);
+      }
       if (type === 'BreadcrumbList') {
         const nav = html.match(/<nav aria-label="Breadcrumb"[\s\S]*?<\/nav>/)?.[0];
         if (!nav) { fail(`${rel}: BreadcrumbList without a visible breadcrumb`); continue; }

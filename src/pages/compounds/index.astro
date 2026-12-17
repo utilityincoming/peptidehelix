@@ -43,6 +43,7 @@ const jsonLd = [compoundListNode(listId, listed.map((c) => ({ name: c.data.name,
     structure. Backbone drawings share one scale, so a longer drawing is a longer chain.
   </p>
 
+  <p class="mt-3 text-sm"><a href="/explore.csv">Download the atlas table (CSV)</a></p>
   <nav class="my-6 flex flex-wrap gap-3" aria-label="Browse by chemistry">
     <a class="control" href="/compare">Compare peptides →</a>
     {classes.map(group => <a class="control" href={'/classes/' + group.id}>{group.title}</a>)}

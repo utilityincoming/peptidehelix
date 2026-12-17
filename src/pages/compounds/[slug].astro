@@ -8,6 +8,7 @@ import SequenceStrip from '../../components/SequenceStrip.astro';
 import ResidueLegend from '../../components/ResidueLegend.astro';
 import PropertyPanel from '../../components/PropertyPanel.astro';
 import CommercePanel from '../../components/CommercePanel.astro';
+import SaleStatus from '../../components/SaleStatus.astro';
 import ChargeChart from '../../components/ChargeChart.astro';
 import ModificationTable from '../../components/ModificationTable.astro';
 import References from '../../components/References.astro';
@@ -27,6 +28,7 @@ import { registryIdentifiers } from '../../lib/plate/model';
 import { compoundSources } from '../../lib/seo/routes';
 import { comparisonPath, comparisons, comparisonsFor } from '../../lib/compare';
 import { dateOnly, lastModified } from '../../lib/seo/lastmod';
+import { trialsFor } from '../../lib/trials';
 
 export async function getStaticPaths() {
   const all = await allCompounds();
@@ -82,6 +84,7 @@ const massHref = `/mass-check?seq=${encodeURIComponent(c.sequence)}${d.amidated 
 // Real date of the last commit touching this record or the related records shown on the page.
 const updated = lastModified(compoundSources(entry, all));
 const pairs = comparisonsFor(comparisons(all), slug).map((x) => ({ slug: x.slug, other: x.a.id === slug ? x.b : x.a }));
+const trials = trialsFor(slug);
 const structureSrc = structureFile(s);
 const embedUrl = new URL(`/embed/${slug}`, Astro.site).href;
 const embedCode = `<iframe src="${embedUrl}" title="${c.name.replace(/"/g, '&quot;')} structure (PeptideHelix)" width="560" height="500" loading="lazy" style="border:0;max-width:100%"></iframe>`;
@@ -123,6 +126,7 @@ const embedCode = `<iframe src="${embedUrl}" title="${c.name.replace(/"/g, '&quo
         </p>
       )}
       <h1 class="text-3xl font-bold">{c.name}</h1>
+      {c.commerce?.market === 'research_use_only' ? <SaleStatus k={c.commerce} /> : <p class="mt-1 text-sm text-muted">Reference record · not sold here</p>}
       <p class="mt-2 text-lg text-muted">{c.class}</p>
       {c.aliases.length > 0 && <p class="text-muted mt-1">Also: {c.aliases.join(', ')}</p>}
       {parent && <p class="mt-1 text-sm">Derived from <a href={`/compounds/${parent.id}`}>{parent.data.name}</a> <span class="text-muted">(source: <CitationLink c={c.derivedFrom!.citation} compact />)</span></p>}
@@ -132,6 +136,9 @@ const embedCode = `<iframe src="${embedUrl}" title="${c.name.replace(/"/g, '&quo
       {c.family && <p class="mt-1 text-sm"><a href={`/analogs/${c.family}`}>View the family alignment</a></p>}
       {pairs.length > 0 && (
         <p class="mt-1 text-sm">Side by side: {pairs.map((x, i) => <>{i > 0 && ' · '}<a href={comparisonPath(x.slug)}>vs {x.other.data.name}</a></>)}</p>
+      )}
+      {trials.length > 0 && (
+        <p class="mt-1 text-sm">Trial records: {trials.map((t, i) => <>{i > 0 && ' · '}<a href={`/trials/${t.id}`}>{t.id}</a></>)}</p>
       )}
       <nav aria-label="Explore this compound" class="flex flex-wrap gap-3 my-4">
         <a class="control" href={`/compare?ids=${slug}`}>Compare with…</a>
@@ -153,7 +160,7 @@ const embedCode = `<iframe src="${embedUrl}" title="${c.name.replace(/"/g, '&quo
     <div class="lg:grid lg:grid-cols-[minmax(0,1fr)_17rem] lg:gap-8 lg:items-start">
     <div class="mb-8 lg:col-start-2 lg:row-start-1 lg:mb-0 lg:h-full">
       <PropertyPanel d={d} data={c} />
-      {c.commerce && <CommercePanel k={c.commerce} />}
+      {c.commerce?.market === 'research_use_only' && <CommercePanel k={c.commerce} name={c.name} />}
     </div>
     <div class="lg:col-start-1 lg:row-start-1">
     <section aria-labelledby="seq-h" class="mb-8">
@@ -241,4 +248,5 @@ const embedCode = `<iframe src="${embedUrl}" title="${c.name.replace(/"/g, '&quo
     </div>
   </article>
   )}
+  {c.commerce?.market === 'research_use_only' && <script>import '../../components/islands/cart-add';</script>}
 </Base>

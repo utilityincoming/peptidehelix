@@ -44,6 +44,8 @@ export async function indexableRoutes(): Promise<Route[]> {
     ...classes.map(group => ({ path: '/classes/' + group.id, sources: ['src/pages/classes/[id].astro', ...allData] })),
     { path: '/mass-check', sources: ['src/pages/mass-check.astro'] },
     { path: '/about', sources: ['src/pages/about.astro', ...all.map((c) => compoundFile(c.id))] },
+    { path: '/trust', sources: ['src/pages/trust.astro'] },
+    ...['NCT07931599'].map((id) => ({ path: `/trials/${id}`, sources: ['src/lib/trials.ts', 'src/pages/trials/[id].astro'] })),
   ];
 }
 
