@@ -14,13 +14,27 @@ export const BANNED: { term: string; re: RegExp }[] = [
   ['protocol', /\bprotocols?\b/],
   ['stack', /\bstack(s|ed|ing)?\b/],
   ['reconstitute', /\breconstitut\w*/],
-  ['buy', /\b(buy|buying|purchase)\b/],
-  ['price', /\bpric(e|es|ed|ing)\b/],
   ['vendor', /\bvendors?\b|\bsuppliers?\b/],
-  ['discount', /\bdiscount\w*/],
   ['heals', /\bheal(s|ing|ed)?\b/],
   ['burns fat', /\bburns?\s+fat\b|\bfat[\s-]+burn\w*/],
   ['anti-aging', /\banti[\s-]?aging\b|\banti[\s-]?ageing\b/],
   ['weight loss', /\bweight[\s-]+loss\b/],
   ['cure', /\bcures?\b/],
+  ['route', /\b(subcutaneous(ly)?|intramuscular(ly)?|intranasal(ly)?)\b/],
+  ['frequency', /\b(once|twice)\s+(a\s+)?(daily|weekly|day|week)\b|\btimes\s+(a|per)\s+(day|week)\b/],
+  ['efficacy', /\b(supports|promotes|proven\s+to)\b/],
+  ['best peptide for', /\bbest\s+peptides?\s+for\b/],
+  ['affiliate', /\baffiliate\w*/],
+].map(([term, re]) => ({ term: term as string, re: new RegExp((re as RegExp).source, 'gi') }));
+
+/**
+ * Commerce terms: allowed only inside commerce surfaces (CommercePanel.astro, `commerce:` blocks
+ * in compound YAML, and regions between `commerce:start` / `commerce:end` markers).
+ */
+export const COMMERCE: { term: string; re: RegExp }[] = [
+  ['buy', /\b(buy|buying|purchase)\b/],
+  ['price', /\bpric(e|es|ed|ing)\b/],
+  ['discount', /\bdiscount\w*/],
+  ['in stock', /\b(in|out\s+of)\s+stock\b/],
+  ['certificate of analysis', /\bcertificate\s+of\s+analysis\b|\bCoA\b/],
 ].map(([term, re]) => ({ term: term as string, re: new RegExp((re as RegExp).source, 'gi') }));

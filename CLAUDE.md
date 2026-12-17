@@ -1,7 +1,8 @@
 # PeptideHelix: standing rules
 
 A structure-first reference for research peptides (Astro static + TypeScript + Tailwind, on Vercel).
-These rules apply to every change. When a request conflicts with them, stop and ask.
+These rules apply to every change. When a request conflicts with them, amend this file in the same PR and say what changed; stop and
+ask only if the amendment would relax the out-of-scope tier.
 
 ## Scope
 - Chemistry and structure, plus two cited pharmacology facts per compound (both optional):
@@ -11,9 +12,15 @@ These rules apply to every change. When a request conflicts with them, stop and 
     ("in healthy subjects", "in an in vitro plasma assay"), worded as the source words it.
   Both follow the Data rules below: primary citation, value read from the source, quoted in `note`.
   They are reported values, never framed as a benefit, indication or reason to use a compound.
-- No dosing, protocols, cycles, reconstitution, sourcing, prices, vendor links, efficacy or
-  benefit/effect claims, anywhere: page copy, data files, meta tags, alt text.
-- `npm run lint:scope` enforces this at build time. Legitimate scientific uses of a flagged word go in
+- Commerce facts about the material sold (price, vial size, stock status, lot, purity, testing lab,
+  CoA URL, regulatory line) are allowed **only** in commerce surfaces: the `commerce` record field,
+  `<CommercePanel>`, the About trust section and Product JSON-LD `offers` (code regions marked
+  `commerce:start` / `commerce:end`). Never in prose fields.
+- Out of scope anywhere, commerce surfaces included: dosing, route, frequency, protocols, cycles,
+  reconstitution, efficacy or benefit/effect claims ("supports", "promotes", "proven to"), vendor
+  comparisons, affiliate links, "best peptide for X" framing.
+- `npm run lint:scope` enforces both tiers at build time. Fixtures in `lint/scope/fixtures/` (tested
+  by `tests/scope-fixtures.test.ts`): a change that makes a `fail-` fixture pass is a regression. Legitimate scientific uses of a flagged word go in
   `scope-allowlist.json` with a one-line justification; never weaken the term list to pass.
 - Site-wide footer: "Written for research and education." The About page keeps the fuller scope note, including that pages are not medical advice.
 

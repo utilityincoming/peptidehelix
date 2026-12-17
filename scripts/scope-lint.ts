@@ -10,9 +10,7 @@
  */
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
-import { BANNED } from './scope-terms';
-
-interface Allow { file: string; term: string; match: string; justification: string }
+import { scan, type Allow } from './scope-scan';
 const root = process.cwd();
 const allow: Allow[] = JSON.parse(readFileSync(join(root, 'scope-allowlist.json'), 'utf8'));
 for (const a of allow) {
@@ -42,16 +40,7 @@ const hits: string[] = [];
 const used = new Set<Allow>();
 for (const file of files) {
   const rel = relative(root, file).replace(/\\/g, '/');
-  const lines = readFileSync(file, 'utf8').split(/\r?\n/);
-  lines.forEach((line, i) => {
-    for (const { term, re } of BANNED) {
-      for (const m of line.matchAll(re)) {
-        const ok = allow.find((a) => a.file === rel && a.term === term && line.includes(a.match));
-        if (ok) { used.add(ok); continue; }
-        hits.push(`${rel}:${i + 1}: banned term "${term}" ("${m[0]}") in: ${line.trim().slice(0, 140)}`);
-      }
-    }
-  });
+  hits.push(...scan(rel, readFileSync(file, 'utf8'), allow, used));
 }
 for (const a of allow) if (!used.has(a)) console.warn(`scope-allowlist.json: unused entry "${a.term}" in ${a.file}`);
 if (hits.length) {

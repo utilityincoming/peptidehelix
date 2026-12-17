@@ -1,0 +1,23 @@
+---
+/** The only component that renders commerce facts (price, size, stock, lot, purity, lab, CoA, regulatory). */
+import type { Compound } from '../lib/schema';
+interface Props { k: NonNullable<Compound['commerce']> }
+const { k } = Astro.props;
+const stock = { in_stock: 'In stock', out_of_stock: 'Out of stock', preorder: 'Preorder' }[k.availability];
+const rows: [string, string][] = [
+  ['Price', new Intl.NumberFormat('en', { style: 'currency', currency: k.price.currency }).format(k.price.amount)],
+  ['Size', k.size],
+  ['Availability', stock],
+  ...(k.lot ? [['Lot', k.lot] as [string, string]] : []),
+  ...(k.purity ? [['Purity', `${k.purity.percent}% (${k.purity.method})`] as [string, string]] : []),
+  ...(k.testLab ? [['Testing lab', k.testLab] as [string, string]] : []),
+];
+---
+<section data-commerce class="mt-4 rounded border border-rule bg-surface p-4" aria-labelledby="commerce-h">
+  <h2 id="commerce-h" class="text-base font-semibold mb-3">Material</h2>
+  <dl class="text-sm grid grid-cols-[auto_1fr] gap-x-3 gap-y-1">
+    {rows.map(([dt, dd]) => (<><dt class="text-muted">{dt}</dt><dd>{dd}</dd></>))}
+  </dl>
+  {k.coaUrl && <p class="text-sm mt-2"><a href={k.coaUrl} rel="noopener">Certificate of analysis</a></p>}
+  <p class="text-xs text-muted mt-2">{k.regulatory}</p>
+</section>
