@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import { CONTACT_EMAIL, MAINTAINER } from '../lib/seo/site';
+---
+<Base title="Trust" description="Dispatch, tracking, payment failure and returns for catalog orders." path="/trust" pageType="AboutPage"
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Trust', path: '/trust' }]}>
+  <article class="max-w-3xl">
+    <h1 class="text-3xl font-bold">Trust</h1>
+    <p class="mt-3 text-sm">Maintainer: {MAINTAINER}. <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
+    <ul class="mt-4 list-disc pl-5 space-y-1">
+      <li>Orders placed on a business day are dispatched within two business days.</li>
+      <li>Parcels ship from the United States.</li>
+      <li>A tracking number is emailed when the carrier scans the parcel.</li>
+      <li>If a parcel is lost in transit, we reship or refund after the carrier confirms the loss.</li>
+      <li>A declined card leaves the order unpaid and nothing is dispatched.</li>
+      <li>Returns: unopened vials may be returned within 30 days of delivery.</li>
+    </ul>
+  </article>
+</Base>
