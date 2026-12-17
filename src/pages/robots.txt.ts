@@ -22,7 +22,7 @@ User-agent: DuckAssistBot
 User-agent: MistralAI-User
 Allow: /
 
-# AI model-training crawlers and opt-out tokens. Allowed by choice; change Allow to Disallow
+# Training-crawler block. Allowed by choice; change Allow to Disallow
 # here to opt out of training without affecting search or answer-engine retrieval above.
 User-agent: GPTBot
 User-agent: ClaudeBot

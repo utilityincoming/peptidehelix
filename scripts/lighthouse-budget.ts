@@ -24,7 +24,7 @@ const median = (xs: number[]) => [...xs].sort((a, b) => a - b)[Math.floor(xs.len
 
 async function main() {
   mkdirSync(OUT, { recursive: true });
-  const server = spawn(process.execPath, ['scripts/serve-dist.mjs', String(PORT)], { stdio: ['ignore', 'pipe', 'inherit'] });
+  const server = spawn(process.execPath, ['--import', 'tsx', 'scripts/serve-dist.mjs', String(PORT)], { stdio: ['ignore', 'pipe', 'inherit'] });
   await new Promise<void>((resolve, reject) => {
     server.stdout.on('data', (d) => { if (String(d).includes('Serving')) resolve(); });
     server.on('exit', (code) => reject(new Error(`serve-dist exited with ${code}`)));

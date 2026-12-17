@@ -32,8 +32,30 @@ function headersFor(path) {
   return out;
 }
 
-createServer((req, res) => {
+const { dispatch } = await import('../src/lib/payments/node-handler.ts');
+
+function readBody(req) {
+  return new Promise((resolve) => {
+    const chunks = [];
+    req.on('data', (c) => chunks.push(c));
+    req.on('end', () => resolve(Buffer.concat(chunks).toString('utf8')));
+  });
+}
+
+createServer(async (req, res) => {
   const url = new URL(req.url, 'http://x');
+  if (url.pathname === '/api/checkout' || url.pathname === '/api/webhook' || url.pathname.startsWith('/order/')) {
+    const out = await dispatch({
+      method: req.method ?? 'GET',
+      path: url.pathname,
+      query: url.searchParams,
+      body: await readBody(req),
+      origin: `http://localhost:${port}`,
+    });
+    res.writeHead(out.status, { 'Content-Type': out.type, ...headersFor(url.pathname) });
+    res.end(out.body);
+    return;
+  }
   let p = normalize(decodeURIComponent(url.pathname)).replace(/^(\.\.[/\\])+/, '');
   let file = join(root, p);
   // cleanUrls: prefer a `foo.html` sibling over a `foo/` directory (Vercel serves

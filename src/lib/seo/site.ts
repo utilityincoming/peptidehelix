@@ -5,6 +5,8 @@ export const SITE_NAME = 'PeptideHelix';
 export const SITE_DESCRIPTION =
   'A structure-first reference for research peptides: 3D models, helical wheels and residue-level properties computed from cited sequences.';
 export const DISCLAIMER = 'Written for research and education.';
+export const MAINTAINER = 'PeptideHelix maintainer';
+export const CONTACT_EMAIL = 'maintainer@peptidehelix.com';
 
 /** Stable JSON-LD node ids. Never change these once published. */
 export const ORG_ID = `${SITE_URL}/#organization`;

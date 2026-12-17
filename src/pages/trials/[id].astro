@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro';
+import { allCompounds } from '../../lib/compounds';
+import { trialById, trials } from '../../lib/trials';
+
+export function getStaticPaths() {
+  return trials.map((trial) => ({ params: { id: trial.id }, props: { trial } }));
+}
+interface Props { trial: typeof trials[number] }
+const { trial } = Astro.props;
+if (trialById(trial.id)?.id !== trial.id) throw new Error('trial');
+const compounds = await allCompounds();
+const linked = trial.compounds.map((slug) => {
+  const entry = compounds.find((c) => c.id === slug);
+  if (!entry) throw new Error(`trial compound missing: ${slug}`);
+  return entry;
+});
+const path = `/trials/${trial.id}`;
+---
+<Base title={`Trial ${trial.id}`} description={`Registry cross-link ${trial.id} and the compound records it names.`} path={path}
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Compounds', path: '/compounds' }, { name: trial.id, path }]}>
+  <article class="max-w-3xl">
+    <h1 class="text-3xl font-bold">Trial {trial.id}</h1>
+    <p class="mt-3 text-sm text-muted">{trial.note}</p>
+    <p class="mt-2 text-sm"><a href={trial.url} rel="noopener">Registry record</a> · retrieved {trial.retrieved}</p>
+    <section class="mt-6 rounded border border-rule bg-surface p-4" aria-labelledby="compound-h">
+      <h2 id="compound-h" class="text-lg font-semibold">The compound in this trial</h2>
+      <ul class="mt-2 list-disc pl-5">
+        {linked.map((c) => <li><a href={`/compounds/${c.id}`}>{c.data.name}</a></li>)}
+      </ul>
+    </section>
+  </article>
+</Base>

@@ -1,23 +1,48 @@
 ---
 /** The only component that renders commerce facts (price, size, stock, lot, purity, lab, CoA, regulatory). */
 import type { Compound } from '../lib/schema';
-interface Props { k: NonNullable<Compound['commerce']> }
-const { k } = Astro.props;
+import { regulatorySentences } from '../lib/commerce-copy';
+import { RUO_LABEL } from '../lib/ruo';
+interface Props { k: NonNullable<Compound['commerce']>; name: string }
+const { k, name } = Astro.props;
 const stock = { in_stock: 'In stock', out_of_stock: 'Out of stock', preorder: 'Preorder' }[k.availability];
+const money = (amount: number, currency: string) => new Intl.NumberFormat('en', { style: 'currency', currency }).format(amount);
 const rows: [string, string][] = [
-  ['Price', new Intl.NumberFormat('en', { style: 'currency', currency: k.price.currency }).format(k.price.amount)],
+  ['Price', money(k.price.amount, k.price.currency)],
   ['Size', k.size],
   ['Availability', stock],
   ...(k.lot ? [['Lot', k.lot] as [string, string]] : []),
   ...(k.purity ? [['Purity', `${k.purity.percent}% (${k.purity.method})`] as [string, string]] : []),
   ...(k.testLab ? [['Testing lab', k.testLab] as [string, string]] : []),
 ];
+const [approved, vial] = regulatorySentences(k.regulatory);
+const sellable = k.market === 'research_use_only';
+const label = { in_stock: 'In stock', out_of_stock: 'Out of stock', preorder: 'Preorder' };
 ---
-<section data-commerce class="mt-4 rounded border border-rule bg-surface p-4" aria-labelledby="commerce-h">
+<!-- commerce:start -->
+<section data-commerce class="ven-frame mt-4 p-4 lg:sticky lg:top-4" aria-labelledby="commerce-h">
+  <p class="text-xs font-semibold tracking-wide">VEN</p>
   <h2 id="commerce-h" class="text-base font-semibold mb-3">Material</h2>
+  {sellable && (
+    <fieldset class="mb-3 text-sm">
+      <legend class="mb-1">Size</legend>
+      {k.variants.map((v) => (
+        <label class="flex items-center gap-2 py-0.5">
+          <input type="radio" name="sku" value={v.sku} data-availability={v.availability} data-amount={v.price.amount} data-currency={v.price.currency} checked={v.sku === k.sku} />
+          <span>{v.label} · {money(v.price.amount, v.price.currency)} · {label[v.availability]}</span>
+        </label>
+      ))}
+    </fieldset>
+  )}
   <dl class="text-sm grid grid-cols-[auto_1fr] gap-x-3 gap-y-1">
     {rows.map(([dt, dd]) => (<><dt class="text-muted">{dt}</dt><dd>{dd}</dd></>))}
   </dl>
   {k.coaUrl && <p class="text-sm mt-2"><a href={k.coaUrl} rel="noopener">Certificate of analysis</a></p>}
-  <p class="text-xs text-muted mt-2">{k.regulatory}</p>
+  <p class="text-sm mt-3">{approved}</p>
+  <p class="text-sm">{vial}</p>
+  <p class="text-xs text-muted mt-2" data-ruo="panel">{RUO_LABEL}</p>
+  {sellable && (
+    <button type="button" data-add-cart data-name={name} hidden disabled={k.availability === 'out_of_stock'}>Add to cart</button>
+  )}
 </section>
+<!-- commerce:end -->

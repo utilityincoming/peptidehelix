@@ -1,4 +1,7 @@
 @import "tailwindcss";
+
+.ven-frame { border: 2px solid var(--color-signal); background: var(--color-signal-soft); }
+.ven-frame > p:first-child { color: var(--color-signal); }
 @import "./workbench.css";
 @import "./atlas.css";
 @import "./direction-a.css";

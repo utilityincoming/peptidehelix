@@ -66,16 +66,32 @@ export const citedMass = z.strictObject({
 });
 
 // commerce:start
+const money = z.strictObject({ amount: z.number().positive(), currency: z.string().regex(/^[A-Z]{3}$/) });
+const stock = z.enum(['in_stock', 'out_of_stock', 'preorder']);
 /** Facts about the material sold. Rendered only by CommercePanel and Product JSON-LD offers. */
 export const commerce = z.strictObject({
-  price: z.strictObject({ amount: z.number().positive(), currency: z.string().regex(/^[A-Z]{3}$/) }),
+  sku: z.string().regex(/^[A-Z0-9-]+$/),
+  market: z.literal('research_use_only'),
+  price: money,
   size: z.string(),
-  availability: z.enum(['in_stock', 'out_of_stock', 'preorder']),
+  availability: stock,
+  variants: z.array(z.strictObject({
+    sku: z.string().regex(/^[A-Z0-9-]+$/),
+    label: z.string(),
+    price: money,
+    availability: stock,
+  })).min(1),
   lot: z.string().optional(),
   purity: z.strictObject({ percent: z.number().min(0).max(100), method: z.string() }).optional(),
   testLab: z.string().optional(),
   coaUrl: z.url({ protocol: /^https$/ }).optional(),
-  regulatory: z.string(),
+  regulatory: z.strictObject({
+    approved_product: z.enum(['fda', 'none']),
+    presentation: z.literal('research_use_only'),
+    brand_names: z.array(z.string()),
+    /** One cited sentence. */
+    approval_note: z.string().min(20),
+  }),
 });
 // commerce:end
 
