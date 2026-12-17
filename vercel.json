@@ -2,6 +2,12 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
   "trailingSlash": false,
+  "functions": {
+    "api/**/*.ts": { "includeFiles": "src/content/compounds/**" }
+  },
+  "rewrites": [
+    { "source": "/order/:sessionId", "destination": "/api/order/:sessionId" }
+  ],
   "redirects": [
     { "source": "/tools/mass-check", "destination": "/mass-check", "permanent": true },
     {
