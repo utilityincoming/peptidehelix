@@ -4,5 +4,35 @@
     "term": "protocol",
     "match": "z.url({ protocol: /^https$/ })",
     "justification": "Zod option restricting citation URLs to the https URL scheme; not dosing content."
+  },
+  {
+    "file": "src/content/compounds/liraglutide.yaml",
+    "term": "route",
+    "match": "hours after subcutaneous administration",
+    "justification": "Cited half-life condition, quoted as the source words it; not a route instruction."
+  },
+  {
+    "file": "src/content/compounds/tirzepatide.yaml",
+    "term": "frequency",
+    "match": "a once weekly GIP receptor",
+    "justification": "Verbatim quote from the cited source in a citation note; not a schedule."
+  },
+  {
+    "file": "src/pages/mass-check.astro",
+    "term": "certificate of analysis",
+    "match": "as written on the certificate of analysis",
+    "justification": "Mass-check tool tells users where to read a mass; not a commerce claim."
+  },
+  {
+    "file": "dist/analogs/glp-1.html",
+    "term": "route",
+    "match": "hours after subcutaneous administration",
+    "justification": "Built copy of the cited liraglutide half-life condition (see source entry)."
+  },
+  {
+    "file": "dist/mass-check.html",
+    "term": "certificate of analysis",
+    "match": "as written on the certificate of analysis",
+    "justification": "Built copy of the mass-check helper text (see source entry)."
   }
 ]
