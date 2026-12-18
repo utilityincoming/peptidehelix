@@ -111,7 +111,7 @@ class PhMassCheck extends HTMLElement {
     const results = this.q<HTMLElement>('[data-role="results"]');
     if (!seq?.ok || !mod.ok) {
       empty.hidden = false; results.hidden = true;
-      empty.textContent = seq ? 'Fix the highlighted input to see results.' : 'Enter a sequence to see the expected mass.';
+      empty.textContent = seq ? 'Fix the highlighted input to see results.' : 'No sequence or reported mass is entered.';
       return;
     }
 

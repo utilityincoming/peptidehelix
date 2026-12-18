@@ -34,7 +34,8 @@ const dist = join(root, 'dist');
 const footerTag = `<p data-ruo="footer">${RUO_LABEL_SHORT}</p>`;
 const surfaces: [string, string, string][] = [
   ['index.html', 'data-ruo="footer"', footerTag],
-  ['compounds/bpc-157.html', 'data-ruo="footer"', footerTag],
+  ['compounds/bpc-157.html', 'data-ruo="panel"', RUO_LABEL],
+  ['compounds/ghk-cu.html', 'data-ruo="panel"', RUO_LABEL],
 ];
 for (const [file, marker, expectedText] of surfaces) {
   const html = readFileSync(join(dist, file), 'utf8');

@@ -100,7 +100,7 @@ function render() {
   history.replaceState(null, '', url);
   const plates = selected.map(id => catalog.get(id)!);
   save.disabled = copy.disabled = results.hidden = plates.length < 2;
-  status.textContent = results.hidden ? 'Select at least two peptides.' : '';
+  status.textContent = plates.length === 1 ? 'One peptide is selected.' : results.hidden ? 'Select at least two peptides.' : '';
   models.replaceChildren();
   if (results.hidden) return;
   const members = plates.map(member);

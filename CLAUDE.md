@@ -12,10 +12,14 @@ ask only if the amendment would relax the out-of-scope tier.
     ("in healthy subjects", "in an in vitro plasma assay"), worded as the source words it.
   Both follow the Data rules below: primary citation, value read from the source, quoted in `note`.
   They are reported values, never framed as a benefit, indication or reason to use a compound.
-- The reference is free. There is no cart, checkout, price, stock status, vial offer, or product
-  markup. Compound records do not carry a `commerce` field. Words for buying (price, stock,
-  certificate of analysis, purchase) stay banned in prose. A `commerce:` block is only a marked
-  region the scope linter uses to prove that ban; it is not a place to sell.
+- Three tiers. Chemistry and structure are stated on every page. Price, vial size, availability,
+  lot, purity, testing laboratory, certificate of analysis and shipping appear only in commerce
+  surfaces (`commerce` on a compound record, the material panel, and the Trust page). Dosage, route,
+  frequency, cycle length, human-use efficacy, vendor comparisons and affiliate links are excluded
+  everywhere, including commerce surfaces.
+- The scope check scans prose. A `commerce:` block and a `commerce:start` / `commerce:end` region are
+  commerce surfaces, not prose. Buying words stay banned in prose. The term list is not weakened to
+  pass; a legitimate use goes in `scope-allowlist.json` with a one-line justification.
 - Out of scope anywhere: dosing, route, frequency, protocols, cycles,
   reconstitution, efficacy or benefit/effect claims ("supports", "promotes", "proven to"), vendor
   comparisons, affiliate links, "best peptide for X" framing.

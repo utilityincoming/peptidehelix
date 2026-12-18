@@ -1,0 +1,13 @@
+summary: The price is stated beside the sequence.
+commerce:
+  status: in_stock
+  variant:
+    sku: MISSINGCOA
+    label: 5 mg
+    price:
+      amount: 1
+      currency: USD
+  batch_lot: not on file
+  purity_pct: not on file
+  test_lab: not on file
+  tested_on: not on file

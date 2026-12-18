@@ -7,6 +7,7 @@ import HelicalWheel from '../../components/HelicalWheel.astro';
 import SequenceStrip from '../../components/SequenceStrip.astro';
 import ResidueLegend from '../../components/ResidueLegend.astro';
 import PropertyPanel from '../../components/PropertyPanel.astro';
+import CommercePanel from '../../components/CommercePanel.astro';
 import ChargeChart from '../../components/ChargeChart.astro';
 import ModificationTable from '../../components/ModificationTable.astro';
 import References from '../../components/References.astro';
@@ -122,7 +123,11 @@ const embedCode = `<iframe src="${embedUrl}" title="${c.name.replace(/"/g, '&quo
         </p>
       )}
       <h1 class="text-3xl font-bold">{c.name}</h1>
-      <p class="mt-1 text-sm text-muted">Reference record · not sold here</p>
+      {c.commerce ? (
+        <p class="mt-1 text-sm text-muted">{new Intl.NumberFormat('en', { style: 'currency', currency: c.commerce.variant.price.currency }).format(c.commerce.variant.price.amount)}</p>
+      ) : (
+        <p class="mt-1 text-sm text-muted">Reference record · not sold here</p>
+      )}
       <p class="mt-2 text-lg text-muted">{c.class}</p>
       {c.aliases.length > 0 && <p class="text-muted mt-1">Also: {c.aliases.join(', ')}</p>}
       {parent && <p class="mt-1 text-sm">Derived from <a href={`/compounds/${parent.id}`}>{parent.data.name}</a> <span class="text-muted">(source: <CitationLink c={c.derivedFrom!.citation} compact />)</span></p>}
@@ -156,6 +161,7 @@ const embedCode = `<iframe src="${embedUrl}" title="${c.name.replace(/"/g, '&quo
     <div class="lg:grid lg:grid-cols-[minmax(0,1fr)_17rem] lg:gap-8 lg:items-start">
     <div class="mb-8 lg:col-start-2 lg:row-start-1 lg:mb-0 lg:h-full">
       <PropertyPanel d={d} data={c} />
+      {c.commerce && <CommercePanel k={c.commerce} />}
     </div>
     <div class="lg:col-start-1 lg:row-start-1">
     <section aria-labelledby="seq-h" class="mb-8">

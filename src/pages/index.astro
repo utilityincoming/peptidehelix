@@ -23,15 +23,15 @@ const heroSource = heroStruct && heroStruct.source === 'pdb' ? `PDB ${heroStruct
 const featuredFamily = families.find((f) => f.id === 'glp-1');
 ---
 <Base
-  title="PeptideHelix: see the molecule, not just the monograph"
-  description="Structure-first reference for research peptides. Each compound page shows a 3D model with its provenance, a helical wheel, and residue-level properties computed from cited sequences."
+  title="Every sequence is cited. The build fails otherwise."
+  description="Every sequence is cited. The build fails otherwise."
   path="/"
   folioTotal={5}
 >
   <section class="family-hero home-hero">
     <div class="hero-copy"><p class="eyelabel" data-plates={String(plates.length).padStart(3, '0')}>Structure atlas</p>
-      <h1>Peptide workbench</h1>
-      <p>Explore cited peptide structures, compare aligned sequences and inspect the chemistry of each analog.</p>
+      <h1>Every sequence is cited. The build fails otherwise.</h1>
+      <p>Each mass is recomputed from the cited sequence, and known gaps are published on the About page.</p>
       <a class="action-link" href="/compounds">Browse compound atlas <InstrumentIcon name="arrow" /></a>
     </div>
     {hero && hero.data.plate !== undefined && <figure class="ribbon-stage">
