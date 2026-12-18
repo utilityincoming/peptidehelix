@@ -1,9 +1,11 @@
 /**
  * The research-use sentence is one constant, rendered in five places, with no second phrasing.
+ * The site-wide footer alone renders the short form (RUO_LABEL_SHORT); every point-of-sale
+ * surface (product panel, cart, checkout line item, confirmation) carries the full RUO_LABEL.
  */
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
-import { RUO_LABEL } from '../src/lib/ruo';
+import { RUO_LABEL, RUO_LABEL_SHORT } from '../src/lib/ruo';
 import { confirmationText, lineItemDescription } from '../src/lib/payments/copy';
 import type { Order } from '../src/lib/payments/types';
 
@@ -32,17 +34,21 @@ for (const file of [...walk(join(root, 'src')), ...walk(join(root, 'api'))]) {
 }
 
 const dist = join(root, 'dist');
-const surfaces: [string, string][] = [
-  ['index.html', 'data-ruo="footer"'],
-  ['cart.html', 'data-ruo="cart"'],
-  ['compounds/bpc-157.html', 'data-ruo="panel"'],
+const footerTag = `<p data-ruo="footer">${RUO_LABEL_SHORT}</p>`;
+const surfaces: [string, string, string][] = [
+  ['index.html', 'data-ruo="footer"', footerTag],
+  ['cart.html', 'data-ruo="cart"', `<p data-ruo="cart">${RUO_LABEL}</p>`],
+  ['compounds/bpc-157.html', 'data-ruo="panel"', RUO_LABEL],
 ];
-for (const [file, marker] of surfaces) {
+for (const [file, marker, expectedText] of surfaces) {
   const html = readFileSync(join(dist, file), 'utf8');
-  if (!html.includes(marker) || !html.includes(RUO_LABEL)) fail(`${file} is missing the research-use label at ${marker}`);
+  if (!html.includes(marker) || !html.includes(expectedText)) fail(`${file} is missing the research-use label at ${marker}`);
+  if (!html.includes(footerTag)) fail(`${file}: footer is missing the short research-use label`);
   for (const match of html.matchAll(/research use only/gi)) {
-    const slice = html.slice((match.index ?? 0) - 'For laboratory '.length, (match.index ?? 0) + 'research use only. Not for human consumption.'.length);
-    if (slice !== RUO_LABEL) fail(`${file}: research-use phrasing is not the canonical label`);
+    const start = (match.index ?? 0) - 'For laboratory '.length;
+    const full = html.startsWith(RUO_LABEL, start);
+    const footer = html.startsWith(footerTag, start - '<p data-ruo="footer">'.length);
+    if (!full && !footer) fail(`${file}: research-use phrasing is not the canonical label`);
   }
 }
 
