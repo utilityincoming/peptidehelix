@@ -3,6 +3,9 @@ import { checkDerivation } from './lineage';
 import { derive } from './compound';
 import { formatFormula, parseFormula } from './chem/elements';
 
+/** The only records that carry a commerce surface. */
+export const SOLD_SLUGS = ['bpc-157', 'ghk-cu'] as const;
+
 export interface Issue { slug: string; message: string }
 export interface IntegrityReport { errors: Issue[]; warnings: Issue[]; compounds: { slug: string; data: Compound }[] }
 
@@ -88,6 +91,12 @@ export function checkDataset(raw: { slug: string; data: unknown }[], rawFamilies
         warnings.push({ slug, message: `${m.kind} mass: computed ${computed.toFixed(4)} vs cited ${m.value} (${(frac * 100).toFixed(3)}% > 0.05%)` });
       }
     }
+  }
+  const sold = new Set<string>(SOLD_SLUGS);
+  for (const { slug, data: c } of compounds) {
+    if (sold.has(slug) && !c.commerce) errors.push({ slug, message: 'sold compound is missing commerce' });
+    if (!sold.has(slug) && c.commerce) errors.push({ slug, message: 'commerce is limited to bpc-157 and ghk-cu' });
+    if (c.commerce && !c.commerce.coa_url) errors.push({ slug, message: 'commerce is missing coa_url' });
   }
   return { errors, warnings, compounds };
 }

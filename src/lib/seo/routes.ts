@@ -2,6 +2,7 @@ import { allCompounds, allFamilies, familyMembers, type CompoundEntry } from '..
 import { classes } from '../classes';
 import { lastModified } from './lastmod';
 import { comparisonPath, comparisons } from '../compare';
+import { trials } from '../trials';
 
 /** An indexable, canonical page and the source files its content is built from. */
 export interface Route { path: string; sources: string[] }
@@ -45,7 +46,8 @@ export async function indexableRoutes(): Promise<Route[]> {
     { path: '/mass-check', sources: ['src/pages/mass-check.astro'] },
     { path: '/about', sources: ['src/pages/about.astro', ...all.map((c) => compoundFile(c.id))] },
     { path: '/trust', sources: ['src/pages/trust.astro'] },
-    ...['NCT07931599'].map((id) => ({ path: `/trials/${id}`, sources: ['src/lib/trials.ts', 'src/pages/trials/[id].astro'] })),
+    { path: '/trials', sources: ['src/pages/trials/index.astro', 'src/lib/trials.ts'] },
+    ...[...new Set(trials.map((t) => t.id))].map((id) => ({ path: `/trials/${id}`, sources: ['src/lib/trials.ts', 'src/pages/trials/[id].astro'] })),
   ];
 }
 

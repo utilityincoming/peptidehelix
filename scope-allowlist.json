@@ -34,5 +34,77 @@
     "term": "certificate of analysis",
     "match": "as written on the certificate of analysis",
     "justification": "Built copy of the mass-check helper text (see source entry)."
+  },
+  {
+    "file": "src/pages/about.astro",
+    "term": "price",
+    "match": "Price, vial size, availability, lot, purity, testing laboratory, certificate of analysis and shipping",
+    "justification": "Scope statement names the commerce tier; it does not quote a price."
+  },
+  {
+    "file": "src/pages/about.astro",
+    "term": "certificate of analysis",
+    "match": "certificate of analysis and shipping appear only in commerce surfaces",
+    "justification": "Scope statement names where a certificate may appear; it is not a certificate."
+  },
+  {
+    "file": "src/pages/about.astro",
+    "term": "dosage",
+    "match": "Dosage, route, frequency, cycle length, human-use efficacy, vendor comparisons and affiliate links",
+    "justification": "Scope statement names an excluded category; it does not give a dosage."
+  },
+  {
+    "file": "src/pages/about.astro",
+    "term": "cycle",
+    "match": "cycle length, human-use efficacy, vendor comparisons and affiliate links are excluded everywhere",
+    "justification": "Scope statement names an excluded category; it does not describe a cycle."
+  },
+  {
+    "file": "src/pages/about.astro",
+    "term": "vendor",
+    "match": "vendor comparisons and affiliate links are excluded everywhere",
+    "justification": "Scope statement names an excluded category; it does not compare vendors."
+  },
+  {
+    "file": "src/pages/about.astro",
+    "term": "affiliate",
+    "match": "affiliate links are excluded everywhere",
+    "justification": "Scope statement names an excluded category; it is not an affiliate link."
+  },
+  {
+    "file": "dist/about.html",
+    "term": "price",
+    "match": "Price, vial size, availability, lot, purity, testing laboratory, certificate of analysis and shipping",
+    "justification": "Built copy of the About scope statement (see source entry)."
+  },
+  {
+    "file": "dist/about.html",
+    "term": "certificate of analysis",
+    "match": "certificate of analysis and shipping appear only in commerce surfaces",
+    "justification": "Built copy of the About scope statement (see source entry)."
+  },
+  {
+    "file": "dist/about.html",
+    "term": "dosage",
+    "match": "Dosage, route, frequency, cycle length, human-use efficacy, vendor comparisons and affiliate links",
+    "justification": "Built copy of the About scope statement (see source entry)."
+  },
+  {
+    "file": "dist/about.html",
+    "term": "cycle",
+    "match": "cycle length, human-use efficacy, vendor comparisons and affiliate links are excluded everywhere",
+    "justification": "Built copy of the About scope statement (see source entry)."
+  },
+  {
+    "file": "dist/about.html",
+    "term": "vendor",
+    "match": "vendor comparisons and affiliate links are excluded everywhere",
+    "justification": "Built copy of the About scope statement (see source entry)."
+  },
+  {
+    "file": "dist/about.html",
+    "term": "affiliate",
+    "match": "affiliate links are excluded everywhere",
+    "justification": "Built copy of the About scope statement (see source entry)."
   }
 ]

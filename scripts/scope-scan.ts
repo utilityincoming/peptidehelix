@@ -3,6 +3,29 @@ import { BANNED, COMMERCE } from './scope-terms';
 
 export interface Allow { file: string; term: string; match: string; justification: string }
 
+/** True on template and content lines. Frontmatter and TypeScript are not prose. */
+function proseLine(rel: string, lines: string[]): boolean[] {
+  if (/\.(ts|tsx|mjs|js)$/.test(rel)) return lines.map(() => false);
+  if (!rel.endsWith('.astro')) return lines.map(() => true);
+  let fences = 0;
+  return lines.map((line) => {
+    if (fences < 2 && line.trim() === '---') { fences++; return false; }
+    return fences !== 1;
+  });
+}
+
+/** Drop template expressions so property names are not read as prose. */
+function visibleProse(line: string): string {
+  let out = '';
+  let depth = 0;
+  for (const ch of line) {
+    if (ch === '{') { depth++; continue; }
+    if (ch === '}' && depth > 0) { depth--; continue; }
+    if (depth === 0) out += ch;
+  }
+  return out;
+}
+
 /** Per-line flag: true where a marked commerce region permits commerce words. */
 export function commerceMask(rel: string, lines: string[]): boolean[] {
   const mask: boolean[] = [];
@@ -22,11 +45,14 @@ export function commerceMask(rel: string, lines: string[]): boolean[] {
 export function scan(rel: string, text: string, allow: Allow[] = [], used = new Set<Allow>()): string[] {
   const lines = text.split(/\r?\n/);
   const mask = commerceMask(rel, lines);
+  const prose = proseLine(rel, lines);
   const hits: string[] = [];
   lines.forEach((line, i) => {
-    const terms = mask[i] ? BANNED : [...BANNED, ...COMMERCE];
+    const commerceHere = prose[i] && !mask[i];
+    const terms = commerceHere ? [...BANNED, ...COMMERCE] : BANNED;
+    const scanned = commerceHere ? visibleProse(line) : line;
     for (const { term, re } of terms) {
-      for (const m of line.matchAll(re)) {
+      for (const m of scanned.matchAll(re)) {
         const ok = allow.find((a) => a.file === rel && a.term === term && line.includes(a.match));
         if (ok) { used.add(ok); continue; }
         hits.push(`${rel}:${i + 1}: banned term "${term}" ("${m[0]}") in: ${line.trim().slice(0, 140)}`);

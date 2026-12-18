@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import { allCompounds } from '../../lib/compounds';
+import { trials } from '../../lib/trials';
+
+const compounds = await allCompounds();
+const rows = trials.flatMap((trial) => trial.compounds.map((slug) => {
+  const entry = compounds.find((c) => c.id === slug);
+  if (!entry) throw new Error(`trial compound missing: ${slug}`);
+  return { trial, entry };
+}));
+---
+<Base title="Trials" description="Registry cross-links grouped by compound." path="/trials"
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Trials', path: '/trials' }]}>
+  <article class="max-w-3xl">
+    <h1 class="text-3xl font-bold">Trials</h1>
+    <p class="mt-3 text-sm text-muted">Each row is a registry record linked to a compound on this site.</p>
+    <ul class="mt-6 space-y-4">
+      {rows.map(({ trial, entry }) => (
+        <li>
+          <a href={`/trials/${trial.id}`}>{trial.id}</a>
+          <span class="text-muted"> · {entry.data.name} · {trial.status} · {trial.phase}</span>
+        </li>
+      ))}
+    </ul>
+  </article>
+</Base>

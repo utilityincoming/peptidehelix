@@ -59,6 +59,22 @@ export const structure = z.discriminatedUnion('source', [
   z.strictObject({ source: z.literal('none'), sequenceOnly: z.boolean().optional(), note: z.string().optional() }),
 ]);
 
+const money = z.strictObject({ amount: z.number().positive(), currency: z.literal('USD') });
+/** Catalog facts for material this site sells. Required together; a missing certificate fails the build. */
+export const commerceSchema = z.strictObject({
+  status: z.enum(['in_stock', 'out_of_stock']),
+  variant: z.strictObject({
+    sku: z.string().regex(/^[A-Z0-9-]+$/),
+    label: z.string().min(1),
+    price: money,
+  }),
+  coa_url: z.url({ protocol: /^https$/ }),
+  batch_lot: z.string().min(1),
+  purity_pct: z.string().min(1),
+  test_lab: z.string().min(1),
+  tested_on: z.string().min(1),
+});
+
 export const citedMass = z.strictObject({
   kind: z.enum(['average', 'monoisotopic']),
   value: z.number().positive(),
@@ -97,6 +113,7 @@ export const compoundSchema = z.strictObject({
   references: z.array(citation).min(1),
   summary: z.string(),
   todos: z.array(z.string()).default([]),
+  commerce: commerceSchema.optional(),
 });
 
 export type Compound = z.infer<typeof compoundSchema>;

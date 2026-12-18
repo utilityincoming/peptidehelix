@@ -5,7 +5,7 @@ const selected = new Set<HTMLInputElement>();
 function update() {
   tray.hidden = selected.size === 0;
   const names = Array.from(selected, box => box.dataset.compare);
-  tray.querySelector('span')!.textContent = names.join(' · ') + (selected.size === 1 ? ' — choose at least one more' : ' · ' + selected.size + '/4');
+  tray.querySelector('span')!.textContent = selected.size === 1 ? 'One plate is selected.' : names.join(' · ') + ' · ' + selected.size + '/4';
   for (const box of boxes) box.disabled = !box.checked && selected.size === 4;
   const link = tray.querySelector('a')!;
   link.hidden = selected.size < 2;
