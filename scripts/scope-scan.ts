@@ -3,18 +3,8 @@ import { BANNED, COMMERCE } from './scope-terms';
 
 export interface Allow { file: string; term: string; match: string; justification: string }
 
-const COMMERCE_FILES = [
-  /(^|\/)CommercePanel\.astro$/,
-  /(^|\/)SaleStatus\.astro$/,
-  /(^|\/)RuoTable\.astro$/,
-  /(^|\/)cart\.astro$/,
-  /(^|\/)src\/lib\/payments\//,
-  /(^|\/)src\/pages\/explore\.csv\.ts$/,
-];
-
-/** Per-line flag: true where commerce terms are permitted. */
+/** Per-line flag: true where a marked commerce region permits commerce words. */
 export function commerceMask(rel: string, lines: string[]): boolean[] {
-  if (COMMERCE_FILES.some((r) => r.test(rel))) return lines.map(() => true);
   const mask: boolean[] = [];
   let region = false;
   let yamlIndent = -1;

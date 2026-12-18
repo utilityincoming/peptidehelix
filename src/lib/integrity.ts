@@ -66,20 +66,6 @@ export function checkDataset(raw: { slug: string; data: unknown }[], rawFamilies
       cmp.add(r.slug);
     }
     if (c.family !== null && !familySlugs.has(c.family)) err(`family "${c.family}" does not exist`);
-    // commerce:start
-    if (c.commerce) {
-      const skus = c.commerce.variants.map((v) => v.sku);
-      if (new Set(skus).size !== skus.length) err('duplicate commerce variant sku');
-      const head = c.commerce.variants.find((v) => v.sku === c.commerce!.sku);
-      if (!head) err('commerce.sku is not one of the variants');
-      else if (head.price.amount !== c.commerce.price.amount || head.availability !== c.commerce.availability) {
-        err('commerce price and availability must match the default variant');
-      }
-      if (c.commerce.regulatory.approved_product === 'fda' && c.commerce.regulatory.brand_names.length === 0) {
-        err('regulatory.brand_names is required when approved_product is fda');
-      }
-    }
-    // commerce:end
 
     const first = c.numbering.start;
     const last = first + d.tokens.length - 1;
@@ -101,14 +87,6 @@ export function checkDataset(raw: { slug: string; data: unknown }[], rawFamilies
       if (frac > MASS_WARN_FRACTION) {
         warnings.push({ slug, message: `${m.kind} mass: computed ${computed.toFixed(4)} vs cited ${m.value} (${(frac * 100).toFixed(3)}% > 0.05%)` });
       }
-    }
-  }
-  const seenSku = new Map<string, string>();
-  for (const { slug, data: c } of compounds) {
-    for (const v of c.commerce?.variants ?? []) {
-      const prev = seenSku.get(v.sku);
-      if (prev) errors.push({ slug, message: `sku ${v.sku} also used by ${prev}` });
-      else seenSku.set(v.sku, slug);
     }
   }
   return { errors, warnings, compounds };

@@ -27,8 +27,6 @@ jobs:
         run: npm run check:data
       - name: Scope lint (source)
         run: npm run lint:scope
-      - name: Payment rail import check
-        run: npm run check:rails
       - name: Build (includes scope lint of generated HTML)
         run: npm run build
       - name: Audit including build tooling

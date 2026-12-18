@@ -12,11 +12,11 @@ ask only if the amendment would relax the out-of-scope tier.
     ("in healthy subjects", "in an in vitro plasma assay"), worded as the source words it.
   Both follow the Data rules below: primary citation, value read from the source, quoted in `note`.
   They are reported values, never framed as a benefit, indication or reason to use a compound.
-- Commerce facts about the material sold (price, vial size, stock status, lot, purity, testing lab,
-  CoA URL, regulatory line) are allowed **only** in commerce surfaces: the `commerce` record field,
-  `<CommercePanel>`, the About trust section and Product JSON-LD `offers` (code regions marked
-  `commerce:start` / `commerce:end`). Never in prose fields.
-- Out of scope anywhere, commerce surfaces included: dosing, route, frequency, protocols, cycles,
+- The reference is free. There is no cart, checkout, price, stock status, vial offer, or product
+  markup. Compound records do not carry a `commerce` field. Words for buying (price, stock,
+  certificate of analysis, purchase) stay banned in prose. A `commerce:` block is only a marked
+  region the scope linter uses to prove that ban; it is not a place to sell.
+- Out of scope anywhere: dosing, route, frequency, protocols, cycles,
   reconstitution, efficacy or benefit/effect claims ("supports", "promotes", "proven to"), vendor
   comparisons, affiliate links, "best peptide for X" framing.
 - `npm run lint:scope` enforces both tiers at build time. Fixtures in `lint/scope/fixtures/` (tested

@@ -7,8 +7,6 @@ import HelicalWheel from '../../components/HelicalWheel.astro';
 import SequenceStrip from '../../components/SequenceStrip.astro';
 import ResidueLegend from '../../components/ResidueLegend.astro';
 import PropertyPanel from '../../components/PropertyPanel.astro';
-import CommercePanel from '../../components/CommercePanel.astro';
-import SaleStatus from '../../components/SaleStatus.astro';
 import ChargeChart from '../../components/ChargeChart.astro';
 import ModificationTable from '../../components/ModificationTable.astro';
 import References from '../../components/References.astro';
@@ -21,7 +19,7 @@ import { derive, structureFile } from '../../lib/compound';
 import { isoelectricPoint } from '../../lib/chem';
 import { platePath, thumbnailAlt } from '../../lib/ui/thumbnail';
 import { compoundDescription, compoundTitle } from '../../lib/seo/meta';
-import { compoundJsonLd, moleculeId, productJsonLd } from '../../lib/seo/jsonld';
+import { compoundJsonLd, moleculeId } from '../../lib/seo/jsonld';
 import RetatrutidePlate from '../../components/RetatrutidePlate.astro';
 import { retatrutideCopy } from '../../lib/plate/retatrutide';
 import { registryIdentifiers } from '../../lib/plate/model';
@@ -57,8 +55,6 @@ const copy = slug === 'retatrutide' ? retatrutideCopy(c.summary) : null;
 const description = copy?.meta ?? compoundDescription(c, d);
 const pageUrl = new URL(`/compounds/${slug}`, Astro.site).href;
 const jsonLd: Record<string, unknown>[] = [compoundJsonLd(c, d, pageUrl, copy?.molecule ?? description)];
-const product = productJsonLd(c, pageUrl);
-if (product) jsonLd.push(product);
 if (slug === 'retatrutide') {
   const known = new Set(comparisons(all).map((x) => x.slug));
   for (const r of c.comparedTo) {
@@ -126,7 +122,7 @@ const embedCode = `<iframe src="${embedUrl}" title="${c.name.replace(/"/g, '&quo
         </p>
       )}
       <h1 class="text-3xl font-bold">{c.name}</h1>
-      {c.commerce?.market === 'research_use_only' ? <SaleStatus k={c.commerce} /> : <p class="mt-1 text-sm text-muted">Reference record · not sold here</p>}
+      <p class="mt-1 text-sm text-muted">Reference record · not sold here</p>
       <p class="mt-2 text-lg text-muted">{c.class}</p>
       {c.aliases.length > 0 && <p class="text-muted mt-1">Also: {c.aliases.join(', ')}</p>}
       {parent && <p class="mt-1 text-sm">Derived from <a href={`/compounds/${parent.id}`}>{parent.data.name}</a> <span class="text-muted">(source: <CitationLink c={c.derivedFrom!.citation} compact />)</span></p>}
@@ -160,7 +156,6 @@ const embedCode = `<iframe src="${embedUrl}" title="${c.name.replace(/"/g, '&quo
     <div class="lg:grid lg:grid-cols-[minmax(0,1fr)_17rem] lg:gap-8 lg:items-start">
     <div class="mb-8 lg:col-start-2 lg:row-start-1 lg:mb-0 lg:h-full">
       <PropertyPanel d={d} data={c} />
-      {c.commerce?.market === 'research_use_only' && <CommercePanel k={c.commerce} name={c.name} />}
     </div>
     <div class="lg:col-start-1 lg:row-start-1">
     <section aria-labelledby="seq-h" class="mb-8">
@@ -248,5 +243,4 @@ const embedCode = `<iframe src="${embedUrl}" title="${c.name.replace(/"/g, '&quo
     </div>
   </article>
   )}
-  {c.commerce?.market === 'research_use_only' && <script>import '../../components/islands/cart-add';</script>}
 </Base>

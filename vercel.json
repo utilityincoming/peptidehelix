@@ -2,13 +2,10 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
   "trailingSlash": false,
-  "functions": {
-    "api/**/*.ts": { "includeFiles": "src/content/compounds/**" }
-  },
-  "rewrites": [
-    { "source": "/order/:sessionId", "destination": "/api/order/:sessionId" }
-  ],
   "redirects": [
+    { "source": "/cart", "destination": "/", "permanent": true },
+    { "source": "/order/:sessionId", "destination": "/", "permanent": true },
+    { "source": "/classes/research-use-only", "destination": "/compounds", "permanent": true },
     { "source": "/tools/mass-check", "destination": "/mass-check", "permanent": true },
     {
       "source": "/sitemap-index.xml",

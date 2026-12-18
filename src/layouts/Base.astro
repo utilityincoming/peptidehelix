@@ -50,7 +50,6 @@ const fullTitle = path === '/' ? title : `${title} · PeptideHelix`;
 // Vercel Web Analytics: same-origin script (CSP script-src 'self'), only in Vercel builds.
 const analytics = import.meta.env.PROD && process.env.VERCEL === '1';
 const imageAlt = ogImageAlt ?? `${SITE_NAME}: ${title}`;
-const hasProduct = jsonLd.some((n) => n['@type'] === 'Product');
 const ld = noindex ? null : graph([
   organizationNode(),
   websiteNode(),
@@ -93,12 +92,7 @@ const ld = noindex ? null : graph([
     <link rel="alternate" type="text/markdown" href="/llms.txt" title="PeptideHelix overview for language models" />
     <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="PeptideHelix records" />
     {analytics && <script is:inline defer src="/_vercel/insights/script.js" />}
-    {ld && hasProduct && <>
-      <!-- commerce:start -->
-      <script type="application/ld+json" set:html={serializeJsonLd(ld)} />
-      <!-- commerce:end -->
-    </>}
-    {ld && !hasProduct && <script type="application/ld+json" set:html={serializeJsonLd(ld)} />}
+    {ld && <script type="application/ld+json" set:html={serializeJsonLd(ld)} />}
   </head>
   <body class="min-h-screen flex flex-col font-sans antialiased">
     <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:m-2 focus:p-2 focus:bg-surface">Skip to content</a>

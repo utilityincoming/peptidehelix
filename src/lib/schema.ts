@@ -65,36 +65,6 @@ export const citedMass = z.strictObject({
   citation,
 });
 
-// commerce:start
-const money = z.strictObject({ amount: z.number().positive(), currency: z.string().regex(/^[A-Z]{3}$/) });
-const stock = z.enum(['in_stock', 'out_of_stock', 'preorder']);
-/** Facts about the material sold. Rendered only by CommercePanel and Product JSON-LD offers. */
-export const commerce = z.strictObject({
-  sku: z.string().regex(/^[A-Z0-9-]+$/),
-  market: z.literal('research_use_only'),
-  price: money,
-  size: z.string(),
-  availability: stock,
-  variants: z.array(z.strictObject({
-    sku: z.string().regex(/^[A-Z0-9-]+$/),
-    label: z.string(),
-    price: money,
-    availability: stock,
-  })).min(1),
-  lot: z.string().optional(),
-  purity: z.strictObject({ percent: z.number().min(0).max(100), method: z.string() }).optional(),
-  testLab: z.string().optional(),
-  coaUrl: z.url({ protocol: /^https$/ }).optional(),
-  regulatory: z.strictObject({
-    approved_product: z.enum(['fda', 'none']),
-    presentation: z.literal('research_use_only'),
-    brand_names: z.array(z.string()),
-    /** One cited sentence. */
-    approval_note: z.string().min(20),
-  }),
-});
-// commerce:end
-
 export const compoundSchema = z.strictObject({
   name: z.string(),
   receptorProfile: z.strictObject({ targets: z.array(z.string()).min(1), summary: z.string(), citation }).optional(),
@@ -127,7 +97,6 @@ export const compoundSchema = z.strictObject({
   references: z.array(citation).min(1),
   summary: z.string(),
   todos: z.array(z.string()).default([]),
-  commerce: commerce.optional(),
 });
 
 export type Compound = z.infer<typeof compoundSchema>;

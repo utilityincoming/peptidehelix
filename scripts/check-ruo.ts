@@ -1,13 +1,10 @@
 /**
- * The research-use sentence is one constant, rendered in five places, with no second phrasing.
- * The site-wide footer alone renders the short form (RUO_LABEL_SHORT); every point-of-sale
- * surface (product panel, cart, checkout line item, confirmation) carries the full RUO_LABEL.
+ * The research-use sentence is one constant. The footer renders the short form
+ * (RUO_LABEL_SHORT). Source files must not invent a second phrasing.
  */
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { RUO_LABEL, RUO_LABEL_SHORT } from '../src/lib/ruo';
-import { confirmationText, lineItemDescription } from '../src/lib/payments/copy';
-import type { Order } from '../src/lib/payments/types';
 
 const root = process.cwd();
 const fail = (m: string) => { console.error(m); process.exitCode = 1; };
@@ -37,8 +34,7 @@ const dist = join(root, 'dist');
 const footerTag = `<p data-ruo="footer">${RUO_LABEL_SHORT}</p>`;
 const surfaces: [string, string, string][] = [
   ['index.html', 'data-ruo="footer"', footerTag],
-  ['cart.html', 'data-ruo="cart"', `<p data-ruo="cart">${RUO_LABEL}</p>`],
-  ['compounds/bpc-157.html', 'data-ruo="panel"', RUO_LABEL],
+  ['compounds/bpc-157.html', 'data-ruo="footer"', footerTag],
 ];
 for (const [file, marker, expectedText] of surfaces) {
   const html = readFileSync(join(dist, file), 'utf8');
@@ -51,19 +47,6 @@ for (const [file, marker, expectedText] of surfaces) {
     if (!full && !footer) fail(`${file}: research-use phrasing is not the canonical label`);
   }
 }
-
-if (!lineItemDescription('Example', '5 mg').includes(RUO_LABEL)) fail('checkout line item description is missing the label');
-const order: Order = {
-  sessionId: 'man_check',
-  railId: 'manual',
-  status: 'awaiting_payment',
-  items: [{ sku: 'X', name: 'Example (5 mg)', quantity: 1, unitAmount: 100, currency: 'usd', description: lineItemDescription('Example', '5 mg') }],
-  customer: { email: 'a@b.co', name: 'A' },
-  currency: 'usd',
-  total: 100,
-  instructions: 'Awaiting payment.',
-};
-if (!confirmationText(order).includes(RUO_LABEL)) fail('confirmation email is missing the label');
 
 const feed = readFileSync(join(dist, 'feed.xml'), 'utf8');
 if (!feed.includes('<rss version="2.0">') || !feed.includes('<item>') || !feed.includes('</rss>')) fail('feed.xml is not an RSS document');

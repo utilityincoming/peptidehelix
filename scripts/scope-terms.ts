@@ -28,8 +28,8 @@ export const BANNED: { term: string; re: RegExp }[] = [
 ].map(([term, re]) => ({ term: term as string, re: new RegExp((re as RegExp).source, 'gi') }));
 
 /**
- * Commerce terms: allowed only inside commerce surfaces (CommercePanel.astro, `commerce:` blocks
- * in compound YAML, and regions between `commerce:start` / `commerce:end` markers).
+ * Commerce terms: banned in prose. A `commerce:` YAML block or a `commerce:start` / `commerce:end`
+ * region is the marked exception the fixtures use to prove the ban. Compound records do not sell.
  */
 export const COMMERCE: { term: string; re: RegExp }[] = [
   ['buy', /\b(buy|buying|purchase)\b/],

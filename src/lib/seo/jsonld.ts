@@ -106,22 +106,6 @@ export function compoundJsonLd(c: Compound, d: Derived, url: string, description
   };
 }
 
-// commerce:start
-/** Product node with offers, only for compounds that carry a `commerce` record. */
-export function productJsonLd(c: Compound, url: string): Node | null {
-  const k = c.commerce;
-  if (!k) return null;
-  const availability = { in_stock: 'InStock', out_of_stock: 'OutOfStock', preorder: 'PreOrder' }[k.availability];
-  return {
-    '@type': 'Product',
-    '@id': `${url}#product`,
-    name: `${c.name} (${k.size})`,
-    about: { '@id': moleculeId(url) },
-    offers: { '@type': 'Offer', url, price: k.price.amount.toFixed(2), priceCurrency: k.price.currency, availability: `https://schema.org/${availability}` },
-  };
-}
-// commerce:end
-
 /** ItemList of compound pages, in the order the page lists them. */
 export function compoundListNode(id: string, items: { name: string; path: string }[]): Node {
   return {
