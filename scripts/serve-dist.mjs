@@ -4,8 +4,6 @@
  * Text responses are gzipped when the client accepts it, as Vercel compresses them,
  * so Lighthouse runs against it measure realistic transfer sizes.
  * Usage: npm run serve:dist [-- port]
- * Runs under tsx because it imports the TypeScript payments handler
- * (src/lib/payments/node-handler.ts); plain `node` cannot resolve its imports.
  */
 import { createServer } from 'node:http';
 import { readFileSync, existsSync, statSync } from 'node:fs';
@@ -34,28 +32,29 @@ function headersFor(path) {
   return out;
 }
 
-const { dispatch } = await import('../src/lib/payments/node-handler.ts');
-
-function readBody(req) {
-  return new Promise((resolve) => {
-    const chunks = [];
-    req.on('data', (c) => chunks.push(c));
-    req.on('end', () => resolve(Buffer.concat(chunks).toString('utf8')));
+const redirectRules = (cfg.redirects ?? []).map((rule) => {
+  const names = [];
+  const source = rule.source.replace(/:([A-Za-z0-9_]+)/g, (_, name) => {
+    names.push(name);
+    return '([^/]+)';
   });
-}
+  return {
+    re: new RegExp(`^${source}$`),
+    destination: rule.destination,
+    names,
+    status: rule.statusCode ?? (rule.permanent ? 308 : 307),
+  };
+});
 
 createServer(async (req, res) => {
   const url = new URL(req.url, 'http://x');
-  if (url.pathname === '/api/checkout' || url.pathname === '/api/webhook' || url.pathname.startsWith('/order/')) {
-    const out = await dispatch({
-      method: req.method ?? 'GET',
-      path: url.pathname,
-      query: url.searchParams,
-      body: await readBody(req),
-      origin: `http://localhost:${port}`,
-    });
-    res.writeHead(out.status, { 'Content-Type': out.type, ...headersFor(url.pathname) });
-    res.end(out.body);
+  for (const rule of redirectRules) {
+    const match = url.pathname.match(rule.re);
+    if (!match) continue;
+    let destination = rule.destination;
+    rule.names.forEach((name, i) => { destination = destination.replaceAll(`:${name}`, match[i + 1]); });
+    res.writeHead(rule.status, { Location: destination, ...headersFor(url.pathname) });
+    res.end();
     return;
   }
   let p = normalize(decodeURIComponent(url.pathname)).replace(/^(\.\.[/\\])+/, '');

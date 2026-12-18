@@ -116,27 +116,6 @@ summary: >-
   Semaglutide is a 31-residue analog of GLP-1(7-37) with two backbone substitutions
   (Aib8, Arg34) and a fatty-diacid side chain on Lys26, attached through a γ-Glu and two
   OEG spacers. Its molecular formula is C187H291N45O59.
-commerce:
-  sku: SEMA-5MG
-  market: research_use_only
-  price:
-    amount: 129
-    currency: USD
-  size: 5 mg
-  availability: in_stock
-  variants:
-    - sku: SEMA-5MG
-      label: 5 mg
-      price:
-        amount: 129
-        currency: USD
-      availability: in_stock
-  regulatory:
-    approved_product: fda
-    presentation: research_use_only
-    brand_names: [Ozempic, Rybelsus]
-    approval_note: >-
-      The FDA label for Ozempic and Rybelsus is DailyMed setid 27f15fac-7d98-4114-a2ec-92494a91da98, the same label cited for this record's numbering.
 todos:
   - DrugBank entry not consulted (requires account); PubChem, FDA label and PDB were used instead.
 
