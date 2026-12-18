@@ -17,6 +17,7 @@
     "build": "astro build",
     "postbuild": "npm run lint:scope:dist && npm run check:seo && npm run check:ruo",
     "preview": "astro preview",
+    "serve:dist": "tsx scripts/serve-dist.mjs",
     "screenshots": "tsx scripts/screenshots.ts",
     "test:visual": "npm run build && vitest run --config vitest.visual.config.ts",
     "brand": "tsx scripts/brand-icons.ts",

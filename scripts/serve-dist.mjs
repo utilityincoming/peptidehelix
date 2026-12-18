@@ -3,7 +3,9 @@
  * (CSP etc.) and Vercel's cleanUrls, so CSP problems show up before deploy.
  * Text responses are gzipped when the client accepts it, as Vercel compresses them,
  * so Lighthouse runs against it measure realistic transfer sizes.
- * Usage: node scripts/serve-dist.mjs [port]
+ * Usage: npm run serve:dist [-- port]
+ * Runs under tsx because it imports the TypeScript payments handler
+ * (src/lib/payments/node-handler.ts); plain `node` cannot resolve its imports.
  */
 import { createServer } from 'node:http';
 import { readFileSync, existsSync, statSync } from 'node:fs';
