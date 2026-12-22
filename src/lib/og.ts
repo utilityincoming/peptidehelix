@@ -22,11 +22,11 @@ const FONTS = [
 ];
 
 // Direction A tokens (kept in sync with src/styles/global.css).
-const BG = '#faf8f3';
+const BG = '#f6f7f9';
 const INK = '#14213d';
 const MUTED = '#5b6478';
 const ACCENT = '#0b6e69';
-const RULE = '#e4e0d6';
+const RULE = '#d3d8df';
 
 type Node = { type: string; props: Record<string, unknown> };
 const h = (type: string, style: Record<string, unknown>, children?: unknown): Node => ({ type, props: { style, children } });

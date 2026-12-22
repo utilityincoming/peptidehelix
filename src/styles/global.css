@@ -6,6 +6,7 @@
 @import "./atlas.css";
 @import "./direction-a.css";
 @import "./sheet.css";
+@import "./reference.css";
 
 /* Self-hosted fonts (OFL), latin subset only, served same-origin (CSP 'self').
    Display: Source Serif 4 500 (+ italic for the wordmark). UI: Inter 400/500.
@@ -26,15 +27,15 @@
   --shadow-panel: 0 0 #0000;
   --color-forest: #14213d;
   --color-mint: #0b6e69;
-  --color-bg: #f1ede4;            /* --paper */
-  --color-surface: #faf7f0;       /* plate interiors */
+  --color-bg: #f6f7f9;            /* --paper */
+  --color-surface: #ffffff;       /* plate interiors */
   --color-ink: #14213d;
   --color-muted: #5b6478;
-  --color-rule: #c9c2b2;          /* --rule-hair */
+  --color-rule: #d3d8df;          /* --rule-hair */
   --color-accent: #0b6e69;        /* links, focus, interactive */
-  --color-accent-soft: #f1ede4;
+  --color-accent-soft: #f6f7f9;
   --color-signal: #9b402d;        /* modified positions, compare marks */
-  --color-signal-soft: color-mix(in srgb, #9b402d 16%, #faf7f0);
+  --color-signal-soft: color-mix(in srgb, #9b402d 16%, #ffffff);
 
   /* Residue classes — tuned for AA text on the light surfaces, hue kept.
      Letters and markers always accompany colour; colour is never the only signal. */
@@ -99,11 +100,11 @@ main p { max-width: 68ch; }
 :root {
   color-scheme: light;
   --header-height: 4rem;
-  --paper: #f1ede4;
-  --paper-deep: #e8e3d7;
-  --surface: #faf7f0;
+  --paper: #f6f7f9;
+  --paper-deep: #eaedf1;
+  --surface: #ffffff;
   --ink: #14213d;
-  --rule-hair: #c9c2b2;
+  --rule-hair: #d3d8df;
   --rule-struct: rgba(20, 33, 61, 0.28);
   --muted: #5b6478;
   --accent: #0b6e69;

@@ -2,10 +2,10 @@
 [data-sheet] body { background: var(--paper); color: var(--ink); }
 
   [data-sheet] {
-    --paper: #f1ede4;
-    --surface: #faf7f0;
+    --paper: #f6f7f9;
+    --surface: #ffffff;
     --ink: #14213d;
-    --rule: #c9c2b2;
+    --rule: #d3d8df;
     --muted: #5b6478;
     --oxide: #9b402d;
     --tint-hydrophobic: color-mix(in srgb, #8a5a00 16%, var(--surface));

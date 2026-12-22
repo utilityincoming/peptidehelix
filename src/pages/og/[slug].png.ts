@@ -14,7 +14,7 @@ export const getStaticPaths: GetStaticPaths = async () => {
   return [
     ...entries.map((entry) => ({
       params: { slug: entry.id },
-      props: { entry, familyTitle: families.find((f) => f.id === entry.data.family)?.data.title ?? 'Other compounds' },
+      props: { entry, familyTitle: families.find((f) => f.id === entry.data.family)?.data.title ?? 'No family' },
     })),
     { params: { slug: 'default' }, props: { entry: null, familyTitle: '' } },
   ];
