@@ -1,0 +1,102 @@
+import { readdirSync, readFileSync } from 'node:fs';
+import { basename } from 'node:path';
+import { parse } from 'yaml';
+import { describe, expect, it } from 'vitest';
+import { parseHistory } from '../../src/lib/build-info';
+import { collectCitations } from '../../src/lib/citations';
+import { matchRecord, findSnippet, type PaletteRecord } from '../../src/lib/palette';
+import { parseCompareIds, parseQuery } from '../../src/lib/query';
+import { numberReferences } from '../../src/lib/references';
+import { compoundSchema } from '../../src/lib/schema';
+import { matrixRows } from '../../src/lib/ui/comparison-matrix';
+import type { Plate } from '../../src/lib/ui/comparison-figure';
+import { sequenceBlocks } from '../../src/lib/ui/sequence-blocks';
+import { derive } from '../../src/lib/compound';
+
+const compounds = new Map(readdirSync('src/content/compounds').map((f) => [basename(f, '.yaml'), compoundSchema.parse(parse(readFileSync(`src/content/compounds/${f}`, 'utf8')))]));
+const records = new Map<string, PaletteRecord>([...compounds].map(([id, c]) => [id, {
+  names: [c.name, ...c.aliases, id].join('|'), sequence: c.sequence, start: c.numbering.start,
+  targets: c.receptorProfile?.targets.join('|') ?? '', refs: collectCitations(c).map((x) => x.citation.id).join('|'),
+}]));
+const search = (q: string) => [...records].map(([id, r]) => ({ id, m: matchRecord(r, parseQuery(q)) })).filter((x) => x.m)
+  .sort((a, b) => b.m!.score - a.m!.score).map((x) => ({ id: x.id, reason: x.m!.reason }));
+
+describe('command palette', () => {
+  it('ranks an exact name first', () => expect(search('glucagon')[0].id).toBe('glucagon'));
+  it('finds aliases', () => expect(search('NN9535')[0].id).toBe('semaglutide'));
+  it('finds a sequence snippet and says where', () => {
+    expect(search('GEPPPGK')).toEqual([{ id: 'bpc-157', reason: 'Sequence match at residue 1' }]);
+    expect(search('EGTFTSDVSSYLEGQAAKEFIAWLVRG').find((r) => r.id === 'semaglutide')?.reason).toBe('Sequence match at residue 9');
+  });
+  it('counts a bracketed residue once and never matches inside one', () => {
+    expect(findSnippet('H[Aib]EGTF', 7, 'EGT')).toBe(9);
+    expect(findSnippet('H[Aib]EGTF', 7, 'AIB')).toBeNull();
+    expect(findSnippet('H[Aib]EGTF', 7, 'H[AIB]E')).toBe(7);
+  });
+  it('finds receptor targets, with or without the word receptor', () => {
+    expect(search('GLP-2 receptor').map((r) => r.id).sort()).toEqual(['glp-2', 'teduglutide']);
+  });
+  it('finds DOIs as text and as links', () => {
+    for (const q of ['10.1021/acs.jmedchem.5b00726', 'https://doi.org/10.1021/acs.jmedchem.5b00726', 'doi:10.1021/acs.jmedchem.5b00726']) {
+      expect(search(q).map((r) => r.id), q).toContain('semaglutide');
+    }
+  });
+  it('returns nothing for text no record holds', () => expect(search('no such record')).toEqual([]));
+});
+
+describe('input validators', () => {
+  it('cleans search text', () => {
+    expect(parseQuery('  a\u0000\n b ')).toBe('a b');
+    expect(parseQuery('x'.repeat(500))).toHaveLength(100);
+    expect(parseQuery(null)).toBe('');
+  });
+  it('accepts only known, distinct slugs, up to four', () => {
+    expect(parseCompareIds('vip,vip,glp-1,nope,../x,gip,ghrh,grp', compounds)).toEqual(['vip', 'glp-1', 'gip', 'ghrh']);
+    expect(parseCompareIds('<script>,A,constructor', compounds)).toEqual([]);
+    expect(parseCompareIds(null)).toEqual([]);
+  });
+});
+
+describe('numbered references', () => {
+  it('numbers every citation on every record, starting with the sequence source', () => {
+    for (const c of compounds.values()) {
+      const { list, numberOf } = numberReferences(c);
+      expect(numberOf(c.sequenceCitation)).toBe(1);
+      expect(list.map((r) => r.n)).toEqual(list.map((_, i) => i + 1));
+      for (const { citation } of collectCitations(c)) expect(numberOf(citation)).toBeGreaterThan(0);
+    }
+  });
+});
+
+describe('sequence blocks', () => {
+  it('splits into tens and keeps the published numbering', () => {
+    const c = compounds.get('semaglutide')!;
+    const d = derive(c);
+    const blocks = sequenceBlocks(d.tokens, d.numbers, c.modifications);
+    expect(blocks.map((b) => b.length)).toEqual([10, 10, 10, 1]);
+    expect(blocks.map((b) => b[0].number)).toEqual([7, 17, 27, 37]);
+    expect(blocks[1].find((r) => r.number === 26)).toMatchObject({ label: 'K', modified: true });
+  });
+});
+
+describe('comparison matrix', () => {
+  const plate = (slug: string, length: number, mass: number, targets: string[]): Plate => ({
+    slug, data: { name: slug, sequence: 'A', numbering: { start: 1 }, modifications: [] } as unknown as Plate['data'],
+    values: [length, mass, mass, 0, 5, 0], source: '',
+    facts: { family: 'F', formula: 'C', targets, halfLife: null, structure: 's', termini: 't', sources: { sequence: { label: 'PDB 1ABC', url: '#' }, targets: null, halfLife: null, structure: null } },
+  });
+  const rows = matrixRows([plate('a', 31, 100, ['GLP-1']), plate('b', 39, 100.001, [])]);
+  const row = (label: string) => rows.find((r) => r.label === label)!.cells;
+  it('marks a length difference against the reference', () => expect(row('Sequence length')[1]).toMatchObject({ differs: true, delta: '+8' }));
+  it('does not mark a difference that rounds away', () => expect(row('Average mass')[1].differs).toBe(false));
+  it('marks different targets', () => expect(row('Receptor targets').map((c) => c.differs)).toEqual([false, true]));
+});
+
+describe('record history', () => {
+  it('reads record changes and ignores other files and empty commits', () => {
+    const log = '@abc|2026-12-01T00:00:00Z\n\nA\tsrc/content/compounds/vip.yaml\nM\tsrc/content/families/vip.yaml\nM\tsrc/content/readme.md\n@def|2026-11-01T00:00:00Z\n';
+    expect(parseHistory(log)).toEqual([{ hash: 'abc', date: '2026-12-01T00:00:00Z', records: [
+      { collection: 'compounds', slug: 'vip', type: 'added' }, { collection: 'families', slug: 'vip', type: 'changed' },
+    ] }]);
+  });
+});

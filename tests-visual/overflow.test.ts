@@ -68,7 +68,7 @@ it('keeps family selection, the inspector and keyboard focus synchronized', asyn
 it('combines atlas filters with search and resets the full catalog', async () => {
   const page = await browser.newPage();
   try {
-    await page.goto(base);
+    await page.goto(base + '/atlas');
     const atlas = page.locator('ph-search[data-atlas]');
     const results = atlas.locator('[data-search]:visible');
     const total = await results.count();
@@ -112,7 +112,7 @@ it('groups parent deletions and jumps using published reference numbers', async 
 it('keeps four atlas choices in order across reload and exports a vector comparison', async () => {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   try {
-    await page.goto(base);
+    await page.goto(base + '/atlas');
     const ids = ['ghrh', 'cjc-1295', 'vip', 'pacap-38'];
     for (const slug of ids) await page.locator(`[data-compare][value="${slug}"]`).check();
     expect(await page.locator('[data-compare]:enabled').count()).toBe(4);
@@ -139,7 +139,7 @@ it('keeps four atlas choices in order across reload and exports a vector compari
 it('keeps both explorer views and the plate grid in sync with family and text filters', async () => {
   const page = await browser.newPage({ viewport: { width: 320, height: 840 } });
   try {
-    await page.goto(base);
+    await page.goto(base + '/atlas');
     await page.click('[data-view="plot"]');
     const points = page.locator('.plot-area circle');
     const cards = page.locator('.plate-card:visible');
@@ -173,6 +173,70 @@ it('contains the full model residue strip on a narrow compound page', async () =
     await page.locator('.model-inspect').evaluate((el: HTMLElement) => { el.hidden = false; });
     expect(await page.locator('.model-sequence button').count()).toBe(38);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  } finally {
+    await page.close();
+  }
+});
+
+it('searches the command palette by DOI, sequence and keyboard', async () => {
+  const page = await browser.newPage();
+  try {
+    await page.goto(base + '/methodology');
+    await page.keyboard.press('Control+k');
+    const links = page.locator('#global-search li a:visible');
+    await page.keyboard.type('10.1021/acs.jmedchem.5b00726');
+    expect(await links.first().textContent()).toContain('Cites DOI 10.1021/acs.jmedchem.5b00726');
+    await page.locator('#global-search input').fill('GEPPPGK');
+    expect(await links.count()).toBe(1);
+    expect(await links.first().textContent()).toContain('Sequence match at residue 1');
+    await page.keyboard.press('ArrowDown');
+    expect(await page.locator(':focus').getAttribute('href')).toBe('/compounds/bpc-157');
+    await page.keyboard.press('Enter');
+    await page.waitForURL('**/compounds/bpc-157');
+  } finally {
+    await page.close();
+  }
+});
+
+it('carries the compare selection from compound pages into the matrix', async () => {
+  const page = await browser.newPage();
+  try {
+    for (const slug of ['glp-1', 'exenatide']) {
+      await page.goto(base + '/compounds/' + slug);
+      const toggle = page.locator('[data-compare-toggle]');
+      await toggle.click();
+      expect(await toggle.getAttribute('aria-pressed')).toBe('true');
+    }
+    await page.locator('.compare-tray a').click();
+    await page.waitForSelector('.matrix');
+    expect(new URL(page.url()).searchParams.get('ids')).toBe('glp-1,exenatide');
+    const length = page.locator('.matrix tbody tr').first();
+    expect(await length.locator('td').nth(1).textContent()).toContain('+8 vs reference');
+    expect(await length.locator('td[data-differs]').count()).toBe(1);
+    const rows = await page.locator('.matrix tbody tr').count();
+    await page.locator('#only-diff').check();
+    expect(await page.locator('.matrix tbody tr').count()).toBeLessThan(rows);
+    // The header row stays at the top of the frame while the frame scrolls.
+    await page.locator('#only-diff').uncheck();
+    const gap = await page.locator('#matrix').evaluate((frame: HTMLElement) => {
+      frame.scrollTop = frame.scrollHeight;
+      return Math.abs(frame.querySelector('thead th')!.getBoundingClientRect().top - frame.getBoundingClientRect().top);
+    });
+    expect(gap).toBeLessThan(3);
+  } finally {
+    await page.close();
+  }
+});
+
+it('links inline citations to the reference list and reads out residues', async () => {
+  const page = await browser.newPage();
+  try {
+    await page.goto(base + '/compounds/semaglutide');
+    const broken = await page.locator('a.cite').evaluateAll((links: HTMLAnchorElement[]) => links.filter((a) => !document.querySelector(a.hash)).length);
+    expect(broken).toBe(0);
+    await page.locator('[data-track]').focus();
+    await page.keyboard.press('ArrowRight');
+    expect(await page.locator('[data-readout]').textContent()).toContain('Residue 8 · Aib');
   } finally {
     await page.close();
   }

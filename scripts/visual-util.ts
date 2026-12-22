@@ -15,7 +15,9 @@ import { join, extname, normalize } from 'node:path';
 /** The pages exercised by every visual tool, as served paths (cleanUrls). */
 export const PAGES = [
   '/',
-  '/compounds',
+  '/atlas',
+  '/methodology',
+  '/changelog',
   '/compare',
   '/classes/amidated',
   '/analogs/proenkephalin',
