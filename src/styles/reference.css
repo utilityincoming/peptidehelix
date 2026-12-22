@@ -208,7 +208,7 @@
 [data-sheet] .seq-readout { max-width: none; min-height: 41px; padding: 10px 16px; border-top: 1px solid var(--rule-hair); font-size: 13px; line-height: 1.5; }
 
 /* Citations and references. */
-[data-sheet] .cite { font-family: var(--font-sans); font-size: 12px; font-weight: 500; color: var(--accent); text-decoration: none; white-space: nowrap; }
+[data-sheet] .cite { display: inline-block; min-width: 24px; margin-block: -4px; padding-block: 4px; line-height: 16px; text-align: center; font-family: var(--font-sans); font-size: 12px; font-weight: 500; color: var(--accent); text-decoration: none; white-space: nowrap; }
 [data-sheet] .cite:hover { text-decoration: underline; }
 [data-sheet] h2 .cite { font-size: 13px; vertical-align: 2px; }
 .ref-list { list-style: decimal; padding-left: 28px; }
