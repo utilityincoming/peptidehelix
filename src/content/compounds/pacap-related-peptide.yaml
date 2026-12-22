@@ -36,3 +36,7 @@ references:
 summary: PACAP-related peptide spans residues 82–129 of the human ADCYAP1 precursor. The 48-residue sequence
   begins with DVA and ends with PLS.
 class: Human ADCYAP1 precursor product
+
+todos:
+  - "No receptor target is recorded. PMID 10835102 describes a PACAP-related peptide \"whose activity remains unknown\"."
+  - "No reported half-life was found in PubMed (searched 2026-12-22)."

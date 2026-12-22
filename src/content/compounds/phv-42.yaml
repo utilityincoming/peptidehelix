@@ -35,3 +35,7 @@ references:
 summary: Intestinal peptide PHV-42 spans residues 81–122 of the human VIP precursor. The 42-residue sequence
   begins with HAD and ends with VPV.
 class: Human VIP precursor product
+
+todos:
+  - "No receptor target is recorded. PMID 11897689 reports activation of a goldfish receptor by human PHV (EC50 43 nM); no human receptor was found."
+  - "PMID 2162275 reports a \"long half-life\" for PHV compared with VIP and PHM, without a figure in the abstract."

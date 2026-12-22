@@ -44,3 +44,20 @@ references:
 summary: Dynorphin A(1-17) spans residues 207–223 of the human PDYN precursor. The 17-residue sequence begins
   with YGG and ends with DNQ.
 class: Human PDYN precursor product
+
+halfLife:
+  summary: "3 hours in freshly drawn human blood, in vitro."
+  citation:
+    source: pmid
+    id: "8899817"
+    url: https://pubmed.ncbi.nlm.nih.gov/8899817/
+    note: "\"Significant amounts of the natural Dyn A(1-17) survived 4 h of incubation (half-life 3 h).\""
+
+receptorProfile:
+  targets: ["Kappa opioid"]
+  summary: "Full agonist of the human kappa opioid receptor."
+  citation:
+    source: pmid
+    id: "17316701"
+    url: https://pubmed.ncbi.nlm.nih.gov/17316701/
+    note: "\"these peptides were potent full agonists of the hKOR\", for dynorphin A(1-17), dynorphin B(1-13) and alpha-neoendorphin."

@@ -52,3 +52,20 @@ references:
 summary: Dynorphin A(1-13) spans residues 207–219 of the human PDYN precursor. The 13-residue sequence begins
   with YGG and ends with KLK.
 class: Human PDYN precursor product
+
+halfLife:
+  summary: "Less than 1 minute in human plasma and blood at 37 °C, in vitro."
+  citation:
+    source: pmid
+    id: "7494829"
+    url: https://pubmed.ncbi.nlm.nih.gov/7494829/
+    note: "\"At 37 degrees C, Dyn A1-13 had a half-life of less than one minute in plasma and blood.\""
+
+receptorProfile:
+  targets: ["Kappa opioid"]
+  summary: "Agonist of the kappa opioid receptor."
+  citation:
+    source: pmid
+    id: "39198447"
+    url: https://pubmed.ncbi.nlm.nih.gov/39198447/
+    note: "\"the kappa opioid receptor and its native agonist dynorphin A 1-13\"; measured affinity 3.1 nM."

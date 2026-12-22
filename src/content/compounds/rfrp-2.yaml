@@ -36,3 +36,7 @@ references:
 summary: Neuropeptide RFRP-2 spans residues 101–112 of the human NPVF precursor. The 12-residue sequence begins
   with SAG and ends with LRS.
 class: Human NPVF precursor product
+
+todos:
+  - "No receptor target is recorded. PMID 11025660 reports that cells with the receptor OT7T022 respond to RFRP-1 and RFRP-3 \"but not to hRFRP-2\"."
+  - "No reported half-life was found in PubMed (searched 2026-12-22)."

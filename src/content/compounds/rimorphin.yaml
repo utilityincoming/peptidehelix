@@ -34,3 +34,15 @@ references:
 summary: Rimorphin spans residues 226–238 of the human PDYN precursor. The 13-residue sequence begins with
   YGG and ends with VVT.
 class: Human PDYN precursor product
+
+todos:
+  - "No reported half-life was found in PubMed (searched 2026-12-22)."
+
+receptorProfile:
+  targets: ["Kappa opioid"]
+  summary: "Full agonist of the human kappa opioid receptor."
+  citation:
+    source: pmid
+    id: "17316701"
+    url: https://pubmed.ncbi.nlm.nih.gov/17316701/
+    note: "\"these peptides were potent full agonists of the hKOR\", for dynorphin A(1-17), dynorphin B(1-13) and alpha-neoendorphin. Rimorphin is dynorphin B(1-13)."

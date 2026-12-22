@@ -37,3 +37,15 @@ references:
 summary: Met-enkephalin-Arg-Gly-Leu spans residues 186–193 of the human PENK precursor. The 8-residue sequence
   begins with YGG and ends with RGL.
 class: Human PENK precursor product
+
+todos:
+  - "No reported half-life was found in PubMed (searched 2026-12-22)."
+
+receptorProfile:
+  targets: ["Delta opioid", "Kappa opioid", "Mu opioid"]
+  summary: "Binds the cloned mu, delta and kappa opioid receptors with high affinity."
+  citation:
+    source: pmid
+    id: "8624732"
+    url: https://pubmed.ncbi.nlm.nih.gov/8624732/
+    note: "\"C-terminally extended peptides such as Met-Enk-Arg-Gly-Leu and Met-Enk-Arg-Phe have a high affinity to micro, delta and kappa.\" Receptors were cloned and expressed in COS-1 cells."

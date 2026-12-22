@@ -35,3 +35,15 @@ references:
 summary: Leumorphin spans residues 226–254 of the human PDYN precursor. The 29-residue sequence begins with
   YGG and ends with FDA.
 class: Human PDYN precursor product
+
+todos:
+  - "No reported half-life was found in PubMed (searched 2026-12-22)."
+
+receptorProfile:
+  targets: ["Kappa opioid"]
+  summary: "Agonist at the kappa-type opioid receptor in isolated tissue."
+  citation:
+    source: pmid
+    id: "6149506"
+    url: https://pubmed.ncbi.nlm.nih.gov/6149506/
+    note: "\"human leumorphin has potent opioid activity and acts as an agonist at the kappa-type opioid receptor\". Tested in guinea pig ileum and rabbit vas deferens."

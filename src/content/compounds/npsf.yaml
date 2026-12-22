@@ -44,3 +44,7 @@ references:
 summary: Neuropeptide NPSF spans residues 56–92 of the human NPVF precursor. The 37-residue sequence begins
   with SLN and ends with LRF carrying a C-terminal amide.
 class: Human NPVF precursor product
+
+todos:
+  - "No receptor target is recorded. Papers on \"NPSF\" and the NPFF receptors do not state this 37-residue NPVF sequence, and the same name is used for a peptide from another precursor."
+  - "No reported half-life was found in PubMed (searched 2026-12-22)."

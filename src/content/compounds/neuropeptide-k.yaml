@@ -60,3 +60,20 @@ references:
 summary: Neuropeptide K spans residues 72–107 of the human TAC1 precursor. The 36-residue sequence begins with
   DAD and ends with GLM carrying a C-terminal amide.
 class: Human TAC1 precursor product
+
+halfLife:
+  summary: "Two phases of 0.9 and 6 minutes in plasma, in guinea pigs."
+  citation:
+    source: pmid
+    id: "2825041"
+    url: https://pubmed.ncbi.nlm.nih.gov/2825041/
+    note: "Disappearance of NPK-like immunoreactivity \"was biphasic with apparent half-lives of 0.9 min and 6 min\"."
+
+receptorProfile:
+  targets: ["NK2"]
+  summary: "Binds NK2 receptors in hamster urinary bladder membranes."
+  citation:
+    source: pmid
+    id: "1311427"
+    url: https://pubmed.ncbi.nlm.nih.gov/1311427/
+    note: "\"NPK, NP gamma and NKA were equipotent in competing 125I-NKA from NK2 receptors in crude hamster bladder membranes.\""

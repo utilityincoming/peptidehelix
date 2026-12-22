@@ -53,3 +53,15 @@ references:
 summary: Neuropeptide BAM8-22 spans residues 217–231 of the human PENK precursor. The 15-residue sequence begins
   with VGR and ends with RYG.
 class: Human PENK precursor product
+
+todos:
+  - "No reported half-life was found in PubMed (searched 2026-12-22)."
+
+receptorProfile:
+  targets: ["MRGPRX1"]
+  summary: "Activates the human MRGPRX1 receptor."
+  citation:
+    source: pmid
+    id: "36302898"
+    url: https://pubmed.ncbi.nlm.nih.gov/36302898/
+    note: "\"Central activation of MRGPRX1 by the endogenous opioid peptide fragment BAM8-22\"; structures of \"MRGPRX1-Gαq in complex with BAM8-22\"."

@@ -52,3 +52,15 @@ references:
 summary: Gastrin-releasing peptide spans residues 24–50 of the human GRP precursor. The 27-residue sequence
   begins with VPL and ends with HLM carrying a C-terminal amide.
 class: Human GRP precursor product
+
+todos:
+  - "No reported half-life was found in PubMed (searched 2026-12-22)."
+
+receptorProfile:
+  targets: ["GRP"]
+  summary: "Endogenous agonist of the human gastrin-releasing peptide receptor."
+  citation:
+    source: pmid
+    id: "36724251"
+    url: https://pubmed.ncbi.nlm.nih.gov/36724251/
+    note: "\"GRPR bound to the endogenous peptide agonist gastrin-releasing peptide\" (PDB 7W3Z)."

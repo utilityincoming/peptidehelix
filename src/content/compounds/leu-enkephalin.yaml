@@ -51,3 +51,20 @@ references:
 summary: Leu-enkephalin spans residues 175–179 of the human PDYN precursor. The 5-residue sequence begins with
   YGG and ends with GFL.
 class: Human PDYN precursor product
+
+halfLife:
+  summary: "11.8 minutes in human plasma, in vitro."
+  citation:
+    source: pmid
+    id: "12444298"
+    url: https://pubmed.ncbi.nlm.nih.gov/12444298/
+    note: "Degradation half-life without inhibitor: \"Control and bacitracin (known aminopeptidase inhibitor) values were 11.8 +/- 1.0 and 31.3 +/- 1.7 min\"."
+
+receptorProfile:
+  targets: ["Delta opioid"]
+  summary: "Selective for the cloned delta opioid receptor in binding assays."
+  citation:
+    source: pmid
+    id: "8624732"
+    url: https://pubmed.ncbi.nlm.nih.gov/8624732/
+    note: "\"Short ProEnk peptides, such as Leu- and Met-enkephalin are selective for delta\". Receptors were cloned and expressed in COS-1 cells."

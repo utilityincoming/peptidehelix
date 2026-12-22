@@ -58,3 +58,15 @@ references:
 summary: Neuromedin-B spans residues 47–56 of the human NMB precursor. The 10-residue sequence begins with
   GNL and ends with HFM carrying a C-terminal amide.
 class: Human NMB precursor product
+
+todos:
+  - "No reported half-life was found in PubMed (searched 2026-12-22)."
+
+receptorProfile:
+  targets: ["Neuromedin B"]
+  summary: "Binds the cloned neuromedin B-preferring receptor with higher affinity than GRP does."
+  citation:
+    source: pmid
+    id: "1848080"
+    url: https://pubmed.ncbi.nlm.nih.gov/1848080/
+    note: "\"the NMB-R shows higher affinity binding to NMB than to GRP in BALB 3T3 fibroblasts expressing the cloned NMB-R\"."

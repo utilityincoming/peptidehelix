@@ -52,3 +52,23 @@ references:
 summary: Substance P spans residues 58–68 of the human TAC1 precursor. The 11-residue sequence begins with
   RPK and ends with GLM carrying a C-terminal amide.
 class: Human TAC1 precursor product
+
+todos:
+  - "PMID 2825041 reports a half-life of 10 s in guinea pig plasma in vitro; the value measured in normal subjects is recorded."
+
+halfLife:
+  summary: "1.6 minutes in plasma, in normal subjects."
+  citation:
+    source: pmid
+    id: "2425412"
+    url: https://pubmed.ncbi.nlm.nih.gov/2425412/
+    note: "\"the half-life of exogenous substance P 1.6 min\". Six normal subjects."
+
+receptorProfile:
+  targets: ["NK1"]
+  summary: "Activates the neurokinin-1 receptor."
+  citation:
+    source: pmid
+    id: "34711980"
+    url: https://pubmed.ncbi.nlm.nih.gov/34711980/
+    note: "\"SP activates the neurokinin-1 receptor (NK1R) to signal via Gq and Gs proteins.\" Structure of the human receptor in PDB 7RMG."

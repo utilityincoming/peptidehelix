@@ -55,3 +55,23 @@ references:
 summary: Pituitary adenylate cyclase-activating polypeptide 38 spans residues 132–169 of the human ADCYAP1
   precursor. The 38-residue sequence begins with HSD and ends with KNK carrying a C-terminal amide.
 class: Human ADCYAP1 precursor product
+
+todos:
+  - "A single-patient case study (PMID 17582655) reports a half-life of about 5-10 min in blood, longer than the in vitro value recorded here."
+
+halfLife:
+  summary: "Less than 5 minutes in human plasma, in vitro."
+  citation:
+    source: pmid
+    id: "18353507"
+    url: https://pubmed.ncbi.nlm.nih.gov/18353507/
+    note: "\"PACAP38 is rapidly metabolized, with a half-life of less than 5 min, while PACAP27 was stable in these experimental conditions.\""
+
+receptorProfile:
+  targets: ["PAC1", "VPAC1", "VPAC2"]
+  summary: "Recognised by the PAC1, VPAC1 and VPAC2 receptors."
+  citation:
+    source: pmid
+    id: "8933357"
+    url: https://pubmed.ncbi.nlm.nih.gov/8933357/
+    note: "\"two structurally distinct receptors which recognize PACAP and VIP peptides with similar affinities (PACAP/VIP R-1, PACAP/VIP R-2), as well as a receptor that is specific for the PACAP peptide\". R-1 is VPAC1 and R-2 is VPAC2. IC50 for PACAP-38 at R-2 was 6.2 nM."
