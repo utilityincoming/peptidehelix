@@ -36,6 +36,11 @@ Astro (static) + TypeScript + Tailwind, deployed on Vercel.
 2. If it has a PDB structure, run `npx tsx scripts/fetch-structures.ts` and commit the new file in `public/structures/`.
 3. `npm run build` must pass.
 
+## Licence
+
+The compiled records, text and drawings are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/);
+credit PeptideHelix. This does not cover the code, the name and mark, or the cited source records.
+
 ## Embeds
 
 `/embed/[slug]` is a minimal frameable view (provenance badge, lazy 3D viewer or 2D fallback,

@@ -1,9 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
+import { DATA_LICENSE, SITE_URL } from '../lib/seo/site';
 ---
 <Base
-  title="About: scope, embedding and analytics"
-  description="What the PeptideHelix atlas covers and leaves out, how to embed a structure view, and what analytics are collected."
+  title="About: scope, data licence and embedding"
+  description="What the PeptideHelix atlas covers and leaves out, the licence for reusing its data, how to embed a structure view, and what analytics are collected."
   path="/about"
   pageType="AboutPage"
   breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'About', path: '/about' }]}
@@ -17,6 +18,13 @@ import Base from '../layouts/Base.astro';
       <p class="mt-2">Price, vial size, availability, lot, purity, testing laboratory, certificate of analysis and shipping appear only in commerce surfaces, and only for material this site sells.</p>
       <p class="mt-2">Dosage, route, frequency, cycle length, human-use efficacy, vendor comparisons and affiliate links are excluded everywhere.</p>
       <p class="mt-2">Pages are for research and educational reference and are not medical advice. An automated check fails the build when excluded wording appears in prose.</p>
+    </section>
+
+    <section aria-labelledby="licence-h">
+      <h2 id="licence-h" class="text-xl font-semibold mb-2">Data licence</h2>
+      <p>The compiled records, the <a href="/explore.csv">CSV file</a>, the text and the drawings on this site are licensed under <a rel="license" href={DATA_LICENSE.url}>Creative Commons Attribution 4.0 International ({DATA_LICENSE.name})</a>. You may share and adapt them, including commercially, if you give credit and say what you changed.</p>
+      <p class="mt-2">Credit line: PeptideHelix, {SITE_URL}, {DATA_LICENSE.name}.</p>
+      <p class="mt-2">The licence does not cover the PeptideHelix name and mark, the site's code, or the source records we cite. UniProt, PubChem, the Protein Data Bank, ChEMBL and the cited papers each have their own terms.</p>
     </section>
 
     <section aria-labelledby="embed-h">

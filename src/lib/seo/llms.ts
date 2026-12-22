@@ -4,7 +4,7 @@ import { classes } from '../classes';
 import { derive, structureLabel } from '../compound';
 import { plateLabel } from '../plate';
 import { comparisonPath, comparisons } from '../compare';
-import { DISCLAIMER, SITE_DESCRIPTION, SITE_NAME, abs } from './site';
+import { DATA_LICENSE, DISCLAIMER, SITE_DESCRIPTION, SITE_NAME, abs } from './site';
 
 /**
  * /llms.txt and /llms-full.txt (https://llmstxt.org): Markdown overviews built only from the same
@@ -34,7 +34,7 @@ const HEADER = (all: CompoundEntry[]) => [
   '',
   `${SITE_NAME} covers chemistry and structure: sequences, modifications, formulas, masses, experimental or predicted 3D structures and residue-level properties, plus receptor targets and reported half-lives where a primary source gives them. Every sequence, structure, formula, cited mass and pharmacology value links to its primary source (UniProt, PubChem, PDB, FDA labels, DOI/PMID). Structures are labelled "Experimental (PDB id)", "Predicted (model, confidence)", "Sequence only" (no verified match in precursor PDB links) or "No structure available". ${DISCLAIMER}`,
   '',
-  `The reference currently has ${all.length} compounds.`,
+  `The reference currently has ${all.length} compounds. Data and text are licensed under ${DATA_LICENSE.name} (${DATA_LICENSE.url}); credit ${SITE_NAME}.`,
 ];
 
 export function llmsTxt(all: CompoundEntry[], families: FamilyEntry[]): string {
@@ -56,7 +56,7 @@ export function llmsTxt(all: CompoundEntry[], families: FamilyEntry[]): string {
     `- ${link('Compound atlas', '/atlas')}: every compound, filterable by family, receptor target, structure and chemistry.`,
     `- ${link('Methodology', '/methodology')}: the rules that fail the build, structure labels, computation methods and known data gaps.`,
     `- ${link('Changelog', '/changelog')}: latest verification run, citation coverage and record history.`,
-    `- ${link('About', '/about')}: scope and embedding.`,
+    `- ${link('About', '/about')}: scope, data licence and embedding.`,
     `- ${link('Mass check', '/mass-check')}: compare a reported mass with the expected average and monoisotopic mass of a sequence.`,
     '',
     '## Optional', '',
