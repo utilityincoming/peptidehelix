@@ -81,16 +81,7 @@ summary: >-
   GHK-Cu is the 1:1 copper(II) complex of the tripeptide Gly-His-Lys. Copper is coordinated by the
   N-terminal amine nitrogen, a deprotonated amide nitrogen and the His2 imidazole nitrogen. The
   neutral-atom formula is C14H21CuN6O4.
-commerce:
-  status: out_of_stock
-  variant:
-    sku: GHKCU-50MG
-    label: 50 mg
-    price:
-      amount: 55
-      currency: USD
 todos:
-  - Lot, purity, laboratory and test date are not on file. No cited laboratory report supplies them. The catalog figure for this surface had no earlier published record.
   - >-
     Coordination geometry is not asserted; the cited review names an equatorial three-nitrogen donor
     set and a labile fourth position but does not state "square-planar" in the text that was read.

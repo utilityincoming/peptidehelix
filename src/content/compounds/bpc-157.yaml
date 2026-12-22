@@ -56,16 +56,7 @@ summary: >-
   BPC-157 is a synthetic linear peptide of 15 residues with free N- and C-termini.
   Its sequence is proline-rich, with four prolines including a Pro-Pro-Pro run. No
   experimental three-dimensional structure has been deposited.
-commerce:
-  status: out_of_stock
-  variant:
-    sku: BPC157-5MG
-    label: 5 mg
-    price:
-      amount: 48
-      currency: USD
 todos:
-  - Lot, purity, laboratory and test date are not on file. No cited laboratory report supplies them.
   - >-
     The 1993 report introducing BPC (J Physiol Paris 1993;87:313-327, doi:10.1016/0928-4257(93)90038-u)
     is paywalled and its abstract does not state the sequence, so it is not cited for the sequence;

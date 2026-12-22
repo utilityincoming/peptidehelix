@@ -4,6 +4,7 @@
  */
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
+import { parse } from 'yaml';
 import { RUO_LABEL } from '../src/lib/ruo';
 
 const root = process.cwd();
@@ -31,17 +32,19 @@ for (const file of [...walk(join(root, 'src')), ...walk(join(root, 'api'))]) {
 }
 
 const dist = join(root, 'dist');
-const surfaces: [string, string, string][] = [
-  ['compounds/bpc-157.html', 'data-ruo="panel"', RUO_LABEL],
-  ['compounds/ghk-cu.html', 'data-ruo="panel"', RUO_LABEL],
-];
-for (const [file, marker, expectedText] of surfaces) {
+const records = join(root, 'src/content/compounds');
+for (const name of readdirSync(records).filter((f) => f.endsWith('.yaml'))) {
+  const file = `compounds/${name.replace(/\.yaml$/, '.html')}`;
   const html = readFileSync(join(dist, file), 'utf8');
-  if (!html.includes(marker) || !html.includes(expectedText)) fail(`${file} is missing the research-use label at ${marker}`);
+  const { commerce } = parse(readFileSync(join(records, name), 'utf8')) as { commerce?: unknown };
+  if (!commerce) {
+    if (/data-commerce|data-ruo="panel"|\/api\/checkout/.test(html)) fail(`${file} shows a product panel but its record has no commerce block`);
+    continue;
+  }
+  if (!html.includes('data-ruo="panel"') || !html.includes(RUO_LABEL)) fail(`${file} is missing the research-use label on its product panel`);
   for (const match of html.matchAll(/research use only/gi)) {
     const start = (match.index ?? 0) - 'For laboratory '.length;
-    const full = html.startsWith(RUO_LABEL, start);
-    if (!full) fail(`${file}: research-use phrasing is not the canonical label`);
+    if (!html.startsWith(RUO_LABEL, start)) fail(`${file}: research-use phrasing is not the canonical label`);
   }
 }
 

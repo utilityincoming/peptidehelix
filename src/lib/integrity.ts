@@ -5,7 +5,7 @@ import { formatFormula, parseFormula } from './chem/elements';
 import { citationErrors, collectCitations } from './citations';
 import { CLAIM_LABELS, claimsOf } from './coverage';
 
-/** The only records that carry a commerce surface. */
+/** The only records that may carry a commerce surface. Neither does at present. */
 export const SOLD_SLUGS = ['bpc-157', 'ghk-cu'] as const;
 
 export interface Issue { slug: string; message: string }
@@ -115,7 +115,6 @@ export function checkDataset(raw: { slug: string; data: unknown }[], rawFamilies
   }
   const sold = new Set<string>(SOLD_SLUGS);
   for (const { slug, data: c } of compounds) {
-    if (sold.has(slug) && !c.commerce) errors.push({ slug, message: 'sold compound is missing commerce' });
     if (!sold.has(slug) && c.commerce) errors.push({ slug, message: 'commerce is limited to bpc-157 and ghk-cu' });
   }
   return { errors, warnings, compounds };

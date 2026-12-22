@@ -40,13 +40,13 @@ describe('in_stock needs a documented lot', () => {
 });
 
 describe('checkout', () => {
-  it('refuses both items while no lot is documented', async () => {
+  it('refuses both items: 400 when no longer listed, 409 when listed without a documented lot', async () => {
     for (const [slug, sku] of [['bpc-157', 'BPC157-5MG'], ['ghk-cu', 'GHKCU-50MG']]) {
-      const record = parse(readFileSync(join(__dirname, `../src/content/compounds/${slug}.yaml`), 'utf8')) as { commerce: { status: string } };
-      if (record.commerce.status === 'in_stock') continue;
+      const record = parse(readFileSync(join(__dirname, `../src/content/compounds/${slug}.yaml`), 'utf8')) as { commerce?: { status: string } };
+      if (record.commerce?.status === 'in_stock') continue;
       let code = 0;
       await checkout({ method: 'POST', body: { sku } }, { status: (c) => { code = c; return { json: () => {} }; }, redirect: (c) => { code = c; } });
-      expect(code, sku).toBe(409);
+      expect(code, sku).toBe(record.commerce ? 409 : 400);
     }
   });
 });
