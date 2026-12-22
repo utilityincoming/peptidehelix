@@ -82,18 +82,13 @@ summary: >-
   N-terminal amine nitrogen, a deprotonated amide nitrogen and the His2 imidazole nitrogen. The
   neutral-atom formula is C14H21CuN6O4.
 commerce:
-  status: in_stock
+  status: out_of_stock
   variant:
     sku: GHKCU-50MG
     label: 50 mg
     price:
       amount: 55
       currency: USD
-  coa_url: https://peptidehelix.com/compounds/ghk-cu#coa
-  batch_lot: not on file
-  purity_pct: not on file
-  test_lab: not on file
-  tested_on: not on file
 todos:
   - Lot, purity, laboratory and test date are not on file. No cited laboratory report supplies them. The catalog figure for this surface had no earlier published record.
   - >-

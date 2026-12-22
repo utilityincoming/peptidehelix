@@ -61,6 +61,12 @@ export const structure = z.discriminatedUnion('source', [
 
 const money = z.strictObject({ amount: z.number().positive(), currency: z.literal('USD') });
 /** Catalog facts for material this site sells. Required together; a missing certificate fails the build. */
+/** A lot fact is a real value or absent. A placeholder such as "not on file" is never a value. */
+const lotFact = z.string().trim().min(1)
+  .refine((v) => !/^(not on file|unknown|pending|none|tbd|tba|n\/?a|-+)$/i.test(v), 'placeholder text; leave the field out until the value is known');
+const LOT_FIELDS = ['coa_url', 'batch_lot', 'purity_pct', 'test_lab', 'tested_on'] as const;
+
+/** An item can be in stock only when its lot is documented, certificate included. */
 export const commerceSchema = z.strictObject({
   status: z.enum(['in_stock', 'out_of_stock']),
   variant: z.strictObject({
@@ -68,11 +74,17 @@ export const commerceSchema = z.strictObject({
     label: z.string().min(1),
     price: money,
   }),
-  coa_url: z.url({ protocol: /^https$/ }),
-  batch_lot: z.string().min(1),
-  purity_pct: z.string().min(1),
-  test_lab: z.string().min(1),
-  tested_on: z.string().min(1),
+  /** The certificate document itself, not a page that mentions it. */
+  coa_url: z.url({ protocol: /^https$/ }).refine((u) => /\.pdf$/i.test(new URL(u).pathname), 'must link the certificate PDF').optional(),
+  batch_lot: lotFact.optional(),
+  purity_pct: z.string().regex(/^\d{1,3}(\.\d+)?%?$/, 'must be a percentage read from the certificate').optional(),
+  test_lab: lotFact.optional(),
+  tested_on: z.iso.date().optional(),
+}).superRefine((k, ctx) => {
+  if (k.status !== 'in_stock') return;
+  for (const field of LOT_FIELDS) {
+    if (!k[field]) ctx.addIssue({ code: 'custom', path: [field], message: 'required while in_stock' });
+  }
 });
 
 export const citedMass = z.strictObject({

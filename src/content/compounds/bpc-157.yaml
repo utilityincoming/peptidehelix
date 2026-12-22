@@ -57,18 +57,13 @@ summary: >-
   Its sequence is proline-rich, with four prolines including a Pro-Pro-Pro run. No
   experimental three-dimensional structure has been deposited.
 commerce:
-  status: in_stock
+  status: out_of_stock
   variant:
     sku: BPC157-5MG
     label: 5 mg
     price:
       amount: 48
       currency: USD
-  coa_url: https://peptidehelix.com/compounds/bpc-157#coa
-  batch_lot: not on file
-  purity_pct: not on file
-  test_lab: not on file
-  tested_on: not on file
 todos:
   - Lot, purity, laboratory and test date are not on file. No cited laboratory report supplies them.
   - >-

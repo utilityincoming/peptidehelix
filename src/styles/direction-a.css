@@ -107,26 +107,6 @@ footer {
   background: var(--paper);
   color: var(--muted);
 }
-footer > div {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
-  gap: 0;
-  padding-top: 32px;
-  padding-bottom: 32px;
-}
-footer nav { border-left: 1px solid var(--rule-hair); padding-left: 24px; }
-footer .max-w-sm > p:last-child {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  font-size: 13px;
-  line-height: 1.5;
-  color: var(--muted);
-}
-@media (max-width: 640px) {
-  footer > div { grid-template-columns: 1fr; }
-  footer nav { border-left: 0; border-top: 1px solid var(--rule-hair); padding: 16px 0 0; margin-top: 16px; }
-}
 
 /* Instruments: square, 1px structural rule, no fill until press. */
 .family-menu summary, .control, .search-launch, .theme-switch,

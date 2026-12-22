@@ -6,19 +6,20 @@ interface Props { k: NonNullable<Compound['commerce']> }
 const { k } = Astro.props;
 const money = new Intl.NumberFormat('en', { style: 'currency', currency: k.variant.price.currency }).format(k.variant.price.amount);
 const stock = k.status === 'in_stock';
+const lot = [['Lot', k.batch_lot], ['Purity', k.purity_pct], ['Laboratory', k.test_lab], ['Tested', k.tested_on]].filter(([, v]) => v);
 ---
 <!-- commerce:start -->
 <section id="coa" data-commerce class="ven-frame mt-4 p-4 lg:sticky lg:top-4" aria-labelledby="commerce-h">
   <h2 id="commerce-h" class="text-base font-semibold mb-3">Material</h2>
-  <p class="text-sm">{k.variant.label} · {money}</p>
-  {stock ? <p class="text-sm mt-1">In stock.</p> : <p class="text-sm mt-1">This variant is out of stock.</p>}
-  <dl class="text-sm grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 mt-3">
-    <dt class="text-muted">Lot</dt><dd>{k.batch_lot}</dd>
-    <dt class="text-muted">Purity</dt><dd>{k.purity_pct}</dd>
-    <dt class="text-muted">Laboratory</dt><dd>{k.test_lab}</dd>
-    <dt class="text-muted">Tested</dt><dd>{k.tested_on}</dd>
-  </dl>
-  <p class="text-sm mt-3"><a href={k.coa_url}>Certificate of analysis for this lot.</a></p>
+  {stock ? <p class="text-sm">{k.variant.label} · {money}. In stock.</p> : <p class="text-sm">Not available.</p>}
+  {lot.length > 0 && (
+    <dl class="text-sm grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 mt-3">
+      {lot.map(([label, value]) => <><dt class="text-muted">{label}</dt><dd>{value}</dd></>)}
+    </dl>
+  )}
+  {k.coa_url
+    ? <p class="text-sm mt-3"><a href={k.coa_url}>Certificate of analysis for this lot (PDF)</a></p>
+    : <p class="text-sm mt-1">No certificate of analysis is on file for a current lot.</p>}
   <p class="text-xs text-muted mt-2" data-ruo="panel">{RUO_LABEL}</p>
   {stock && (
     <form method="post" action="/api/checkout" class="mt-3">
