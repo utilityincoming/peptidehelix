@@ -120,12 +120,12 @@ todos:
   - DrugBank entry not consulted (requires account); PubChem, FDA label and PDB were used instead.
 
 halfLife:
-  summary: Elimination half-life of approximately one week.
+  summary: "Elimination half-life of approximately one week, in patients with type 2 diabetes."
   citation:
     source: fda-label
-    id: Semaglutide prescribing information
+    id: "Semaglutide prescribing information"
     url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=27f15fac-7d98-4114-a2ec-92494a91da98
-    note: Elimination half-life of approximately one week.
+    note: "\"Semaglutide elimination half-life is approximately one week with an absolute clearance of approximately 0.04 L/hour in patients with type 2 diabetes.\""
 
 receptorProfile:
   targets: ["GLP-1"]
@@ -134,4 +134,4 @@ receptorProfile:
     source: fda-label
     id: "Semaglutide prescribing information"
     url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=27f15fac-7d98-4114-a2ec-92494a91da98
-    note: "GLP-1 receptor agonist."
+    note: "\"Semaglutide acts as a GLP-1 receptor agonist that selectively binds to and activates the GLP-1 receptor\"."

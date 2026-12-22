@@ -87,12 +87,12 @@ todos:
     (PMID 34402197) reports 1.47 hours. halfLife follows the label.
 
 halfLife:
-  summary: Mean terminal half-life of approximately 2 hours in healthy subjects and 1.3 hours in subjects with short bowel syndrome.
+  summary: "Mean terminal half-life of approximately 2 hours in healthy subjects and 1.3 hours in subjects with short bowel syndrome."
   citation:
     source: fda-label
-    id: Teduglutide prescribing information
+    id: "Teduglutide prescribing information"
     url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=66b69c1e-b25c-44d3-b5ff-1c1de9a516fa
-    note: Mean terminal half-life of approximately 2 hours in healthy subjects and 1.3 hours in subjects with short bowel syndrome.
+    note: "\"Teduglutide has a mean terminal half-life (t1/2) of approximately 2 hours in healthy subjects and 1.3 hours in SBS subjects.\""
 
 receptorProfile:
   targets: ["GLP-2"]
@@ -101,4 +101,4 @@ receptorProfile:
     source: fda-label
     id: "Teduglutide prescribing information"
     url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=66b69c1e-b25c-44d3-b5ff-1c1de9a516fa
-    note: "Binds intestinal GLP-2 receptors."
+    note: "\"Teduglutide binds to the glucagon-like peptide-2 receptors located in intestinal subpopulations of enteroendocrine cells\"."

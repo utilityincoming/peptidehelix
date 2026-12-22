@@ -80,18 +80,18 @@ todos:
   - The label gives the free-base molecular weight 5135.9 Da; the monoisotopic mass is from PubChem CID 16137828.
 
 halfLife:
-  summary: Mean elimination half-life of 8 minutes in healthy subjects (EGRIFTA SV).
-  citation:
-    source: fda-label
-    id: Tesamorelin prescribing information
-    url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3d783378-b02d-4f19-99dd-0fc91a042224
-    note: Mean elimination half-life of 8 minutes in healthy subjects (EGRIFTA SV).
-
-receptorProfile:
-  targets: ["GHRH"]
-  summary: "Binds and activates the human GHRH receptor in vitro."
+  summary: "Mean elimination half-life of 8 minutes in healthy subjects (EGRIFTA SV)."
   citation:
     source: fda-label
     id: "Tesamorelin prescribing information"
     url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3d783378-b02d-4f19-99dd-0fc91a042224
-    note: "Binds and activates the human GHRH receptor in vitro."
+    note: "\"Mean elimination half-life (t1/2) of tesamorelin was 8 minutes in healthy subjects\"."
+
+receptorProfile:
+  targets: ["GHRH"]
+  summary: "Binds and stimulates human GHRH receptors in vitro."
+  citation:
+    source: fda-label
+    id: "Tesamorelin prescribing information"
+    url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3d783378-b02d-4f19-99dd-0fc91a042224
+    note: "\"In vitro, tesamorelin binds and stimulates human GRF receptors with similar potency as the endogenous GRF\". The label gives GHRH as another name for GRF."

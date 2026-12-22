@@ -110,12 +110,12 @@ todos:
   - PDB 4APD has no primary citation recorded; find the publication describing the NMR structure.
 
 halfLife:
-  summary: Approximately 13 hours after subcutaneous administration.
+  summary: "Approximately 13 hours after subcutaneous administration."
   citation:
     source: fda-label
-    id: Liraglutide prescribing information
+    id: "Liraglutide prescribing information"
     url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a9ef4ea-c76a-4d34-a604-27c5b505f5a4
-    note: Approximately 13 hours after subcutaneous administration.
+    note: "\"has a plasma half-life of 13 hours after subcutaneous administration\"; elsewhere \"an elimination half-life of approximately 13 hours\"."
 
 receptorProfile:
   targets: ["GLP-1"]
@@ -124,4 +124,4 @@ receptorProfile:
     source: fda-label
     id: "Liraglutide prescribing information"
     url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a9ef4ea-c76a-4d34-a604-27c5b505f5a4
-    note: "GLP-1 receptor agonist."
+    note: "\"liraglutide activates the GLP-1 receptor, a membrane-bound cell-surface receptor\"."

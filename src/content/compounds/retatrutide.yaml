@@ -119,12 +119,12 @@ todos:
   - No approved label exists; registry entries were not consulted.
 
 halfLife:
-  summary: "Approximately 6 days in a phase 1b human study."
+  summary: "Approximately 6 days, in people with type 2 diabetes in a phase 1b study."
   citation:
     source: pmid
     id: "36354040"
     url: https://pubmed.ncbi.nlm.nih.gov/36354040/
-    note: "Approximately 6 days in a phase 1b human study."
+    note: "\"its half-life was approximately 6 days.\""
 
 receptorProfile:
   targets: ["GIP", "GLP-1", "Glucagon"]
@@ -133,4 +133,4 @@ receptorProfile:
     source: pmid
     id: "36354040"
     url: https://pubmed.ncbi.nlm.nih.gov/36354040/
-    note: "Triple agonist at GIP, GLP-1 and glucagon receptors."
+    note: "\"LY3437943 is a single peptide with agonist activity for glucagon, glucose-dependent insulinotropic polypeptide (GIP), and glucagon-like peptide 1 (GLP-1) receptors\"."
