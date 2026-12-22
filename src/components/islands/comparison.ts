@@ -1,6 +1,9 @@
 import './alignment';
 import { alignFamily, type Alignment, type Member } from '../../lib/align';
 import { CLASS_INFO, displayCode, residueClass } from '../../lib/ui/residue-class';
+import { readSelection, writeSelection } from '../../lib/compare-store';
+import { parseCompareIds } from '../../lib/query';
+import { drawMatrix } from '../../lib/ui/comparison-matrix';
 import { drawProperties, exportFigure, type Plate } from '../../lib/ui/comparison-figure';
 
 const root = document.querySelector<HTMLElement>('#comparison')!;
@@ -12,8 +15,11 @@ const save = root.querySelector<HTMLButtonElement>('#save-chart')!;
 const copy = root.querySelector<HTMLButtonElement>('#copy-url')!;
 const models = root.querySelector<HTMLElement>('#models')!;
 const initial = new URLSearchParams(location.search).get('ids');
-const ids = initial === null ? ['glp-1', 'semaglutide'] : initial.split(',');
-let selected = [...new Set(ids)].filter(id => catalog.has(id)).slice(0, 4);
+const onlyDiff = root.querySelector<HTMLInputElement>('#only-diff')!;
+const stored = readSelection(catalog);
+// A link decides the selection; otherwise the peptides picked in the atlas; otherwise an example.
+let selected = initial !== null ? parseCompareIds(initial, catalog) : stored.length ? stored : ['glp-1', 'semaglutide'];
+if (initial !== null) writeSelection(selected);
 
 function template(id: string) {
   return (document.getElementById(id) as HTMLTemplateElement).content.cloneNode(true) as DocumentFragment;
@@ -105,6 +111,7 @@ function render() {
   if (results.hidden) return;
   const members = plates.map(member);
   const alignment = alignFamily(members[0], members);
+  drawMatrix(root.querySelector('#matrix')!, plates, onlyDiff.checked);
   drawAlignment(alignment, plates);
   drawProperties(root.querySelector('#charts')!, plates);
   models.append(...selected.map(id => template('model-' + id)));
@@ -113,8 +120,10 @@ function render() {
 }
 for (const slot of slots) slot.addEventListener('change', () => {
   selected = slots.map(s => s.value).filter(Boolean);
+  writeSelection(selected);
   render();
 });
+onlyDiff.addEventListener('change', () => drawMatrix(root.querySelector('#matrix')!, selected.map(id => catalog.get(id)!), onlyDiff.checked));
 copy.addEventListener('click', async () => {
   try {
     await navigator.clipboard.writeText(location.href);

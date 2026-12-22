@@ -1,9 +1,21 @@
 import type { Alignment, Member } from '../align';
 import { displayCode } from './residue-class';
 
+export interface SourceLink { label: string; url: string }
+export interface PlateFacts {
+  family: string;
+  formula: string;
+  targets: string[];
+  halfLife: string | null;
+  structure: string;
+  termini: string;
+  sources: { sequence: SourceLink; targets: SourceLink | null; halfLife: SourceLink | null; structure: SourceLink | null };
+}
+
 export interface Plate extends Omit<Member, 'sharesNumbering'> {
   values: number[];
   source: string;
+  facts: PlateFacts;
   parent?: string;
 }
 
