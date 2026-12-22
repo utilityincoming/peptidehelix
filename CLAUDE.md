@@ -30,7 +30,9 @@ ask only if the amendment would relax the out-of-scope tier.
   and effect verbs, human-use framing, marketing adjectives. It comments on pull requests and gates `main`.
   It adds to the scope check and never replaces it. Its out-of-scope rules stay `error` on every surface, and
   a pragma (`ruo:ignore-next-line -- reason`) silences only this layer.
-- Site-wide footer: "Scientific reference, written for research and education. Not medical advice." (`DISCLAIMER`). The About page keeps the fuller scope note.
+- An item is `in_stock` only with a lot number, purity, laboratory, test date and a certificate PDF on file. The schema
+  enforces it. Leave an unknown lot field out; never write a placeholder.
+- Site-wide footer: "For research and education, not medical advice." (`DISCLAIMER`), then the short research-use label (`RUO_LABEL_SHORT`). The About page keeps the fuller scope note.
 - Page metadata (`<title>`, descriptions, OpenGraph, `robots.txt`, sitemap, feed, manifest) describes the citation atlas,
   never a shop. `scripts/check-seo-dist.ts` fails the build on storefront wording there.
 

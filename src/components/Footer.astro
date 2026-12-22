@@ -1,16 +1,18 @@
 ---
 import mark from '../assets/brand/logo-mark.svg?raw';
+import { buildCommit, builtAt } from '../lib/build-info';
 import { allCompounds } from '../lib/compounds';
-import { DISCLAIMER, SITE_DESCRIPTION } from '../lib/seo/site';
+import { CONTACT_EMAIL, DISCLAIMER, SITE_DESCRIPTION } from '../lib/seo/site';
 import { RUO_LABEL_SHORT } from '../lib/ruo';
 
-const featuredIds = ['tirzepatide', 'retatrutide', 'semaglutide', 'bpc-157', 'ghk-cu'] as const;
-const compounds = await allCompounds();
-const featured = featuredIds.map((id) => {
-  const compound = compounds.find((c) => c.id === id);
-  if (!compound) throw new Error(`footer compound missing: ${id}`);
-  return compound;
-});
+const total = (await allCompounds()).length;
+const checked = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(builtAt));
+const report = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Error report: PeptideHelix')}`;
+const columns = [
+  { title: 'Atlas', links: [['All compounds', '/atlas'], ['Compare', '/compare'], ['Mass check', '/mass-check'], ['Download CSV', '/explore.csv']] },
+  { title: 'Method', links: [['How citations are checked', '/methodology'], ['Known gaps', '/methodology#gaps-h'], ['Changelog', '/changelog']] },
+  { title: 'About', links: [['About', '/about'], ['Trial registry links', '/trials'], ['Report an error', report], ['Maintainer and terms', '/trust']] },
+];
 ---
 <footer class="text-sm text-muted">
   <div class="footer-grid">
@@ -19,29 +21,20 @@ const featured = featuredIds.map((id) => {
         <span aria-hidden="true" set:html={mark} />
         Peptide<b>Helix</b>
       </a>
-      <div class="footer-id">
-        <p class="footer-tagline">{SITE_DESCRIPTION}</p>
-        <div class="footer-notice">
-          <p>{DISCLAIMER}</p>
-          <p data-ruo="footer">{RUO_LABEL_SHORT}</p>
-        </div>
+      <p class="footer-tagline">{SITE_DESCRIPTION}</p>
+    </div>
+    {columns.map(({ title, links }) => (
+      <nav aria-label={`Footer: ${title}`}>
+        <p class="footer-title">{title}</p>
+        <ul class="footer-links">{links.map(([label, href]) => <li><a href={href}>{label}</a></li>)}</ul>
+      </nav>
+    ))}
+    <div class="footer-close">
+      <p>{total} compounds checked <time datetime={builtAt}>{checked}</time>{buildCommit && <>, commit <code>{buildCommit.slice(0, 7)}</code></>}.</p>
+      <div>
+        <p>{DISCLAIMER}</p>
+        <p data-ruo="footer">{RUO_LABEL_SHORT}</p>
       </div>
     </div>
-    <nav aria-label="Reference">
-      <p class="eyelabel">Reference</p>
-      <div class="footer-links">
-        <a href="/mass-check">Mass check</a>
-        <a href="/trials">Trial registry links</a>
-        <a href="/explore.csv">Atlas data (CSV)</a>
-        <a href="/about">About</a>
-        <a href="/trust">Maintainer and terms</a>
-      </div>
-    </nav>
-    <nav aria-label="Compounds">
-      <p class="eyelabel">Compounds</p>
-      <div class="footer-links">
-        {featured.map((c) => <a href={`/compounds/${c.id}`}>{c.data.name}</a>)}
-      </div>
-    </nav>
   </div>
 </footer>
