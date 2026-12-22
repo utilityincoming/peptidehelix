@@ -23,13 +23,13 @@ import { isoelectricPoint } from '../../lib/chem';
 import { platePath, thumbnailAlt } from '../../lib/ui/thumbnail';
 import { compoundDescription, compoundTitle } from '../../lib/seo/meta';
 import { compoundJsonLd, moleculeId } from '../../lib/seo/jsonld';
-import RetatrutidePlate from '../../components/RetatrutidePlate.astro';
 import { retatrutideCopy } from '../../lib/plate/retatrutide';
 import { registryIdentifiers } from '../../lib/plate/model';
 import { compoundSources } from '../../lib/seo/routes';
 import { comparisonPath, comparisons, comparisonsFor } from '../../lib/compare';
 import { dateOnly, lastModified } from '../../lib/seo/lastmod';
 import { trialsFor } from '../../lib/trials';
+import { DATA_LICENSE, SITE_NAME } from '../../lib/seo/site';
 import { numberReferences } from '../../lib/references';
 
 export async function getStaticPaths() {
@@ -62,11 +62,6 @@ const description = copy?.meta ?? compoundDescription(c, d);
 const pageUrl = new URL(`/compounds/${slug}`, Astro.site).href;
 const jsonLd: Record<string, unknown>[] = [compoundJsonLd(c, d, pageUrl, copy?.molecule ?? description)];
 if (slug === 'retatrutide') {
-  const known = new Set(comparisons(all).map((x) => x.slug));
-  for (const r of c.comparedTo) {
-    const pair = `${slug}-vs-${r.slug}`;
-    if (!known.has(pair)) throw new Error(`missing comparison page ${pair}`);
-  }
   jsonLd.push({
     '@type': 'ChemicalSubstance',
     '@id': `${pageUrl}#substance`,
@@ -76,12 +71,6 @@ if (slug === 'retatrutide') {
     identifier: registryIdentifiers(c),
   });
 }
-const plateCompared = c.comparedTo.map((r) => ({
-  name: all.find((x) => x.id === r.slug)!.data.name,
-  reason: r.reason,
-  href: comparisonPath(`${slug}-vs-${r.slug}`),
-  compoundHref: `/compounds/${r.slug}`,
-}));
 const massHref = `/mass-check?seq=${encodeURIComponent(c.sequence)}${d.amidated ? '&amide=1' : ''}`;
 // Real date of the last commit touching this record or the related records shown on the page.
 const updated = lastModified(compoundSources(entry, all));
@@ -103,27 +92,8 @@ const embedCode = `<iframe src="${embedUrl}" title="${c.name.replace(/"/g, '&quo
   jsonLd={jsonLd}
   mainEntityId={moleculeId(pageUrl)}
   dateModified={updated}
-  folioTotal={slug === 'retatrutide' ? 12 : undefined}
   breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Atlas', path: '/atlas' }, { name: c.name, path: `/compounds/${slug}` }]}
 >
-  {slug === 'retatrutide' ? (
-    <div class="record">
-    <div class="record-rail"><div class="rail-inner"><QuickSpecs c={c} d={d} slug={slug} /></div></div>
-    <div class="record-main">
-    <RetatrutidePlate
-      c={c}
-      d={d}
-      familyTitle={familyTitle}
-      compared={plateCompared}
-      updated={updated}
-      embedCode={embedCode}
-      embedHref={`/embed/${slug}`}
-      massHref={massHref}
-      familyHref={c.family ? `/analogs/${c.family}` : '/atlas'}
-    />
-    </div>
-    </div>
-  ) : (
   <article>
     <header class="record-head">
       <p class="record-meta">
@@ -232,6 +202,7 @@ const embedCode = `<iframe src="${embedUrl}" title="${c.name.replace(/"/g, '&quo
     <section aria-labelledby="refs-h">
       <h2 id="refs-h">References</h2>
       <References refs={refs} />
+      <p class="note">Cite this record: {c.name}{c.plate !== undefined && ` (${plateLabel(c.plate)})`}. {SITE_NAME}. {pageUrl}. <a href="/about#licence-h">{DATA_LICENSE.name}</a>.</p>
       {updated && <p class="note">Record last changed <time datetime={updated}>{dateOnly(updated)}</time> (<a href="/changelog#history-h">record history</a>).</p>}
     </section>
 
@@ -246,6 +217,5 @@ const embedCode = `<iframe src="${embedUrl}" title="${c.name.replace(/"/g, '&quo
     </div>
     </div>
   </article>
-  )}
   <CompareTray />
 </Base>
