@@ -51,10 +51,12 @@ export function llmsTxt(all: CompoundEntry[], families: FamilyEntry[]): string {
   }
   out.push(
     '## Reference pages', '',
-    link('Compare peptides', '/compare'),
-    ...classes.map(group => link(group.title, '/classes/' + group.id)),
-    `- ${link('All compounds', '/compounds')}: every compound grouped by family and class.`,
-    `- ${link('About and data provenance', '/about')}: scope, sources, structure labels, computation methods and known data gaps.`,
+    `- ${link('Compare peptides', '/compare')}: two to four peptides side by side.`,
+    ...classes.map((group) => `- ${link(group.title, '/classes/' + group.id)}: ${group.description}`),
+    `- ${link('Compound atlas', '/atlas')}: every compound, filterable by family, receptor target, structure and chemistry.`,
+    `- ${link('Methodology', '/methodology')}: the rules that fail the build, structure labels, computation methods and known data gaps.`,
+    `- ${link('Changelog', '/changelog')}: latest verification run, citation coverage and record history.`,
+    `- ${link('About', '/about')}: scope and embedding.`,
     `- ${link('Mass check', '/mass-check')}: compare a reported mass with the expected average and monoisotopic mass of a sequence.`,
     '',
     '## Optional', '',

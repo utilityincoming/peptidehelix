@@ -1,7 +1,7 @@
 ---
 import mark from '../assets/brand/logo-mark.svg?raw';
 import { allCompounds } from '../lib/compounds';
-import { DISCLAIMER } from '../lib/seo/site';
+import { DISCLAIMER, SITE_DESCRIPTION } from '../lib/seo/site';
 import { RUO_LABEL_SHORT } from '../lib/ruo';
 
 const featuredIds = ['tirzepatide', 'retatrutide', 'semaglutide', 'bpc-157', 'ghk-cu'] as const;
@@ -20,21 +20,21 @@ const featured = featuredIds.map((id) => {
         Peptide<b>Helix</b>
       </a>
       <div class="footer-id">
-        <p class="footer-tagline">An atlas of peptide structure: every shape sourced, every number cited.</p>
+        <p class="footer-tagline">{SITE_DESCRIPTION}</p>
         <div class="footer-notice">
           <p>{DISCLAIMER}</p>
           <p data-ruo="footer">{RUO_LABEL_SHORT}</p>
         </div>
       </div>
     </div>
-    <nav aria-label="Workbench">
-      <p class="eyelabel">Workbench</p>
+    <nav aria-label="Reference">
+      <p class="eyelabel">Reference</p>
       <div class="footer-links">
-        <a href="/compounds">Compound atlas</a>
-        <a href="/compare">Compare peptides</a>
         <a href="/mass-check">Mass check</a>
+        <a href="/trials">Trial registry links</a>
+        <a href="/explore.csv">Atlas data (CSV)</a>
         <a href="/about">About</a>
-        <a href="/trust">Trust</a>
+        <a href="/trust">Maintainer and terms</a>
       </div>
     </nav>
     <nav aria-label="Compounds">
