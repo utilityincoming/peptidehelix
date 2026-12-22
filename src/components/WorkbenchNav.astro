@@ -1,30 +1,54 @@
 ---
-import { allCompounds, allFamilies } from '../lib/compounds';
+import { allCompounds, allFamilies, familyMembers } from '../lib/compounds';
+import { collectCitations } from '../lib/citations';
+import { derive } from '../lib/compound';
 import InstrumentIcon from './InstrumentIcon.astro';
 import mark from '../assets/brand/logo-mark.svg?raw';
 const [compounds, families] = await Promise.all([allCompounds(), allFamilies()]);
 interface Props { path: string }
 const { path } = Astro.props;
-const active = families.find(f => path === `/analogs/${f.id}`);
+const under = (...roots: string[]) => roots.some((r) => path === r || path.startsWith(`${r}/`));
+const routes = [
+  { href: '/atlas', label: 'Atlas', active: under('/atlas', '/compounds', '/analogs', '/classes') },
+  { href: '/compare', label: 'Compare', active: under('/compare') },
+  { href: '/methodology', label: 'Methodology', active: under('/methodology') },
+  { href: '/changelog', label: 'Changelog', active: under('/changelog') },
+];
+const REF = { uniprot: '', pubchem: '', drugbank: '', 'fda-label': '', pdb: 'PDB ', doi: 'DOI ', pmid: 'PMID ', other: '' } as const;
+const familyTitle = new Map(families.map((f) => [f.id, f.data.title]));
+const records = compounds.map(({ id, data }) => ({
+  id, name: data.name, names: [data.name, ...data.aliases, id].join('|'), sequence: data.sequence, start: data.numbering.start,
+  targets: data.receptorProfile?.targets.join('|') ?? '',
+  refs: [...new Set(collectCitations(data).map((x) => REF[x.citation.source] + x.citation.id))].join('|'),
+  detail: `${familyTitle.get(data.family ?? '') ?? 'No family'} · ${derive(data).tokens.length} residues`,
+}));
 ---
 <header class="work-nav">
   <nav aria-label="Primary" class="nav-inner">
     <a href="/" class="wordmark" aria-label="PeptideHelix home"><span aria-hidden="true" set:html={mark}/>Peptide<b>Helix</b></a>
-    <details class="family-menu">
-      <summary>{active && active.id.length <= 5 ? active.id.toUpperCase() : 'Explore'} <span aria-hidden="true">⌄</span></summary>
-      <div class="nav-pop"><a href="/compounds">Compound atlas</a><a href="/compare">Compare peptides</a>{families.map(f => <a href={`/analogs/${f.id}`} aria-current={active?.id === f.id ? 'page' : undefined}>{f.data.title}</a>)}<a href="/mass-check">Mass check</a><a href="/about">About</a></div>
-    </details>
-    <a class="desktop-link" href="/compounds">Compound atlas</a><a class="desktop-link" href="/mass-check"><InstrumentIcon name="mass" />Mass check</a>
-    <button hidden class="search-launch" aria-label="Search peptides" aria-haspopup="dialog"><InstrumentIcon name="search" /><span>Search peptides</span><kbd>⌘ K</kbd></button>
-    <button hidden class="theme-switch" aria-label="Dark theme" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14a8 8 0 0 1-10-10 8.5 8.5 0 1 0 10 10Z"/></svg></button>
+    <ul class="nav-routes">
+      {routes.map((r) => <li><a href={r.href} aria-current={path === r.href ? 'page' : r.active ? 'true' : undefined}>{r.label}</a></li>)}
+    </ul>
+    <button hidden type="button" class="search-launch" aria-haspopup="dialog"><InstrumentIcon name="search" /><span>Search</span><kbd aria-hidden="true">⌘ K</kbd></button>
+    <button hidden type="button" class="theme-switch" aria-label="Dark theme" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14a8 8 0 0 1-10-10 8.5 8.5 0 1 0 10 10Z"/></svg></button>
   </nav>
 </header>
 <dialog id="global-search" aria-labelledby="search-title">
-  <div class="panel-title"><h2 id="search-title">Search peptides</h2><form method="dialog"><button class="control">Close</button></form></div>
-  <ph-search>
-    <input aria-label="Peptide name, alias or sequence" autofocus type="search" maxlength="100" placeholder="Name, alias or sequence" />
-    <p data-role="status" class="text-sm text-muted" aria-live="polite"></p>
-    <ul>{compounds.map(c => <li data-search={[c.data.name, ...c.data.aliases, c.data.sequence, c.id].join(' ')}><a href={`/compounds/${c.id}`}>{c.data.name}<span aria-hidden="true">↗</span></a></li>)}</ul>
-  </ph-search>
+  <div class="panel-title"><h2 id="search-title">Search the atlas</h2><form method="dialog"><button class="control">Close</button></form></div>
+  <input aria-label="Name, sequence, receptor target or DOI" autofocus type="search" autocomplete="off" spellcheck="false" maxlength="100" placeholder="Name, sequence, receptor or DOI" />
+  <p data-role="status" class="palette-status" aria-live="polite"></p>
+  <ul class="palette-list">
+    {records.map((r) => (
+      <li data-names={r.names} data-sequence={r.sequence} data-start={r.start} data-targets={r.targets} data-refs={r.refs}>
+        <a href={`/compounds/${r.id}`} data-compound={r.id}><strong>{r.name}</strong><small data-detail={r.detail}>{r.detail}</small></a>
+      </li>
+    ))}
+    {families.map((f) => (
+      <li data-names={`${f.data.title} family|${f.id}`} data-sequence="" data-start="1" data-targets="" data-refs="">
+        <a href={`/analogs/${f.id}`}><strong>{f.data.title}</strong><small data-detail={`Family · ${familyMembers(compounds, f.id).length} compounds`}>Family · {familyMembers(compounds, f.id).length} compounds</small></a>
+      </li>
+    ))}
+  </ul>
+  <p class="palette-help" aria-hidden="true"><kbd>↑</kbd> <kbd>↓</kbd> move · <kbd>↵</kbd> open · <kbd>Esc</kbd> close</p>
 </dialog>
 <script>import './islands/nav';</script>

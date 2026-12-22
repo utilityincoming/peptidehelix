@@ -64,7 +64,7 @@ const targets = [...new Set(members.flatMap(m => m.data.receptorProfile?.targets
   path={`/analogs/${family.id}`}
   pageType="CollectionPage"
   mainEntityId={datasetId}
-  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Compounds', path: '/compounds' }, { name: f.title, path: `/analogs/${family.id}` }]}
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Atlas', path: '/atlas' }, { name: f.title, path: `/analogs/${family.id}` }]}
   jsonLd={jsonLd}
 >
   <section class="family-hero">

@@ -1,88 +1,71 @@
 ---
-import { classIds } from '../lib/classes';
-import AtlasExplorer from '../components/AtlasExplorer.astro';
-import AtlasFilters from '../components/AtlasFilters.astro';
-import CompareTray from '../components/CompareTray.astro';
-import Base from '../layouts/Base.astro';
-import PlateCard from '../components/PlateCard.astro';
 import FamilyBrief from '../components/FamilyBrief.astro';
+import ProofStrip from '../components/ProofStrip.astro';
+import Base from '../layouts/Base.astro';
 import { allCompounds, allFamilies, familyMembers } from '../lib/compounds';
-import InstrumentIcon from '../components/InstrumentIcon.astro';
-import { plateLabel } from '../lib/plate';
+import { datasetCoverage } from '../lib/dataset';
+import { RULES } from '../lib/rules';
+import { datasetNode, DATASET_ID } from '../lib/seo/jsonld';
 
-const all = await allCompounds();
-const families = await allFamilies();
-const familyTitle = (slug: string | null) => families.find((f) => f.id === slug)?.data.title ?? 'Other compounds';
-// The atlas in plate order.
-const plates = [...all].sort((a, b) => (a.data.plate ?? 999) - (b.data.plate ?? 999) || a.data.name.localeCompare(b.data.name));
-const featured = familyMembers(all, 'glp-1');
-const hero = all.find((c) => c.id === 'semaglutide');
-const heroStruct = hero?.data.structure;
-const heroSource = heroStruct && heroStruct.source === 'pdb' ? `PDB ${heroStruct.id}${heroStruct.chain ? ` chain ${heroStruct.chain}` : ''}` : null;
-
-const featuredFamily = families.find((f) => f.id === 'glp-1');
+const [all, families, coverage] = await Promise.all([allCompounds(), allFamilies(), datasetCoverage()]);
+const hero = all.find((c) => c.id === 'semaglutide')!;
+const s = hero.data.structure;
+const heroSource = s.source === 'pdb' ? `PDB ${s.id}${s.chain ? ` chain ${s.chain}` : ''}` : null;
+const featured = families.find((f) => f.id === 'glp-1')!;
+const topRules = RULES.slice(0, 4);
 ---
 <Base
-  title="Every sequence is cited. The build fails otherwise."
-  description="Every sequence is cited. The build fails otherwise."
+  title="PeptideHelix: cited peptide sequence and structure atlas"
+  description={`Every sequence is cited, or the build fails. A reference atlas of ${coverage.compounds} peptides with sequences, formulas, masses, structures and receptor targets linked to their sources.`}
   path="/"
-  folioTotal={5}
+  aboutIds={[DATASET_ID]}
+  jsonLd={[datasetNode(coverage)]}
 >
-  <section class="family-hero home-hero">
-    <div class="hero-copy"><p class="eyelabel" data-plates={String(plates.length).padStart(3, '0')}>Structure atlas</p>
-      <h1>Every sequence is cited. The build fails otherwise.</h1>
-      <p>Each mass is recomputed from the cited sequence, and known gaps are published on the About page.</p>
-      <a class="action-link" href="/compounds">Browse compound atlas <InstrumentIcon name="arrow" /></a>
+  <section class="home-hero" aria-labelledby="hero-h">
+    <div class="hero-copy">
+      <h1 id="hero-h">Every sequence is cited. The build fails otherwise.</h1>
+      <p>A reference atlas of peptide sequence and structure. Masses are recomputed from the cited sequence, and <a href="/methodology#gaps-h">known gaps</a> are published.</p>
+      <p class="hero-actions">
+        <a class="control primary" href="/atlas">Open the atlas</a>
+        <a class="control" href="/methodology">How the build checks citations</a>
+      </p>
     </div>
-    {hero && hero.data.plate !== undefined && <figure class="ribbon-stage">
+    <figure class="ribbon-stage">
       <a href={`/compounds/${hero.id}`}><img src="/semaglutide-ribbon.webp" srcset="/semaglutide-ribbon-small.webp 640w, /semaglutide-ribbon.webp 1200w" sizes="(max-width: 760px) min(88vw, 373px), min(42vw, 580px)" alt="Semaglutide backbone ribbon from PDB 4ZGM chain B" width="1200" height="720" fetchpriority="high"/></a>
       <figcaption>{hero.data.name} · {heroSource}</figcaption>
-    </figure>}
+    </figure>
   </section>
-  <section class="family-links" aria-label="Analog families">{families.filter(f => ['ghrh', 'glp-1', 'glp-2'].includes(f.id)).map(f => <a href={`/analogs/${f.id}`}><span>{f.data.title}</span><small>{familyMembers(all,f.id).length} aligned peptides</small><InstrumentIcon name="arrow" /></a>)}</section>
-  <section aria-labelledby="search-h" class="atlas-sheet mb-12">
-    <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
-      <h2 id="search-h" class="text-xl font-semibold">Plates</h2>
-      <a href="/compare" class="font-medium text-sm">Compare peptides →</a>
-    </div>
-    <ph-search class="block" data-atlas>
-      <div data-role="controls" hidden>
-        <label for="q" class="min-[761px]:sr-only">Search by name, alias, class, sequence or plate number</label>
-        <div class="atlas-query">
-          <InstrumentIcon name="search" />
-          <input id="q" placeholder="Search by name, alias, class, sequence or plate number" type="search" autocomplete="off" maxlength="100" />
-        </div>
-        <AtlasFilters />
-        <div class="atlas-count">
-          <button hidden type="button" class="control" data-reset>Reset filters</button>
-          <p data-role="status" aria-live="polite">Showing {plates.length} of {plates.length} plates</p>
-        </div>
-      </div>
-      <AtlasExplorer plates={plates} families={families} />
-      <ul class="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {plates.map((c) => (
-          <li data-plate={c.id} data-family={c.data.family ?? 'other'} data-structure={c.data.structure.source === 'pdb' ? 'pdb' : c.data.structure.source === 'none' && c.data.structure.sequenceOnly ? 'sequence' : 'none'}
-            data-chemistry={classIds(c.data).join(' ')}
-            data-search={[c.data.name, ...c.data.aliases, c.data.class, c.data.sequence, c.data.plate !== undefined ? plateLabel(c.data.plate) : ''].join(' ')} class="list-none">
-            <PlateCard c={c} familyTitle={familyTitle(c.data.family)} />
-          </li>
-        ))}
-      </ul>
-    </ph-search>
-    <CompareTray />
+  <ProofStrip />
+
+  <section aria-labelledby="families-h">
+    <h2 id="families-h">Families</h2>
+    <ul class="family-index">
+      {families.map((f) => (
+        <li>
+          <h3><a href={`/analogs/${f.id}`}>{f.data.title}</a></h3>
+          <p>{f.data.description}</p>
+          <span>{familyMembers(all, f.id).length} compounds</span>
+        </li>
+      ))}
+    </ul>
   </section>
 
-  <section aria-labelledby="tree-h" class="mb-12">
-    <h2 id="tree-h" class="text-xl font-semibold mb-3">Featured family: {featuredFamily?.data.title.toLowerCase() ?? 'incretin peptides'}</h2>
-    <FamilyBrief members={featured} all={all} />
-    <p class="mt-4 text-sm"><a href="/analogs/glp-1">See the full lineage graph and aligned sequences →</a></p>
+  <section aria-labelledby="fails-h">
+    <h2 id="fails-h">What fails the build</h2>
+    <ul class="fail-list">
+      {topRules.map((r) => <li><h3><a href={`/methodology#${r.id}`}>{r.title}</a></h3><p>{r.detail}</p></li>)}
+    </ul>
+    <p><a href="/methodology#rules-h">See all {RULES.length} rules with the checker's output</a></p>
+  </section>
+
+  <section aria-labelledby="tree-h">
+    <h2 id="tree-h">Lineage: {featured.data.title}</h2>
+    <FamilyBrief members={familyMembers(all, 'glp-1')} all={all} />
+    <p><a href="/analogs/glp-1">Open the lineage graph and aligned sequences</a></p>
   </section>
 
   <section aria-labelledby="tools-h">
-    <h2 id="tools-h" class="text-xl font-semibold mb-2">Tools</h2>
-    <p class="text-sm"><a href="/mass-check">Mass check</a>: compare a reported mass with the expected mass for a sequence.</p>
+    <h2 id="tools-h">Tools</h2>
+    <p><a href="/mass-check">Mass check</a>: compare a reported mass with the expected mass for a sequence. <a href="/compare">Compare</a>: align two to four peptides and compare their properties.</p>
   </section>
 </Base>
-<script>
-  import '../components/islands/search';
-</script>
