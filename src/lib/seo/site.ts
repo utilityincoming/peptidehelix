@@ -8,6 +8,9 @@ export const DISCLAIMER = 'For research and education, not medical advice.';
 export const MAINTAINER = 'PeptideHelix maintainer';
 export const CONTACT_EMAIL = 'maintainer@peptidehelix.com';
 
+/** Licence for the compiled data and text. Source records, code, and the name and mark are not covered. */
+export const DATA_LICENSE = { name: 'CC BY 4.0', url: 'https://creativecommons.org/licenses/by/4.0/' } as const;
+
 /** Stable JSON-LD node ids. Never change these once published. */
 export const ORG_ID = `${SITE_URL}/#organization`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;

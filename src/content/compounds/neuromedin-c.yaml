@@ -60,3 +60,15 @@ references:
 summary: Neuromedin-C spans residues 41–50 of the human GRP precursor. The 10-residue sequence begins with
   GNH and ends with HLM carrying a C-terminal amide.
 class: Human GRP precursor product
+
+todos:
+  - "No reported half-life was found in PubMed (searched 2026-12-22)."
+
+receptorProfile:
+  targets: ["GRP"]
+  summary: "Binds the guinea pig GRP-type bombesin receptor with the same affinity rank as GRP."
+  citation:
+    source: pmid
+    id: "1325907"
+    url: https://pubmed.ncbi.nlm.nih.gov/1325907/
+    note: "\"The relative order of ligand affinity, GRP = neuromedin C much greater than neuromedin B\". The cloned receptor is from guinea pig uterus."

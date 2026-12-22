@@ -61,3 +61,20 @@ references:
 summary: Neurokinin A spans residues 98–107 of the human TAC1 precursor. The 10-residue sequence begins with
   HKT and ends with GLM carrying a C-terminal amide.
 class: Human TAC1 precursor product
+
+halfLife:
+  summary: "Less than 2 minutes in plasma, in guinea pigs."
+  citation:
+    source: pmid
+    id: "2825041"
+    url: https://pubmed.ncbi.nlm.nih.gov/2825041/
+    note: "\"The plasma half-life of NKA-LI was less than 2 min\". LI is like immunoreactivity."
+
+receptorProfile:
+  targets: ["NK2"]
+  summary: "Activates the human neurokinin 2 receptor."
+  citation:
+    source: pmid
+    id: "35882833"
+    url: https://pubmed.ncbi.nlm.nih.gov/35882833/
+    note: "Title: \"Structural insights into the activation of neurokinin 2 receptor by neurokinin A.\" PDB 7XWO: \"Neurokinin A bound to active human neurokinin 2 receptor\"."

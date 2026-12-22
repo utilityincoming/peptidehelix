@@ -63,3 +63,15 @@ references:
 summary: Pituitary adenylate cyclase-activating polypeptide 27 spans residues 132–158 of the human ADCYAP1
   precursor. The 27-residue sequence begins with HSD and ends with AVL carrying a C-terminal amide.
 class: Human ADCYAP1 precursor product
+
+todos:
+  - "PMID 18353507 reports that PACAP27 \"was stable\" in human plasma in vitro, without a half-life."
+
+receptorProfile:
+  targets: ["PAC1", "VPAC1"]
+  summary: "Bound to active PAC1 and VPAC1 receptors in cryo-EM structures."
+  citation:
+    source: pmid
+    id: "36385145"
+    url: https://pubmed.ncbi.nlm.nih.gov/36385145/
+    note: "\"structures of active, Gs-coupled, VIP-VPAC1R, PACAP27-VPAC1R, and PACAP27-PAC1R complexes\" (PDB 8E3X, 8E3Y)."

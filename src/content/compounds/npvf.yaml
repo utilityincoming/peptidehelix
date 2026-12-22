@@ -36,3 +36,15 @@ references:
 summary: Neuropeptide NPVF spans residues 124–131 of the human NPVF precursor. The 8-residue sequence begins
   with VPN and ends with QRF carrying a C-terminal amide.
 class: Human NPVF precursor product
+
+todos:
+  - "No reported half-life was found in PubMed (searched 2026-12-22)."
+
+receptorProfile:
+  targets: ["NPFF1"]
+  summary: "Endogenous ligand of GPR147, also named NPFF1."
+  citation:
+    source: pmid
+    id: "20027225"
+    url: https://pubmed.ncbi.nlm.nih.gov/20027225/
+    note: "Title: \"Identification of human GnIH homologs, RFRP-1 and RFRP-3, and the cognate receptor, GPR147\". The abstract gives RFRP-3 as VPNLPQRF-NH2, the sequence of this record."

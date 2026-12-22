@@ -35,3 +35,15 @@ references:
 summary: Beta-neoendorphin spans residues 175–183 of the human PDYN precursor. The 9-residue sequence begins
   with YGG and ends with KYP.
 class: Human PDYN precursor product
+
+todos:
+  - "No reported half-life was found in PubMed (searched 2026-12-22)."
+
+receptorProfile:
+  targets: ["Delta opioid", "Kappa opioid", "Mu opioid"]
+  summary: "Binds the cloned kappa, delta and mu opioid receptors, with a preference for kappa."
+  citation:
+    source: pmid
+    id: "8624732"
+    url: https://pubmed.ncbi.nlm.nih.gov/8624732/
+    note: "\"While dynorphin A peptides and alpha- and beta-neoendorphin have a preference for kappa, they also bind the cloned delta and mu receptors.\""

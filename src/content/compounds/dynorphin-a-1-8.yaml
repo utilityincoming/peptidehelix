@@ -53,3 +53,15 @@ references:
 summary: Dynorphin A(1-8) spans residues 207–214 of the human PDYN precursor. The 8-residue sequence begins
   with YGG and ends with RRI.
 class: Human PDYN precursor product
+
+todos:
+  - "No reported half-life was found in PubMed (searched 2026-12-22)."
+
+receptorProfile:
+  targets: ["Kappa opioid"]
+  summary: "Binds kappa opioid receptors in rat neurohypophysis membranes."
+  citation:
+    source: pmid
+    id: "2871501"
+    url: https://pubmed.ncbi.nlm.nih.gov/2871501/
+    note: "Title: \"Dynorphin 1-8 binds to opiate kappa receptors in the neurohypophysis.\" Described as \"a preferential kappa agonist\"."

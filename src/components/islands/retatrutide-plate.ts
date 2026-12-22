@@ -1,7 +1,7 @@
 /**
  * Plate interactions for one compound page: residue keyboard, pinned note,
  * and an on-demand 3D viewer. Copy and numbers stay in the server-rendered
- * markup (from buildRetatrutidePlate); this script only reads data attributes.
+ * markup (from src/lib/plate/model.ts); this script only reads data attributes.
  */
 import rendererUrl from '3dmol/build/3Dmol.es6-min.js?url';
 

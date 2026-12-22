@@ -5,11 +5,12 @@
  *  - every JSON-LD block parses, has unique @ids, and its breadcrumbs, formula and dateModified
  *    match visible page content
  *  - no page metadata, robots.txt, sitemap, feed or manifest uses storefront wording
- *  - the home page and /atlas publish the Dataset node
+ *  - the home page and /atlas publish the Dataset node with its licence
  *  - robots.txt points at the sitemap and blocks nothing; llms.txt links only to sitemap URLs
  */
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
+import { DATA_LICENSE } from '../src/lib/seo/site';
 
 const SITE = 'https://peptidehelix.com';
 const dist = join(process.cwd(), 'dist');
@@ -67,6 +68,7 @@ for (const file of pages) {
     descriptions.set(description, rel);
   }
   if (['index', 'atlas'].includes(rel) && !html.includes('"@type":"Dataset"')) fail(`${rel}: no Dataset JSON-LD`);
+  if (['index', 'atlas'].includes(rel) && !html.includes(`"license":"${DATA_LICENSE.url}"`)) fail(`${rel}: Dataset JSON-LD has no licence`);
   if (noindex) {
     if (inSitemap.has(url)) fail(`${rel}: noindex page is listed in sitemap.xml`);
     if (canonical && canonical !== url) fail(`${rel}: noindex page has a cross-page canonical (${canonical})`);

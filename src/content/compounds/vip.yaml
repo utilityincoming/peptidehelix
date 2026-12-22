@@ -52,3 +52,20 @@ references:
 summary: Vasoactive intestinal peptide spans residues 125–152 of the human VIP precursor. The 28-residue sequence
   begins with HSD and ends with ILN carrying a C-terminal amide.
 class: Human VIP precursor product
+
+halfLife:
+  summary: "Disappearance half-time of about 1 minute in plasma, in healthy volunteers."
+  citation:
+    source: pmid
+    id: "730072"
+    url: https://pubmed.ncbi.nlm.nih.gov/730072/
+    note: "\"plasma VIP levels fell strikingly by first order kinetics with an average disappearance half-time of one minute\". Four healthy volunteers."
+
+receptorProfile:
+  targets: ["VPAC1", "VPAC2"]
+  summary: "Recognised by the VPAC1 and VPAC2 receptors."
+  citation:
+    source: pmid
+    id: "8933357"
+    url: https://pubmed.ncbi.nlm.nih.gov/8933357/
+    note: "\"two structurally distinct receptors which recognize PACAP and VIP peptides with similar affinities (PACAP/VIP R-1, PACAP/VIP R-2)\". R-1 is VPAC1 and R-2 is VPAC2. IC50 for VIP at R-2 was 9.4 nM."

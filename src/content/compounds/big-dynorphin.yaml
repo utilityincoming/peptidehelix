@@ -36,3 +36,15 @@ references:
 summary: Big dynorphin spans residues 207–238 of the human PDYN precursor. The 32-residue sequence begins with
   YGG and ends with VVT.
 class: Human PDYN precursor product
+
+todos:
+  - "No reported half-life was found in PubMed (searched 2026-12-22)."
+
+receptorProfile:
+  targets: ["Kappa opioid"]
+  summary: "Activates G proteins through the human kappa opioid receptor."
+  citation:
+    source: pmid
+    id: "16515546"
+    url: https://pubmed.ncbi.nlm.nih.gov/16515546/
+    note: "\"Big Dyn activated G proteins through KOR with much greater potency, efficacy and selectivity than other dynorphins.\" The abstract says human KOR was used."

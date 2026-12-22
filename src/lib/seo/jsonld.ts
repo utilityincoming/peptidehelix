@@ -2,7 +2,7 @@ import type { Compound } from '../schema';
 import type { Derived } from '../compound';
 import { collectCitations } from '../citations';
 import type { Coverage } from '../coverage';
-import { ORG_ID, ORG_SAME_AS, SITE_DESCRIPTION, SITE_NAME, SITE_URL, WEBSITE_ID, abs } from './site';
+import { DATA_LICENSE, ORG_ID, ORG_SAME_AS, SITE_DESCRIPTION, SITE_NAME, SITE_URL, WEBSITE_ID, abs } from './site';
 
 type Node = Record<string, unknown>;
 export interface Crumb { name: string; path: string }
@@ -122,7 +122,7 @@ export const DATASET_ID = `${SITE_URL}/#dataset`;
 
 /**
  * The atlas as a schema.org Dataset, published on the home page and /atlas under one @id.
- * No `license`: none has been stated for the data, so none is claimed.
+ * `license` covers the compiled dataset; the About page states what it leaves out.
  */
 export function datasetNode(c: Coverage): Node {
   return {
@@ -133,6 +133,8 @@ export function datasetNode(c: Coverage): Node {
     url: abs('/atlas'),
     creator: { '@id': ORG_ID },
     publisher: { '@id': ORG_ID },
+    license: DATA_LICENSE.url,
+    creditText: SITE_NAME,
     isAccessibleForFree: true,
     inLanguage: 'en',
     keywords: ['peptide sequence', 'peptide structure', 'molecular mass', 'post-translational modification', 'receptor target'],

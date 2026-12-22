@@ -43,3 +43,20 @@ references:
 summary: Met-enkephalin spans residues 100–104 of the human PENK precursor. The 5-residue sequence begins with
   YGG and ends with GFM.
 class: Human PENK precursor product
+
+halfLife:
+  summary: "12.8 minutes in human plasma, in vitro."
+  citation:
+    source: pmid
+    id: "3215483"
+    url: https://pubmed.ncbi.nlm.nih.gov/3215483/
+    note: "\"showing a half-life, Km and Vmax of 12.8 +/- 2.5 min\". Platelet-poor plasma diluted 1:9 in buffer."
+
+receptorProfile:
+  targets: ["Delta opioid"]
+  summary: "Selective for the cloned delta opioid receptor in binding assays."
+  citation:
+    source: pmid
+    id: "8624732"
+    url: https://pubmed.ncbi.nlm.nih.gov/8624732/
+    note: "\"Short ProEnk peptides, such as Leu- and Met-enkephalin are selective for delta\". Receptors were cloned and expressed in COS-1 cells."

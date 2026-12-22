@@ -43,3 +43,15 @@ references:
 summary: Intestinal peptide PHM-27 spans residues 81–107 of the human VIP precursor. The 27-residue sequence
   begins with HAD and ends with SLM carrying a C-terminal amide.
 class: Human VIP precursor product
+
+todos:
+  - "PMID 6413241 reports a half-life of 3.1 min for PHI, not PHM, so it is not used here."
+
+receptorProfile:
+  targets: ["Calcitonin"]
+  summary: "Agonist of the human calcitonin receptor."
+  citation:
+    source: pmid
+    id: "15013843"
+    url: https://pubmed.ncbi.nlm.nih.gov/15013843/
+    note: "\"PHM-27 was a potent agonist at the hCTr, with similar efficacy as human calcitonin, and a potency of 11 nM.\""

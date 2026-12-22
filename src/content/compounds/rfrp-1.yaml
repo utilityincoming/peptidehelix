@@ -44,3 +44,15 @@ references:
 summary: Neuropeptide RFRP-1 spans residues 81–92 of the human NPVF precursor. The 12-residue sequence begins
   with MPH and ends with LRF carrying a C-terminal amide.
 class: Human NPVF precursor product
+
+todos:
+  - "No reported half-life was found in PubMed (searched 2026-12-22)."
+
+receptorProfile:
+  targets: ["NPFF1"]
+  summary: "Endogenous ligand of GPR147, also named NPFF1."
+  citation:
+    source: pmid
+    id: "20027225"
+    url: https://pubmed.ncbi.nlm.nih.gov/20027225/
+    note: "Title: \"Identification of human GnIH homologs, RFRP-1 and RFRP-3, and the cognate receptor, GPR147\". The abstract gives RFRP-1 as MPHSFANLPLRF-NH2, the sequence of this record."

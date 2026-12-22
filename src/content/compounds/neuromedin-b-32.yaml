@@ -35,3 +35,7 @@ references:
 summary: Neuromedin-B-32 spans residues 25–56 of the human NMB precursor. The 32-residue sequence begins with
   APL and ends with HFM carrying a C-terminal amide.
 class: Human NMB precursor product
+
+todos:
+  - "No receptor target is recorded. PDB 8H0P shows neuromedin B-30, not B-32, bound to the neuromedin B receptor."
+  - "No reported half-life was found in PubMed (searched 2026-12-22)."

@@ -36,3 +36,7 @@ references:
 summary: PENK(114-133) spans residues 114–133 of the human PENK precursor. The 20-residue sequence begins with
   MDE and ends with ILA.
 class: Human PENK precursor product
+
+todos:
+  - "No source naming a receptor for this peptide was found."
+  - "No reported half-life was found in PubMed (searched 2026-12-22)."

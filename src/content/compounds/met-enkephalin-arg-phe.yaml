@@ -37,3 +37,20 @@ references:
 summary: Met-enkephalin-Arg-Phe spans residues 261–267 of the human PENK precursor. The 7-residue sequence
   begins with YGG and ends with MRF.
 class: Human PENK precursor product
+
+halfLife:
+  summary: "About 45 seconds in vivo and 68 seconds in vitro in rabbit plasma, for the iodine-125 labelled peptide."
+  citation:
+    source: pmid
+    id: "6343745"
+    url: https://pubmed.ncbi.nlm.nih.gov/6343745/
+    note: "\"The biological half life (T 1/2) of 125I-YGGFMRF in rabbit plasma was about 45 seconds (in vivo) and 1 minute and 8 seconds (in vitro).\""
+
+receptorProfile:
+  targets: ["Delta opioid", "Kappa opioid", "Mu opioid"]
+  summary: "Binds the cloned mu, delta and kappa opioid receptors with high affinity."
+  citation:
+    source: pmid
+    id: "8624732"
+    url: https://pubmed.ncbi.nlm.nih.gov/8624732/
+    note: "\"C-terminally extended peptides such as Met-Enk-Arg-Gly-Leu and Met-Enk-Arg-Phe have a high affinity to micro, delta and kappa.\" Receptors were cloned and expressed in COS-1 cells."

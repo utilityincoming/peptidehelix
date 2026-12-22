@@ -36,3 +36,7 @@ references:
 summary: Neuropeptide BAM20 spans residues 210–229 of the human PENK precursor. The 20-residue sequence begins
   with YGG and ends with QKR.
 class: Human PENK precursor product
+
+todos:
+  - "No receptor target is recorded. PMID 8624732 reports that \"the BAM peptides\" bind all three opioid receptors, but the abstract does not name BAM20."
+  - "No reported half-life was found in PubMed (searched 2026-12-22)."

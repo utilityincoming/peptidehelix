@@ -36,3 +36,16 @@ references:
 summary: Neuropeptide BAM22 spans residues 210–231 of the human PENK precursor. The 22-residue sequence begins
   with YGG and ends with RYG.
 class: Human PENK precursor product
+
+todos:
+  - "PMID 16682504 also describes BAM22 as a shared ligand of opioid receptors. Only MRGPRX1 is recorded as a target."
+  - "No reported half-life was found in PubMed (searched 2026-12-22)."
+
+receptorProfile:
+  targets: ["MRGPRX1"]
+  summary: "Ligand of the MRGPRX1 receptor."
+  citation:
+    source: uniprot
+    id: "P01210"
+    url: https://www.uniprot.org/uniprotkb/P01210
+    note: "UniProt function comment for Neuropeptide BAM22: \"acting as a ligand for MRGPRX1 receptor\", citing PMID 11850634."

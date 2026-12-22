@@ -2,28 +2,36 @@ import { readFileSync } from 'node:fs';
 import { parse } from 'yaml';
 import { describe, expect, it } from 'vitest';
 import { derive } from '../../src/lib/compound';
-import { buildRetatrutidePlate, GLOSSARY, LEGEND, WHEEL_NOTE } from '../../src/lib/plate/retatrutide';
-import { bareAccession, signed } from '../../src/lib/plate/model';
+import { isoelectricPoint, netChargeAtPH } from '../../src/lib/chem';
+import { WHEEL_NOTE } from '../../src/lib/plate/retatrutide';
+import { bareAccession, buildChargeChart, buildResidues, LEGEND, segmentWheels, signed } from '../../src/lib/plate/model';
 import { projectCa, retrievalDate } from '../../src/lib/plate/trace';
 import type { Compound } from '../../src/lib/schema';
 
 const record = parse(readFileSync('src/content/compounds/retatrutide.yaml', 'utf8')) as Compound;
 record.numbering = { start: 1 };
 const derived = derive(record);
-const plate = buildRetatrutidePlate(record, derived);
+/** The view model ComparisonPlate builds for this record. */
+function build(modeled?: Set<number>) {
+  const residues = buildResidues(record, derived, modeled, '8YW3');
+  const modified = new Set(residues.filter((r) => r.modified).map((r) => r.index));
+  const pins = new Map(residues.map((r) => [r.index, r.pin]));
+  return {
+    residues,
+    wheels: segmentWheels(derived.tokens, derived.numbers, modified, pins, modeled ?? null),
+    charge: buildChargeChart(derived.tokens, derived.charge),
+  };
+}
+const plate = build();
 
 describe('retatrutide plate', () => {
   it('computes the published properties from the sequence and modifications', () => {
-    const byLabel = Object.fromEntries(plate.properties.map((row) => [row.label, row.value]));
-    expect(byLabel).toEqual({
-      Residues: '39',
-      'Average mass': '4731.35 Da',
-      'Monoisotopic mass': '4728.4718 Da',
-      pI: '4.25',
-      'Net charge at pH 7.4': '−2.45',
-      Formula: 'C221H342N46O68',
-    });
-    expect(plate.lede[2]).toBe('Its molecular formula is C221H342N46O68.');
+    expect(derived.tokens).toHaveLength(39);
+    expect(derived.average.toFixed(2)).toBe('4731.35');
+    expect(derived.monoisotopic.toFixed(4)).toBe('4728.4718');
+    expect(derived.formulaString).toBe('C221H342N46O68');
+    expect(isoelectricPoint(derived.tokens, derived.charge).toFixed(2)).toBe('4.25');
+    expect(signed(netChargeAtPH(derived.tokens, 7.4, derived.charge), 2)).toBe('−2.45');
   });
 
   it('keeps the charge table and the pI caption on the same Henderson–Hasselbalch curve', () => {
@@ -59,7 +67,6 @@ describe('retatrutide plate', () => {
     expect(plate.residues[16].note).toBe('Lys ε-amine acylated with a C20 fatty diacid via a γ-Glu and one AEEA spacer');
     expect(plate.residues[38].note).toBe('C-terminal Ser amide');
     expect(LEGEND).toContain('* non-standard');
-    expect(GLOSSARY).toContain('α-methyl-leucine');
   });
 
   it('splits the wheel at 18 and 19 without inventing a GIP substitution list', () => {
@@ -104,7 +111,7 @@ describe('retatrutide plate', () => {
     expect(record.structure.source === 'pdb' && record.structure.note).toMatch(/residues 1–30 only/);
     const pdb = readFileSync('public/structures/8yw3-P.pdb', 'utf8');
     expect(retrievalDate(pdb)).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-    const modeled = buildRetatrutidePlate(record, derived, new Set(trace.map((p) => p.resi)), '8YW3');
+    const modeled = build(new Set(trace.map((p) => p.resi)));
     expect(modeled.residues[0].pin).not.toContain('not in 8YW3');
     expect(modeled.residues[30].pin).toContain('not in 8YW3');
     expect(bareAccession('ChEMBL', 'ChEMBL CHEMBL5095485')).toBe('CHEMBL5095485');

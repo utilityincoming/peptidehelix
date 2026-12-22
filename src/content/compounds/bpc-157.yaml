@@ -71,3 +71,12 @@ todos:
     is paywalled and its abstract does not state the sequence, so it is not cited for the sequence;
     the sequence is cited to PubChem and an open-access 2017 paper from the same group.
   - PDB "no entry" claim reflects RCSB sequence and motif searches on 2026-12-08; recheck periodically.
+  - "No receptor target is recorded. No binding study that names a receptor was found."
+
+halfLife:
+  summary: "Elimination half-life of less than 30 minutes, in rats and beagle dogs."
+  citation:
+    source: pmid
+    id: "36588717"
+    url: https://pubmed.ncbi.nlm.nih.gov/36588717/
+    note: "\"the elimination half-life (t1/2) of prototype BPC157 was less than 30 min\". Measured in rats and beagle dogs."
