@@ -14,7 +14,7 @@ ask only if the amendment would relax the out-of-scope tier.
   They are reported values, never framed as a benefit, indication or reason to use a compound.
 - Three tiers. Chemistry and structure are stated on every page. Price, vial size, availability,
   lot, purity, testing laboratory, certificate of analysis and shipping appear only in commerce
-  surfaces (`commerce` on a compound record, the material panel, and the Trust page). Dosage, route,
+  surfaces (`commerce` on a compound record and the material panel). Dosage, route,
   frequency, cycle length, human-use efficacy, vendor comparisons and affiliate links are excluded
   everywhere, including commerce surfaces.
 - The scope check scans prose. A `commerce:` block and a `commerce:start` / `commerce:end` region are
@@ -33,6 +33,7 @@ ask only if the amendment would relax the out-of-scope tier.
 - An item is `in_stock` only with a lot number, purity, laboratory, test date and a certificate PDF on file. The schema
   enforces it. Leave an unknown lot field out; never write a placeholder.
 - No record carries a `commerce` block at present. Only `bpc-157` and `ghk-cu` may (`SOLD_SLUGS`), and only at the owner's request.
+  The site has no checkout and no server functions; `/trust` states the maintainer and contact address only.
 - The footer closes with a copyright line only: no disclaimer, research-use label or build details. The research-use
   label (`RUO_LABEL`) appears on the product panels, `DISCLAIMER` on embeds and in `llms.txt`, and the About page
   carries the scope note.

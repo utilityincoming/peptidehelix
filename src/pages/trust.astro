@@ -2,18 +2,11 @@
 import Base from '../layouts/Base.astro';
 import { CONTACT_EMAIL, MAINTAINER } from '../lib/seo/site';
 ---
-<Base title="Maintainer, contact and fulfilment terms" description="Who maintains PeptideHelix, how to make contact, and the fulfilment terms for catalogue material." path="/trust" pageType="AboutPage"
-  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Trust', path: '/trust' }]}>
+<Base title="Maintainer and contact" description="Who maintains PeptideHelix, and the address for corrections and questions about a record." path="/trust" pageType="AboutPage"
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Maintainer and contact', path: '/trust' }]}>
   <article class="max-w-3xl">
-    <h1 class="text-3xl font-bold">Maintainer and terms</h1>
+    <h1 class="text-3xl font-bold">Maintainer and contact</h1>
     <p class="mt-3 text-sm">Maintainer: {MAINTAINER}. <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
-    <ul class="mt-4 list-disc pl-5 space-y-1">
-      <li>Orders placed on a business day are dispatched within two business days.</li>
-      <li>Parcels ship from the United States.</li>
-      <li>A tracking number is emailed when the carrier scans the parcel.</li>
-      <li>If a parcel is lost in transit, we reship or refund after the carrier confirms the loss.</li>
-      <li>A declined card leaves the order unpaid and nothing is dispatched.</li>
-      <li>Returns: unopened vials may be returned within 30 days of delivery.</li>
-    </ul>
+    <p class="mt-3">To report an error, name the record and the source that disagrees with it. Reuse terms are under <a href="/about#licence-h">Data licence</a>.</p>
   </article>
 </Base>
