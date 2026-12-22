@@ -64,16 +64,14 @@
   [data-sheet] .nav-routes a { padding: 10px 6px; }
 }
 
-/* Footer: identity, three link columns, one closing line. */
+/* Footer: identity, three link columns, a copyright line. */
 [data-sheet] .footer-grid { display: grid; grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); gap: 32px; padding-block: 40px 24px; }
 [data-sheet] footer :is(p, a, li):not(.wordmark) { font-family: var(--font-sans); font-style: normal; letter-spacing: 0; text-transform: none; }
 [data-sheet] .footer-tagline { max-width: 42ch; margin-top: 12px; color: var(--ink); font-size: 14px; line-height: 1.6; }
 [data-sheet] .footer-title { margin: 0 0 4px; color: var(--ink); font-size: 13px; font-weight: 600; line-height: 24px; }
 [data-sheet] .footer-links a { display: inline-block; padding-block: 4px; color: var(--muted); font-size: 13px; line-height: 20px; text-decoration: none; }
 [data-sheet] .footer-links a:hover { color: var(--ink); text-decoration: underline; }
-[data-sheet] .footer-close { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 32px; padding-top: 16px; border-top: 1px solid var(--rule-hair); }
-[data-sheet] .footer-close > div { display: flex; flex-wrap: wrap; gap: 4px 6px; }
-[data-sheet] .footer-close :is(p, code) { color: var(--muted); font-size: 12px; line-height: 1.5; }
+[data-sheet] .footer-close { grid-column: 1 / -1; padding-top: 16px; border-top: 1px solid var(--rule-hair); color: var(--muted); font-size: 12px; line-height: 1.5; }
 @media (max-width: 760px) {
   [data-sheet] .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
   [data-sheet] .footer-grid > :first-child { grid-column: 1 / -1; }

@@ -1,10 +1,10 @@
 /**
- * The research-use sentence is one constant. The footer renders the short form
- * (RUO_LABEL_SHORT). Source files must not invent a second phrasing.
+ * The research-use sentence is one constant, shown on the product panels only.
+ * Source files must not invent a second phrasing.
  */
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
-import { RUO_LABEL, RUO_LABEL_SHORT } from '../src/lib/ruo';
+import { RUO_LABEL } from '../src/lib/ruo';
 
 const root = process.cwd();
 const fail = (m: string) => { console.error(m); process.exitCode = 1; };
@@ -31,21 +31,17 @@ for (const file of [...walk(join(root, 'src')), ...walk(join(root, 'api'))]) {
 }
 
 const dist = join(root, 'dist');
-const footerTag = `<p data-ruo="footer">${RUO_LABEL_SHORT}</p>`;
 const surfaces: [string, string, string][] = [
-  ['index.html', 'data-ruo="footer"', footerTag],
   ['compounds/bpc-157.html', 'data-ruo="panel"', RUO_LABEL],
   ['compounds/ghk-cu.html', 'data-ruo="panel"', RUO_LABEL],
 ];
 for (const [file, marker, expectedText] of surfaces) {
   const html = readFileSync(join(dist, file), 'utf8');
   if (!html.includes(marker) || !html.includes(expectedText)) fail(`${file} is missing the research-use label at ${marker}`);
-  if (!html.includes(footerTag)) fail(`${file}: footer is missing the short research-use label`);
   for (const match of html.matchAll(/research use only/gi)) {
     const start = (match.index ?? 0) - 'For laboratory '.length;
     const full = html.startsWith(RUO_LABEL, start);
-    const footer = html.startsWith(footerTag, start - '<p data-ruo="footer">'.length);
-    if (!full && !footer) fail(`${file}: research-use phrasing is not the canonical label`);
+    if (!full) fail(`${file}: research-use phrasing is not the canonical label`);
   }
 }
 

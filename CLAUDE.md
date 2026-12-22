@@ -32,7 +32,9 @@ ask only if the amendment would relax the out-of-scope tier.
   a pragma (`ruo:ignore-next-line -- reason`) silences only this layer.
 - An item is `in_stock` only with a lot number, purity, laboratory, test date and a certificate PDF on file. The schema
   enforces it. Leave an unknown lot field out; never write a placeholder.
-- Site-wide footer: "For research and education, not medical advice." (`DISCLAIMER`), then the short research-use label (`RUO_LABEL_SHORT`). The About page keeps the fuller scope note.
+- The footer closes with a copyright line only: no disclaimer, research-use label or build details. The research-use
+  label (`RUO_LABEL`) appears on the product panels, `DISCLAIMER` on embeds and in `llms.txt`, and the About page
+  carries the scope note.
 - Page metadata (`<title>`, descriptions, OpenGraph, `robots.txt`, sitemap, feed, manifest) describes the citation atlas,
   never a shop. `scripts/check-seo-dist.ts` fails the build on storefront wording there.
 
