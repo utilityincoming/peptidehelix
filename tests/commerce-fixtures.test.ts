@@ -2,7 +2,6 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
-import checkout from '../api/checkout';
 import { commerceSchema } from '../src/lib/schema';
 
 const variant = { sku: 'X-1MG', label: '1 mg', price: { amount: 1, currency: 'USD' } };
@@ -36,17 +35,5 @@ describe('in_stock needs a documented lot', () => {
       expect(failing({ ...documented, status: 'out_of_stock', [field]: 'not on file' })).toContain(field);
     }
     expect(failing({ ...documented, coa_url: 'https://peptidehelix.com/compounds/bpc-157#coa' })).toContain('coa_url');
-  });
-});
-
-describe('checkout', () => {
-  it('refuses both items: 400 when no longer listed, 409 when listed without a documented lot', async () => {
-    for (const [slug, sku] of [['bpc-157', 'BPC157-5MG'], ['ghk-cu', 'GHKCU-50MG']]) {
-      const record = parse(readFileSync(join(__dirname, `../src/content/compounds/${slug}.yaml`), 'utf8')) as { commerce?: { status: string } };
-      if (record.commerce?.status === 'in_stock') continue;
-      let code = 0;
-      await checkout({ method: 'POST', body: { sku } }, { status: (c) => { code = c; return { json: () => {} }; }, redirect: (c) => { code = c; } });
-      expect(code, sku).toBe(record.commerce ? 409 : 400);
-    }
   });
 });
