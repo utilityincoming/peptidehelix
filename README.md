@@ -16,6 +16,7 @@ Astro (static) + TypeScript + Tailwind, deployed on Vercel.
 | `npm run typecheck` | `astro check` |
 | `npm run check:data` | Strict schema + cross-record checks; warns on >0.05% mass deviation |
 | `npm run lint:scope` | Banned-term compliance scan (see `scripts/scope-terms.ts`, `scope-allowlist.json`) |
+| `npm run check:prose` | Advisory prose report; add `-- --mode=block` to exit 1 on errors |
 | `npm run build` | Runs `check:data` and `lint:scope`, builds, then scope-lints the generated HTML |
 | `npm run serve:dist` | Serve `dist/` with the `vercel.json` headers (CSP) for local testing (port: `npm run serve:dist -- 5000`) |
 | `npx tsx scripts/fetch-structures.ts` | Re-extract PDB chains into `public/structures/` after data changes |

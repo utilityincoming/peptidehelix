@@ -1,0 +1,40 @@
+# Fails on main when a prose rule of severity "error" is hit.
+name: RUO prose gate
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/content/**'
+      - 'src/pages/**'
+      - 'src/components/**'
+      - 'src/layouts/**'
+      - 'ruo.rules.json'
+      - 'scope-allowlist.json'
+      - 'scripts/check-prose.ts'
+      - '.github/workflows/ruo-gate.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ruo-gate-main
+  cancel-in-progress: false
+
+jobs:
+  gate:
+    name: Prose guard (blocking)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Scan prose
+        run: node scripts/check-prose.ts --mode=block --gh --summary="$RUNNER_TEMP/ruo.md"
+      - name: Summarise
+        if: always()
+        run: if [ -f "$RUNNER_TEMP/ruo.md" ]; then cat "$RUNNER_TEMP/ruo.md" >> "$GITHUB_STEP_SUMMARY"; fi
