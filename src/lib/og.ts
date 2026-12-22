@@ -80,7 +80,7 @@ export interface OgCompound {
   slug: string;
   name: string;
   className: string;
-  /** "Plate 012 · Incretin peptides" */
+  /** "Plate 012 · Incretin & Glucagon" */
   plateLine: string | null;
   plate: number | null;
   /** "31 res · 4113.58 Da · PDB 4ZGM" */

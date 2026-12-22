@@ -22,7 +22,7 @@ function compoundLine(c: CompoundEntry): string {
 
 function groups(all: CompoundEntry[], families: FamilyEntry[]) {
   return [
-    ...families.map((f) => ({ title: f.data.title, path: `/analogs/${f.id}`, description: oneLine(f.data.description), members: familyMembers(all, f.id) })),
+    ...families.map((f) => ({ title: `${f.data.title} family`, path: `/analogs/${f.id}`, description: oneLine(f.data.description), members: familyMembers(all, f.id) })),
     { title: 'Other compounds', path: null as string | null, description: 'Compounds that are not part of an analog family.', members: all.filter((c) => !c.data.family) },
   ].filter((g) => g.members.length > 0);
 }

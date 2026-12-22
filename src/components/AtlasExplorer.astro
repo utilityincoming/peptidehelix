@@ -12,7 +12,7 @@ const records = plates.map(({ id, data }) => {
   const family = families.find(f => f.id === data.family);
   return {
     id, name: data.name, family: family?.id ?? 'other',
-    group: family?.data.title.replace(/ peptides$/, '') ?? 'Other',
+    group: family?.data.title ?? 'Other',
     reference: family?.data.numbering?.reference === id,
     parent: data.derivedFrom?.slug,
     compared: data.comparedTo.map(r => r.slug),

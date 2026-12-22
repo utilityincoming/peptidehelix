@@ -2,6 +2,8 @@ import { compoundSchema, familySchema, type Compound } from './schema';
 import { checkDerivation } from './lineage';
 import { derive } from './compound';
 import { formatFormula, parseFormula } from './chem/elements';
+import { citationErrors, collectCitations } from './citations';
+import { CLAIM_LABELS, claimsOf } from './coverage';
 
 /** The only records that carry a commerce surface. */
 export const SOLD_SLUGS = ['bpc-157', 'ghk-cu'] as const;
@@ -11,6 +13,9 @@ export interface IntegrityReport { errors: Issue[]; warnings: Issue[]; compounds
 
 /** Relative tolerance between computed and cited masses before warning (0.05%). */
 export const MASS_WARN_FRACTION = 0.0005;
+
+/** Family labels must not end in "peptide(s)", "family" or "analogs". */
+const REDUNDANT_SUFFIX = /\b(peptides?|family|analogs?)\s*$/i;
 
 /**
  * Validate the whole dataset. Errors fail the build; warnings are printed.
@@ -30,10 +35,24 @@ export function checkDataset(raw: { slug: string; data: unknown }[], rawFamilies
   }
   const bySlug = new Map(compounds.map((c) => [c.slug, c.data]));
   const familySlugs = new Set<string>();
+  const familyTitles = new Map<string, string>();
+  const checkCitations = (slug: string, record: unknown) => {
+    for (const { path, citation } of collectCitations(record)) {
+      for (const e of citationErrors(citation)) errors.push({ slug, message: `${path}: ${e}` });
+    }
+  };
   for (const { slug, data } of rawFamilies) {
     const r = familySchema.safeParse(data);
     if (!r.success) for (const i of r.error.issues) errors.push({ slug: `family:${slug}`, message: `schema: ${i.path.join('.') || '(root)'}: ${i.message}` });
-    else familySlugs.add(slug);
+    else {
+      familySlugs.add(slug);
+      checkCitations(`family:${slug}`, r.data);
+      // Every page already says these are peptides: "GHRH", not "GHRH peptides".
+      if (REDUNDANT_SUFFIX.test(r.data.title)) errors.push({ slug: `family:${slug}`, message: `title "${r.data.title}" has a redundant suffix; use the family label alone` });
+      const key = r.data.title.toLowerCase();
+      if (familyTitles.has(key)) errors.push({ slug: `family:${slug}`, message: `title "${r.data.title}" is already used by ${familyTitles.get(key)}` });
+      familyTitles.set(key, slug);
+    }
   }
 
   // derivedFrom must form a forest (nothing circular).
@@ -49,6 +68,8 @@ export function checkDataset(raw: { slug: string; data: unknown }[], rawFamilies
 
   for (const { slug, data: c } of compounds) {
     const err = (message: string) => errors.push({ slug, message });
+    checkCitations(slug, c);
+    for (const claim of claimsOf(c)) if (!claim.citation) err(`uncited claim: ${CLAIM_LABELS[claim.kind].toLowerCase()} has no citation`);
     let d;
     try { d = derive(c); } catch (e) { err(`sequence: ${(e as Error).message}`); continue; }
 

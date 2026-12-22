@@ -42,7 +42,7 @@ const listId = `${abs(`/analogs/${family.id}`)}#compounds`;
 const datasetId = `${abs(`/analogs/${family.id}`)}#dataset`;
 const jsonLd = [{
   '@type': 'Dataset', '@id': datasetId, url: abs(`/analogs/${family.id}`),
-  name: `${f.title} sequence alignment and lineage`, description: f.description,
+  name: `${f.title} family: sequence alignment and lineage`, description: f.description,
   mainEntityOfPage: { '@id': abs(`/analogs/${family.id}`) },
   creator: { '@id': ORG_ID }, mainEntity: { '@id': listId },
   variableMeasured: ['Amino acid sequence', 'Reference residue number', 'Sequence identity', 'Chemical modification'],
@@ -59,7 +59,7 @@ const primary = [...changes].sort((a,b) => b[1] - a[1]).slice(0, 3).map(([name])
 const targets = [...new Set(members.flatMap(m => m.data.receptorProfile?.targets ?? []))];
 ---
 <Base
-  title={`${f.title}: lineage and aligned sequences`}
+  title={`${f.title} family: lineage and aligned sequences`}
   description={`${f.description} ${members.length} compounds aligned residue by residue, with derivations and comparisons marked.`}
   path={`/analogs/${family.id}`}
   pageType="CollectionPage"
@@ -69,7 +69,7 @@ const targets = [...new Set(members.flatMap(m => m.data.receptorProfile?.targets
 >
   <section class="family-hero">
     <div class="hero-copy">
-      <p class="eyelabel">Analog workbench</p>
+      <p class="eyelabel">Peptide family</p>
       <h1>{f.title}</h1><p>{f.description}</p>
         <div class="hero-tags"><a data-peptide={ref.id} href={`/compounds/${ref.id}`}>{hasDerivations ? 'Canonical' : 'Reference'} · {ref.data.name}</a>{targets.map(t => <span>{t} receptor</span>)}</div>
     </div>
