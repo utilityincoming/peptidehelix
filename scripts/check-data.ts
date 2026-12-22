@@ -2,11 +2,12 @@
  * Data integrity gate. Run before every build (npm "prebuild") and in CI.
  * Exits 1 on any error; prints warnings (mass deviations > 0.05%) without failing.
  */
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, basename } from 'node:path';
 import { parse } from 'yaml';
 import { checkDataset } from '../src/lib/integrity';
 import { derive } from '../src/lib/compound';
+import { SITE_URL } from '../src/lib/seo/site';
 import { checkPlates, type PlateLock } from '../src/lib/plate';
 
 const dir = join(process.cwd(), 'src/content/compounds');
@@ -25,6 +26,12 @@ report.errors.push(...checkPlates(report.compounds.map((c) => ({ slug: c.slug, p
 for (const { slug, data } of report.compounds) {
   const d = derive(data);
   console.log(`  ${slug.padEnd(14)} ${d.formulaString.padEnd(18)} avg ${d.average.toFixed(3)}  mono ${d.monoisotopic.toFixed(4)}`);
+}
+for (const { slug, data } of report.compounds) {
+  const url = data.commerce?.coa_url && new URL(data.commerce.coa_url);
+  if (url && url.origin === SITE_URL && !existsSync(join(process.cwd(), 'public', decodeURIComponent(url.pathname)))) {
+    report.errors.push({ slug, message: `certificate ${url.pathname} is not in public/` });
+  }
 }
 for (const w of report.warnings) console.warn(`WARN  ${w.slug}: ${w.message}`);
 for (const e of report.errors) console.error(`ERROR ${e.slug}: ${e.message}`);

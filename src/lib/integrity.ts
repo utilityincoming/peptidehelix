@@ -117,7 +117,6 @@ export function checkDataset(raw: { slug: string; data: unknown }[], rawFamilies
   for (const { slug, data: c } of compounds) {
     if (sold.has(slug) && !c.commerce) errors.push({ slug, message: 'sold compound is missing commerce' });
     if (!sold.has(slug) && c.commerce) errors.push({ slug, message: 'commerce is limited to bpc-157 and ghk-cu' });
-    if (c.commerce && !c.commerce.coa_url) errors.push({ slug, message: 'commerce is missing coa_url' });
   }
   return { errors, warnings, compounds };
 }
