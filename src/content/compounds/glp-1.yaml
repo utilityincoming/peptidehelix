@@ -85,12 +85,12 @@ summary: >-
   its receptor. UniProt also lists a C-terminally amidated 7-36 form.
 
 halfLife:
-  summary: 1.5–2 minutes for native GLP-1(7–37).
+  summary: "1.5–2 minutes for native GLP-1(7–37)."
   citation:
     source: fda-label
-    id: Liraglutide prescribing information
+    id: "Liraglutide prescribing information"
     url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a9ef4ea-c76a-4d34-a604-27c5b505f5a4
-    note: 1.5–2 minutes for native GLP-1(7–37).
+    note: "\"GLP-1(7-37) has a half-life of 1.5 to 2 minutes due to degradation by the ubiquitous endogenous enzymes\". The label does not give the population."
 
 receptorProfile:
   targets: ["GLP-1"]
@@ -99,4 +99,4 @@ receptorProfile:
     source: fda-label
     id: "Liraglutide prescribing information"
     url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a9ef4ea-c76a-4d34-a604-27c5b505f5a4
-    note: "Endogenous GLP-1 receptor ligand."
+    note: "\"Like GLP-1(7-37), liraglutide activates the GLP-1 receptor\"; the label calls GLP-1(7-37) \"endogenous human GLP-1(7-37)\"."

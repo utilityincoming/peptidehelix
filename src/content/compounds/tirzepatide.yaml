@@ -121,12 +121,12 @@ todos:
   - The label gives average mass 4813.53; KEGG D11360 gives 4813.45. The label value is used.
 
 halfLife:
-  summary: Elimination half-life of approximately 5 days.
+  summary: "Elimination half-life of approximately 5 days."
   citation:
     source: fda-label
-    id: Tirzepatide prescribing information
+    id: "Tirzepatide prescribing information"
     url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0818426a-53eb-4db7-9609-bbae1e7a3964
-    note: Elimination half-life of approximately 5 days.
+    note: "\"The apparent population mean clearance of tirzepatide is 0.061 L/h with an elimination half-life of approximately 5 days\"."
 
 receptorProfile:
   targets: ["GIP", "GLP-1"]
@@ -135,4 +135,4 @@ receptorProfile:
     source: fda-label
     id: "Tirzepatide prescribing information"
     url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0818426a-53eb-4db7-9609-bbae1e7a3964
-    note: "Dual agonist at GIP and GLP-1 receptors."
+    note: "\"Tirzepatide is a GIP receptor and GLP-1 receptor agonist.\""

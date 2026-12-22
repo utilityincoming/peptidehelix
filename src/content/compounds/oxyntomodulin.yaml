@@ -93,12 +93,12 @@ todos:
   - PDB 9N0E has no published primary citation yet; add the DOI when it appears.
 
 halfLife:
-  summary: "Short in vivo half-life and rapid renal clearance of the native peptide."
+  summary: "12 minutes in plasma, in volunteers."
   citation:
     source: pmid
-    id: "26727558"
-    url: https://pubmed.ncbi.nlm.nih.gov/26727558/
-    note: "Short in vivo half-life and rapid renal clearance of the native peptide."
+    id: "3147901"
+    url: https://pubmed.ncbi.nlm.nih.gov/3147901/
+    note: "\"the half-life in plasma was 12 +/- 1 min\". Six volunteers; measured with \"a cross-reacting glucagon assay\"."
 
 receptorProfile:
   targets: ["Glucagon", "GLP-1"]
@@ -107,4 +107,4 @@ receptorProfile:
     source: pmid
     id: "36669563"
     url: https://pubmed.ncbi.nlm.nih.gov/36669563/
-    note: "Activates both the glucagon and GLP-1 receptors."
+    note: "\"activates both glucagon-like peptide-1 (GLP-1) and glucagon receptors\". The source is a review."

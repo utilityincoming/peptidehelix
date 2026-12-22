@@ -94,12 +94,12 @@ todos:
   - No PDB structure; recheck RCSB.
 
 halfLife:
-  summary: Mean terminal half-life of approximately 3 hours in patients with type 2 diabetes.
+  summary: "Mean terminal half-life of approximately 3 hours in patients with type 2 diabetes."
   citation:
     source: fda-label
-    id: Lixisenatide prescribing information
+    id: "Lixisenatide prescribing information"
     url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4bba538b-cf7c-4310-ae8f-cb711ed21bcc
-    note: Mean terminal half-life of approximately 3 hours in patients with type 2 diabetes.
+    note: "\"in patients with type 2 diabetes, mean terminal half-life was approximately 3 hours\"."
 
 receptorProfile:
   targets: ["GLP-1"]
@@ -108,4 +108,4 @@ receptorProfile:
     source: fda-label
     id: "Lixisenatide prescribing information"
     url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4bba538b-cf7c-4310-ae8f-cb711ed21bcc
-    note: "GLP-1 receptor agonist."
+    note: "\"Lixisenatide is a GLP-1 receptor agonist\". Read from the label of the insulin glargine and lixisenatide combination."

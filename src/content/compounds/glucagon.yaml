@@ -89,12 +89,12 @@ summary: >-
 todos: []
 
 halfLife:
-  summary: Mean half-life of 8–18 minutes.
+  summary: "Mean half-life of 8–18 minutes."
   citation:
     source: fda-label
-    id: Glucagon prescribing information
+    id: "Glucagon prescribing information"
     url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8cc40354-b5ac-45b6-a211-93b44444f2a3
-    note: Mean half-life of 8–18 minutes.
+    note: "\"The mean half-life ranged from 8 to 18 minutes.\" The label does not give the population in that sentence."
 
 receptorProfile:
   targets: ["Glucagon"]
@@ -103,4 +103,4 @@ receptorProfile:
     source: fda-label
     id: "Glucagon prescribing information"
     url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8cc40354-b5ac-45b6-a211-93b44444f2a3
-    note: "Activates the hepatic glucagon receptor."
+    note: "\"Glucagon increases blood glucose concentration by activating hepatic glucagon receptors\"."

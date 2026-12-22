@@ -75,6 +75,7 @@ summary: >-
   52–93), with a free C-terminal acid. Its molecular formula is C226H338N60O66S.
 todos:
   - PubChem gives the average mass only to the nearest dalton (4984).
+  - "PMID 16934887 reports a mean half-life of 17.5 and 20.5 min for the metabolite GIP(3-42), not for intact GIP."
 
 receptorProfile:
   targets: ["GIP"]
@@ -83,12 +84,12 @@ receptorProfile:
     source: fda-label
     id: "Tirzepatide prescribing information"
     url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0818426a-53eb-4db7-9609-bbae1e7a3964
-    note: "Endogenous GIP receptor ligand."
+    note: "\"Tirzepatide selectively binds to and activates both the GIP and GLP-1 receptors, the targets for native GIP and GLP-1.\""
 
 halfLife:
-  summary: "Intact GIP is rapidly cleared in humans. The study reports 17.5–20.5 minutes for the GIP(3–42) metabolite and gives intact GIP clearance separately."
+  summary: "7.3 minutes in plasma for intact GIP, in healthy subjects."
   citation:
     source: pmid
-    id: "16934887"
-    url: https://pubmed.ncbi.nlm.nih.gov/16934887/
-    note: The intact hormone and its DPP-IV metabolite were measured separately.
+    id: "11061504"
+    url: https://pubmed.ncbi.nlm.nih.gov/11061504/
+    note: "\"The plasma t1/2 was shorter (P < 0.0001) when determined by N-terminal compared with C-terminal assay (7.3+/-1.0 vs. 16.8+/-1.6 and 5.2+/-0.6 vs. 12.9+/-0.9 min, healthy and diabetic subjects, respectively)\". The N-terminal assay measures the intact peptide."

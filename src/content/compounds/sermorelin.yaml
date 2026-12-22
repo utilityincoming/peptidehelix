@@ -102,20 +102,21 @@ summary: >-
   molecular formula is C149H246N44O42S.
 todos:
   - No PDB structure for sermorelin; recheck RCSB.
+  - "The half-life is a background statement in the cited paper. No abstract reporting a direct measurement was found."
 
 halfLife:
-  summary: "Approximately 10–20 minutes in human plasma for GRF(1–29)."
+  summary: "About 10–20 minutes in plasma, in humans."
   citation:
     source: pmid
     id: "14499707"
     url: https://pubmed.ncbi.nlm.nih.gov/14499707/
-    note: "Approximately 10–20 minutes in human plasma for GRF(1–29)."
+    note: "\"its short half-life in plasma, about 10-20 min in humans\". Stated as background, not measured in this paper."
 
 receptorProfile:
   targets: ["GHRH"]
-  summary: "The GHRH(1–29) fragment is resolved at the human GHRH receptor in the parent peptide complex."
+  summary: "Binds GHRH receptors in rat anterior pituitary."
   citation:
-    source: pdb
-    id: "7CZ5"
-    url: https://www.rcsb.org/structure/7CZ5
-    note: "The GHRH(1–29) fragment is resolved at the human GHRH receptor in the parent peptide complex."
+    source: pmid
+    id: "1534126"
+    url: https://pubmed.ncbi.nlm.nih.gov/1534126/
+    note: "Title: \"Affinity of human growth hormone-releasing factor (1-29)NH2 analogues for GRF binding sites in rat adenopituitary.\" hGRF(1-29)NH2 is the reference peptide."

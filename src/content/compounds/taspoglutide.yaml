@@ -109,7 +109,7 @@ halfLife:
     source: pmid
     id: "20382695"
     url: https://pubmed.ncbi.nlm.nih.gov/20382695/
-    note: "9.8 hours in an in vitro plasma assay. This measures plasma stability outside the body."
+    note: "\"has an extended in vitro plasma half-life relative to hGLP-1(7-36)NH2 (9.8 h vs. 50 min)\"."
 
 receptorProfile:
   targets: ["GLP-1"]
@@ -118,4 +118,4 @@ receptorProfile:
     source: pmid
     id: "20382695"
     url: https://pubmed.ncbi.nlm.nih.gov/20382695/
-    note: "Binds the human GLP-1 receptor and stimulates cAMP in receptor-expressing cells."
+    note: "\"Taspoglutide has comparable affinity (affinity constant 1.1 +/- 0.2 nm) to the natural ligand (affinity constant 1.5 +/- 0.3 nm) for the hGLP-1 receptor and exhibits comparable potency in stimulating cAMP production\"."

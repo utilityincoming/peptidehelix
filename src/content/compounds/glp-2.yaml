@@ -88,20 +88,21 @@ todos:
     PubChem CID 71300624 also lists 34-residue synonyms ending ...KITDR (e.g.
     H-HADGSFSDEMNTILDNLAARDFINWLIQTKITDR-OH), which conflict with its 33-residue formula. This record
     follows UniProt (33 residues) and the formula.
+  - "PMID 10946898 also reports in vitro half-lives of 8.0 h in plasma and 3.3 h in blood. The in vivo value is recorded."
 
 halfLife:
-  summary: "Short circulating half-life in humans, with rapid DPP-IV degradation and renal clearance."
+  summary: "7.2 minutes for intact GLP-2, in healthy volunteers."
   citation:
     source: pmid
-    id: "30040929"
-    url: https://pubmed.ncbi.nlm.nih.gov/30040929/
-    note: "Short circulating half-life in humans, with rapid DPP-IV degradation and renal clearance."
+    id: "10946898"
+    url: https://pubmed.ncbi.nlm.nih.gov/10946898/
+    note: "\"The elimination t(1/2) values were 7.2 +/- 2 min (intact GLP-2) and 27.4 +/- 5.4 min [GLP-2-(3-33)]\". Title: \"In vivo and in vitro degradation of glucagon-like peptide-2 in humans\"."
 
 receptorProfile:
   targets: ["GLP-2"]
-  summary: "The deposited complex shows binding to the GLP-2 receptor."
+  summary: "Bound to the human GLP-2 receptor in a cryo-EM structure."
   citation:
     source: pdb
     id: "7D68"
     url: https://www.rcsb.org/structure/7D68
-    note: "The deposited complex shows binding to the GLP-2 receptor."
+    note: "Entry title: \"Cryo-EM structure of the human glucagon-like peptide-2 receptor-Gs protein complex\". The deposited peptide has the 33-residue sequence of this record."

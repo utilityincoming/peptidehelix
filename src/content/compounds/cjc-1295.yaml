@@ -113,6 +113,7 @@ todos:
     "CJC-1295" is also used in the literature for the same peptide without the linker (modified GRF(1-29));
     the two differ by the C7H5NO3 maleimidopropionyl group.
   - D-Ala2 is recorded as a stereochemistry-only modification; the mass model does not distinguish D- from L-alanine.
+  - "No abstract reporting binding to the human GHRH receptor was found; the receptor evidence is from rat pituitary."
 
 halfLife:
   summary: "Estimated half-life of 5.8–8.1 days in healthy adults for the albumin-binding form."
@@ -120,13 +121,13 @@ halfLife:
     source: pmid
     id: "16352683"
     url: https://pubmed.ncbi.nlm.nih.gov/16352683/
-    note: "Estimated half-life of 5.8–8.1 days in healthy adults for the albumin-binding form."
+    note: "\"The estimated half-life of CJC-1295 was 5.8-8.1 d.\" Healthy subjects, ages 21-61."
 
 receptorProfile:
   targets: ["GHRH"]
-  summary: "Active analog of human GHRH(1–29). Comparative receptor affinities are unreported in this record."
+  summary: "Analog of GHRH(1–29) that activates the GHRH receptor in rat anterior pituitary."
   citation:
     source: pmid
     id: "15817669"
     url: https://pubmed.ncbi.nlm.nih.gov/15817669/
-    note: "Active analog of human GHRH(1–29). Comparative receptor affinities are unreported in this record."
+    note: "Title: \"Human growth hormone-releasing factor (hGRF)1-29-albumin bioconjugates activate the GRF receptor on the anterior pituitary in rats\". GRF is another name for GHRH."
