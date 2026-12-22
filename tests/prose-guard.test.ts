@@ -14,7 +14,7 @@ describe('prose guard', () => {
     for (const id of ['dose-explicit', 'route', 'frequency', 'cycle', 'vendor-comparison', 'affiliate']) {
       expect(cfg.rules.find((r) => r.id === id)).toMatchObject({ scope: 'global', severity: 'error' });
     }
-    expect(ids('src/components/CommercePanel.astro', '<!-- commerce:start -->\n<p>5 mg/day, orally, once weekly</p>')).toEqual(['dose-explicit', 'route', 'frequency']);
+    expect(ids('src/components/CommercePanel.astro', '<!-- commerce:start -->\n<p data-ruo="panel">5 mg/day, orally, once weekly</p>')).toEqual(['dose-explicit', 'route', 'frequency']);
   });
 
   it('errors on the route and efficacy fixtures of the scope check', () => {
@@ -32,9 +32,9 @@ describe('prose guard', () => {
     expect(ids(page, '<p>Mass 3483 Da, <a href="https://doi.org/10.1/x">source</a></p>')).toEqual([]);
   });
 
-  it('checks the footer label once, in the footer', () => {
-    expect(ids('src/components/Footer.astro', '<footer></footer>')).toEqual(['ruo-disclaimer']);
-    expect(ids('src/components/Footer.astro', '<p data-ruo="footer">x</p>\n<p>y</p>')).toEqual([]);
+  it('checks the research-use label once, in the product panel', () => {
+    expect(ids('src/components/CommercePanel.astro', '<section></section>')).toEqual(['ruo-disclaimer']);
+    expect(ids('src/components/CommercePanel.astro', '<p data-ruo="panel">x</p>\n<p>y</p>')).toEqual([]);
     expect(ids(page, '<p>text</p>')).toEqual([]);
   });
 

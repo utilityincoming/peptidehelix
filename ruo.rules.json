@@ -5,7 +5,7 @@
     "legal": ["src/pages/about*", "src/layouts/**"]
   },
   "rules": [
-    { "id": "ruo-disclaimer", "scope": "global", "severity": "error", "pattern": "data-ruo=\"footer\"", "requireIn": "src/components/Footer.astro", "message": "The site footer is missing the research-use label.", "fix": "Render RUO_LABEL_SHORT in <p data-ruo=\"footer\">." },
+    { "id": "ruo-disclaimer", "scope": "global", "severity": "error", "pattern": "data-ruo=\"panel\"", "requireIn": "src/components/CommercePanel.astro", "message": "The product panel is missing the research-use label.", "fix": "Render RUO_LABEL in <p data-ruo=\"panel\">." },
     { "id": "uncited-value", "scope": "reference", "severity": "error", "pattern": "\\b\\d+(?:\\.\\d+)?\\s*(?:Da|g/mol)\\b", "requireNear": "https?://|PMID|DOI|PubChem|UniProt|FDA label", "message": "Mass value with no citation beside it.", "fix": "Cite the source in the same record entry or line." },
     { "id": "uncited-effect", "scope": "reference", "severity": "error", "pattern": "\\b(?:treats|cures?|reduces?|improves?|increases?|decreases?|stimulates?)\\b", "requireNear": "https?://|PMID|DOI|PubChem|UniProt|FDA label", "message": "Effect verb with no citation beside it.", "fix": "Cite it and word it as the source does, or remove it." },
     { "id": "dose-explicit", "scope": "global", "severity": "error", "pattern": "\\d+(?:\\.\\d+)?\\s*(?:mg|mcg|µg|μg|ug|IU)\\s*(?:/\\s*kg|per\\s*kg|/\\s*day|/\\s*week|daily|weekly)", "message": "Dose present.", "fix": "Remove it. Dosing is out of scope everywhere, commerce included." },

@@ -1,12 +1,7 @@
 ---
 import mark from '../assets/brand/logo-mark.svg?raw';
-import { buildCommit, builtAt } from '../lib/build-info';
-import { allCompounds } from '../lib/compounds';
-import { CONTACT_EMAIL, DISCLAIMER, SITE_DESCRIPTION } from '../lib/seo/site';
-import { RUO_LABEL_SHORT } from '../lib/ruo';
+import { CONTACT_EMAIL, SITE_DESCRIPTION, SITE_NAME } from '../lib/seo/site';
 
-const total = (await allCompounds()).length;
-const checked = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(builtAt));
 const report = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Error report: PeptideHelix')}`;
 const columns = [
   { title: 'Atlas', links: [['All compounds', '/atlas'], ['Compare', '/compare'], ['Mass check', '/mass-check'], ['Download CSV', '/explore.csv']] },
@@ -29,12 +24,6 @@ const columns = [
         <ul class="footer-links">{links.map(([label, href]) => <li><a href={href}>{label}</a></li>)}</ul>
       </nav>
     ))}
-    <div class="footer-close">
-      <p>{total} compounds checked <time datetime={builtAt}>{checked}</time>{buildCommit && <>, commit <code>{buildCommit.slice(0, 7)}</code></>}.</p>
-      <div>
-        <p>{DISCLAIMER}</p>
-        <p data-ruo="footer">{RUO_LABEL_SHORT}</p>
-      </div>
-    </div>
+    <p class="footer-close">© {new Date().getUTCFullYear()} {SITE_NAME}</p>
   </div>
 </footer>
