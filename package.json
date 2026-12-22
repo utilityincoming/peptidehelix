@@ -11,6 +11,7 @@
     "lint": "eslint .",
     "typecheck": "astro check",
     "test": "vitest run",
+    "check:prose": "node scripts/check-prose.ts",
     "check:ruo": "tsx scripts/check-ruo.ts",
     "prebuild": "npm run brand && npm run backbones && npm run check:data && npm run lint:scope",
     "build": "astro build",

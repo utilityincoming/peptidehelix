@@ -1,0 +1,21 @@
+{
+  "scopes": {
+    "reference": ["src/content/**", "src/pages/index.astro", "src/pages/atlas.astro", "src/pages/methodology.astro", "src/pages/compounds/**", "src/pages/compare/**", "src/pages/analogs/**", "src/pages/classes/**", "src/pages/trials/**", "src/pages/mass-check*"],
+    "commerce": ["src/components/CommercePanel.astro", "src/pages/trust*"],
+    "legal": ["src/pages/about*", "src/layouts/**"]
+  },
+  "rules": [
+    { "id": "ruo-disclaimer", "scope": "global", "severity": "error", "pattern": "data-ruo=\"footer\"", "requireIn": "src/components/Footer.astro", "message": "The site footer is missing the research-use label.", "fix": "Render RUO_LABEL_SHORT in <p data-ruo=\"footer\">." },
+    { "id": "uncited-value", "scope": "reference", "severity": "error", "pattern": "\\b\\d+(?:\\.\\d+)?\\s*(?:Da|g/mol)\\b", "requireNear": "https?://|PMID|DOI|PubChem|UniProt|FDA label", "message": "Mass value with no citation beside it.", "fix": "Cite the source in the same record entry or line." },
+    { "id": "uncited-effect", "scope": "reference", "severity": "error", "pattern": "\\b(?:treats|cures?|reduces?|improves?|increases?|decreases?|stimulates?)\\b", "requireNear": "https?://|PMID|DOI|PubChem|UniProt|FDA label", "message": "Effect verb with no citation beside it.", "fix": "Cite it and word it as the source does, or remove it." },
+    { "id": "dose-explicit", "scope": "global", "severity": "error", "pattern": "\\d+(?:\\.\\d+)?\\s*(?:mg|mcg|µg|μg|ug|IU)\\s*(?:/\\s*kg|per\\s*kg|/\\s*day|/\\s*week|daily|weekly)", "message": "Dose present.", "fix": "Remove it. Dosing is out of scope everywhere, commerce included." },
+    { "id": "route", "scope": "global", "severity": "error", "pattern": "\\b(?:subcutaneous(?:ly)?|subcut|intramuscular(?:ly)?|intravenous(?:ly)?|intranasal(?:ly)?|oral(?:ly)?)\\b|\\b(?:s\\.c\\.|i\\.m\\.|i\\.v\\.)", "message": "Route of administration present.", "fix": "Remove it. A cited half-life condition goes in scope-allowlist.json with a reason." },
+    { "id": "frequency", "scope": "global", "severity": "error", "pattern": "\\b(?:once|twice)[\\s-]+(?:daily|weekly)\\b|\\bevery\\s+\\d+\\s+(?:days?|hours?)\\b|\\bq\\.d\\.|\\bb\\.i\\.d\\.", "message": "Dosing frequency present.", "fix": "Remove it. A verbatim source quote goes in scope-allowlist.json with a reason." },
+    { "id": "cycle", "scope": "global", "severity": "error", "pattern": "\\bcycle length\\b|\\btaper\\b|\\brun for \\d+ weeks\\b", "message": "Cycle language present.", "fix": "Remove it. Cycles are out of scope everywhere." },
+    { "id": "human-use", "scope": "reference", "severity": "warn", "pattern": "\\b(?:patients?|human use|clinically|in humans)\\b", "message": "Human-use framing present.", "fix": "Fine as the measured population of a cited half-life. Remove it if it reads as advice." },
+    { "id": "price-leak", "scope": "reference", "severity": "warn", "pattern": "\\$\\s?\\d|\\bUSD\\b|\\bprice\\b|\\bin stock\\b", "message": "Commerce wording on a reference surface.", "fix": "Move it into the commerce block or remove it." },
+    { "id": "vendor-comparison", "scope": "global", "severity": "error", "pattern": "\\b(?:cheaper|cheapest|best price|competitors?|other vendors?|compared to other (?:vendors?|sellers?|suppliers?))\\b", "message": "Vendor comparison.", "fix": "Remove it. Vendor comparisons are out of scope everywhere." },
+    { "id": "affiliate", "scope": "global", "severity": "error", "pattern": "[?&](?:ref|aff|affiliate)=", "message": "Affiliate parameter in a link.", "fix": "Remove the parameter." },
+    { "id": "hedge", "scope": "global", "severity": "info", "pattern": "\\b(?:proven|guaranteed|world-class|premium|cutting-edge)\\b", "message": "Marketing adjective.", "fix": "Usually deletable." }
+  ]
+}

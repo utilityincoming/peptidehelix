@@ -26,6 +26,10 @@ ask only if the amendment would relax the out-of-scope tier.
 - `npm run lint:scope` enforces both tiers at build time. Fixtures in `lint/scope/fixtures/` (tested
   by `tests/scope-fixtures.test.ts`): a change that makes a `fail-` fixture pass is a regression. Legitimate scientific uses of a flagged word go in
   `scope-allowlist.json` with a one-line justification; never weaken the term list to pass.
+- `npm run check:prose` is a second, advisory layer (`ruo.rules.json`, `scripts/check-prose.ts`): uncited masses
+  and effect verbs, human-use framing, marketing adjectives. It comments on pull requests and gates `main`.
+  It adds to the scope check and never replaces it. Its out-of-scope rules stay `error` on every surface, and
+  a pragma (`ruo:ignore-next-line -- reason`) silences only this layer.
 - Site-wide footer: "Scientific reference, written for research and education. Not medical advice." (`DISCLAIMER`). The About page keeps the fuller scope note.
 - Page metadata (`<title>`, descriptions, OpenGraph, `robots.txt`, sitemap, feed, manifest) describes the citation atlas,
   never a shop. `scripts/check-seo-dist.ts` fails the build on storefront wording there.
@@ -89,6 +93,7 @@ ask only if the amendment would relax the out-of-scope tier.
 | `npm run typecheck` | `astro check` |
 | `npm run check:data` | Strict schema + cross-record checks; warns on >0.05% mass deviation |
 | `npm run lint:scope` | Banned-term compliance scan (`scripts/scope-terms.ts`, `scope-allowlist.json`) |
+| `npm run check:prose` | Advisory prose report; add `-- --mode=block` to exit 1 on errors |
 | `npm run build` | Runs `check:data` and `lint:scope`, builds, then scope-lints the generated HTML |
 | `npm run serve:dist` | Serve `dist/` with the `vercel.json` headers (CSP) for local testing (port: `npm run serve:dist -- 5000`) |
 | `npx tsx scripts/fetch-structures.ts` | Re-extract PDB chains into `public/structures/` after data changes |

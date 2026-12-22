@@ -1,0 +1,56 @@
+# Comments prose hits on a pull request. Never blocks: ci.yml runs the blocking scope check.
+name: RUO prose report
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    branches: [main]
+    paths:
+      - 'src/content/**'
+      - 'src/pages/**'
+      - 'src/components/**'
+      - 'src/layouts/**'
+      - 'ruo.rules.json'
+      - 'scope-allowlist.json'
+      - 'scripts/check-prose.ts'
+      - '.github/workflows/ruo-report.yml'
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: ruo-report-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  report:
+    name: Prose guard (non-blocking)
+    if: github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Scan prose
+        run: |
+          node scripts/check-prose.ts --mode=report --gh --summary="$RUNNER_TEMP/ruo.md"
+          cat "$RUNNER_TEMP/ruo.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Comment on the pull request
+        # A fork's token is read-only, so forks get the annotations and summary only.
+        if: github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          id=$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$PR/comments?per_page=100" \
+            --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- ruo-report -->"))) | .id' | head -n 1)
+          if [ -n "$id" ]; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$id" -F body=@"$RUNNER_TEMP/ruo.md" --silent
+          else
+            gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments" -F body=@"$RUNNER_TEMP/ruo.md" --silent
+          fi
