@@ -32,6 +32,7 @@ ask only if the amendment would relax the out-of-scope tier.
   a pragma (`ruo:ignore-next-line -- reason`) silences only this layer.
 - An item is `in_stock` only with a lot number, purity, laboratory, test date and a certificate PDF on file. The schema
   enforces it. Leave an unknown lot field out; never write a placeholder.
+- No record carries a `commerce` block at present. Only `bpc-157` and `ghk-cu` may (`SOLD_SLUGS`), and only at the owner's request.
 - The footer closes with a copyright line only: no disclaimer, research-use label or build details. The research-use
   label (`RUO_LABEL`) appears on the product panels, `DISCLAIMER` on embeds and in `llms.txt`, and the About page
   carries the scope note.
