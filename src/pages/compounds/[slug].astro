@@ -6,16 +6,18 @@ import Viewer3D from '../../components/Viewer3D.astro';
 import HelicalWheel from '../../components/HelicalWheel.astro';
 import SequenceStrip from '../../components/SequenceStrip.astro';
 import ResidueLegend from '../../components/ResidueLegend.astro';
-import PropertyPanel from '../../components/PropertyPanel.astro';
+import PropertyTable from '../../components/PropertyTable.astro';
+import QuickSpecs from '../../components/QuickSpecs.astro';
+import SequenceViewer from '../../components/SequenceViewer.astro';
+import Cite from '../../components/Cite.astro';
+import CompareTray from '../../components/CompareTray.astro';
 import CommercePanel from '../../components/CommercePanel.astro';
 import ChargeChart from '../../components/ChargeChart.astro';
 import ModificationTable from '../../components/ModificationTable.astro';
 import References from '../../components/References.astro';
-import CitationLink from '../../components/CitationLink.astro';
-import PlateStamp from '../../components/PlateStamp.astro';
 import PlateBadge from '../../components/PlateBadge.astro';
 import { allCompounds, allFamilies, type CompoundEntry } from '../../lib/compounds';
-import { plateDigits, plateLabel } from '../../lib/plate';
+import { plateLabel } from '../../lib/plate';
 import { derive, structureFile } from '../../lib/compound';
 import { isoelectricPoint } from '../../lib/chem';
 import { platePath, thumbnailAlt } from '../../lib/ui/thumbnail';
@@ -28,13 +30,14 @@ import { compoundSources } from '../../lib/seo/routes';
 import { comparisonPath, comparisons, comparisonsFor } from '../../lib/compare';
 import { dateOnly, lastModified } from '../../lib/seo/lastmod';
 import { trialsFor } from '../../lib/trials';
+import { numberReferences } from '../../lib/references';
 
 export async function getStaticPaths() {
   const all = await allCompounds();
   const families = await allFamilies();
   return all.map((entry) => ({
     params: { slug: entry.id },
-    props: { entry, all, familyTitle: families.find((f) => f.id === entry.data.family)?.data.title ?? 'Other compounds' },
+    props: { entry, all, familyTitle: families.find((f) => f.id === entry.data.family)?.data.title ?? 'No family' },
   }));
 }
 interface Props { entry: CompoundEntry; all: CompoundEntry[]; familyTitle: string }
@@ -42,6 +45,8 @@ const { entry, all, familyTitle } = Astro.props;
 const c = entry.data;
 const slug = entry.id;
 const d = derive(c);
+const { list: refs, numberOf } = numberReferences(c);
+const groups = classes.filter((g) => classIds(c).includes(g.id));
 const pI = isoelectricPoint(d.tokens, d.charge);
 const parent = c.derivedFrom ? all.find((x) => x.id === c.derivedFrom!.slug) : undefined;
 const children = all.filter((x) => x.data.derivedFrom?.slug === slug);
@@ -99,9 +104,12 @@ const embedCode = `<iframe src="${embedUrl}" title="${c.name.replace(/"/g, '&quo
   mainEntityId={moleculeId(pageUrl)}
   dateModified={updated}
   folioTotal={slug === 'retatrutide' ? 12 : undefined}
-  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Compounds', path: '/compounds' }, { name: c.name, path: `/compounds/${slug}` }]}
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Atlas', path: '/atlas' }, { name: c.name, path: `/compounds/${slug}` }]}
 >
   {slug === 'retatrutide' ? (
+    <div class="record">
+    <div class="record-rail"><div class="rail-inner"><QuickSpecs c={c} d={d} slug={slug} /></div></div>
+    <div class="record-main">
     <RetatrutidePlate
       c={c}
       d={d}
@@ -111,70 +119,57 @@ const embedCode = `<iframe src="${embedUrl}" title="${c.name.replace(/"/g, '&quo
       embedCode={embedCode}
       embedHref={`/embed/${slug}`}
       massHref={massHref}
-      familyHref={c.family ? `/analogs/${c.family}` : '/compounds'}
+      familyHref={c.family ? `/analogs/${c.family}` : '/atlas'}
     />
+    </div>
+    </div>
   ) : (
-  <article data-folio={c.plate !== undefined ? plateDigits(c.plate) : undefined}>
-    <header class="mb-6">
-      {c.plate !== undefined && (
-        <p class="mb-3 flex items-center gap-3 font-mono text-sm text-muted">
-          <PlateStamp n={c.plate} size={64} decorative eager />
-          <span><span class="text-ink">{plateLabel(c.plate)}</span> · {familyTitle}</span>
-        </p>
-      )}
-      <h1 class="text-3xl font-bold">{c.name}</h1>
-      {c.commerce ? (
-        <p class="mt-1 text-sm text-muted">{new Intl.NumberFormat('en', { style: 'currency', currency: c.commerce.variant.price.currency }).format(c.commerce.variant.price.amount)}</p>
-      ) : (
-        <p class="mt-1 text-sm text-muted">Reference record · not sold here</p>
-      )}
-      <p class="mt-2 text-lg text-muted">{c.class}</p>
-      {c.aliases.length > 0 && <p class="text-muted mt-1">Also: {c.aliases.join(', ')}</p>}
-      {parent && <p class="mt-1 text-sm">Derived from <a href={`/compounds/${parent.id}`}>{parent.data.name}</a> <span class="text-muted">(source: <CitationLink c={c.derivedFrom!.citation} compact />)</span></p>}
-      {compared.length > 0 && (
-        <p class="mt-1 text-sm">Compared with: {compared.map((r, i) => <>{i > 0 && '; '}<a href={`/compounds/${r.slug}`}>{r.entry.data.name}</a> <span class="text-muted">({r.reason})</span></>)}</p>
-      )}
-      {c.family && <p class="mt-1 text-sm"><a href={`/analogs/${c.family}`}>View the family alignment</a></p>}
-      {pairs.length > 0 && (
-        <p class="mt-1 text-sm">Side by side: {pairs.map((x, i) => <>{i > 0 && ' · '}<a href={comparisonPath(x.slug)}>vs {x.other.data.name}</a></>)}</p>
-      )}
-      {trials.length > 0 && (
-        <p class="mt-1 text-sm">Trial records: {trials.map((t, i) => <>{i > 0 && ' · '}<a href={`/trials/${t.id}`}>{t.id}</a></>)}</p>
-      )}
-      <nav aria-label="Explore this compound" class="flex flex-wrap gap-3 my-4">
-        <a class="control" href={`/compare?ids=${slug}`}>Compare with…</a>
-        {classes.filter(group => classIds(c).includes(group.id)).map(group => <a class="control" href={'/classes/' + group.id}>{group.title}</a>)}
-      </nav>
-      <p class="mt-3 max-w-3xl">{c.summary}</p>
+  <article>
+    <header class="record-head">
+      <p class="record-meta">
+        <a class="family-badge" href={c.family ? `/analogs/${c.family}` : '/atlas'}>{familyTitle}</a>
+        {c.plate !== undefined && <span>{plateLabel(c.plate)}</span>}
+      </p>
+      <h1>{c.name}</h1>
+      <p class="record-class">{c.class}{c.aliases.length > 0 && <>. Also known as {c.aliases.join(', ')}</>}</p>
+      <p>{c.summary}</p>
     </header>
 
-    <nav aria-label="On this page" class="sticky top-0 z-10 -mx-4 mb-6 border-y border-rule bg-bg/95 px-4 py-2 backdrop-blur">
-      <ul class="flex gap-6 overflow-x-auto text-sm whitespace-nowrap">
-        <li><a href="#seq-h" class="no-underline hover:underline">Sequence</a></li>
-        <li><a href="#struct-h" class="no-underline hover:underline">Structure</a></li>
-        <li><a href="#glance-h" class="no-underline hover:underline">Properties</a></li>
-        <li><a href="#mods-h" class="no-underline hover:underline">Modifications</a></li>
-        <li><a href="#refs-h" class="no-underline hover:underline">References</a></li>
+    <nav aria-label="On this page" class="page-nav">
+      <ul>
+        <li><a href="#seq-h">Sequence</a></li>
+        <li><a href="#props-h">Properties</a></li>
+        <li><a href="#struct-h">Structure</a></li>
+        <li><a href="#mods-h">Modifications</a></li>
+        <li><a href="#related-h">Related</a></li>
+        <li><a href="#refs-h">References</a></li>
       </ul>
     </nav>
 
-    <div class="lg:grid lg:grid-cols-[minmax(0,1fr)_17rem] lg:gap-8 lg:items-start">
-    <div class="mb-8 lg:col-start-2 lg:row-start-1 lg:mb-0 lg:h-full">
-      <PropertyPanel d={d} data={c} />
-      {c.commerce && <CommercePanel k={c.commerce} />}
+    <div class="record">
+    <div class="record-rail">
+      <div class="rail-inner">
+        <QuickSpecs c={c} d={d} slug={slug} />
+        {c.commerce && <CommercePanel k={c.commerce} />}
+      </div>
     </div>
-    <div class="lg:col-start-1 lg:row-start-1">
-    <section aria-labelledby="seq-h" class="mb-8">
-      <h2 id="seq-h" class="text-xl font-semibold mb-2">Sequence</h2>
-      <p class="font-mono break-all text-sm bg-surface border border-rule rounded p-2">{c.sequence}</p>
-      <p class="text-xs text-muted mt-1">Source: <CitationLink c={c.sequenceCitation} /></p>
-      <SequenceStrip id="sequence" tokens={d.tokens} numbers={d.numbers} modifications={c.modifications} caption={`${c.name} sequence`} />
+    <div class="record-main">
+    <section aria-labelledby="seq-h">
+      <h2 id="seq-h">Sequence <Cite n={numberOf(c.sequenceCitation)} /></h2>
+      <SequenceViewer name={c.name} sequence={c.sequence} tokens={d.tokens} numbers={d.numbers} modifications={c.modifications} />
       <ResidueLegend />
+      {c.numbering.citation && <p class="note">Numbering starts at {c.numbering.start} <Cite n={numberOf(c.numbering.citation)} />.</p>}
     </section>
 
-    <div class="grid gap-8 lg:grid-cols-2 mb-8">
-      <section aria-labelledby="struct-h" class="min-w-0">
-        <h2 id="struct-h" class="text-xl font-semibold mb-2">Structure</h2>
+    <section aria-labelledby="props-h">
+      <h2 id="props-h">Properties and pharmacology</h2>
+      <PropertyTable c={c} d={d} numberOf={numberOf} />
+      <p class="note">Computed values come from the sequence and listed modifications.{c.modifications.some((m) => m.formulaDelta) && ' pI, charge and GRAVY describe the peptide backbone and side chains only; groups added by a modification are not modelled.'} <a href="/methodology#methods-h">Computation methods</a></p>
+    </section>
+
+    <div class="two-up">
+      <section aria-labelledby="struct-h">
+        <h2 id="struct-h">Structure{s.source !== 'none' && <>{' '}<Cite n={numberOf(s.citation)} /></>}</h2>
         <p class="mb-2"><ProvenanceBadge structure={s} /></p>
         {s.source !== 'none' && structureSrc ? (
           <>
@@ -184,69 +179,73 @@ const embedCode = `<iframe src="${embedUrl}" title="${c.name.replace(/"/g, '&quo
                 {showWheel && <HelicalWheel tokens={d.tokens} numbers={d.numbers} id="wheel-fallback" />}
               </div>
             </Viewer3D>
-            <div class="text-sm text-muted mt-2 space-y-1">
+            <div class="note">
               {s.source === 'pdb' && <p>{s.method}.</p>}
               {s.note && <p>{s.note}</p>}
-              <p>Structure source: <CitationLink c={s.citation} /></p>
             </div>
           </>
         ) : (
-          <div class="rounded border border-dashed border-rule bg-surface p-4 text-sm text-muted">
+          <div class="empty-note">
             <p>No experimental or predicted structure is shown for this compound.</p>
-            {s.source === 'none' && s.note && <p class="mt-1">{s.note}</p>}
+            {s.source === 'none' && s.note && <p>{s.note}</p>}
           </div>
         )}
       </section>
 
       <section aria-labelledby="wheel-h">
-        <h2 id="wheel-h" class="text-xl font-semibold mb-2">Helical wheel</h2>
+        <h2 id="wheel-h">Helical wheel{c.helix.citation && <>{' '}<Cite n={numberOf(c.helix.citation)} /></>}</h2>
         {showWheel ? (
           <>
             <HelicalWheel tokens={d.tokens} numbers={d.numbers} id="wheel" />
-            <p class="text-xs text-muted mt-1">{c.helix.note} {c.helix.citation && <>Source: <CitationLink c={c.helix.citation} compact /></>}</p>
+            <p class="note">{c.helix.note}</p>
           </>
         ) : (
-          <p class="text-sm text-muted rounded border border-dashed border-rule bg-surface p-4">{wheelReason}</p>
+          <p class="empty-note">{wheelReason}</p>
         )}
       </section>
     </div>
 
-    <section aria-labelledby="charge-h" class="mb-8 max-w-xl">
-      <h2 id="charge-h" class="text-xl font-semibold mb-2">Net charge vs pH</h2>
+    <section aria-labelledby="charge-h" class="max-w-xl">
+      <h2 id="charge-h">Net charge vs pH</h2>
       <ChargeChart tokens={d.tokens} charge={d.charge} pI={pI} id="charge" />
     </section>
 
-    <section aria-labelledby="mods-h" class="mb-8">
-      <h2 id="mods-h" class="text-xl font-semibold mb-2">Modifications</h2>
-      <ModificationTable data={c} />
+    <section aria-labelledby="mods-h">
+      <h2 id="mods-h">Modifications</h2>
+      <ModificationTable data={c} numberOf={numberOf} />
     </section>
 
-    {children.length > 0 && (
-      <section aria-labelledby="analogs-h" class="mb-8">
-        <h2 id="analogs-h" class="text-xl font-semibold mb-2">Derived compounds on this site</h2>
-        <ul class="list-disc pl-6">{children.map((ch) => <li><a href={`/compounds/${ch.id}`}>{ch.data.name}</a></li>)}</ul>
-      </section>
-    )}
-
-    <section aria-labelledby="refs-h" class="mb-8">
-      <h2 id="refs-h" class="text-xl font-semibold mb-2">References</h2>
-      <References refs={c.references} />
-      {updated && <p class="mt-3 text-xs text-muted">Record last changed <time datetime={updated}>{dateOnly(updated)}</time> (site version history).</p>}
+    <section aria-labelledby="related-h">
+      <h2 id="related-h">Related records</h2>
+      <dl class="related">
+        {parent && <div><dt>Derived from</dt><dd><a href={`/compounds/${parent.id}`}>{parent.data.name}</a> <Cite n={numberOf(c.derivedFrom!.citation)} /></dd></div>}
+        {children.length > 0 && <div><dt>Parent of</dt><dd>{children.map((ch, i) => <>{i > 0 && ', '}<a href={`/compounds/${ch.id}`}>{ch.data.name}</a></>)}</dd></div>}
+        {compared.length > 0 && <div><dt>Compared with</dt><dd><ul>{compared.map((r) => <li><a href={`/compounds/${r.slug}`}>{r.entry.data.name}</a>: {r.reason} <Cite n={numberOf(r.citation)} /></li>)}</ul></dd></div>}
+        {pairs.length > 0 && <div><dt>Side by side</dt><dd>{pairs.map((x, i) => <>{i > 0 && ', '}<a href={comparisonPath(x.slug)}>vs {x.other.data.name}</a></>)}</dd></div>}
+        {c.family && <div><dt>Family</dt><dd><a href={`/analogs/${c.family}`}>{familyTitle} alignment and lineage</a></dd></div>}
+        {groups.length > 0 && <div><dt>Chemistry</dt><dd>{groups.map((g, i) => <>{i > 0 && ', '}<a href={'/classes/' + g.id}>{g.title}</a></>)}</dd></div>}
+        {trials.length > 0 && <div><dt>Trial registry</dt><dd>{trials.map((t, i) => <>{i > 0 && ', '}<a href={`/trials/${t.id}`}>{t.id}</a></>)}</dd></div>}
+        <div><dt>Mass check</dt><dd><a href={massHref}>Check a reported mass against this sequence</a></dd></div>
+      </dl>
     </section>
 
-    <section aria-labelledby="embed-h" class="embed-section mb-8">
-      <h2 id="embed-h" class="text-xl font-semibold mb-2">Embed</h2>
-      <p class="text-sm text-muted mb-2">Embed this structure view, with its provenance label, on another page. The embed carries the plate badge:</p>
-      {c.plate !== undefined && <p class="mb-3"><PlateBadge n={c.plate} /></p>}
+    <section aria-labelledby="refs-h">
+      <h2 id="refs-h">References</h2>
+      <References refs={refs} />
+      {updated && <p class="note">Record last changed <time datetime={updated}>{dateOnly(updated)}</time> (<a href="/changelog#history-h">record history</a>).</p>}
+    </section>
+
+    <section aria-labelledby="embed-h" class="embed-section">
+      <h2 id="embed-h">Embed</h2>
+      <p>Embed this structure view, with its provenance label, on another page. The embed carries the plate badge:</p>
+      {c.plate !== undefined && <p class="my-3"><PlateBadge n={c.plate} /></p>}
       <label for="embed-code" class="sr-only">Embed code for {c.name}</label>
-      <textarea id="embed-code" readonly rows="3" class="w-full rounded border border-rule bg-surface p-2 font-mono text-xs">{embedCode}</textarea>
-      <p class="text-xs text-muted mt-1"><a href={`/embed/${slug}`}>Preview the embed</a></p>
+      <textarea id="embed-code" readonly rows="3" class="w-full border border-rule bg-surface p-2 font-mono text-xs">{embedCode}</textarea>
+      <p><a href={`/embed/${slug}`}>Preview the embed</a></p>
     </section>
-
-    <p class="print-hidden text-sm"><a href={`/mass-check?seq=${encodeURIComponent(c.sequence)}${d.amidated ? '&amide=1' : ''}`}>Check a reported mass against this sequence</a></p>
     </div>
-
     </div>
   </article>
   )}
+  <CompareTray />
 </Base>

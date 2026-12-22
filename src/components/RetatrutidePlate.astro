@@ -79,7 +79,6 @@ const MOD_TYPE: Record<string, string> = {
     <div>
       <p class="plate-kicker">01 · Header</p>
       <h1>{c.name}</h1>
-      <p class="muted">Reference record · not sold here</p>
       <p class="muted">{c.class}</p>
       {c.aliases.length > 0 && <p class="muted">Also: {c.aliases.join(', ')}</p>}
       {compared.length > 0 && (
@@ -107,7 +106,7 @@ const MOD_TYPE: Record<string, string> = {
     <h2 id="props-h">03 · Computed properties</h2>
     <div class="table-scroll">
       <table>
-        <caption>Computed on this site. Every value is derived from the sequence and modifications below using the site's <a href="/about#methods-h">method notes</a>.</caption>
+        <caption>Computed on this site. Every value is derived from the sequence and modifications below using the site's <a href="/methodology#methods-h">method notes</a>.</caption>
         <thead>
           <tr><th scope="col">Property</th><th scope="col">Value</th></tr>
         </thead>
@@ -216,7 +215,7 @@ const MOD_TYPE: Record<string, string> = {
       ))}
     </ol>
     {updated && (
-      <p>Record last changed <time datetime={updated}>{dateOnly(updated)}</time> (<a href="/about#provenance">site version history</a>).</p>
+      <p>Record last changed <time datetime={updated}>{dateOnly(updated)}</time> (<a href="/methodology#provenance">site version history</a>).</p>
     )}
   </section>
 

@@ -1,9 +1,15 @@
 ---
-import type { Citation } from '../lib/schema';
+import type { NumberedReference } from '../lib/references';
 import CitationLink from './CitationLink.astro';
-interface Props { refs: Citation[] }
+interface Props { refs: NumberedReference[] }
 const { refs } = Astro.props;
 ---
-<ol class="list-decimal pl-6 text-sm space-y-1">
-  {refs.map((c) => <li><CitationLink c={c} /></li>)}
+<ol class="ref-list">
+  {refs.map((r) => (
+    <li id={`ref-${r.n}`}>
+      <p><CitationLink c={r.citation} compact /></p>
+      {r.usedFor.length > 0 && <p class="used-for">Cited for: {r.usedFor.join(', ').toLowerCase()}</p>}
+      {r.notes.map((note) => <p>{note}</p>)}
+    </li>
+  ))}
 </ol>
