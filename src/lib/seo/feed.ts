@@ -25,7 +25,7 @@ export async function feedXml(): Promise<string> {
 <channel>
   <title>PeptideHelix records</title>
   <link>${esc(abs('/'))}</link>
-  <description>Compound records and their version-history dates.</description>
+  <description>Compound records in the citation-enforced peptide atlas, with version-history dates.</description>
 ${body}
 </channel>
 </rss>

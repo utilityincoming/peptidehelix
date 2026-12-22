@@ -1,5 +1,7 @@
 import type { Compound } from '../schema';
 import type { Derived } from '../compound';
+import { collectCitations } from '../citations';
+import type { Coverage } from '../coverage';
 import { ORG_ID, ORG_SAME_AS, SITE_DESCRIPTION, SITE_NAME, SITE_URL, WEBSITE_ID, abs } from './site';
 
 type Node = Record<string, unknown>;
@@ -96,8 +98,8 @@ export function compoundJsonLd(c: Compound, d: Derived, url: string, description
     hasRepresentation: { '@type': 'PropertyValue', name: 'Amino acid sequence', value: c.sequence },
     subjectOf: [...new Set([
       c.sequenceCitation.url,
-      ...c.references.filter(r => r.source === 'uniprot' || r.source === 'pdb').map(r => r.url),
-      ...(c.structure.source === 'pdb' ? [`https://www.rcsb.org/structure/${c.structure.id}`, c.structure.citation.url] : []),
+      ...collectCitations(c).map((x) => x.citation.url),
+      ...(c.structure.source === 'pdb' ? [`https://www.rcsb.org/structure/${c.structure.id}`] : []),
     ])].map(source => ({ '@type': 'CreativeWork', url: source })),
     molecularFormula: d.formulaString,
     molecularWeight: { '@type': 'QuantitativeValue', value: Number(d.average.toFixed(2)), unitCode: 'D43', unitText: 'Da' },
@@ -113,5 +115,28 @@ export function compoundListNode(id: string, items: { name: string; path: string
     '@id': id,
     numberOfItems: items.length,
     itemListElement: items.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.name, url: abs(x.path) })),
+  };
+}
+
+export const DATASET_ID = `${SITE_URL}/#dataset`;
+
+/**
+ * The atlas as a schema.org Dataset, published on the home page and /atlas under one @id.
+ * No `license`: none has been stated for the data, so none is claimed.
+ */
+export function datasetNode(c: Coverage): Node {
+  return {
+    '@type': 'Dataset',
+    '@id': DATASET_ID,
+    name: `${SITE_NAME} compound atlas`,
+    description: `Sequences, modifications, molecular formulas, masses, structure sources and receptor targets for ${c.compounds} peptides in ${c.families} families. Each stated value carries a citation to UniProt, PubChem, the Protein Data Bank, an FDA label or a published paper.`,
+    url: abs('/atlas'),
+    creator: { '@id': ORG_ID },
+    publisher: { '@id': ORG_ID },
+    isAccessibleForFree: true,
+    inLanguage: 'en',
+    keywords: ['peptide sequence', 'peptide structure', 'molecular mass', 'post-translational modification', 'receptor target'],
+    variableMeasured: ['Amino acid sequence', 'Sequence length', 'Molecular formula', 'Average mass', 'Monoisotopic mass', 'Receptor target'],
+    distribution: { '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: abs('/explore.csv') },
   };
 }

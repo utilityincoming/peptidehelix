@@ -34,9 +34,9 @@ describe('brand assets', () => {
     expect(page).toContain('JetBrains Mono — data:');
     expect(page).toContain('not a seventh interface size');
     expect(page).not.toContain('Inter — headings');
-    expect(page).toContain('#F1EDE4');
-    expect(page).toContain('#FAF7F0');
-    expect(page).toContain('#C9C2B2');
+    expect(page).toContain('#F6F7F9');
+    expect(page).toContain('#FFFFFF');
+    expect(page).toContain('#D3D8DF');
     const css = readFileSync('src/styles/direction-a.css', 'utf8');
     expect(css).toMatch(/main p\.type-h1 \{[^}]*font-size: var\(--h1\)/);
     expect(css).toMatch(/main p\.type-h2 \{[^}]*font-size: 22px/);

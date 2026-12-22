@@ -31,7 +31,7 @@ export async function indexableRoutes(): Promise<Route[]> {
   const allData = [...all.map((c) => compoundFile(c.id)), ...families.map((f) => familyFile(f.id))];
   return [
     { path: '/', sources: ['src/pages/index.astro', ...allData] },
-    { path: '/compounds', sources: ['src/pages/compounds/index.astro', ...allData] },
+    { path: '/atlas', sources: ['src/pages/atlas.astro', ...allData] },
     ...all.map((c) => ({ path: `/compounds/${c.id}`, sources: compoundSources(c, all) })),
     ...families.map((f) => ({
       path: `/analogs/${f.id}`,
@@ -44,7 +44,9 @@ export async function indexableRoutes(): Promise<Route[]> {
     { path: '/compare', sources: ['src/pages/compare/index.astro', ...allData] },
     ...classes.map(group => ({ path: '/classes/' + group.id, sources: ['src/pages/classes/[id].astro', ...allData] })),
     { path: '/mass-check', sources: ['src/pages/mass-check.astro'] },
-    { path: '/about', sources: ['src/pages/about.astro', ...all.map((c) => compoundFile(c.id))] },
+    { path: '/about', sources: ['src/pages/about.astro'] },
+    { path: '/methodology', sources: ['src/pages/methodology.astro', 'src/lib/rules.ts', ...all.map((c) => compoundFile(c.id))] },
+    { path: '/changelog', sources: ['src/pages/changelog.astro', ...allData] },
     { path: '/trust', sources: ['src/pages/trust.astro'] },
     { path: '/trials', sources: ['src/pages/trials/index.astro', 'src/lib/trials.ts'] },
     ...[...new Set(trials.map((t) => t.id))].map((id) => ({ path: `/trials/${id}`, sources: ['src/lib/trials.ts', 'src/pages/trials/[id].astro'] })),

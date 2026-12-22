@@ -1,0 +1,6 @@
+---
+/** Numbered inline citation that jumps to the page's reference list. */
+interface Props { n: number }
+const { n } = Astro.props;
+---
+<a class="cite" href={`#ref-${n}`}>[<span class="sr-only">reference </span>{n}]</a>

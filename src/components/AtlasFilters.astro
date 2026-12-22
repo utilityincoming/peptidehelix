@@ -1,11 +1,14 @@
 ---
-import { allFamilies } from '../lib/compounds';
-const families = await allFamilies();
-const facets = [
-  ['Family', 'family', [['all', 'All'], ['ghrh', 'GHRH'], ['glp-1', 'Incretin & glucagon'], ['glp-2', 'GLP-2'], ...families.filter(f => !['ghrh','glp-1','glp-2'].includes(f.id)).map(f => [f.id, f.data.title.replace(/ peptides$/, '')] as const), ['other', 'Other']]],
+import { allCompounds, allFamilies } from '../lib/compounds';
+import { targetValue } from '../lib/facets';
+const [compounds, families] = await Promise.all([allCompounds(), allFamilies()]);
+const targets = [...new Set(compounds.flatMap((c) => c.data.receptorProfile?.targets ?? []))].sort((a, b) => a.localeCompare(b));
+const facets: [string, string, [string, string][]][] = [
+  ['Family', 'family', [['all', 'All'], ...families.map((f): [string, string] => [f.id, f.data.title]), ['other', 'No family']]],
+  ['Receptor target', 'receptor', [['all', 'All'], ...targets.map((t): [string, string] => [targetValue(t), t]), ['none', 'Not recorded']]],
   ['3D structure', 'structure', [['all', 'All'], ['pdb', 'Has PDB structure'], ['none', 'No deposited structure'], ['sequence', 'Sequence only']]],
   ['Chemistry', 'chemistry', [['all', 'All'], ['amidated', 'C-terminal amide'], ['lipidated', 'Lipidated'], ['noncanonical', 'Non-canonical (D-AA / Aib)'], ['native', 'Native']]],
-] as const;
+];
 ---
 <div class="atlas-filters">
   {facets.map(([label, key, choices]) => <fieldset><legend>{label}</legend>

@@ -1,26 +1,59 @@
-import './search';
 import './theme';
+import { matchRecord, type PaletteRecord } from '../../lib/palette';
+import { parseQuery } from '../../lib/query';
 
-const search = document.querySelector<HTMLDialogElement>('#global-search')!;
+const dialog = document.querySelector<HTMLDialogElement>('#global-search')!;
 const launch = document.querySelector<HTMLButtonElement>('.search-launch')!;
+const input = dialog.querySelector('input')!;
+const list = dialog.querySelector('ul')!;
+const status = dialog.querySelector('[data-role="status"]')!;
+const items = Array.from(list.children as HTMLCollectionOf<HTMLElement>, (el) => {
+  const { names, sequence, start, targets, refs } = el.dataset;
+  const record: PaletteRecord = { names: names!, sequence: sequence!, start: Number(start), targets: targets!, refs: refs! };
+  return { el, link: el.querySelector('a')!, detail: el.querySelector<HTMLElement>('small')!, record };
+});
+let results = items;
+
+function update() {
+  const query = parseQuery(input.value);
+  const hits = items.map((item) => ({ item, match: matchRecord(item.record, query) }));
+  for (const { item, match } of hits) {
+    item.el.hidden = !match;
+    item.detail.textContent = match?.reason || item.detail.dataset.detail!;
+  }
+  // Array sort is stable, so equal scores keep the published order.
+  results = hits.filter((h) => h.match).sort((a, b) => b.match!.score - a.match!.score).map((h) => h.item);
+  list.append(...results.map((r) => r.el));
+  list.scrollTop = 0;
+  status.textContent = !query ? '' : results.length ? `${results.length} result${results.length === 1 ? '' : 's'}` : 'No record matches. Try a name, three or more residues, a receptor or a DOI.';
+}
+
+function open() {
+  dialog.showModal();
+  input.select();
+}
+
 launch.hidden = false;
 launch.querySelector('kbd')!.textContent = /Mac|iPhone|iPad/.test(navigator.userAgent) ? '⌘ K' : 'Ctrl K';
-function openSearch() {
-  search.showModal();
-  search.querySelector('input')?.select();
-}
-launch.addEventListener('click', openSearch);
-const menu = document.querySelector<HTMLDetailsElement>('.family-menu')!;
-document.addEventListener('click', event => {
-  if (event.target instanceof Node && !menu.contains(event.target)) menu.open = false;
-});
-document.addEventListener('keydown', event => {
+launch.addEventListener('click', open);
+input.addEventListener('input', update);
+document.addEventListener('keydown', (event) => {
   if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k' && !document.querySelector('dialog[open]')) {
     event.preventDefault();
-    openSearch();
+    open();
   }
-  if (event.key === 'Escape' && menu.open) {
-    menu.open = false;
-    menu.querySelector('summary')?.focus();
+});
+dialog.addEventListener('keydown', (event) => {
+  if (event.key === 'Enter' && event.target === input) {
+    event.preventDefault();
+    if (parseQuery(input.value)) results[0]?.link.click();
+    return;
   }
+  const step = event.key === 'ArrowDown' ? 1 : event.key === 'ArrowUp' ? -1 : 0;
+  if (!step) return;
+  event.preventDefault();
+  const at = results.findIndex((r) => r.link === document.activeElement);
+  const next = at + step;
+  if (next < 0) input.focus();
+  else results[Math.min(next, results.length - 1)]?.link.focus();
 });

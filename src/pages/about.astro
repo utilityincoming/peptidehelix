@@ -1,13 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
-import { allCompounds } from '../lib/compounds';
-import { PKA_SET_NAME } from '../lib/chem';
-const all = await allCompounds();
-const gaps = all.flatMap((c) => c.data.todos.map((t) => ({ name: c.data.name, slug: c.id, todo: t })));
 ---
 <Base
-  title="About PeptideHelix: scope and data provenance"
-  description="What PeptideHelix covers, where its data comes from, how structures are labelled, and how properties are computed."
+  title="About: scope, embedding and analytics"
+  description="What the PeptideHelix atlas covers and leaves out, how to embed a structure view, and what analytics are collected."
   path="/about"
   pageType="AboutPage"
   breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'About', path: '/about' }]}
@@ -35,42 +31,7 @@ const gaps = all.flatMap((c) => c.data.todos.map((t) => ({ name: c.data.name, sl
 
     <section aria-labelledby="provenance-h" id="provenance">
       <h2 id="provenance-h" class="text-xl font-semibold mb-2">Data provenance</h2>
-      <ul class="list-disc pl-6 space-y-1">
-        <li>Every sequence, modification, structure and cited mass or formula carries a citation (UniProt, PubChem, PDB, FDA label, or a DOI). The build fails if one is missing.</li>
-        <li>Data is never filled in from memory. If a value cannot be cited, it is left out and recorded as a known gap below.</li>
-        <li>The build recomputes each compound's formula and mass from its sequence and modifications, fails if a cited formula disagrees, and warns if a cited mass differs by more than 0.05%.</li>
-        <li>Structure coordinates are extracted from the cited PDB entry and served from this site. Each file records its source entry and retrieval date.</li>
-      </ul>
-    </section>
-
-    <section aria-labelledby="labels-h">
-      <h2 id="labels-h" class="text-xl font-semibold mb-2">How structures are labelled</h2>
-      <dl class="space-y-2">
-        <div><dt class="font-medium">● Experimental (PDB xxxx)</dt><dd class="text-muted">Coordinates determined by experiment and deposited in the Protein Data Bank. If the deposited molecule differs from the compound (for example a missing side chain or a different terminus), the page says so.</dd></div>
-        <div><dt class="font-medium">◐ Predicted (model, confidence)</dt><dd class="text-muted">A computational model, named with its method and confidence. Predicted models are never shown as experimental and use a dashed badge.</dd></div>
-        <div><dt class="font-medium">Sequence only</dt><dd class="text-muted">These plates use reviewed human UniProt peptide features. Check the accession, sequence version, precursor range and terminal annotations in the references. No matching chain was verified among the precursor’s UniProt PDB links. Partial structures on other plates show only resolved residues. Formula and mass refer to the stated sequence and listed modifications.</dd></div>
-        <div><dt class="font-medium">○ No structure available</dt><dd class="text-muted">No experimental entry was found and no prediction is published here.</dd></div>
-      </dl>
-    </section>
-
-    <section aria-labelledby="methods-h">
-      <h2 id="methods-h" class="text-xl font-semibold mb-2">How properties are computed</h2>
-      <ul class="list-disc pl-6 space-y-1">
-        <li>Masses come from elemental composition, using NIST monoisotopic masses and IUPAC/CIAAW standard atomic weights. Residue compositions follow Expasy FindMod.</li>
-        <li>pI and net charge use the Henderson–Hasselbalch equation with the {PKA_SET_NAME} pKa set (Bjellqvist et al., Electrophoresis 1993). pI is found by bisection.</li>
-        <li>GRAVY uses the Kyte–Doolittle scale (J Mol Biol 1982). Extinction coefficients at 280 nm use Pace et al. (Protein Sci 1995).</li>
-        <li>The calculations are tested against Expasy ProtParam and PubChem values for several reference sequences.</li>
-        <li>The helical wheel places residues at 100° steps (3.6 residues per turn). It is shown only for compounds with cited helical structure and at most 36 residues.</li>
-      </ul>
-    </section>
-
-    <section aria-labelledby="gaps-h">
-      <h2 id="gaps-h" class="text-xl font-semibold mb-2">Known data gaps</h2>
-      {gaps.length === 0 ? <p>None recorded.</p> : (
-        <ul class="list-disc pl-6 space-y-1 text-sm">
-          {gaps.map((g) => <li><a href={`/compounds/${g.slug}`}>{g.name}</a>: {g.todo}</li>)}
-        </ul>
-      )}
+      <p>The <a href="/methodology">methodology page</a> lists the checks that fail the build, how structures are labelled, how properties are computed, and the known data gaps. The <a href="/changelog">changelog</a> shows the latest verification run.</p>
     </section>
   </article>
 </Base>

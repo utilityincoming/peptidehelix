@@ -8,7 +8,8 @@
   "redirects": [
     { "source": "/cart", "destination": "/", "permanent": true },
     { "source": "/order/:sessionId", "destination": "/", "permanent": true },
-    { "source": "/classes/research-use-only", "destination": "/compounds", "permanent": true },
+    { "source": "/classes/research-use-only", "destination": "/atlas", "permanent": true },
+    { "source": "/compounds", "destination": "/atlas", "permanent": true },
     { "source": "/tools/mass-check", "destination": "/mass-check", "permanent": true },
     {
       "source": "/sitemap-index.xml",

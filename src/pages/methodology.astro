@@ -1,0 +1,101 @@
+---
+import Base from '../layouts/Base.astro';
+import { PKA_SET_NAME } from '../lib/chem';
+import { allCompounds, allFamilies } from '../lib/compounds';
+import { datasetCoverage } from '../lib/dataset';
+import { DEMO_SLUG, RULES } from '../lib/rules';
+import { demonstrate } from '../lib/rules-demo';
+
+const [all, families, coverage] = await Promise.all([allCompounds(), allFamilies(), datasetCoverage()]);
+const records = all.map((c) => ({ slug: c.id, data: c.data }));
+const familyRecords = families.map((f) => ({ slug: f.id, data: f.data }));
+const rules = RULES.map((rule) => {
+  const [first] = demonstrate(rule, records, familyRecords);
+  if (!first) throw new Error(`methodology: rule "${rule.id}" no longer fails the data check`);
+  return { ...rule, output: `ERROR ${first.slug}: ${first.message}` };
+});
+const demo = all.find((c) => c.id === DEMO_SLUG)!;
+const gaps = all.flatMap((c) => c.data.todos.map((t) => ({ name: c.data.name, slug: c.id, todo: t })));
+const stages = [
+  ['Data check', 'npm run check:data', 'Schema, citations, lineage, formulas and family labels', true],
+  ['Scope check', 'npm run lint:scope', 'Wording that is outside the reference scope', true],
+  ['Page check', 'npm run check:seo', 'Metadata, structured data and sitemap in the built pages', true],
+  ['Tests', 'npm test', 'Chemistry against reference values, and that each rule below still fails', false],
+] as const;
+---
+<Base
+  title="Methodology: how the build checks citations"
+  description="The checks that fail the PeptideHelix build when a sequence is uncited, a DOI is malformed or a formula does not match, with the checker's own output."
+  path="/methodology"
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Methodology', path: '/methodology' }]}
+>
+  <article class="doc">
+    <header class="page-head">
+      <h1>Methodology</h1>
+      <p>Each compound is a data file. A site build reads every file, checks it against the rules below, and stops at the first failed stage. Nothing is published from a build that stops, so the live site always holds the last dataset that passed.</p>
+    </header>
+
+    <section aria-labelledby="stages-h">
+      <h2 id="stages-h">Build stages</h2>
+            <div class="table-frame">
+        <table class="ref-table">
+          <thead><tr><th scope="col">Stage</th><th scope="col">Command</th><th scope="col">Checks</th><th scope="col">Runs on</th></tr></thead>
+          <tbody>{stages.map(([name, command, checks, deploy]) => <tr><th scope="row">{name}</th><td><code>{command}</code></td><td>{checks}</td><td>{deploy ? 'Proposed changes and site builds' : 'Proposed changes'}</td></tr>)}</tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="rules-h">
+      <h2 id="rules-h">Rules that fail the build</h2>
+      <p>For each rule, this page's build broke one thing in a copy of a real record, the <a href={`/compounds/${demo.id}`}>{demo.data.name}</a> record or the GHRH family, and ran the checker on it. The output shown is what the checker printed.</p>
+      <ol class="rule-list">
+        {rules.map((r) => (
+          <li id={r.id}>
+            <h3>{r.title}</h3>
+            <p>{r.detail}</p>
+            <dl>
+              <dt>Change</dt><dd>{r.edit}</dd>
+              <dt>Output</dt><dd><code>{r.output}</code></dd>
+            </dl>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section aria-labelledby="limits-h" id="provenance">
+      <h2 id="limits-h">What the checks do not cover</h2>
+      <p>The build confirms that all {coverage.claims} stated values have a citation, and that all {coverage.citations} citations are well formed and link to the identifier they print. It does not open the source or confirm that the source says what the record says. That step is done by hand when a record is written: the value is read from the source, and what was read is kept in the citation note.</p>
+      <p>A value that cannot be cited is left out and listed under known data gaps.</p>
+    </section>
+
+  <section aria-labelledby="labels-h">
+    <h2 id="labels-h">How structures are labelled</h2>
+    <dl class="space-y-2">
+      <div><dt class="font-medium">● Experimental (PDB xxxx)</dt><dd class="text-muted">Coordinates determined by experiment and deposited in the Protein Data Bank. If the deposited molecule differs from the compound (for example a missing side chain or a different terminus), the page says so.</dd></div>
+      <div><dt class="font-medium">◐ Predicted (model, confidence)</dt><dd class="text-muted">A computational model, named with its method and confidence. Predicted models are never shown as experimental and use a dashed badge.</dd></div>
+      <div><dt class="font-medium">Sequence only</dt><dd class="text-muted">These plates use reviewed human UniProt peptide features. Check the accession, sequence version, precursor range and terminal annotations in the references. No matching chain was verified among the precursor’s UniProt PDB links. Partial structures on other plates show only resolved residues. Formula and mass refer to the stated sequence and listed modifications.</dd></div>
+      <div><dt class="font-medium">○ No structure available</dt><dd class="text-muted">No experimental entry was found and no prediction is published here.</dd></div>
+    </dl>
+  </section>
+
+  <section aria-labelledby="methods-h">
+    <h2 id="methods-h">How properties are computed</h2>
+    <ul class="list-disc pl-6 space-y-1">
+      <li>Masses come from elemental composition, using NIST monoisotopic masses and IUPAC/CIAAW standard atomic weights. Residue compositions follow Expasy FindMod.</li>
+      <li>pI and net charge use the Henderson–Hasselbalch equation with the {PKA_SET_NAME} pKa set (Bjellqvist et al., Electrophoresis 1993). pI is found by bisection.</li>
+      <li>GRAVY uses the Kyte–Doolittle scale (J Mol Biol 1982). Extinction coefficients at 280 nm use Pace et al. (Protein Sci 1995).</li>
+      <li>The calculations are tested against Expasy ProtParam and PubChem values for several reference sequences.</li>
+      <li>The helical wheel places residues at 100° steps (3.6 residues per turn). It is shown only for compounds with cited helical structure and at most 36 residues.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="gaps-h">
+    <h2 id="gaps-h">Known data gaps</h2>
+    {gaps.length === 0 ? <p>None recorded.</p> : (
+      <ul class="list-disc pl-6 space-y-1 text-sm">
+        {gaps.map((g) => <li><a href={`/compounds/${g.slug}`}>{g.name}</a>: {g.todo}</li>)}
+      </ul>
+    )}
+  </section>
+  </article>
+</Base>

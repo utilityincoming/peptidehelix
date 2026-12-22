@@ -73,7 +73,7 @@ const rows: { label: string; a: string; b: string; mono?: boolean }[] = [
   ldDescription={copy?.ld}
   jsonLd={jsonLd}
   path={comparisonPath(cmp.slug)}
-  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Compounds', path: '/compounds' }, { name: title, path: comparisonPath(cmp.slug) }]}
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Atlas', path: '/atlas' }, { name: title, path: comparisonPath(cmp.slug) }]}
   aboutIds={[moleculeId(abs(`/compounds/${a.id}`)), moleculeId(abs(`/compounds/${b.id}`))]}
   folioTotal={plate ? 12 : undefined}
 >

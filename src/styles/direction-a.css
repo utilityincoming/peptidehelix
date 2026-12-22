@@ -286,7 +286,6 @@ main > section {
   padding: 24px;
   margin: 0 0 24px;
 }
-main > section:not(.home-hero):not(.family-hero) { border: 1px solid var(--rule-hair); }
 main > section::after {
   content: counter(folio, decimal-leading-zero) " / " var(--ft, "000");
   display: block;

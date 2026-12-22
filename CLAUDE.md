@@ -26,7 +26,9 @@ ask only if the amendment would relax the out-of-scope tier.
 - `npm run lint:scope` enforces both tiers at build time. Fixtures in `lint/scope/fixtures/` (tested
   by `tests/scope-fixtures.test.ts`): a change that makes a `fail-` fixture pass is a regression. Legitimate scientific uses of a flagged word go in
   `scope-allowlist.json` with a one-line justification; never weaken the term list to pass.
-- Site-wide footer: "Written for research and education." The About page keeps the fuller scope note, including that pages are not medical advice.
+- Site-wide footer: "Scientific reference, written for research and education. Not medical advice." (`DISCLAIMER`). The About page keeps the fuller scope note.
+- Page metadata (`<title>`, descriptions, OpenGraph, `robots.txt`, sitemap, feed, manifest) describes the citation atlas,
+  never a shop. `scripts/check-seo-dist.ts` fails the build on storefront wording there.
 
 ## Data
 - Every sequence, modification, structure, formula, mass and relationship carries a citation
@@ -40,6 +42,18 @@ ask only if the amendment would relax the out-of-scope tier.
   "No structure available". Never present a predicted model as experimental. If a deposited
   structure differs from the compound (missing side chain, different terminus), say so in `note`.
 
+- Family titles are the bare label ("GHRH", not "GHRH peptides"). `src/lib/rules.ts` lists every rule
+  that fails the build; `/methodology` runs each one on a broken copy of a record and prints the output.
+- Counts and coverage shown on the site are computed from the records (`src/lib/dataset.ts`), never
+  typed by hand. The build checks that a citation is present, well formed and linked to the identifier
+  it prints. It does not check what the source says, so never describe it as doing that.
+
+## Design
+- Primary routes: `/atlas`, `/compare`, `/methodology`, `/changelog`. Everything else is reached from them.
+- Neutral surfaces and 1px rules. No gradients, storefront badges or marketing copy.
+- Monospace only for sequences, masses, formulas, identifiers (CAS, PubChem, DOI), code and commit hashes.
+- State is always a word as well as a colour.
+
 ## Security and performance
 - No `innerHTML`, `outerHTML`, `insertAdjacentHTML`, `eval` or `new Function` (ESLint enforces).
   Write untrusted text with `textContent`.
@@ -47,13 +61,15 @@ ask only if the amendment would relax the out-of-scope tier.
   hosts. Self-host every asset (structures in `public/structures/`, fonts from npm).
 - JavaScript only in islands (`src/components/islands/`), loaded through an Astro `<script>` import,
   never inline.
-  - Every page loads the site navigation island (`WorkbenchNav`: search dialog and theme switch,
-    under 1 KB).
+  - Every page loads the site navigation island (`WorkbenchNav`: search palette on Ctrl/Cmd+K and
+    theme switch, under 3 KB before compression).
   - Every page must stay fully usable without JavaScript: controls that need it start `hidden` and
     the island reveals them.
   - Other islands load only on pages that use them.
   - The only other script is the Vercel Web Analytics tag, in Vercel builds only.
-- All user and URL input goes through the validators in `src/lib/chem/parse.ts`.
+- All user and URL input goes through the validators in `src/lib/chem/parse.ts` (sequences, numbers)
+  and `src/lib/query.ts` (search text, compare selections). The compare selection is kept in
+  `sessionStorage` as compound IDs and is validated again when read.
 - Lighthouse budget: ≥ 95 in every category on home and compound pages.
 
 ## Workflow

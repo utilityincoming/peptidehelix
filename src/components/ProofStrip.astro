@@ -1,0 +1,19 @@
+---
+/** Counts taken from the records this build published. No figure here is written by hand. */
+import { buildCommit, builtAt } from '../lib/build-info';
+import { datasetCoverage } from '../lib/dataset';
+const c = await datasetCoverage();
+const n = (x: number) => x.toLocaleString('en');
+---
+<section class="proof" aria-label="Dataset check">
+  <dl>
+    <div><dt>Compounds</dt><dd>{n(c.compounds)}</dd></div>
+    <div><dt>Citations checked</dt><dd>{n(c.citations)}</dd></div>
+    <div><dt>Families covered</dt><dd>{n(c.families)}</dd></div>
+    <div data-ok={c.uncited === 0 ? '' : undefined}><dt>Uncited values</dt><dd>{n(c.uncited)}</dd></div>
+  </dl>
+  <p>
+    Checked <time datetime={builtAt}>{builtAt.slice(0, 10)}</time>{buildCommit && <> at commit <code>{buildCommit.slice(0, 7)}</code></>}.{' '}
+    {n(c.cited)} of {n(c.claims)} stated values are cited, from {n(c.sources)} distinct sources. <a href="/changelog">See the run</a>
+  </p>
+</section>

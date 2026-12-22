@@ -25,7 +25,9 @@ Astro (static) + TypeScript + Tailwind, deployed on Vercel.
 - `src/lib/chem/` pure chemistry (masses, pI, charge, GRAVY, ε280, helical wheel, mass check, input validators)
 - `src/lib/schema.ts` Zod schema for compound data; `src/content/compounds/*.yaml` the data
 - `src/lib/integrity.ts` build-failing data checks; `src/lib/urlstate.ts` validated query-string state
-- `src/components/islands/` the only client JS: 3D viewer, mass check, home search
+- `src/lib/rules.ts` the rules that fail the build, shown on `/methodology`; `src/lib/dataset.ts` the counts shown on the site
+- `src/pages/atlas.astro`, `compare/`, `methodology.astro`, `changelog.astro` the four primary routes
+- `src/components/islands/` the only client JS: 3D viewer, mass check, search palette, atlas filters, comparison matrix, sequence viewer
 
 ## Adding a compound
 

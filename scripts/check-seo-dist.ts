@@ -4,6 +4,8 @@
  *  - noindex pages are absent from the sitemap; indexable pages have a self-referencing canonical
  *  - every JSON-LD block parses, has unique @ids, and its breadcrumbs, formula and dateModified
  *    match visible page content
+ *  - no page metadata, robots.txt, sitemap, feed or manifest uses storefront wording
+ *  - the home page and /atlas publish the Dataset node
  *  - robots.txt points at the sitemap and blocks nothing; llms.txt links only to sitemap URLs
  */
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
@@ -35,6 +37,15 @@ for (const m of sitemap.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)) {
 }
 const inSitemap = new Set(locs);
 
+/** Storefront wording that must never describe this site to a crawler or a link preview. */
+const STOREFRONT = /\b(buy|shop|store|order now|add to cart|for sale|discount|free shipping|high[\s-]quality|premium|lowest|cheap|wholesale)\b/i;
+const storefront = (where: string, value: string) => {
+  const hit = value.match(STOREFRONT)?.[0];
+  if (hit) fail(`${where}: storefront wording "${hit}" in "${value.slice(0, 120)}"`);
+};
+for (const name of ['robots.txt', 'sitemap.xml', 'feed.xml', 'site.webmanifest', 'llms.txt']) storefront(name, readFileSync(join(dist, name), 'utf8'));
+const descriptions = new Map<string, string>();
+
 // Pages
 const pages = walk(dist).filter((f) => f.endsWith('.html'));
 const builtUrls = new Set<string>();
@@ -45,6 +56,17 @@ for (const file of pages) {
   const noindex = /<meta name="robots" content="[^"]*noindex/.test(html);
   const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
   builtUrls.add(url);
+  const title = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? '';
+  const metas = [...html.matchAll(/<meta (?:name|property)="(?:description|og:[a-z:]+|twitter:[a-z:]+)" content="([^"]*)"/g)].map((m) => m[1]);
+  for (const value of [title, ...metas]) storefront(rel, value);
+  if (!noindex) {
+    if (!title.includes('PeptideHelix')) fail(`${rel}: <title> does not name PeptideHelix`);
+    const description = html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '';
+    if (description.length < 40) fail(`${rel}: meta description is missing or under 40 characters`);
+    if (descriptions.has(description)) fail(`${rel}: meta description repeats ${descriptions.get(description)}`);
+    descriptions.set(description, rel);
+  }
+  if (['index', 'atlas'].includes(rel) && !html.includes('"@type":"Dataset"')) fail(`${rel}: no Dataset JSON-LD`);
   if (noindex) {
     if (inSitemap.has(url)) fail(`${rel}: noindex page is listed in sitemap.xml`);
     if (canonical && canonical !== url) fail(`${rel}: noindex page has a cross-page canonical (${canonical})`);

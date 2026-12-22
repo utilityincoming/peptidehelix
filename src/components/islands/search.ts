@@ -1,7 +1,8 @@
+import { parseQuery } from '../../lib/query';
+
 /**
- * <ph-search>: filters a server-rendered list of compounds. Without JS the
- * full list is shown. Matching uses each item's data-search text (name,
- * aliases, class, sequence); results are announced via a live region.
+ * <ph-search>: filters the server-rendered atlas. Without JS the full list is shown. Matching uses
+ * each item's data-search text (lib/facets.ts); results are announced via a live region.
  */
 class PhSearch extends HTMLElement {
   connectedCallback() {
@@ -11,12 +12,11 @@ class PhSearch extends HTMLElement {
     if (!input) return;
     this.querySelector<HTMLElement>('[data-role="controls"]')?.removeAttribute('hidden');
     const norm = (s: string) => s.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
-    const atlas = this.hasAttribute('data-atlas');
     const reset = this.querySelector<HTMLButtonElement>('[data-reset]');
     const radios = [...this.querySelectorAll<HTMLInputElement>('input[type=radio]')];
     const update = () => {
       const filters = radios.filter(radio => radio.checked && radio.value !== 'all');
-      const q = norm(input.value.slice(0, 100));
+      const q = norm(parseQuery(input.value).replace(/^(https?:\/\/)?(dx\.)?doi\.org\//i, ''));
       let shown = 0;
       for (const el of items) {
         const matchesText = !q || q.split(' ').every(w => norm(el.dataset.search ?? '').includes(w));
@@ -25,9 +25,8 @@ class PhSearch extends HTMLElement {
         if (hit) shown++;
       }
       if (reset) reset.hidden = !input.value && filters.length === 0;
-      if (atlas) this.dispatchEvent(new Event('atlas-filter'));
-      if (status && atlas) status.textContent = `Showing ${shown} of ${items.length} plates`;
-      else if (status) status.textContent = q ? `${shown} compound${shown === 1 ? '' : 's'} match` : '';
+      this.dispatchEvent(new Event('atlas-filter'));
+      if (status) status.textContent = `Showing ${shown} of ${items.length} plates`;
     };
     reset?.addEventListener('click', () => {
       input.value = '';

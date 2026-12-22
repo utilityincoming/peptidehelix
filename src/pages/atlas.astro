@@ -1,0 +1,72 @@
+---
+import AtlasExplorer from '../components/AtlasExplorer.astro';
+import AtlasFilters from '../components/AtlasFilters.astro';
+import CompareTray from '../components/CompareTray.astro';
+import InstrumentIcon from '../components/InstrumentIcon.astro';
+import PlateCard from '../components/PlateCard.astro';
+import Base from '../layouts/Base.astro';
+import { classes } from '../lib/classes';
+import { allCompounds, allFamilies, familyMembers } from '../lib/compounds';
+import { datasetCoverage } from '../lib/dataset';
+import { facetsOf } from '../lib/facets';
+import { compoundListNode, datasetNode, DATASET_ID } from '../lib/seo/jsonld';
+import { abs } from '../lib/seo/site';
+
+const [all, families, coverage] = await Promise.all([allCompounds(), allFamilies(), datasetCoverage()]);
+// The atlas in plate order.
+const plates = [...all].sort((a, b) => (a.data.plate ?? 999) - (b.data.plate ?? 999) || a.data.name.localeCompare(b.data.name));
+const title = new Map(families.map((f) => [f.id, f.data.title]));
+const listId = `${abs('/atlas')}#compounds`;
+---
+<Base
+  title="Compound atlas: cited peptide sequences and structures"
+  description={`Filter ${all.length} peptides by family, receptor target, structure and chemistry. Each record cites the source of its sequence, formula and structure.`}
+  path="/atlas"
+  pageType="CollectionPage"
+  mainEntityId={DATASET_ID}
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Atlas', path: '/atlas' }]}
+  jsonLd={[datasetNode(coverage), compoundListNode(listId, plates.map((c) => ({ name: c.data.name, path: `/compounds/${c.id}` })))]}
+>
+  <header class="page-head">
+    <h1>Compound atlas</h1>
+    <p>{coverage.compounds} compounds in {coverage.families} families. Masses are computed from the cited sequence, and backbone drawings share one scale.</p>
+  </header>
+
+  <nav class="index-strip" aria-label="Family pages">
+    <p>Family pages</p>
+    <ul>{families.map((f) => <li><a href={`/analogs/${f.id}`}>{f.data.title}</a> <span>{familyMembers(all, f.id).length}</span></li>)}</ul>
+    <p>Chemistry</p>
+    <ul>{classes.map((g) => <li><a href={`/classes/${g.id}`}>{g.title}</a></li>)}</ul>
+  </nav>
+
+  <ph-search class="block" data-atlas>
+    <div data-role="controls" hidden>
+      <label for="q" class="min-[761px]:sr-only">Search by name, class, sequence, receptor or DOI</label>
+      <div class="atlas-query">
+        <InstrumentIcon name="search" />
+        <input id="q" placeholder="Search by name, class, sequence, receptor or DOI" type="search" autocomplete="off" maxlength="100" />
+      </div>
+      <AtlasFilters />
+      <div class="atlas-count">
+        <button hidden type="button" class="control" data-reset>Reset filters</button>
+        <p data-role="status" aria-live="polite">Showing {plates.length} of {plates.length} plates</p>
+      </div>
+    </div>
+    <AtlasExplorer plates={plates} families={families} />
+    <h2 class="sr-only">Compounds</h2>
+    <ul class="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {plates.map((c) => {
+        const f = facetsOf(c);
+        return (
+          <li data-plate={c.id} data-family={f.family} data-receptor={f.receptor} data-structure={f.structure} data-chemistry={f.chemistry} data-search={f.search} class="list-none">
+            <PlateCard c={c} familyTitle={title.get(c.data.family ?? '') ?? 'No family'} />
+          </li>
+        );
+      })}
+    </ul>
+  </ph-search>
+  <CompareTray />
+</Base>
+<script>
+  import '../components/islands/search';
+</script>

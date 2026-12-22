@@ -1,0 +1,99 @@
+---
+import Base from '../layouts/Base.astro';
+import { buildCommit, builtAt, recordHistory, type ChangeType } from '../lib/build-info';
+import { claimsOf, tally } from '../lib/coverage';
+import { allCompounds, allFamilies } from '../lib/compounds';
+import { datasetCoverage } from '../lib/dataset';
+import { checkDataset } from '../lib/integrity';
+
+const [all, families, coverage] = await Promise.all([allCompounds(), allFamilies(), datasetCoverage()]);
+const report = checkDataset(all.map((c) => ({ slug: c.id, data: c.data })), families.map((f) => ({ slug: f.id, data: f.data })));
+if (report.errors.length) throw new Error(`changelog: data check failed: ${report.errors[0].message}`);
+
+const names = new Map(all.map((c) => [c.id, c.data.name]));
+const titles = new Map(families.map((f) => [f.id, f.data.title]));
+const byFamily = [...families.map((f) => ({ id: f.id, title: f.data.title })), { id: null, title: 'No family' }].map((f) => {
+  const members = all.filter((c) => c.data.family === f.id);
+  return { ...f, members: members.length, ...tally(members.flatMap((c) => claimsOf(c.data))) };
+}).filter((f) => f.members > 0);
+
+const LIMIT = 20;
+const LISTED = 8;
+const history = recordHistory(LIMIT)?.map((change) => ({
+  ...change,
+  groups: (['added', 'changed', 'removed'] as ChangeType[]).flatMap((type) => {
+    const records = change.records.filter((r) => r.type === type).map((r) => ({
+      label: (r.collection === 'compounds' ? names.get(r.slug) : titles.has(r.slug) ? `${titles.get(r.slug)} family` : undefined) ?? r.slug,
+      href: r.collection === 'compounds' ? (names.has(r.slug) ? `/compounds/${r.slug}` : null) : (titles.has(r.slug) ? `/analogs/${r.slug}` : null),
+    }));
+    return records.length ? [{ type, records }] : [];
+  }),
+}));
+const VERB: Record<ChangeType, string> = { added: 'Added', changed: 'Changed', removed: 'Removed' };
+const stamp = `${builtAt.slice(0, 10)} ${builtAt.slice(11, 16)} UTC`;
+---
+<Base
+  title="Changelog: latest verification run and record history"
+  description="The latest PeptideHelix dataset verification run, citation coverage by field and family, and the history of changes to compound records."
+  path="/changelog"
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Changelog', path: '/changelog' }]}
+>
+  <article class="doc">
+    <header class="page-head">
+      <h1>Changelog</h1>
+      <p>The verification run behind the pages you are reading, and the changes made to the data.</p>
+    </header>
+
+    <section aria-labelledby="run-h">
+      <h2 id="run-h">Latest verification run</h2>
+      <dl class="run-facts">
+        <div><dt>Result</dt><dd><span class="status-pass">Passed</span></dd></div>
+        <div><dt>Built</dt><dd><time datetime={builtAt}>{stamp}</time></dd></div>
+        <div><dt>Commit</dt><dd>{buildCommit ? <code title={buildCommit}>{buildCommit.slice(0, 12)}</code> : 'Not available for this build'}</dd></div>
+        <div><dt>Uncited values</dt><dd>{coverage.uncited}</dd></div>
+        <div><dt>Mass warnings</dt><dd>{report.warnings.length}</dd></div>
+      </dl>
+      <p>The <a href="/methodology">methodology page</a> lists what is checked and what is not.</p>
+    </section>
+
+    <section aria-labelledby="coverage-h">
+      <h2 id="coverage-h">Citation coverage</h2>
+      <div class="two-up">
+        <div class="table-frame">
+          <table class="ref-table">
+            <caption>By field</caption>
+            <thead><tr><th scope="col">Field</th><th scope="col" class="num">Values</th><th scope="col" class="num">Cited</th></tr></thead>
+            <tbody>{coverage.byKind.map((k) => <tr><th scope="row">{k.label}</th><td class="num">{k.claims}</td><td class="num">{k.cited}</td></tr>)}</tbody>
+            <tfoot><tr><th scope="row">Total</th><td class="num">{coverage.claims}</td><td class="num">{coverage.cited}</td></tr></tfoot>
+          </table>
+        </div>
+        <div class="table-frame">
+          <table class="ref-table">
+            <caption>By family</caption>
+            <thead><tr><th scope="col">Family</th><th scope="col" class="num">Compounds</th><th scope="col" class="num">Values</th><th scope="col" class="num">Cited</th></tr></thead>
+            <tbody>{byFamily.map((f) => <tr><th scope="row">{f.id ? <a href={`/analogs/${f.id}`}>{f.title}</a> : f.title}</th><td class="num">{f.members}</td><td class="num">{f.claims}</td><td class="num">{f.cited}</td></tr>)}</tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="history-h">
+      <h2 id="history-h">Record history</h2>
+      {history?.length ? (
+        <>
+          <p>The {history.length} most recent changes to compound and family records, from version history.</p>
+          <ol class="history">
+            {history.map((h) => (
+              <li>
+                <p><time datetime={h.date}>{h.date.slice(0, 10)}</time> <code>{h.hash.slice(0, 7)}</code></p>
+                {h.groups.map((g) => (
+                  <p><strong>{VERB[g.type]}</strong> {g.records.slice(0, LISTED).map((r, i) => <>{i > 0 && ', '}{r.href ? <a href={r.href}>{r.label}</a> : r.label}</>)}{g.records.length > LISTED && ` and ${g.records.length - LISTED} more`}</p>
+                ))}
+              </li>
+            ))}
+          </ol>
+        </>
+      ) : <p>Version history was not available to this build.</p>}
+    </section>
+  </article>
+</Base>

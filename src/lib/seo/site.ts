@@ -1,10 +1,10 @@
 /** Sitewide identity used by meta tags, JSON-LD, the sitemap and llms.txt. */
 export const SITE_URL = 'https://peptidehelix.com';
 export const SITE_NAME = 'PeptideHelix';
-/** Same wording as the footer, so the Organization description matches visible text. */
+/** Shown in the footer, so the Organization description matches visible text. */
 export const SITE_DESCRIPTION =
-  'A structure-first reference for research peptides: 3D models, helical wheels and residue-level properties computed from cited sequences.';
-export const DISCLAIMER = 'Written for research and education.';
+  'A citation-enforced atlas of peptide sequence and structure. Every sequence links to its source, and the build fails if one does not.';
+export const DISCLAIMER = 'Scientific reference, written for research and education. Not medical advice.';
 export const MAINTAINER = 'PeptideHelix maintainer';
 export const CONTACT_EMAIL = 'maintainer@peptidehelix.com';
 

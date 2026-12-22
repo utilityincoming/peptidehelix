@@ -4,7 +4,8 @@ import Viewer3D from '../../components/Viewer3D.astro';
 import ModificationSummary from '../../components/ModificationSummary.astro';
 import ResidueLegend from '../../components/ResidueLegend.astro';
 import CitationLink from '../../components/CitationLink.astro';
-import { allCompounds } from '../../lib/compounds';
+import { allCompounds, allFamilies } from '../../lib/compounds';
+import type { Citation } from '../../lib/schema';
 import { comparisons } from '../../lib/compare';
 import { structureFile, structureLabel, derive } from '../../lib/compound';
 import { NW_LABEL } from '../../lib/align';
@@ -16,6 +17,9 @@ import { abs } from '../../lib/seo/site';
 const all = await allCompounds();
 const pairs = comparisons(all);
 const list = abs('/compare') + '#pairs';
+const SOURCE = { uniprot: 'UniProt', pubchem: 'PubChem', drugbank: 'DrugBank', 'fda-label': 'FDA label', pdb: 'PDB', doi: 'DOI', pmid: 'PMID', other: 'Source' } as const;
+const link = (c: Citation) => ({ label: c.source === 'fda-label' ? 'FDA label' : `${SOURCE[c.source]} ${c.id}`, url: c.url });
+const families = new Map((await allFamilies()).map((f) => [f.id, f.data.title]));
 const records = all.map(({id, data}) => {
   const { name, sequence, numbering, modifications } = data;
   const d = derive(data);
@@ -24,6 +28,20 @@ const records = all.map(({id, data}) => {
     parent: data.derivedFrom?.slug,
     values: [d.tokens.length, d.average, d.monoisotopic, netChargeAtPH(d.tokens, 7.4, d.charge), isoelectricPoint(d.tokens, d.charge), gravy(d.tokens)],
     source: data.sequenceCitation.url,
+    facts: {
+      family: families.get(data.family ?? '') ?? 'No family',
+      formula: d.formulaString,
+      targets: data.receptorProfile?.targets ?? [],
+      halfLife: data.halfLife?.summary ?? null,
+      structure: structureLabel(data.structure),
+      termini: `${d.charge.nTermBlocked ? 'Modified N-terminus' : 'Free N-terminus'}, ${d.amidated ? 'C-terminal amide' : 'free C-terminus'}`,
+      sources: {
+        sequence: link(data.sequenceCitation),
+        targets: data.receptorProfile ? link(data.receptorProfile.citation) : null,
+        halfLife: data.halfLife ? link(data.halfLife.citation) : null,
+        structure: data.structure.source === 'none' ? null : link(data.structure.citation),
+      },
+    },
   };
 });
 ---
@@ -31,8 +49,10 @@ const records = all.map(({id, data}) => {
   description="Align two to four peptides, compare molecular masses, charge, pI and hydropathy, explore linked 3D structures and export a vector figure."
   pageType="CollectionPage" mainEntityId={list}
   jsonLd={[compoundListNode(list, pairs.map(p => ({ name: p.b.data.name + ' vs ' + p.a.data.name, path: '/compare/' + p.slug })))]}>
-  <h1 class="text-3xl">Compare peptides</h1>
-  <p class="my-3 text-muted">Choose two to four plates. The first peptide sets the reference for every row.</p>
+  <header class="page-head">
+    <h1>Compare peptides</h1>
+    <p>Choose two to four peptides. The first is the reference: values that differ from it are marked.</p>
+  </header>
   <div id="comparison" hidden data-records={JSON.stringify(records)}>
     <section class="work-panel">
       <div class="comparison-grid">
@@ -47,11 +67,19 @@ const records = all.map(({id, data}) => {
       <div class="mt-4 flex flex-wrap items-center gap-3">
         <button id="copy-url" class="control">Copy link</button>
         <button id="save-chart" class="control">Export SVG</button>
-        <a href="/compounds" class="text-sm">Browse plates</a>
+        <a href="/atlas" class="text-sm">Browse plates</a>
         <span role="status" class="text-sm text-muted"></span>
       </div>
     </section>
     <div id="results" class="mt-4 space-y-4">
+      <section class="work-panel" aria-labelledby="matrix-h">
+        <div class="matrix-head">
+          <h2 id="matrix-h">Comparison matrix</h2>
+          <label><input type="checkbox" id="only-diff" /> Only rows that differ</label>
+        </div>
+        <div id="matrix" class="matrix-frame" tabindex="0" role="region" aria-labelledby="matrix-h"></div>
+        <p class="note">Marked cells differ from the reference. Lengths and masses also show the difference.</p>
+      </section>
       <section class="work-panel">
         <h2>Aligned sequences</h2>
         <div id="alignment"></div>

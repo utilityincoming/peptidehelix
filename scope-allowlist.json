@@ -30,6 +30,12 @@
     "justification": "Built copy of the cited liraglutide half-life condition (see source entry)."
   },
   {
+    "file": "dist/compounds/liraglutide.html",
+    "term": "route",
+    "match": "hours after subcutaneous administration",
+    "justification": "Built copy of the cited liraglutide half-life condition (see source entry)."
+  },
+  {
     "file": "dist/mass-check.html",
     "term": "certificate of analysis",
     "match": "as written on the certificate of analysis",

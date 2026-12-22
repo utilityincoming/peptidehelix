@@ -1,0 +1,38 @@
+---
+/** Computed properties and cited pharmacology, with the basis of every value. */
+import Cite from './Cite.astro';
+import Formula from './Formula.astro';
+import { extinction280, gravy, isoelectricPoint, netChargeAtPH } from '../lib/chem';
+import type { Derived } from '../lib/compound';
+import type { Citation, Compound } from '../lib/schema';
+interface Props { c: Compound; d: Derived; numberOf: (citation: Citation) => number }
+const { c, d, numberOf } = Astro.props;
+const cys = d.tokens.filter((t) => t === 'C').length;
+const e280 = extinction280(d.tokens);
+const mass = (kind: 'average' | 'monoisotopic') => c.citedMasses.filter((m) => m.kind === kind);
+const computed: { label: string; value: string }[] = [
+  { label: 'Isoelectric point (pI)', value: isoelectricPoint(d.tokens, d.charge).toFixed(2) },
+  { label: 'Net charge at pH 7.4', value: netChargeAtPH(d.tokens, 7.4, d.charge).toFixed(2) },
+  { label: 'Hydropathy (GRAVY)', value: gravy(d.tokens).toFixed(3) },
+  { label: 'ε280 (M⁻¹ cm⁻¹)', value: e280 === 0 ? '0 (no Trp or Tyr)' : cys >= 2 ? `${e280} reduced, ${extinction280(d.tokens, { cystines: true })} as cystines` : String(e280) },
+];
+---
+<div class="table-frame">
+  <table class="ref-table">
+    <thead><tr><th scope="col">Property</th><th scope="col">Value</th><th scope="col">Basis</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Length</th><td class="num-text">{d.tokens.length} residues</td><td>Cited sequence <Cite n={numberOf(c.sequenceCitation)} /></td></tr>
+      <tr><th scope="row">Molecular formula</th><td><Formula value={d.formulaString} /></td><td>Computed{c.formula && <>, matches the cited formula <Cite n={numberOf(c.formula.citation)} /></>}</td></tr>
+      {([['Average mass', 'average', 2], ['Monoisotopic mass', 'monoisotopic', 4]] as const).map(([label, kind, places]) => (
+        <tr><th scope="row">{label}</th><td class="font-mono">{d[kind].toFixed(places)} Da</td><td>Computed{mass(kind).map((m) => <>; reported as <span class="font-mono">{m.value}</span> <Cite n={numberOf(m.citation)} /></>)}</td></tr>
+      ))}
+      {computed.map((r) => <tr><th scope="row">{r.label}</th><td class="num-text">{r.value}</td><td>Computed</td></tr>)}
+      <tr><th scope="row">Termini</th><td>{d.charge.nTermBlocked ? 'Modified N-terminus' : 'Free N-terminus'}, {d.amidated ? 'C-terminal amide' : 'free C-terminus'}</td><td>Cited sequence and modifications</td></tr>
+    </tbody>
+    <tbody>
+      <tr class="group"><th scope="colgroup" colspan="3">Pharmacology, as the source reports it</th></tr>
+      <tr><th scope="row">Receptor targets</th><td>{c.receptorProfile ? c.receptorProfile.summary : 'Not recorded'}</td><td>{c.receptorProfile ? <>Reported <Cite n={numberOf(c.receptorProfile.citation)} /></> : 'No cited value'}</td></tr>
+      <tr><th scope="row">Half-life</th><td>{c.halfLife ? c.halfLife.summary : 'Not recorded'}</td><td>{c.halfLife ? <>Reported <Cite n={numberOf(c.halfLife.citation)} /></> : 'No cited value'}</td></tr>
+    </tbody>
+  </table>
+</div>

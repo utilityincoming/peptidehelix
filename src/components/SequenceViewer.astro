@@ -1,0 +1,28 @@
+---
+/**
+ * The sequence in blocks of ten. Without JavaScript it is a readable, selectable strip; the island
+ * adds copying and a residue readout for pointer and keyboard.
+ */
+import { CLASS_INFO } from '../lib/ui/residue-class';
+import { sequenceBlocks } from '../lib/ui/sequence-blocks';
+import type { Compound } from '../lib/schema';
+interface Props { name: string; sequence: string; tokens: string[]; numbers: number[]; modifications: Compound['modifications'] }
+const { name, sequence, tokens, numbers, modifications } = Astro.props;
+const blocks = sequenceBlocks(tokens, numbers, modifications);
+---
+<ph-sequence class="seq-viewer" data-sequence={sequence}>
+  <div class="seq-bar">
+    <p>{tokens.length} residues, numbered {numbers[0]} to {numbers.at(-1)}, in blocks of ten</p>
+    <button type="button" class="control" data-copy hidden>Copy sequence</button>
+  </div>
+  <div class="seq-blocks" data-track aria-label={`${name} sequence`} role="group">
+    {blocks.map((block) => (
+      <div class="seq-block">
+        <span class="seq-number">{block[0].number}</span>
+        <span class="seq-residues">{block.map((r) => <span class:list={['seq-residue', CLASS_INFO[r.cls].text, { modified: r.modified, wide: r.label.length > 1 }]} data-note={r.note}>{r.label}</span>)}</span>
+      </div>
+    ))}
+  </div>
+  <p class="seq-readout" data-readout aria-live="polite" hidden>Point at a residue, or focus the sequence and use the arrow keys.</p>
+</ph-sequence>
+<script>import './islands/sequence';</script>

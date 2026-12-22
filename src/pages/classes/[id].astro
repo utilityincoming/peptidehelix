@@ -18,13 +18,13 @@ const families = await allFamilies();
 const list = abs(path) + '#plates';
 ---
 <Base title={group.title} description={group.description} path={path} pageType="CollectionPage"
-  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Compounds', path: '/compounds' }, { name: group.title, path }]}
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Atlas', path: '/atlas' }, { name: group.title, path }]}
   mainEntityId={list} jsonLd={[compoundListNode(list, members.map(c => ({ name: c.data.name, path: '/compounds/' + c.id })))]}>
   <h1 class="text-3xl">{group.title}</h1>
   <p class="my-4 text-muted">{group.description}</p>
   <h2 class="text-xl font-semibold">{members.length} plates</h2>
   <ul class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-    {members.map(c => <li><PlateCard c={c} familyTitle={families.find(f => f.id === c.data.family)?.data.title ?? 'Other compounds'} /></li>)}
+    {members.map(c => <li><PlateCard c={c} familyTitle={families.find(f => f.id === c.data.family)?.data.title ?? 'No family'} /></li>)}
   </ul>
   <CompareTray />
 </Base>
