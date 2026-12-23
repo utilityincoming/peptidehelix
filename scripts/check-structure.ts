@@ -9,19 +9,21 @@ function attr(tag: string, key: string) {
 
 // Check authoring mistakes even in conditional templates, then verify resolved props in dist.
 export function checkStructure(path: string, text: string) {
-  const html = path.endsWith('.html');
+  const html = path.endsWith('.html') && !path.startsWith('src/');
   const errors: string[] = [];
   if (!html && /deposited/i.test(text)) errors.push('retired structure wording');
   const component = path.endsWith('StructureBadge.astro');
-  if (!html && !component && /(?:class(?:Name)?\s*=\s*['"][^'"]*\bbadge\b[^'"]*['"][^>]*>[^<]*(?:structure|pdb|predicted|experimental)|<[^>]+>\s*\{(?:structureLabel|LABEL\[|MARKER\[))/.test(text)) {
-    errors.push('use StructureBadge for structure markup');
-  }
-  if (path.endsWith('.astro') && !component && /[●◐○]|\b(?:Experimental \(PDB |Predicted \(|Sequence only\b|No structure available)/.test(text)) {
-    errors.push('use StructureBadge for structure labels');
+  if (!html && !component) {
+    const manualBadge = /class(?:Name)?\s*=\s*['"][^'"]*\bbadge\b[^'"]*['"][^>]*>[^<]*(?:structure|pdb|predicted|experimental)/i;
+    const manualLabel = /<[^>]+>\s*\{(?:structureLabel|LABEL\[|MARKER\[)/;
+    const hardcoded = /[●◐○]|\b(?:Experimental \(PDB |Predicted \(|Sequence only\b|No structure available)/;
+    if (manualBadge.test(text) || manualLabel.test(text) || (/\.(astro|html|mdx)$/.test(path) && hardcoded.test(text))) {
+      errors.push('use StructureBadge for structure markup');
+    }
   }
   for (const [tag] of text.matchAll(/<[a-z][^<>]*>/gi)) {
-    const badge = /\b(?:structure|provenance)[-_]?(?:badge|tag|chip|pill|status)\b/i.test(attr(tag, 'class') ?? '');
-    const state = attr(tag, 'data-structure');
+    const badge = /\b(?:structure|provenance)[-_]?(?:badge|tag|chip|pill|status|label)\b/i.test(attr(tag, 'class') ?? '');
+    const state = attr(tag, 'data-structure') ?? (/\sdata-structure(?=[\s/>])/.test(tag) ? '' : undefined);
     if (!html && !component && (badge || /<ProvenanceBadge\b/.test(tag))) errors.push('use StructureBadge');
     if (!html && /<StructureBadge\b/.test(tag) && attr(tag, 'state') === 'experimental' && !attr(tag, 'pdb')?.trim()) errors.push('missing pdb');
     if (html && badge && !state) errors.push('structure badge without a state');

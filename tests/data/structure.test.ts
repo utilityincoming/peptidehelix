@@ -26,6 +26,7 @@ it('uses the prediction and its confidence for the fixture record', () => {
 });
 
 it.each([
+  '<span class="badge">PDB 4ZGM</span>', '<span class="structure-label">Unknown</span>', '<span data-structure>',
   'deposited', '<div data-structure="other">', '<span class="structure-tag">',
   '<span>● Experimental (PDB 1ABC)</span>', '<StructureBadge state="experimental" size="sm" />',
 ])('rejects %s', markup => expect(checkStructure('test.astro', markup).length).toBeGreaterThan(0));
