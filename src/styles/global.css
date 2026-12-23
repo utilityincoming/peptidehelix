@@ -8,17 +8,14 @@
 @import "./sheet.css";
 @import "./reference.css";
 
-/* Self-hosted fonts (OFL), latin subset only, served same-origin (CSP 'self').
-   Display: Source Serif 4 500 (+ italic for the wordmark). UI: Inter 400/500.
-   Data: JetBrains Mono 400. */
-@import "@fontsource/source-serif-4/latin-400.css";
-@import "@fontsource/source-serif-4/latin-400-italic.css";
-@import "@fontsource/jetbrains-mono/latin-400.css";
+@import "./fonts.css";
+
+html { font-synthesis: none; }
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-serif: "Source Serif 4", ui-serif, Georgia, "Times New Roman", serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-sans: "Inter", "Plate symbols", "Inter Fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Source Serif 4", "Plate symbols", "Source Serif 4 Fallback", ui-serif, Georgia, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", "Plate symbols", "JetBrains Mono Fallback", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
   /* Direction A. Frame is the workbench; plate is the object. */
   --spacing: .25rem;
@@ -141,12 +138,4 @@ main p { max-width: 68ch; }
   --color-hydrophobic: #f0c271; --color-polar: #7ed9cb;
   --color-basic: #a5c4ff; --color-acidic: #ffa9ac;
   --color-special: #d2b3ff; --color-nonstandard: #d0d9df;
-}
-
-@font-face {
-  font-family: "Inter";
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
-  src: url("@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2");
 }

@@ -1,7 +1,6 @@
 ---
 import '../styles/global.css';
 import '../styles/registers.css';
-import inter from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 import Footer from '../components/Footer.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Seo from '../components/Seo.astro';
@@ -44,6 +43,8 @@ const {
 const register = Astro.props.register ?? (path.startsWith('/compounds/') ? 'specimen' : 'explanation');
 const folio = folioTotal ? String(folioTotal) : '1';
 const ldText = ldDescription ?? description;
+// /compounds redirects to the atlas. Only its destination needs preload hints.
+const preload = path === '/' || path === '/atlas' || /^\/(?:compounds|learn|compare)(?:\/|$)/.test(path);
 const canonical = new URL(path, Astro.site).href;
 const ogUrl = new URL(ogImage, Astro.site).href;
 // Vercel Web Analytics: same-origin script (CSP script-src 'self'), only in Vercel builds.
@@ -59,7 +60,9 @@ const ld = noindex ? null : graph([
 <!doctype html>
 <html lang="en" data-register={register} data-sheet data-folio={folio}>
   <head>
-    <link rel="preload" href={inter} as="font" type="font/woff2" crossorigin />
+    {preload && ['serif', 'inter'].map(face =>
+      <link rel="preload" href={`/fonts/${face}.woff2`} as="font" type="font/woff2" crossorigin />
+    )}
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <Seo title={title} description={description} imageAlt={ogImageAlt} canonical={canonical} type="website" />

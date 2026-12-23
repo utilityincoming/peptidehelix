@@ -15,6 +15,8 @@ const hero = all.find((c) => c.id === 'semaglutide')!;
 const s = hero.data.structure;
 const heroSource = s.source === 'pdb' ? `PDB ${s.id}${s.chain ? ` chain ${s.chain}` : ''}` : null;
 const featured = families.find((f) => f.id === 'glp-1')!;
+const heroSizes = '(max-width: 600px) 100vw, (max-width: 1200px) 80vw, 1200px';
+const heroSet = (format: string) => [640, 960, 1200].map(w => `/hero/ribbon-${w}.${format} ${w}w`).join(', ');
 const topRules = RULES.slice(0, 4);
 ---
 <Base
@@ -36,7 +38,10 @@ const topRules = RULES.slice(0, 4);
       </p>
     </div>
     <figure class="ribbon-stage">
-      <a href={`/compounds/${hero.id}`}><img src="/semaglutide-ribbon.webp" srcset="/semaglutide-ribbon-small.webp 640w, /semaglutide-ribbon.webp 1200w" sizes="(max-width: 760px) min(88vw, 373px), min(42vw, 580px)" alt="Semaglutide backbone ribbon from PDB 4ZGM chain B" width="1200" height="720" fetchpriority="high"/></a>
+      <a href={`/compounds/${hero.id}`}><picture>
+        <source type="image/avif" srcset={heroSet('avif')} sizes={heroSizes} />
+        <img src="/hero/ribbon-1200.webp" srcset={heroSet('webp')} sizes={heroSizes} alt="Semaglutide backbone ribbon from PDB 4ZGM chain B" width="1200" height="720" fetchpriority="high" />
+      </picture></a>
       <figcaption>{hero.data.name} · {heroSource}</figcaption>
     </figure>
   </section>

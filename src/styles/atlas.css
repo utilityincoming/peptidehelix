@@ -206,3 +206,21 @@ li:has(> .plate-card) { position: relative; }
   .preview-link img { max-height: 10rem; object-fit: contain; }
   .family-key button { min-height: 2.5rem; }
 }
+
+/* Reserve exactly the controls' final space while the modules load. Keep the
+   script-free version compact and the controls inaccessible until ready. */
+@layer base {
+  @media screen and (scripting: enabled) {
+    [data-atlas] [data-role="controls"][hidden],
+    [data-atlas] #explorer[hidden],
+    .specs-actions .compare-toggle[hidden] {
+      display: block !important;
+      visibility: hidden;
+    }
+  }
+}
+
+/* On phones the compare control owns its column even before it becomes interactive. */
+@media screen and (scripting: enabled) and (max-width: 599px) {
+  [data-sheet] [data-atlas] li > .plate-card:has(+ .plate-choice[hidden]) { grid-column: 1; }
+}
