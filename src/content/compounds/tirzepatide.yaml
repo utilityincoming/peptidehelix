@@ -127,7 +127,7 @@ summary: >-
   and 13 and a C20 fatty diacid attached to Lys20 through a γ-Glu and two OEG spacers. Its
   molecular formula is C225H348N48O68.
 todos:
-  - Neither the label nor the primary paper (Coskun 2018, doi 10.1016/j.molmet.2018.09.009) lists the individual substitutions relative to GIP, so tirzepatide is linked to GIP with comparedTo, not derivedFrom.
+  - Neither the label nor the primary paper (Coskun 2018, doi 10.1016/j.molmet.2018.09.009) lists the individual substitutions relative to GIP, so tirzepatide is compared with GIP here, not recorded as derived from it.
   - PubChem holds several untitled records with this formula (CIDs 166567236, 168009818, 163285897, 166639051, 172915556); CID 166567236 was used because it carries the tirzepatide synonyms.
   - The linker composition (two OEG + γ-Glu) is inferred from the cited formula; the primary paper's Figure 1A (an image) was not read residue by residue.
   - The label gives average mass 4813.53; KEGG D11360 gives 4813.45. The label value is used.

@@ -103,7 +103,7 @@ summary: >-
   added at the C-terminus, which is amidated. Its molecular formula is C215H347N61O65S.
 todos:
   - The stand-alone Adlyxin label was not found in openFDA; the Soliqua 100/33 combination label was used for length, amidation and mass.
-  - No PDB structure; recheck RCSB.
+  - No PDB structure is recorded.
 
 halfLife:
   summary: "Mean terminal half-life of approximately 3 hours in patients with type 2 diabetes."

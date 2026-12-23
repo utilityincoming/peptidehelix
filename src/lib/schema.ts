@@ -136,6 +136,7 @@ export const compoundSchema = z.strictObject({
   citedMasses: z.array(citedMass).default([]),
   references: z.array(citation).min(1),
   summary: z.string(),
+  /** What could not be cited or settled. Shown to readers as "Known gaps" on the record and on /methodology. */
   todos: z.array(z.string()).default([]),
   commerce: commerceSchema.optional(),
 }).refine(c => !c.factChecked || c.lastUpdated >= c.factChecked, {

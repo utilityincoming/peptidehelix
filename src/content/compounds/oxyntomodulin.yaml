@@ -102,7 +102,7 @@ todos:
     PubChem CID 16144019, titled "Oxyntomodulin" (C192H295N59O60S, 4422), has Lys at position 33
     (...KRNKNNIA per its IUPAC name), not the human Arg33 in UniProt P01275. This record uses
     CID 171991412, which matches the human sequence.
-  - PDB 9N0E has no published primary citation yet; add the DOI when it appears.
+  - PDB 9N0E has no published primary citation yet.
 
 halfLife:
   summary: "12 minutes in plasma, in volunteers."

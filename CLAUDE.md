@@ -46,7 +46,8 @@ ask only if the amendment would relax the out-of-scope tier.
 ## Data
 - Every sequence, modification, structure, formula, mass and relationship carries a citation
   (UniProt, PubChem, PDB, FDA label, DOI/PMID). If it cannot be cited, leave it out and record it in
-  the compound's `todos`.
+  the compound's `todos`. Readers see each one under "Known gaps" on the record and on `/methodology`, so write a
+  finding, not a task, and no field names.
 - Never fill in chemistry from memory. Fetch the source and read the value; record what was read in
   the citation `note`.
 - Where sources disagree, model the cited consensus, record the disagreement in `todos`, and say so

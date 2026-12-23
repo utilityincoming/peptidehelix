@@ -57,7 +57,9 @@ for (const file of pages) {
   const history = rel.startsWith('compounds/') ? 'record-history' : ['index', 'about'].includes(rel) ? 'site-history' : null;
   if (history) {
     const blocks = [...html.matchAll(/<details\b[^>]*>/g)].filter(([tag]) => tag.includes(`id="${history}"`));
-    if (!html.includes(`href="#${history}"`) || blocks.length !== 1 || /\sopen\b/.test(blocks[0][0])) {
+    // The home page shows its history block without an "updated" line linking to it.
+    const linked = rel === 'index' || html.includes(`href="#${history}"`);
+    if (!linked || blocks.length !== 1 || /\sopen\b/.test(blocks[0][0])) {
       fail(`${rel}: expected a local link to one collapsed #${history} block`);
     }
   }
@@ -85,6 +87,9 @@ for (const file of pages) {
     if ((html.match(/<h1[\s>]/g) ?? []).length !== 1) fail(`${rel}: expected exactly one <h1>`);
     if (!/<main[\s>]/.test(html)) fail(`${rel}: no <main> element`);
   }
+
+  // Cloudflare rewrites a mail address outside these comments into a link that needs JavaScript.
+  if (html.replace(/<!--email_off-->[\s\S]*?<!--\/email_off-->/g, '').includes('mailto:')) fail(`${rel}: mail link outside an email_off region`);
 
   const visible = text(html);
   for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {

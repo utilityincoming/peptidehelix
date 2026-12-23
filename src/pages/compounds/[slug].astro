@@ -133,6 +133,7 @@ const embedCode = `<iframe src="${embedUrl}" title="${c.name.replace(/"/g, '&quo
         <li><a href="#struct-h">Structure</a></li>
         <li><a href="#mods-h">Modifications</a></li>
         <li><a href="#related-h">Related</a></li>
+        <li><a href="#gaps-h">Known gaps</a></li>
         <li><a href="#refs-h">References</a></li>
       </ul>
     </nav>
@@ -193,6 +194,15 @@ const embedCode = `<iframe src="${embedUrl}" title="${c.name.replace(/"/g, '&quo
         {trials.length > 0 && <div><dt>Trial registry</dt><dd>{trials.map((t, i) => <>{i > 0 && ', '}<a href={`/trials/${t.id}`}>{t.id}</a></>)}</dd></div>}
         <div><dt>Mass check</dt><dd><a href={massHref}>Check a reported mass against this sequence</a></dd></div>
       </dl>
+    </section>
+
+    <section aria-labelledby="gaps-h">
+      <h2 id="gaps-h">Known gaps</h2>
+      {c.todos.length === 0 ? <p>None recorded.</p> : (
+        <ul class="list-disc pl-6 space-y-1 text-sm wrap-anywhere">
+          {c.todos.map((gap) => <li>{gap}</li>)}
+        </ul>
+      )}
     </section>
 
     <section aria-labelledby="refs-h">
