@@ -134,17 +134,27 @@ const svg = (w: number, h: number, body: string, label: string) =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}"><title>${label}</title>${body}</svg>\n`;
 
 /** Frame + coil on a 64-unit square, drawn for display at ≥ 32 px. */
+function frameFor(variant: MarkVariant): string {
+  const p = PALETTES[variant];
+  return `<rect x="3.25" y="3.25" width="57.5" height="57.5" rx="2" fill="${p.fill ?? 'none'}" stroke="${p.frame}" stroke-width="2.5"/>`;
+}
+
 function markBody(variant: MarkVariant, plate?: number): string {
   const p = PALETTES[variant];
-  const frame = `<rect x="3.25" y="3.25" width="57.5" height="57.5" rx="2" fill="${p.fill ?? 'none'}" stroke="${p.frame}" stroke-width="2.5"/>`;
   if (plate === undefined) {
-    return frame + coil({ x0: 11, length: 42, cy: 32, radius: 12, turns: 3, width: 3.6, back: p.back, front: p.front, ground: p.ground, backOpacity: p.backOpacity });
+    return frameFor(variant) + coil({ x0: 11, length: 42, cy: 32, radius: 12, turns: 3, width: 3.6, back: p.back, front: p.front, ground: p.ground, backOpacity: p.backOpacity });
   }
   // Numbered stamp: mono label top-left inside the frame, coil set lower and a little smaller.
-  const label = plateLabel(plate, 'stamp');
-  return frame
-    + strokeText(label, 8, 8.5, 9, p.label, 2)
-    + coil({ x0: 13, length: 38, cy: 42, radius: 9.5, turns: 3, width: 3.2, back: p.back, front: p.front, ground: p.ground, backOpacity: p.backOpacity });
+  return stampFrame(variant) + stampNumber(plate, variant);
+}
+
+export const stampNumber = (plate: number, variant: MarkVariant = 'colour') =>
+  strokeText(plateLabel(plate, 'stamp'), 8, 8.5, 9, PALETTES[variant].label, 2);
+
+// Share one frame and coil across the page's numbered symbols.
+export function stampFrame(variant: MarkVariant = 'colour') {
+  const p = PALETTES[variant];
+  return frameFor(variant) + coil({ x0: 13, length: 38, cy: 42, radius: 9.5, turns: 3, width: 3.2, back: p.back, front: p.front, ground: p.ground, backOpacity: p.backOpacity });
 }
 
 /** Generic mark (no number). */

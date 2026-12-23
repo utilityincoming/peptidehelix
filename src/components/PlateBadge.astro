@@ -4,13 +4,15 @@
  * the embed sets mono={false} so a third-party page does not download the mono face for
  * one line (the stamp already carries the number in its own drawn glyphs).
  */
+import StampSprite from './StampSprite.astro';
 import PlateStamp from './PlateStamp.astro';
 import { plateLabel } from '../lib/plate';
 
-interface Props { n: number; href?: string; newTab?: boolean; mono?: boolean }
+interface Props { n: number; href?: string; newTab?: boolean; mono?: boolean; spriteProvided?: boolean }
 const { n, href, newTab = false, mono = true } = Astro.props;
 const Tag = href ? 'a' : 'span';
 ---
+{!Astro.props.spriteProvided && <StampSprite numbers={[n]} />}
 <Tag
   href={href}
   target={href && newTab ? '_blank' : undefined}

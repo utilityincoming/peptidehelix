@@ -20,3 +20,6 @@ public/backbones/
 public/stamps/
 lighthouse-reports/
 var/
+# WOFF2 subsets and responsive hero variants
+public/fonts/
+public/hero/

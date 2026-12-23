@@ -18,7 +18,7 @@
     max-width: 100%;
     color: var(--ink);
     background: var(--paper);
-    font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+    font-family: Inter, "Plate symbols", "Inter Fallback", ui-sans-serif, system-ui, sans-serif;
     font-size: 16px;
     line-height: 1.6;
   }
@@ -54,10 +54,10 @@
   }
 
   [data-sheet] :is(h1, h2, p, li, caption) { font-family: inherit; }
-  [data-sheet] h3 { margin: 1rem 0 0.4rem; font-family: "Source Serif 4", ui-serif, Georgia, serif; font-size: 22px; line-height: 1.25; font-weight: 400; letter-spacing: 0; text-transform: none; }
+  [data-sheet] h3 { margin: 1rem 0 0.4rem; font-family: "Source Serif 4", "Plate symbols", "Source Serif 4 Fallback", ui-serif, Georgia, serif; font-size: 22px; line-height: 1.25; font-weight: 400; letter-spacing: 0; text-transform: none; }
   [data-sheet] h1 {
     margin: 0.15rem 0 0.35rem;
-    font-family: "Source Serif 4", ui-serif, Georgia, serif;
+    font-family: "Source Serif 4", "Plate symbols", "Source Serif 4 Fallback", ui-serif, Georgia, serif;
     font-size: 44px;
     font-weight: 400;
     letter-spacing: -0.01em;
@@ -76,11 +76,11 @@
     text-transform: uppercase;
   }
   [data-sheet] .plate-kicker { margin-top: 0; }
-  [data-sheet] .plate-kicker.plain { border: 0; padding: 0; letter-spacing: 0; font-family: "Source Serif 4", ui-serif, Georgia, serif; font-style: italic; font-size: 13px; font-weight: 400; line-height: 1.5; text-transform: none; color: var(--muted); }
+  [data-sheet] .plate-kicker.plain { border: 0; padding: 0; letter-spacing: 0; font-family: "Source Serif 4", "Plate symbols", "Source Serif 4 Fallback", ui-serif, Georgia, serif; font-style: italic; font-size: 13px; font-weight: 400; line-height: 1.5; text-transform: none; color: var(--muted); }
   [data-sheet] :is(a) { color: var(--ink); text-decoration-color: var(--ink); }
   [data-sheet] :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 0; }
   [data-sheet] .muted { color: var(--muted); }
-  [data-sheet] .mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 13px; font-variant-numeric: tabular-nums; }
+  [data-sheet] .mono { font-family: "JetBrains Mono", "Plate symbols", "JetBrains Mono Fallback", ui-monospace, monospace; font-size: 13px; font-variant-numeric: tabular-nums; }
   [data-sheet] .plate-head { display: flex; gap: 1.25rem; align-items: flex-start; }
   [data-sheet] .plate-head > div:last-child { min-width: 0; flex: 1; }
   [data-sheet] .stamp { width: 96px; flex: none; color: var(--ink); }
@@ -126,8 +126,8 @@
   [data-sheet] .cell.basic { background: var(--tint-basic); }
   [data-sheet] .cell.structural { background: var(--tint-structural); }
   [data-sheet] .cell.nonstandard { background: var(--tint-nonstandard); }
-  [data-sheet] .idx { color: var(--muted); font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11px; line-height: 1; }
-  [data-sheet] .glyph { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 13px; line-height: 1; }
+  [data-sheet] .idx { color: var(--muted); font-family: "JetBrains Mono", "Plate symbols", "JetBrains Mono Fallback", ui-monospace, monospace; font-size: 11px; line-height: 1; }
+  [data-sheet] .glyph { font-family: "JetBrains Mono", "Plate symbols", "JetBrains Mono Fallback", ui-monospace, monospace; font-size: 13px; line-height: 1; }
   [data-sheet] .glyph.long { font-size: 11px; letter-spacing: -0.04em; }
   [data-sheet] .mark { color: var(--oxide); font-size: 11px; line-height: 1; }
   [data-sheet] .legend { font-size: 11px; line-height: 1.7; }
@@ -136,7 +136,7 @@
     min-width: 1.15em;
     padding: 0 0.15em;
     border: 1px solid var(--rule);
-    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-family: "JetBrains Mono", "Plate symbols", "JetBrains Mono Fallback", ui-monospace, monospace;
     text-align: center;
   }
   [data-sheet] .key.hydrophobic { background: var(--tint-hydrophobic); }
@@ -185,7 +185,7 @@
     border-radius: 0;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
-    font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 13px;
+    font-family: "JetBrains Mono", "Plate symbols", "JetBrains Mono Fallback", ui-monospace, monospace; font-size: 13px;
     font-size: 13px;
   }
   [data-sheet] .viewer-host { position: absolute; inset: 0; background: var(--paper); }
@@ -204,9 +204,9 @@
   [data-sheet] .sample { display: inline-block; width: 0.7em; height: 0.7em; border: 1px solid var(--oxide); vertical-align: -0.05em; }
   [data-sheet] .sample.dashed { border-style: dashed; }
   [data-sheet] .row-note { display: block; font-weight: 400; color: var(--muted); font-size: 11px; }
-  [data-sheet] .cite-line { width: 100%; max-width: 68ch; min-height: 4.5rem; padding: 0.5rem 0.6rem; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 13px; }
+  [data-sheet] .cite-line { width: 100%; max-width: 68ch; min-height: 4.5rem; padding: 0.5rem 0.6rem; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); font-family: "JetBrains Mono", "Plate symbols", "JetBrains Mono Fallback", ui-monospace, monospace; font-size: 13px; }
   [data-sheet] .linker { max-width: 640px; }
-  [data-sheet] .linker text { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11px; fill: var(--ink); }
+  [data-sheet] .linker text { font-family: "JetBrains Mono", "Plate symbols", "JetBrains Mono Fallback", ui-monospace, monospace; font-size: 11px; fill: var(--ink); }
   [data-sheet] .bead-glu { fill: var(--tint-acidic); stroke: var(--ink); }
   [data-sheet] .bead-aeea { fill: var(--tint-nonstandard); stroke: var(--oxide); }
   [data-sheet] .bead-oeg { fill: var(--paper); stroke: var(--oxide); }
@@ -228,7 +228,7 @@
   background: var(--paper);
 }
 [data-sheet] figcaption {
-  font-family: "Source Serif 4", ui-serif, Georgia, serif;
+  font-family: "Source Serif 4", "Plate symbols", "Source Serif 4 Fallback", ui-serif, Georgia, serif;
   font-style: italic;
   font-weight: 400;
   font-size: 13px;
@@ -260,7 +260,7 @@
   background: var(--surface);
   padding: 4px 12px 4px 4px;
   color: var(--ink);
-  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-family: "JetBrains Mono", "Plate symbols", "JetBrains Mono Fallback", ui-monospace, monospace;
   font-size: 11px;
   text-decoration: none;
 }
@@ -272,7 +272,7 @@
   display: block;
   margin-top: 12px;
   text-align: right;
-  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-family: "JetBrains Mono", "Plate symbols", "JetBrains Mono Fallback", ui-monospace, monospace;
   font-size: 11px;
   font-weight: 400;
   letter-spacing: 0;
@@ -312,13 +312,13 @@ html[data-folio="18"] { --ft: "18"; }
 html[data-folio="19"] { --ft: "19"; }
 html[data-folio="20"] { --ft: "20"; }
 [data-sheet] h1.sheet-title {
-  font-family: "Source Serif 4", ui-serif, Georgia, serif;
+  font-family: "Source Serif 4", "Plate symbols", "Source Serif 4 Fallback", ui-serif, Georgia, serif;
   font-size: 44px;
   font-weight: 400;
   line-height: 1.05;
 }
 [data-sheet] main > section > h2[data-count] {
-  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-family: Inter, "Plate symbols", "Inter Fallback", ui-sans-serif, system-ui, sans-serif;
   font-size: 11px;
   font-weight: 500;
   letter-spacing: 0.14em;
@@ -332,7 +332,7 @@ html[data-folio="20"] { --ft: "20"; }
   margin-left: auto;
   border: 0;
   transform: none;
-  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-family: "JetBrains Mono", "Plate symbols", "JetBrains Mono Fallback", ui-monospace, monospace;
   font-size: 11px;
   font-weight: 400;
   letter-spacing: 0;

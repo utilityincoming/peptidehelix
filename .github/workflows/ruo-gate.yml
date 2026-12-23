@@ -57,6 +57,7 @@ jobs:
           cache: npm
       - run: npm ci
       # The check reads the built pages. The build runs it too, through postbuild.
+      - run: npm run assets
       - run: npx astro build
       - run: npm run check:structure
       - name: Check titles and descriptions

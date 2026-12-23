@@ -13,7 +13,7 @@ import { gzipSync } from 'node:zlib';
 const root = join(process.cwd(), 'dist');
 const port = Number(process.argv[2] ?? 4321);
 const cfg = JSON.parse(readFileSync('vercel.json', 'utf8'));
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.woff': 'font/woff', '.webp': 'image/webp', '.png': 'image/png', '.xml': 'application/xml', '.txt': 'text/plain', '.pdb': 'chemical/x-pdb', '.json': 'application/json', '.webmanifest': 'application/manifest+json' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.woff': 'font/woff', '.avif': 'image/avif', '.webp': 'image/webp', '.png': 'image/png', '.xml': 'application/xml', '.txt': 'text/plain', '.pdb': 'chemical/x-pdb', '.json': 'application/json', '.webmanifest': 'application/manifest+json' };
 const COMPRESSIBLE = new Set(['.html', '.js', '.css', '.svg', '.xml', '.txt', '.pdb', '.json', '.webmanifest']);
 
 /** Send a file, gzipped if the client accepts it and the type is text. */
