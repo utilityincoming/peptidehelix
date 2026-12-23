@@ -1,0 +1,16 @@
+---
+/** One block of record notes: cited text, with numbers and identifiers in the monospace face and gaps shown in place. */
+import Cite from './Cite.astro';
+import { parseProse } from '../lib/prose';
+
+interface Props { text: string }
+const segments = parseProse(Astro.props.text);
+const href = (target: string) => (target === '#gaps' ? '/methodology#gaps-h' : `/compounds/${target}`);
+---
+<p>{segments.map((s) => {
+  if (s.kind === 'cite') return <Cite n={s.n} />;
+  if (s.kind === 'link') return <a href={href(s.target)}>{s.text}</a>;
+  if (s.kind === 'mono') return <span class="font-mono">{s.text}</span>;
+  if (s.kind === 'gap') return <span class="gap-note">Gap: {s.text}.</span>;
+  return s.text;
+})}</p>

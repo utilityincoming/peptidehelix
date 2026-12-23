@@ -15,6 +15,7 @@ import CompareTray from '../../components/CompareTray.astro';
 import CommercePanel from '../../components/CommercePanel.astro';
 import ChargeChart from '../../components/ChargeChart.astro';
 import ModificationTable from '../../components/ModificationTable.astro';
+import RecordNotes from '../../components/RecordNotes.astro';
 import References from '../../components/References.astro';
 import PlateBadge from '../../components/PlateBadge.astro';
 import { allCompounds, allFamilies, type CompoundEntry } from '../../lib/compounds';
@@ -128,6 +129,7 @@ const embedCode = `<iframe src="${embedUrl}" title="${c.name.replace(/"/g, '&quo
 
     <nav aria-label="On this page" class="page-nav">
       <ul>
+        <li><a href="#why-h">Notes</a></li>
         <li><a href="#seq-h">Sequence</a></li>
         <li><a href="#props-h">Properties</a></li>
         <li><a href="#struct-h">Structure</a></li>
@@ -139,6 +141,8 @@ const embedCode = `<iframe src="${embedUrl}" title="${c.name.replace(/"/g, '&quo
     </nav>
 
     <div class="record-main">
+    <RecordNotes c={c} />
+
     <section aria-labelledby="seq-h">
       <h2 id="seq-h">Sequence <Cite n={numberOf(c.sequenceCitation)} /></h2>
       <SequenceViewer name={c.name} sequence={c.sequence} tokens={d.tokens} numbers={d.numbers} modifications={c.modifications} />
