@@ -7,6 +7,8 @@ sequence: HAEGTFTSDVSSYLEGQAAKEFIAWLVRGRG
 lastUpdated: "2026-12-23"
 changes:
   - date: "2026-12-23"
+    note: "Corrected the structure note: PDB 4APD includes the palmitoyl group on Lys26."
+  - date: "2026-12-23"
     note: "Added a record-specific page title and description."
   - date: "2026-12-22"
     note: "Added source quotations for receptor and half-life data."
@@ -65,8 +67,8 @@ structure:
   chain: A
   method: Solution NMR
   note: >-
-    Entry titled "Liraglutide"; the PDB polymer is the backbone only
-    (HAEGTFTSDVSSYLEGQAAKEFIAWLVRGRG) with no palmitoyl-γGlu side chain on Lys26.
+    Entry titled "Liraglutide". All 31 residues are present, and the palmitoyl-γGlu group is modelled
+    as ligand D6M, bonded to the side-chain nitrogen of Lys26. First ensemble model shown.
   citation:
     source: pdb
     id: 4APD
