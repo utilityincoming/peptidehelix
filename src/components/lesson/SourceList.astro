@@ -1,0 +1,17 @@
+---
+import type { Source } from '../../lib/lessons';
+interface Props { sources: Source[] }
+const { sources } = Astro.props;
+if (!sources.length) throw new Error('SourceList requires at least one citation');
+---
+<section class="sources" id="sources">
+  <h2>Sources</h2>
+  <ol>
+    {sources.map(({ citation, doi, pmid }) => (
+      <li>{citation}
+        {doi && <a href={`https://doi.org/${doi}`}>DOI {doi}</a>}
+        {pmid && <a href={`https://pubmed.ncbi.nlm.nih.gov/${pmid}/`}>PMID {pmid}</a>}
+      </li>
+    ))}
+  </ol>
+</section>

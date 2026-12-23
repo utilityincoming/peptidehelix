@@ -1,0 +1,25 @@
+---
+import { markdownToHast } from 'satteri';
+import type { Lesson } from '../../lib/lessons';
+import LessonText from './LessonText.astro';
+interface Props { questions: Lesson['questions'] }
+const inline = (source: string) => {
+  const root = markdownToHast(source);
+  if (root.type !== 'root' || root.children[0]?.type !== 'element') throw new Error('Missing question or key');
+  return root.children[0].children;
+};
+---
+<section class="checks" id="check">
+  <h2>Check yourself</h2>
+  <ol>
+    {Astro.props.questions.map(({ question, key }, i) => (
+      <li>
+        <LessonText nodes={inline(question)} />
+        <details>
+          <summary>Key<span class="sr-only"> for question {i + 1}</span></summary>
+          <p><LessonText nodes={inline(key)} /></p>
+        </details>
+      </li>
+    ))}
+  </ol>
+</section>

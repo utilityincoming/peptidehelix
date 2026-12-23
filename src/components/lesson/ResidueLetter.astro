@@ -1,0 +1,12 @@
+---
+import { classify, fullName } from '../../lib/residues';
+interface Props { letter: string; position?: number; href?: string }
+const { letter, position, href } = Astro.props;
+const name = fullName(letter);
+const group = classify(letter);
+const Tag = href ? 'a' : 'span';
+---
+<Tag class="residue-letter" data-class={group} data-position={position} title={name} href={href}
+  role={href ? undefined : 'img'}
+  aria-label={[letter, name, group, position && `position ${position}`].filter(Boolean).join(', ')}
+>{letter}</Tag>

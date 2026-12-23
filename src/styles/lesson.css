@@ -1,0 +1,178 @@
+/* Only the learning routes opt into the new surfaces. */
+html[data-register]:has(.learning), [data-register] body:has(.learning) { background: var(--ground); }
+body:has(.learning) > a[href="#main"]:focus {
+  position: fixed; z-index: 100; inset: .5rem auto auto .5rem; width: auto; height: auto;
+  clip: auto; overflow: visible; margin: 0; padding: .75rem;
+  color: var(--foreground); background: var(--ground); outline: 2px solid var(--link-text);
+}
+[data-register] .learning { color: var(--foreground); color-scheme: light; }
+[data-register="specimen"] .learning { color-scheme: dark; }
+.learning :is(p, li) { max-width: none; color: inherit; }
+.learning a { color: var(--link-text); text-decoration-color: currentColor; text-underline-offset: .18em; }
+.learning a:hover { text-decoration: underline; }
+.learning :focus-visible { outline: 2px solid var(--link-text); outline-offset: 4px; }
+.learning :is(h1,h2) { font-family: var(--font-serif); color: inherit; font-weight: 400; text-wrap: balance; }
+.learning h1 { margin: .28em 0; font-size: clamp(3rem,6.4vw,5.8rem); letter-spacing: -.045em; line-height: 1; }
+.learning h2 {
+  border: 0; margin: 2.6rem 0 .9rem; padding: 0; font-size: clamp(1.6rem, 3vw, 2.1rem);
+  letter-spacing: -.025em; line-height: 1.16; text-transform: none;
+}
+.learning :is(.spine, figcaption, .metadata, .number, .prereq) {
+  font: 400 .75rem/1.5 var(--font-mono);
+  text-transform: uppercase; letter-spacing: .08em;
+}
+.learning .spine, .learning figcaption, .metadata { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+.learning .spine { color: var(--secondary); }
+.learning .spine::before { content: ''; width: 1.6rem; height: 1px; background: var(--magenta); }
+.learning .spine a { text-decoration: none; }
+.learning .spine a:hover { text-decoration: underline; }
+.lesson-heading .spine::before { order: 1; }
+.lesson-heading .spine span { order: 2; color: var(--emphasis); }
+.metadata { color: var(--secondary); margin: 1.5rem 0; }
+.metadata span + * { border-left: 1px solid var(--hairline); padding-left: 1rem; }
+.lesson-hero {
+  display: grid; grid-template-columns: 1.15fr 1fr; align-items: center;
+  gap: 6%; padding: 1rem 0 3.5rem; border-bottom: 1px solid var(--foreground);
+}
+.lesson-heading > p { max-width: 50ch; font-size: clamp(1.05rem,1.5vw,1.2rem); line-height: 1.65; }
+.sequence-plate {
+  background: var(--ground); color: var(--foreground); padding: clamp(.9rem, 2vw, 1.6rem);
+  border: 1px solid var(--ground);
+}
+.learning .sequence-plate figcaption { justify-content: space-between; color: inherit; font-size: .7rem; gap: .4rem; }
+.sequence-plate svg { display: block; width: 100%; margin-block: .75rem; }
+.sequence-plate ol { display: grid; grid-template-columns: repeat(5,1fr); }
+.sequence-plate li {
+  text-align: center; border-top: 1px solid var(--hairline); padding-top: .4rem;
+  scroll-margin-top: 60vh; font: .8rem var(--font-mono);
+}
+.sequence-plate li + li { border-left: 1px solid var(--hairline); }
+.sequence-plate li:target { outline: 1px solid var(--foreground); }
+.sequence-plate .residue-letter { margin-left: .3rem; font-size: 1.5rem; }
+.sequence-plate small { display: block; font: .7rem/1.6 var(--font-mono); text-transform: none; letter-spacing: 0; color: var(--secondary); }
+.learning [data-class="hydrophobic"] { --tint: var(--link-text); --atom: var(--cyan); }
+.learning [data-class="structural"] { --tint: var(--emphasis); --atom: var(--magenta); }
+.learning [data-class="polar"] { --tint: #00674f; }
+.learning [data-class="acidic"] { --tint: #ab303b; }
+.learning [data-class="basic"] { --tint: #4f47b8; }
+.learning [data-class="nonstandard"] { --tint: var(--secondary); }
+.learning .residue-letter {
+  font-family: var(--font-mono); font-weight: 600; color: var(--tint); white-space: nowrap;
+  padding: .1em .15em; background: color-mix(in srgb, currentColor 8%, var(--ground));
+  text-decoration-color: currentColor;
+}
+.learning .residue-run { font-family: var(--font-mono); overflow-wrap: anywhere; }
+.learning a.residue-letter { display: inline-block; padding-inline: .25rem; text-align: center; min-width: 1.5rem; }
+.learning a.residue-letter:hover { color: var(--ground); background: var(--tint); }
+.lesson-columns {
+  display: grid; grid-template-columns: minmax(12rem, 17rem) minmax(0, 45rem);
+  gap: clamp(2rem,7vw,7rem); align-items: start; padding-top: 3rem;
+}
+.learning nav { position: sticky; top: 6rem; }
+.learning nav ol { margin-block: .75rem; padding-bottom: .75rem; border-bottom: 1px solid var(--hairline); }
+.learning nav a { display: block; padding-block: .35rem; color: var(--secondary); font-size: .875rem; }
+.lesson-body :is(p,li) { font-size: 1.0625rem; line-height: 1.72; }
+.lesson-body :is(p,ol) + p { margin-top: 1rem; }
+.lesson-body ol { list-style: decimal; padding-left: 1.4rem; margin-top: 1rem; }
+.lesson-body ol li { padding-left: .4rem; margin-top: .7rem; }
+.lesson-body li::marker { font-family: var(--font-mono); color: var(--secondary); font-size: .9rem; }
+.learning .objectives h2 { margin-top: 0; }
+.learning .objectives li {
+  display: flex; gap: 1rem; align-items: baseline; padding: .62rem 0; border-top: 1px solid var(--hairline);
+  font: .9rem/1.6 var(--font-mono);
+}
+.objectives li::before { content: '→'; color: var(--link-text); }
+.objectives ul { border-bottom: 1px solid var(--hairline); }
+.learning table { margin-block: 1.5rem; font-size: .9375rem; }
+.learning :is(th,td) { padding: .7rem .5rem .7rem 0; border-bottom: 1px solid var(--hairline); }
+.learning th[scope="row"] { white-space: nowrap; }
+.learning th[scope="col"] { border-color: var(--foreground); font: .8rem/1.5 var(--font-mono); }
+.learning td:nth-child(2) { width: 30%; }
+.learning .bracket { margin: 1.4rem 0; padding: 1.25rem; border: 1px solid #a74b32; }
+.bracket p:first-child { font-size: clamp(1rem,2vw,1.4rem); }
+.bracket .count-check { padding-top: 1rem; border-top: 1px solid var(--hairline); font: .875rem/1.7 var(--font-mono); }
+.learning .read-next {
+  display: flex; gap: 1.25rem; align-items: baseline; margin: 2.5rem 0;
+  padding: 1.25rem 0; border-block: 1px solid var(--foreground);
+}
+.read-next h2 { font-size: 1.4rem; margin: 0; flex: none; }
+.read-next p { font-size: .9375rem; }
+.read-next > span { color: var(--link-text); font-size: 1.4rem; }
+.lesson-body section { scroll-margin-top: 8rem; }
+.learning .checks li, .learning .sources li { border-top: 1px solid var(--hairline); padding-block: .8rem; margin: 0; }
+.checks summary { width: fit-content; padding: .4rem .25rem .4rem 0; color: var(--link-text); font: .875rem var(--font-mono); }
+.checks summary:focus-visible { outline: 2px solid var(--link-text); outline-offset: 2px; }
+.checks details p { color: var(--secondary); }
+.learning .sources li { font-size: .9375rem; }
+.learning .sources a { display: block; margin-top: .3rem; font: .8125rem/1.6 var(--font-mono); }
+
+.syllabus { max-width: 66rem; margin: 1.5rem auto 0; }
+.syllabus-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; margin-bottom: 1.6rem; }
+.syllabus ol { border-block: 1px solid var(--foreground); }
+.syllabus li + li { border-top: 1px solid var(--hairline); }
+.syllabus .lesson-row {
+  display: grid; grid-template-columns: 2.5rem 6.5rem 1fr 11rem 2rem;
+  gap: 1.6rem; align-items: center; padding-block: .9rem;
+  color: var(--secondary); text-decoration: none;
+}
+.syllabus a.lesson-row { color: var(--foreground); }
+.syllabus a.lesson-row:hover .row-title { text-decoration: underline; text-decoration-thickness: 1px; }
+.syllabus .row-title { font: 400 clamp(1.35rem,2.5vw,1.85rem)/1.2 var(--font-serif); }
+.syllabus .number { font-size: 1rem; }
+.syllabus a .number { color: var(--emphasis); }
+.prereq { display: flex; gap: .6rem; align-items: center; }
+.prereq span { display: grid; place-content: center; width: 1rem; height: 1rem; border: 1px solid currentColor; }
+.lesson-row > span:last-child { font-size: 1.6rem; color: var(--link-text); }
+
+@media (max-width: 1120px) {
+  .lesson-hero { gap: 3%; }
+  .sequence-plate small { font: .65rem/1.6 var(--font-sans); }
+}
+@media (max-width: 960px) {
+  .lesson-columns { display: block; max-width: 45rem; margin-inline: auto; }
+  .learning nav { display: none; }
+}
+@media (max-width: 760px) {
+  .lesson-hero { display: block; padding: .5rem 0 2rem; }
+  .sequence-plate { max-width: 30rem; margin: 2rem auto 0; }
+  .lesson-columns { padding-top: 2rem; }
+  .learning .read-next { display: grid; grid-template-columns: 1fr auto; gap: 0 1rem; }
+  .read-next h2 { margin-bottom: .75rem; }
+  .read-next > span { grid-area: 1 / 2; }
+  .read-next p { grid-column: 1 / -1; }
+  .syllabus .lesson-row { grid-template-columns: 1.5rem 15% 1fr 1.3rem; gap: .3rem .75rem; }
+  .syllabus .lesson-row > :is(.number,.motif) { grid-row: span 2; }
+  .syllabus .prereq { grid-area: 2 / 3 / 3 / 5; font-size: .68rem; }
+  .syllabus .row-title { font-size: 1.25rem; }
+}
+@media (max-width: 520px) {
+  .learning .metadata, .learning .spine { font-size: .6875rem; gap: .6rem; }
+  .metadata span + * { padding-left: .6rem; }
+  .learning .sequence-plate figcaption { font-size: .6rem; }
+  .sequence-plate small { display: none; }
+  .learning table { font-size: .825rem; }
+  .learning td:nth-child(2) { width: 24%; }
+  .learning :is(th,td) { padding-right: .35rem; }
+  .learning th[scope="col"] { font-size: .7rem; }
+  .learning .bracket { padding: .85rem; }
+}
+@media print {
+  [data-register] main:has(.learning) { padding: 0; }
+  .learning, .learning * { color: black !important; border-color: #777 !important; }
+  .learning [data-class] { --atom: white; }
+  .learning .sequence-plate circle[r="2"] { display: none; }
+  .learning nav, .learning .spine a, .learning svg rect, .learning summary, body:has(.learning) footer { display: none; }
+  .learning a::after { content: none !important; }
+  .learning h1 { font-size: 30pt; }
+  .learning h2 { margin-top: 14pt; font-size: 17pt; }
+  .learning :is(p,li,td,th) { font-size: 10.5pt; line-height: 1.45; }
+  .lesson-hero { display: grid; padding-bottom: 12pt; }
+  .sequence-plate { margin: 0; padding: 5pt; }
+  .sequence-plate small { display: block; font: 6pt/1.3 var(--font-sans); }
+  .learning .sequence-plate circle { stroke: black; }
+  .learning .residue-letter { background: transparent; padding: 0; }
+  .lesson-columns { display: block; padding-top: 14pt; max-width: none; }
+  .learning :is(li,.bracket,.read-next,.objectives) { break-inside: avoid; }
+  .learning details::details-content { content-visibility: visible; }
+  .checks details p::before { content: 'Key. '; font-weight: bold; }
+}

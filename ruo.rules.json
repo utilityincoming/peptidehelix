@@ -1,6 +1,6 @@
 {
   "scopes": {
-    "reference": ["src/content/**", "src/pages/index.astro", "src/pages/atlas.astro", "src/pages/methodology.astro", "src/pages/compounds/**", "src/pages/compare/**", "src/pages/analogs/**", "src/pages/classes/**", "src/pages/trials/**", "src/pages/mass-check*"],
+    "reference": ["src/content/**", "src/pages/learn/**", "src/components/lesson/**", "src/pages/index.astro", "src/pages/atlas.astro", "src/pages/methodology.astro", "src/pages/compounds/**", "src/pages/compare/**", "src/pages/analogs/**", "src/pages/classes/**", "src/pages/trials/**", "src/pages/mass-check*"],
     "commerce": ["src/components/CommercePanel.astro"],
     "legal": ["src/pages/about*", "src/layouts/**"]
   },

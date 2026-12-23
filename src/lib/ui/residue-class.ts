@@ -1,5 +1,7 @@
+import { classify, type ResidueClass as Group } from '../residues';
+
 /** Residue property classes for display. Colour is always paired with a text code and a shape. */
-export type ResidueClass = 'hydrophobic' | 'polar' | 'acidic' | 'basic' | 'special' | 'nonstandard';
+export type ResidueClass = Exclude<Group, 'structural'> | 'special';
 
 /**
  * `fill` is a raw colour for SVG presentation attributes (allowed under CSP);
@@ -15,12 +17,9 @@ export const CLASS_INFO: Record<ResidueClass, { label: string; short: string; fi
 };
 
 export function residueClass(code: string): ResidueClass {
-  if ('AVILMFYW'.includes(code) && code.length === 1) return 'hydrophobic';
-  if ('DE'.includes(code) && code.length === 1) return 'acidic';
-  if ('KRH'.includes(code) && code.length === 1) return 'basic';
-  if ('CGP'.includes(code) && code.length === 1) return 'special';
-  if (code.length === 1) return 'polar';
-  return 'nonstandard';
+  if (!code) return 'nonstandard'; // Alignment gaps have no residue.
+  const group = classify(displayCode(code));
+  return group === 'structural' ? 'special' : group;
 }
 
 /** Short display label: one-letter code, or the bracket contents for non-standard residues. */
