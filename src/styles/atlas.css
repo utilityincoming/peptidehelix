@@ -137,8 +137,6 @@ li:has(> .plate-card) { min-width: 0; }
   .ribbon-stage img { max-height: 14rem; object-fit: contain; }
   .ribbon-stage figcaption { font-size: .625rem; }
   .atlas-filters legend { float: none; }
-  #q::placeholder { color: transparent; }
-  label[for="q"] { display: block; margin-bottom: .5rem; color: var(--color-muted); font-size: .8125rem; }
   .atlas-filters span { padding: .75rem; }
   [data-atlas] [data-role="controls"] { padding-inline: .875rem; }
   .atlas-count { flex-wrap: wrap; padding-block: .5rem; gap: .5rem; }
