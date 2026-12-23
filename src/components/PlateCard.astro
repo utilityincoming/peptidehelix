@@ -24,7 +24,9 @@ const { tokens, average } = derive(c.data);
     <span class="ml-auto truncate text-muted">{familyTitle}</span>
   </span>
   <span class="plate-art">
-    <img src={thumbnailPath(c.id)} alt="" width="300" height="200" loading="lazy" decoding="async" />
+    <img src={thumbnailPath(c.id)} srcset={`/backbones/${c.id}-150.svg 150w, ${thumbnailPath(c.id)} 300w`}
+      sizes={`auto, (max-width: 599px) ${Astro.url.pathname === '/atlas' ? '76px' : 'calc(100vw - 100px)'}, (max-width: 899px) calc(50vw - 104px), (max-width: 1279px) calc((100vw - 64px) / 3 - 72px), 232px`}
+      alt="" width="300" height="200" loading="lazy" decoding="async" />
   </span>
   <StructureBadge {...structureProps(c.data.structure)} size="sm" />
   <H>{c.data.name}</H>

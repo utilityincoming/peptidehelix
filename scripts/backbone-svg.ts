@@ -58,6 +58,11 @@ export function readCalpha(file: string, chain: string): { pts: Vec3[]; classes:
   return { pts, classes };
 }
 
+// Preserve the renderer's viewBox and artwork at every intrinsic size.
+function sized(svg: string, width: number) {
+  return svg.replace('<svg ', `<svg width="${width}" height="${width * 2 / 3}" `);
+}
+
 function main() {
   mkdirSync(OUT, { recursive: true });
   let tubes = 0, ribbons = 0;
@@ -89,8 +94,10 @@ function main() {
       plate = letterRibbonSvg(tokens, 'plate', structureLabel(d.structure));
       ribbons++;
     }
-    writeFileSync(join(OUT, `${slug}.svg`), thumb);
-    writeFileSync(join(OUT, `${slug}-plate.svg`), plate);
+    writeFileSync(join(OUT, `${slug}-150.svg`), sized(thumb, 150));
+    writeFileSync(join(OUT, `${slug}.svg`), sized(thumb, 300));
+    writeFileSync(join(OUT, `${slug}-plate.svg`), sized(plate, 600));
+    writeFileSync(join(OUT, `${slug}-plate@2x.svg`), sized(plate, 1200));
   }
   console.log(`backbones v2 → ${tubes} Cα tubes, ${ribbons} letter ribbons (thumb + plate each); thumbnail scale ${scale.toFixed(3)} px/Å`);
 }

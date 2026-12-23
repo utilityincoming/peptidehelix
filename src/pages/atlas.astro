@@ -1,4 +1,5 @@
 ---
+import StampSprite from '../components/StampSprite.astro';
 import AtlasExplorer from '../components/AtlasExplorer.astro';
 import AtlasFilters from '../components/AtlasFilters.astro';
 import CompareTray from '../components/CompareTray.astro';
@@ -28,6 +29,7 @@ const listId = `${abs('/atlas')}#compounds`;
   jsonLd={[datasetNode(coverage), compoundListNode(listId, plates.map((c) => ({ name: c.data.name, path: `/compounds/${c.id}` })))]}
 >
   <header class="page-head" data-title="atlas">
+    <StampSprite numbers={plates.map(c => c.data.plate)} />
     <h1>Compound atlas</h1>
     <p>{coverage.compounds} compounds in {coverage.families} families, with masses computed from the cited sequence.</p>
   </header>

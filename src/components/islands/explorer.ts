@@ -48,6 +48,7 @@ function inspect(plate: Plate) {
   cards.get(active)?.classList.add('inspected');
   const link = preview.querySelector<HTMLAnchorElement>('.preview-link')!;
   link.href = '/compounds/' + active;
+  link.querySelector('source')!.srcset = `${plate.image} 1x, /backbones/${plate.id}-plate@2x.svg 2x`;
   link.querySelector('img')!.src = plate.image;
   link.querySelector('span')!.textContent = plate.name;
   preview.querySelector('.preview-source')!.textContent = plate.group + ' · ' + plate.source;

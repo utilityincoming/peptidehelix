@@ -1,4 +1,5 @@
 ---
+import StampSprite from '../../components/StampSprite.astro';
 import Base from '../../layouts/Base.astro';
 import { classes, classIds } from '../../lib/classes';
 import { allCompounds, allFamilies } from '../../lib/compounds';
@@ -21,6 +22,7 @@ const list = abs(path) + '#plates';
 <Base title={pageTitle(group.title)} description={group.metaDescription} path={path} pageType="CollectionPage"
   breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Atlas', path: '/atlas' }, { name: group.title, path }]}
   mainEntityId={list} jsonLd={[compoundListNode(list, members.map(c => ({ name: c.data.name, path: '/compounds/' + c.id })))]}>
+  <StampSprite numbers={members.map(c => c.data.plate)} />
   <h1 class="text-3xl">{group.title}</h1>
   <p class="my-4 text-muted">{group.description}</p>
   <h2 class="text-xl font-semibold">{members.length} plates</h2>

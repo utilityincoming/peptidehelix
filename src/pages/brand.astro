@@ -1,4 +1,5 @@
 ---
+import StampSprite from '../components/StampSprite.astro';
 import Base from '../layouts/Base.astro';
 import markSvg from '../assets/brand/logo-mark.svg?raw';
 import horizontalSvg from '../assets/brand/logo-horizontal.svg?raw';
@@ -49,6 +50,7 @@ const residues: Array<[keyof typeof CLASS_INFO, string, string]> = [
   path="/brand"
   noindex
 >
+  <StampSprite numbers={sampleNumbers} />
   <h1 class="text-3xl font-bold tracking-tight">Brand</h1>
   <p class="mt-2 text-muted max-w-2xl">Direction A, the plate system. The reference for PeptideHelix and any sibling sites. Colour is paired with a letter and a shape everywhere; it is never the only signal.</p>
 
@@ -80,7 +82,7 @@ const residues: Array<[keyof typeof CLASS_INFO, string, string]> = [
         <figcaption class="mt-2 text-sm text-muted">Social avatar: ink circle, thin inner square, reversed coil.</figcaption>
       </figure>
       <figure class="rounded border border-rule bg-surface p-6">
-        <PlateBadge n={12} />
+        <PlateBadge n={12} spriteProvided />
         <figcaption class="mt-2 text-sm text-muted">Embed badge: small stamp + plate number in mono, bordered.</figcaption>
       </figure>
     </div>

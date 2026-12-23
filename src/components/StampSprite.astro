@@ -1,0 +1,17 @@
+---
+import { stampFrame, stampNumber } from '../lib/brand/mark';
+import { plateDigits } from '../lib/plate';
+interface Props { numbers: (number | undefined)[] }
+const plates = new Set(Astro.props.numbers.filter(n => n !== undefined));
+---
+<svg class="absolute" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <g id="stamp-frame" set:html={stampFrame()} />
+    {Array.from(plates, n => (
+      <symbol id={`stamp-${plateDigits(n)}`} viewBox="0 0 64 64">
+        <use href="#stamp-frame" />
+        <g set:html={stampNumber(n)} />
+      </symbol>
+    ))}
+  </defs>
+</svg>

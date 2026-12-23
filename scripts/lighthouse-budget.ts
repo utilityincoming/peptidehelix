@@ -12,6 +12,7 @@
 import { spawn, execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { checkPerformance } from './check-performance';
 
 const LIGHTHOUSE = 'lighthouse@12.8.2';
 const BUDGET = 95;
@@ -31,6 +32,7 @@ async function main() {
   });
   const failures: string[] = [];
   try {
+    await checkPerformance(`http://localhost:${PORT}`);
     for (const path of PAGES) {
       const scores: Record<string, number[]> = {};
       for (let run = 1; run <= RUNS; run++) {

@@ -44,7 +44,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-      - name: Lighthouse budget
+      - name: Throttled request, layout shift and Lighthouse budgets
         run: npm run lighthouse
         env:
           CHROME_PATH: /usr/bin/google-chrome
