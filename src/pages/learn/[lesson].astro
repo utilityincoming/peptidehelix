@@ -1,4 +1,5 @@
 ---
+import { pageTitle } from '../../lib/seo/meta';
 import { getCollection } from 'astro:content';
 import type { InferGetStaticPropsType } from 'astro';
 import { markdownToHast } from 'satteri';
@@ -29,7 +30,7 @@ if (body.filter(n => n.type === 'element' && n.tagName === 'blockquote').length 
 const headings = body.flatMap((n, i) => n.type === 'element' && n.tagName === 'h2' && n.children[0]?.type === 'text'
   ? [{ href: `#section-${i}`, title: n.children[0].value }] : []);
 ---
-<Base title={lesson.title} description={lesson.description} path={`/learn/${entry.id}`} register="explanation">
+<Base title={pageTitle(lesson.title)} description={lesson.description} path={`/learn/${entry.id}`} register="explanation">
   <article class="learning" data-scope="reference">
     <div class="lesson-hero">
       <LessonHeader {lesson} {prereq}><LessonText nodes={[intro]} /></LessonHeader>

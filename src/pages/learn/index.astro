@@ -6,7 +6,7 @@ import '../../styles/lesson.css';
 const lessons = (await getCollection('lessons')).sort((a,b) => a.data.order - b.data.order);
 const count = String(lessons.length).padStart(2, '0');
 ---
-<Base title="Learn" description="A curriculum for reading peptide sequences and structures, with worked examples, self-checks and links to the original sources." path="/learn">
+<Base title="Learn to read peptide sequences | PeptideHelix" description="A curriculum for reading peptide sequences and structures, with worked examples, self-checks and links to the original sources. No account required." path="/learn">
   <div class="learning syllabus" data-scope="reference">
     <div class="spine">CURRICULUM / {count} LESSONS</div>
     <div class="syllabus-heading">
