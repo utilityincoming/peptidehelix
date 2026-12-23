@@ -6,6 +6,8 @@
  * - Clean: disposes the viewer and releases the WebGL context on disconnect / pagehide.
  * All text is written with textContent; no HTML strings.
  */
+import { RESIDUES } from '../../lib/chem/residues';
+import { CLASS_INFO, residueClass } from '../../lib/ui/residue-class';
 import rendererUrl from '3dmol/build/3Dmol.es6-min.js?url';
 import { setupModel, type InteractiveViewer } from './model-controls';
 
@@ -19,15 +21,11 @@ type Viewer = InteractiveViewer & {
 const MAX_BYTES = 5_000_000;
 const ARM_EVENTS = ['scroll', 'wheel', 'pointerdown', 'keydown', 'touchstart'] as const;
 
-/** Side-chain colours match the residue-class legend (src/lib/ui/residue-class.ts). */
-const CLASS_COLOR: Record<string, string> = {
-  ALA: '#8a5a00', VAL: '#8a5a00', ILE: '#8a5a00', LEU: '#8a5a00', MET: '#8a5a00', PHE: '#8a5a00', TRP: '#8a5a00', TYR: '#8a5a00',
-  ASP: '#bc2f32', GLU: '#bc2f32',
-  LYS: '#2558c0', ARG: '#2558c0', HIS: '#2558c0',
-  GLY: '#6a32b0', PRO: '#6a32b0',
-  SER: '#0b6e69', THR: '#0b6e69', ASN: '#0b6e69', GLN: '#0b6e69', CYS: '#6a32b0',
-};
-const colorFor = (atom: { resn?: string }) => CLASS_COLOR[(atom.resn ?? '').toUpperCase()] ?? '#5b6478';
+const classColors = new Map(Object.values(RESIDUES).map(r => [
+  r.three.toUpperCase(), CLASS_INFO[residueClass(r.code)].fill,
+]));
+const colorFor = (atom: { resn?: string }) =>
+  classColors.get((atom.resn ?? '').toUpperCase()) ?? CLASS_INFO.nonstandard.fill;
 
 export function hasWebGL(): boolean {
   try {
