@@ -6,6 +6,14 @@ aliases:
 - NPVF 124–131
 nativeHormone: true
 sequence: VPNLPQRF
+lastUpdated: "2026-12-23"
+changes:
+  - date: "2026-12-23"
+    note: "Added a record-specific page title and description."
+  - date: "2026-12-22"
+    note: "Added cited receptor targets."
+  - date: "2026-12-13"
+    note: "Added the peptide sequence from UniProt Q9HCQ7."
 sequenceCitation:
   source: uniprot
   id: Q9HCQ7

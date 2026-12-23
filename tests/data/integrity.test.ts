@@ -49,3 +49,18 @@ describe('mass deviation warns, does not fail', () => {
     expect(r.warnings[0].message).toMatch(/average mass/);
   });
 });
+
+describe('record history', () => {
+  it.each([
+    ['changes', undefined], ['changes', []], ['changes', [{ date: '2025-02-29', note: 'Invalid day.' }]],
+    ['changes', [{ date: '2025-02-28', note: 'x'.repeat(121) }]],
+    ['lastUpdated', undefined], ['lastUpdated', '2999-01-01'], ['lastUpdated', '2025-02-29'],
+  ])('rejects invalid %s (%j)', (key, value) => {
+    expect(msgs(mutate('glp-1', d => { d[key] = value; }))).toContain(key);
+  });
+  it('keeps the fact-check date independent and no later than the update', () => {
+    const withDate = (factChecked: string) => mutate('glp-1', d => Object.assign(d, { factChecked, lastUpdated: '2025-01-01' }));
+    expect(msgs(withDate('2025-01-02'))).toContain('factChecked');
+    expect(withDate('2025-01-01').errors).toEqual([]);
+  });
+});

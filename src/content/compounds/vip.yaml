@@ -6,6 +6,16 @@ aliases:
 - VIP 125–152
 nativeHormone: true
 sequence: HSDAVFTDNYTRLRKQMAVKKYLNSILN
+lastUpdated: "2026-12-23"
+changes:
+  - date: "2026-12-23"
+    note: "Added a record-specific page title and description."
+  - date: "2026-12-22"
+    note: "Added cited receptor targets and half-life data."
+  - date: "2026-12-13"
+    note: "Linked PDB 8E3Z chain P to the sequence."
+  - date: "2026-12-13"
+    note: "Added the peptide sequence from UniProt P01282."
 sequenceCitation:
   source: uniprot
   id: P01282

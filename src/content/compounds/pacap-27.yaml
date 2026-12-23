@@ -6,6 +6,16 @@ aliases:
 - ADCYAP1 132–158
 nativeHormone: true
 sequence: HSDGIFTDSYSRYRKQMAVKKYLAAVL
+lastUpdated: "2026-12-23"
+changes:
+  - date: "2026-12-23"
+    note: "Added a record-specific page title and description."
+  - date: "2026-12-22"
+    note: "Added cited receptor targets."
+  - date: "2026-12-13"
+    note: "Linked PDB 8E3X chain P to the sequence."
+  - date: "2026-12-13"
+    note: "Added the peptide sequence from UniProt P18509."
 sequenceCitation:
   source: uniprot
   id: P18509

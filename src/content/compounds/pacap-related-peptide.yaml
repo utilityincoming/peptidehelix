@@ -6,6 +6,14 @@ aliases:
 - ADCYAP1 82–129
 nativeHormone: true
 sequence: DVAHGILNEAYRKVLDQLSAGKHLQSLVARGVGGSLGGGAGDDAEPLS
+lastUpdated: "2026-12-23"
+changes:
+  - date: "2026-12-23"
+    note: "Added a record-specific page title and description."
+  - date: "2026-12-22"
+    note: "Documented gaps in the evidence for receptor targets and half-life."
+  - date: "2026-12-13"
+    note: "Added the peptide sequence from UniProt P18509."
 sequenceCitation:
   source: uniprot
   id: P18509

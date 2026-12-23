@@ -6,6 +6,16 @@ aliases:
 - TAC1 98–107
 nativeHormone: true
 sequence: HKTDSFVGLM
+lastUpdated: "2026-12-23"
+changes:
+  - date: "2026-12-23"
+    note: "Added a record-specific page title and description."
+  - date: "2026-12-22"
+    note: "Added cited receptor targets and half-life data."
+  - date: "2026-12-13"
+    note: "Linked PDB 7XWO chain D to the sequence."
+  - date: "2026-12-13"
+    note: "Added the peptide sequence from UniProt P20366."
 sequenceCitation:
   source: uniprot
   id: P20366

@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process';
 
 /**
  * Last-modified dates from version history: the committer date of the newest commit that touched
- * any of the given source files. Used for sitemap <lastmod> and JSON-LD dateModified.
+ * any of the given source files. Used for sitemap <lastmod> and stale lastUpdated warnings.
  *
  * Returns null (and callers then omit the date) when history is unavailable or incomplete: no git,
  * a shallow clone (its oldest commit would wrongly claim to touch every file), or files with no

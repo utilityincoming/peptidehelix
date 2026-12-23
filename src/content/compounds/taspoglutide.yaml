@@ -4,6 +4,16 @@ description: "A 30-residue GLP-1 analog with two Aib substitutions at positions 
 aliases: [BIM-51077, R1583, Ro-5073031]
 class: Incretin analog (Aib-substituted GLP-1 analog)
 sequence: H[Aib]EGTFTSDVSSYLEGQAAKEFIAWLVK[Aib]R
+lastUpdated: "2026-12-23"
+changes:
+  - date: "2026-12-23"
+    note: "Added a record-specific page title and description."
+  - date: "2026-12-22"
+    note: "Added source quotations for receptor and half-life data."
+  - date: "2026-12-10"
+    note: "Added cited receptor targets and half-life data."
+  - date: "2026-12-09"
+    note: "Added the peptide sequence and its primary sources."
 sequenceCitation:
   source: pubchem
   id: CID 56842233

@@ -1,4 +1,7 @@
 ---
+import UpdatedLine from '../components/UpdatedLine.astro';
+import HistoryBlock from '../components/HistoryBlock.astro';
+import { siteChanges } from '../lib/history';
 import FamilyBrief from '../components/FamilyBrief.astro';
 import ProofStrip from '../components/ProofStrip.astro';
 import Base from '../layouts/Base.astro';
@@ -15,6 +18,7 @@ const featured = families.find((f) => f.id === 'glp-1')!;
 const topRules = RULES.slice(0, 4);
 ---
 <Base
+  dateModified={siteChanges[0].date}
   title="PeptideHelix — a cited structure atlas for research peptides"
   description="A structure-first reference for research peptides: sequences, PDB structures, helical wheels and computed properties, each linked to its primary source."
   path="/"
@@ -25,6 +29,7 @@ const topRules = RULES.slice(0, 4);
     <div class="hero-copy">
       <h1 id="hero-h">A cited structure atlas for research peptides.</h1>
       <p>{coverage.compounds} compounds. Sequences, structures and computed properties, each traced to a primary source. Known gaps are published on the <a href="/methodology#gaps-h">Methodology page</a>.</p>
+      <UpdatedLine lastUpdated={siteChanges[0].date} historyHref="#site-history" />
       <p class="hero-actions">
         <a class="control primary" href="/atlas">Open the atlas</a>
         <a class="control" href="/methodology">How the build checks citations</a>
@@ -68,4 +73,5 @@ const topRules = RULES.slice(0, 4);
     <h2 id="tools-h">Tools</h2>
     <p><a href="/mass-check">Mass check</a>: compare a reported mass with the expected mass for a sequence. <a href="/compare">Compare</a>: align two to four peptides and compare their properties.</p>
   </section>
+  <HistoryBlock changes={siteChanges} id="site-history" />
 </Base>
