@@ -1,7 +1,7 @@
 /**
  * <ph-viewer> custom element.
  * - Lazy: 3Dmol.js (a separate chunk) is imported only on click, or once the user has
- *   scrolled/interacted and the viewer is near the viewport.
+ *   scrolled/interacted and the viewer is near the viewport. With data-manual, only on click.
  * - Resilient: no WebGL → static 2D fallback; HTTP errors or malformed files → visible message.
  * - Clean: disposes the viewer and releases the WebGL context on disconnect / pagehide.
  * All text is written with textContent; no HTML strings.
@@ -77,7 +77,7 @@ class PhViewer extends HTMLElement {
   };
 
   private observe() {
-    if (!('IntersectionObserver' in window)) return;
+    if (this.dataset.manual !== undefined || !('IntersectionObserver' in window)) return;
     this.io?.disconnect();
     this.io = new IntersectionObserver((entries) => {
       if (entries.some((e) => e.isIntersecting)) this.start();

@@ -3,17 +3,17 @@
  * 3D structure viewer island. Server-renders a poster (the backbone silhouette)
  * with the "Load 3D model" button overlaid; the client script (./islands/viewer3d.ts)
  * loads 3Dmol.js only after the user scrolls or interacts (and the viewer is near the
- * viewport), or presses the button. Without WebGL, the 2D fallback slot is shown instead.
+ * viewport), or presses the button. With `manual`, only the button loads it. Without WebGL, the 2D fallback slot is shown instead.
  */
 import type { Compound } from '../lib/schema';
 import { tokenize } from '../lib/chem/parse';
 import { displayCode } from '../lib/ui/residue-class';
-interface Props { compound: Compound; slug: string; src: string; label: string; residues: number; compact?: boolean; poster?: string; posterAlt?: string }
-const { compound, slug, src, label, residues, compact = false, poster, posterAlt = '' } = Astro.props;
+interface Props { compound: Compound; slug: string; src: string; label: string; residues: number; compact?: boolean; manual?: boolean; poster?: string; posterAlt?: string }
+const { compound, slug, src, label, residues, compact = false, manual = false, poster, posterAlt = '' } = Astro.props;
 const offset = compound.structure.source === 'pdb' ? compound.structure.numberOffset ?? 0 : 0;
 const tokens = tokenize(compound.sequence);
 ---
-<ph-viewer data-slug={slug} data-offset={offset} data-src={src} data-label={label} class="block">
+<ph-viewer data-slug={slug} data-offset={offset} data-src={src} data-label={label} data-manual={manual || undefined} class="block">
   <div class="model-tools" hidden>
     <select class="control" aria-label={`Representation of ${compound.name}`}>
       <option value="mixed">Ribbon + sticks</option>

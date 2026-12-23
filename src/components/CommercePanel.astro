@@ -9,7 +9,7 @@ const stock = k.status === 'in_stock';
 const lot = [['Lot', k.batch_lot], ['Purity', k.purity_pct], ['Laboratory', k.test_lab], ['Tested', k.tested_on]].filter(([, v]) => v);
 ---
 <!-- commerce:start -->
-<section id="coa" data-commerce class="ven-frame mt-4 p-4 lg:sticky lg:top-4" aria-labelledby="commerce-h">
+<section id="coa" data-commerce class="ven-frame mt-4 p-4" aria-labelledby="commerce-h">
   <h2 id="commerce-h" class="text-base font-semibold mb-3">Material</h2>
   {stock ? <p class="text-sm">{k.variant.label} · {money}. In stock.</p> : <p class="text-sm">Not available.</p>}
   {lot.length > 0 && (
