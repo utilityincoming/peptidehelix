@@ -86,7 +86,7 @@ const stages = [
     <h2 id="gaps-h">Known data gaps</h2>
     {gaps.length === 0 ? <p>None recorded.</p> : (
       <ul class="list-disc pl-6 space-y-1 text-sm">
-        {gaps.map((g) => <li><a href={`/compounds/${g.slug}`}>{g.name}</a>: {g.todo}</li>)}
+        {gaps.map((g) => <li><a href={`/compounds/${g.slug}#gaps-h`}>{g.name}</a>: {g.todo}</li>)}
       </ul>
     )}
   </section>

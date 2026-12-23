@@ -113,7 +113,7 @@ summary: >-
   Sermorelin is GRF(1-29) amide: the first 29 residues of GHRH with a C-terminal amide. Its
   molecular formula is C149H246N44O42S.
 todos:
-  - No PDB structure for sermorelin; recheck RCSB.
+  - No PDB structure of sermorelin itself is recorded.
   - "The half-life is a background statement in the cited paper. No abstract reporting a direct measurement was found."
 
 halfLife:

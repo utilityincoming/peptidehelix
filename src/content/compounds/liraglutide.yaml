@@ -119,7 +119,7 @@ summary: >-
   and a palmitoyl group on Lys26 attached through a γ-Glu spacer. Its molecular formula is
   C172H265N43O51.
 todos:
-  - PDB 4APD has no primary citation recorded; find the publication describing the NMR structure.
+  - PDB 4APD has no primary citation recorded.
 
 halfLife:
   summary: "Approximately 13 hours after subcutaneous administration."

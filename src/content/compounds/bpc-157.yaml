@@ -70,7 +70,7 @@ todos:
     The 1993 report introducing BPC (J Physiol Paris 1993;87:313-327, doi:10.1016/0928-4257(93)90038-u)
     is paywalled and its abstract does not state the sequence, so it is not cited for the sequence;
     the sequence is cited to PubChem and an open-access 2017 paper from the same group.
-  - PDB "no entry" claim reflects RCSB sequence and motif searches on 2026-12-08; recheck periodically.
+  - PDB "no entry" claim reflects RCSB sequence and motif searches on 2026-12-08.
   - "No receptor target is recorded. No binding study that names a receptor was found."
 
 halfLife:
