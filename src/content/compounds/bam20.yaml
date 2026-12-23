@@ -9,6 +9,8 @@ sequence: YGGFMRRVGRPEWWMDYQKR
 lastUpdated: "2026-12-23"
 changes:
   - date: "2026-12-23"
+    note: "Added cited notes on origin, modifications, pharmacology and status."
+  - date: "2026-12-23"
     note: "Added a record-specific page title and description."
   - date: "2026-12-22"
     note: "Documented gaps in the evidence for receptor targets and half-life."
@@ -50,3 +52,31 @@ class: Human PENK precursor product
 todos:
   - "No receptor target is recorded. PMID 8624732 reports that \"the BAM peptides\" bind all three opioid receptors, but the abstract does not name BAM20."
   - "No reported half-life was found in PubMed (searched 2026-12-22)."
+
+# Cited notes under the summary. Marks and limits: src/lib/prose.ts.
+prose:
+  references: 1
+  why: >-
+    BAM20 is a native human peptide of 20 residues, cut from proenkephalin-A at positions 210–229 [1].
+    Its first five residues are the fourth copy of Met-enkephalin in the precursor, at 210–214 [1]. Two
+    related peptides overlap it: BAM22, which starts at the same residue and runs two further, to 231,
+    and BAM8-22, which covers 217–231 [1]. The precursor also encodes three other copies of
+    Met-enkephalin, one Leu-enkephalin, and extended enkephalins that end in RGL and RF [1]. UniProt
+    places the precursor in the secretory granules of chromaffin cells [1]. <!-- gap: no function stated
+    for BAM20 itself in the cited sources -->
+  modifications:
+    - position: null
+      heading: No modified position
+      text: >-
+        The record carries no modification: BAM20 is 20 standard residues with free ends [1]. UniProt lists
+        one modified residue in the precursor, a phosphoserine at position 251, which lies outside residues
+        210–229 [1]. It also marks sites inside this segment where the protease CTSL cuts, after positions
+        214, 215 and 218 [1].
+  readInstead: >-
+    The sequence gives you the formula, mass, net charge and pI shown on this page. No coordinates are
+    shown for BAM20. Open [BAM8-22](bam8-22), which shares residues 8–20 of this chain and has a
+    receptor-bound cryo-EM model, or [Met-enkephalin](met-enkephalin) for the first five residues.
+  status: >-
+    Research-only. The record cites one source, a UniProt entry [1]. That is a protein database, not a
+    regulatory label or a trial registry, and it names no pharmaceutical use of BAM20 [1]. <!-- gap: no
+    approval or trial registration in the cited sources -->

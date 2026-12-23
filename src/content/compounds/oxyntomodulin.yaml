@@ -8,6 +8,8 @@ sequence: HSQGTFTSDYSKYLDSRRAQDFVQWLMNTKRNRNNIA
 lastUpdated: "2026-12-23"
 changes:
   - date: "2026-12-23"
+    note: "Added cited notes on origin, modifications, pharmacology and status."
+  - date: "2026-12-23"
     note: "Added a record-specific page title and description."
   - date: "2026-12-22"
     note: "Added source quotations for receptor and half-life data."
@@ -120,3 +122,39 @@ receptorProfile:
     id: "36669563"
     url: https://pubmed.ncbi.nlm.nih.gov/36669563/
     note: "\"activates both glucagon-like peptide-1 (GLP-1) and glucagon receptors\". The source is a review."
+
+# Cited notes under the summary. Marks and limits: src/lib/prose.ts.
+prose:
+  references: 5
+  why: >-
+    Oxyntomodulin is a native human peptide of 37 residues, cut from proglucagon at positions 53–89 [1].
+    It is glucagon with eight further residues, KRNRNNIA, at the C-terminus [1]. The same precursor
+    encodes glicentin, GLP-1 and GLP-2 [1]. In intestinal L cells the enzyme PCSK1 releases
+    oxyntomodulin with those three, while PCSK2 in pancreatic A cells releases glucagon [1]. The peptide
+    is secreted from the intestine after nutrient ingestion and activates two receptors, those for GLP-1
+    and for glucagon [3]. UniProt records lower food intake and slower gastric emptying among its
+    effects [1].
+  modifications:
+    - position: null
+      heading: No modified position
+      text: >-
+        The record carries no modification: both ends of the chain are free [1]. UniProt lists one
+        phosphoserine in this segment, at Ser2, inferred from the mouse protein and not modelled here [1].
+        What sets the peptide apart from glucagon is length, not a modified residue: positions 30–37 are the
+        added KRNRNNIA tail [1].
+  receptor: >-
+    Oxyntomodulin activates both the GLP-1 receptor and the glucagon receptor, as a review of its
+    analogs states [3]. The PDB entry holds it bound to the glucagon receptor and Gs [5]. In six
+    volunteers the plasma half-life was 12 minutes, measured with a cross-reacting glucagon assay [4].
+  status: >-
+    Research-only. The cited review describes analogs based on oxyntomodulin in clinical trials, not the
+    native peptide [3]. The one human study cited is a 1988 pharmacokinetic study in volunteers [4].
+    <!-- gap: no label or trial registry entry in the cited sources -->
+  disambiguation: >-
+    [Gap-list entry](#gaps): PubChem CID 16144019, titled "Oxyntomodulin" (C192H295N59O60S, 4422), has
+    Lys at position 33 (...KRNKNNIA per its IUPAC name), not the human Arg33 in UniProt P01275 [1]. This
+    record uses CID 171991412, which matches the human sequence [2].
+  structureCaveat: >-
+    Chain P is full-length oxyntomodulin, but Asn28 to Ala37 are not resolved, so the model ends at
+    Met27 [5]. The unresolved part includes the whole KRNRNNIA tail that separates this peptide from
+    glucagon [1][5].

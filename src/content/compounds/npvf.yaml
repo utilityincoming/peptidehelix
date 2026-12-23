@@ -9,6 +9,8 @@ sequence: VPNLPQRF
 lastUpdated: "2026-12-23"
 changes:
   - date: "2026-12-23"
+    note: "Added cited notes on origin, modifications, pharmacology and status."
+  - date: "2026-12-23"
     note: "Added a record-specific page title and description."
   - date: "2026-12-22"
     note: "Added cited receptor targets."
@@ -58,3 +60,30 @@ receptorProfile:
     id: "20027225"
     url: https://pubmed.ncbi.nlm.nih.gov/20027225/
     note: "Title: \"Identification of human GnIH homologs, RFRP-1 and RFRP-3, and the cognate receptor, GPR147\". The abstract gives RFRP-3 as VPNLPQRF-NH2, the sequence of this record."
+
+# Cited notes under the summary. Marks and limits: src/lib/prose.ts.
+prose:
+  references: 2
+  why: >-
+    Neuropeptide NPVF, also called RFRP-3, is a native human peptide of eight residues, cut from its
+    precursor at positions 124–131 [1][2]. The precursor encodes three other peptides: NPSF at 56–92,
+    RFRP-1 at 81–92 and RFRP-2 at 101–112 [1]. NPVF and RFRP-1 have been detected in the hypothalamus,
+    and the cited study isolated both from human tissue [1][2]. That study describes them as the human
+    counterparts of a bird hormone that holds back gonadotropin [2]. UniProt records that NPVF inhibits
+    cAMP production and blocks morphine-induced analgesia [1].
+  modifications:
+    - position: 8
+      heading: C-terminal amide at Phe8
+      text: >-
+        The chain ends in a phenylalanine amide, annotated by UniProt at precursor position 131 [1]. The
+        cited study writes the isolated peptide with the same terminus, VPNLPQRF-NH2 [2]. RFRP-1 ends the
+        same way, in Arg-Phe-amide [2]. <!-- gap: no stated consequence of the C-terminal amide in the cited
+        sources -->
+  readInstead: >-
+    The sequence gives you the formula, mass, net charge and pI shown on this page. No peptide of this
+    precursor has a structure in this atlas. For the closest relative by sequence, compare
+    [RFRP-1](rfrp-1), which also ends in Leu-Pro-x-Arg-Phe-amide.
+  status: >-
+    Research-only. The record cites a UniProt entry and a 2009 study that identified the peptide in
+    human hypothalamus [1][2]. Neither is a regulatory label or a trial registry entry [1][2]. <!-- gap:
+    no approval or trial registration in the cited sources -->

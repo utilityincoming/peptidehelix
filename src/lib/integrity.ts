@@ -4,6 +4,7 @@ import { derive } from './compound';
 import { formatFormula, parseFormula } from './chem/elements';
 import { citationErrors, collectCitations } from './citations';
 import { CLAIM_LABELS, claimsOf } from './coverage';
+import { proseErrors } from './prose';
 
 /** The only records that may carry a commerce surface. Neither does at present. */
 export const SOLD_SLUGS = ['bpc-157', 'ghk-cu'] as const;
@@ -89,6 +90,7 @@ export function checkDataset(raw: { slug: string; data: unknown }[], rawFamilies
       if (df && r.slug === df.slug) err(`"${r.slug}" is both derivedFrom and comparedTo`);
       cmp.add(r.slug);
     }
+    for (const e of proseErrors(c, (s) => bySlug.has(s))) err(e);
     if (c.family !== null && !familySlugs.has(c.family)) err(`family "${c.family}" does not exist`);
 
     const first = c.numbering.start;

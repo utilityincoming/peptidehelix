@@ -8,6 +8,8 @@ sequence: YADAIFTNSYRKVLGQLSARKLLQDIMSRQQGESNQERGARARL
 lastUpdated: "2026-12-23"
 changes:
   - date: "2026-12-23"
+    note: "Added cited notes on origin, modifications, pharmacology and status."
+  - date: "2026-12-23"
     note: "Added a record-specific page title and description."
   - date: "2026-12-22"
     note: "Added source quotations for receptor and half-life data."
@@ -102,3 +104,35 @@ halfLife:
     id: "3107967"
     url: https://pubmed.ncbi.nlm.nih.gov/3107967/
     note: "\"initial distribution and subsequent metabolic t1/2 value of 5.0 +/- 1.0 and 29.6 +/- 5.4 min (mean +/- SE), respectively\". Normal subjects; C-terminal radioimmunoassay."
+
+# Cited notes under the summary. Marks and limits: src/lib/prose.ts.
+prose:
+  references: 6
+  why: >-
+    GHRH, also called somatoliberin or GRF, is a native human peptide of 44 residues, cut from its
+    precursor at positions 32–75 [1]. The precursor yields this one annotated peptide; the stretches on
+    either side, 21–31 and 78–108, are listed as propeptides [1]. The hypothalamus releases GHRH, and it
+    acts on the anterior pituitary, where it triggers the secretion of growth hormone [1]. Binding to
+    its receptor on somatotropic cells signals through cAMP [5]. PubChem describes the first 29
+    residues, as the amide, as the biologically active fragment [2]. The receptor-bound structure agrees
+    with that picture: the resolved part of the hormone is residues 1–28 [5].
+  modifications:
+    - position: 44
+      heading: C-terminal amide at Leu44
+      text: >-
+        The chain ends in a leucine amide, annotated by UniProt at precursor position 75 [1]. It is the only
+        modified residue UniProt lists in this precursor [1]. The half-life study cited here used the same
+        amidated form, written as hGHRH-(1-44)-NH2 [4]. <!-- gap: no stated consequence of the C-terminal
+        amide in the cited sources -->
+  receptor: >-
+    GHRH is the endogenous ligand of the GHRH receptor, and the cryo-EM structure shows it bound there
+    with Gs [5]. In normal subjects its plasma level fell in two phases, with half-lives of 5.0 minutes
+    for distribution and 29.6 minutes for metabolism [4]. The assay recognised the C-terminal end of the
+    peptide, not specifically the intact molecule [4].
+  status: >-
+    Not settled. UniProt lists the names Groliberin (Pharmacia) and Somatrel (Ferring) for
+    pharmaceutical products [1]. The one regulatory label here is for tesamorelin, an analog [3]. <!--
+    gap: no agency or approval year for GHRH itself in the cited sources -->
+  structureCaveat: >-
+    Chain P is full-length GHRH(1-44), but only Tyr1 to Ser28 have coordinates; Arg29 to Leu44 and the
+    C-terminal amide are not resolved [6]. The published model likewise contains residues 1–28 [5].

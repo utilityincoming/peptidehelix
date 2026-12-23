@@ -8,6 +8,8 @@ sequence: APLSWDLPEPRSRASKIRVHSRGNLWATGHFM
 lastUpdated: "2026-12-23"
 changes:
   - date: "2026-12-23"
+    note: "Added cited notes on origin, modifications, pharmacology and status."
+  - date: "2026-12-23"
     note: "Added a record-specific page title and description."
   - date: "2026-12-22"
     note: "Documented gaps in the evidence for receptor targets and half-life."
@@ -49,3 +51,31 @@ class: Human NMB precursor product
 todos:
   - "No receptor target is recorded. PDB 8H0P shows neuromedin B-30, not B-32, bound to the neuromedin B receptor."
   - "No reported half-life was found in PubMed (searched 2026-12-22)."
+
+# Cited notes under the summary. Marks and limits: src/lib/prose.ts.
+prose:
+  references: 1
+  why: >-
+    Neuromedin-B-32 is a native human peptide of 32 residues, cut from the neuromedin-B precursor at
+    positions 25–56, directly after the signal sequence [1]. The shorter neuromedin-B is its last 10
+    residues, at 47–56 [1]. The rest of the precursor, from 60 to 121, is a propeptide [1]. UniProt
+    describes the functions of the precursor as a whole, among them contraction of smooth muscle and
+    roles in sighing and sneezing, all inferred from related proteins [1]. It does not say which of the
+    two forms carries out each one [1]. <!-- gap: no function stated for the 32-residue form itself in
+    the cited sources -->
+  modifications:
+    - position: 32
+      heading: C-terminal amide at Met32
+      text: >-
+        The chain ends in a methionine amide, annotated by UniProt at precursor position 56 [1]. The
+        10-residue neuromedin-B ends at the same residue and carries the same amide, so the two forms share
+        their C-terminus [1]. <!-- gap: no stated consequence of the C-terminal amide in the cited sources
+        -->
+  readInstead: >-
+    The sequence gives you the formula, mass, net charge and pI shown on this page. No coordinates are
+    shown for the 32-residue form. Open [neuromedin-B](neuromedin-b) instead: it is the last 10 residues
+    of this chain, and it has an NMR structure.
+  status: >-
+    Research-only. The record cites one source, a UniProt entry [1]. That is a protein database, not a
+    regulatory label or a trial registry, and it names no pharmaceutical use of this peptide [1]. <!--
+    gap: no approval or trial registration in the cited sources -->

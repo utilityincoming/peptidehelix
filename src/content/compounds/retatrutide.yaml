@@ -7,6 +7,8 @@ sequence: Y[Aib]QGTFTSDYSI[aMeL]LDKKAQ[Aib]AFIEYLLEGGPSSGAPPPS
 lastUpdated: "2026-12-23"
 changes:
   - date: "2026-12-23"
+    note: "Added cited notes on origin, modifications, pharmacology and status."
+  - date: "2026-12-23"
     note: "Added a record-specific page title and description."
   - date: "2026-12-22"
     note: "Added source quotations for receptor and half-life data."
@@ -146,3 +148,61 @@ receptorProfile:
     id: "36354040"
     url: https://pubmed.ncbi.nlm.nih.gov/36354040/
     note: "\"LY3437943 is a single peptide with agonist activity for glucagon, glucose-dependent insulinotropic polypeptide (GIP), and glucagon-like peptide 1 (GLP-1) receptors\"."
+
+# Cited notes under the summary. Marks and limits: src/lib/prose.ts.
+prose:
+  references: 8
+  why: >-
+    Retatrutide is one peptide with agonist activity at three receptors, those for GIP, GLP-1 and
+    glucagon [5]. In obese mice, activity at the glucagon receptor added energy expenditure to the lower
+    calorie intake driven by the other two [8]. The peptide has 39 residues derived from a GIP backbone,
+    with a C20 fatty diacid on Lys17 [2]. That group binds serum albumin reversibly, which slows renal
+    filtration and proteolytic degradation and extends the half-life [2]. Three positions hold
+    non-canonical residues: 2-aminoisobutyric acid at 2 and 20, and α-methyl-leucine at 13 [2].
+  modifications:
+    - position: 2
+      heading: Aib2
+      text: >-
+        Position 2 holds 2-aminoisobutyric acid, a non-canonical residue [2]. In the receptor complexes Aib2
+        makes hydrophobic contacts with the seventh transmembrane helix, in a pocket common to the three
+        receptors [6]. <!-- gap: no stated effect of Aib2 on enzymatic cleavage in the cited sources -->
+    - position: 13
+      heading: αMeLeu13
+      text: >-
+        Position 13 holds α-methyl-leucine, a non-canonical residue [2]. It is part of the hydrophobic
+        contact with the first transmembrane helix in all three receptor complexes, and in the GIP receptor
+        it also contacts Arg131 [6]. <!-- gap: no stated reason for the choice of α-methyl-leucine in the
+        cited sources -->
+    - position: 17
+      heading: Lys17
+      text: >-
+        The lysine side chain carries a C20 fatty diacid through an AEEA spacer and a γ-Glu linker [2]. The
+        group binds serum albumin reversibly, which slows renal filtration and proteolytic degradation and
+        gives a half-life of about 6 days [2]. It is the only lipidated position in the peptide [2].
+    - position: 20
+      heading: Aib20
+      text: >-
+        Position 20 holds a second 2-aminoisobutyric acid [2]. The PDB sequence confirms it: residue 20 of
+        chain P is listed as AIB [7]. <!-- gap: no stated consequence of Aib20 in the cited sources -->
+    - position: 39
+      heading: C-terminal amide at Ser39
+      text: >-
+        The chain ends in an amide at Ser39, as the figure legend of the cited mass-spectrometry paper
+        states [2]. The 30-residue peptide in the cryo-EM entry stops short of it [7]. <!-- gap: no stated
+        consequence of the C-terminal amide in the cited sources -->
+  receptor: >-
+    Retatrutide is an agonist at the GIP, GLP-1 and glucagon receptors [5]. Cryo-EM structures show it
+    bound to all three with Gs [6]. In a phase 1b study of people with type 2 diabetes the half-life was
+    approximately 6 days [5]. In vitro it was more active at the GIP receptor than at the other two [8].
+  status: >-
+    Investigational. The phase 1b trial in type 2 diabetes is registered as NCT04143802 [5]. Phase 3
+    trials were under way when the cited structure paper was published in 2024 [6]. <!-- gap: no phase 3
+    registry number read from the cited sources -->
+  disambiguation: >-
+    [Gap-list entry](#gaps): PubChem titles CID 171390338 "Triple G"; it is identified as retatrutide
+    only through linked substance records [3]. ChEMBL and the cited papers use the name retatrutide
+    [1][2].
+  structureCaveat: >-
+    Chain P is a 30-residue peptide, so residues 31–39 of retatrutide and the C-terminal amide are not
+    part of the entry [7]. All 30 residues are resolved, but Lys17 is listed without its fatty diacid
+    and linker [7].

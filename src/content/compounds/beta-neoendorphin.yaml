@@ -8,6 +8,8 @@ sequence: YGGFLRKYP
 lastUpdated: "2026-12-23"
 changes:
   - date: "2026-12-23"
+    note: "Added cited notes on origin, modifications, pharmacology and status."
+  - date: "2026-12-23"
     note: "Added a record-specific page title and description."
   - date: "2026-12-22"
     note: "Added cited receptor targets."
@@ -57,3 +59,30 @@ receptorProfile:
     id: "8624732"
     url: https://pubmed.ncbi.nlm.nih.gov/8624732/
     note: "\"While dynorphin A peptides and alpha- and beta-neoendorphin have a preference for kappa, they also bind the cloned delta and mu receptors.\""
+
+# Cited notes under the summary. Marks and limits: src/lib/prose.ts.
+prose:
+  references: 2
+  why: >-
+    Beta-neoendorphin is a native human opioid peptide of nine residues, cut from the precursor
+    proenkephalin-B at positions 175–183 [1]. It is alpha-neoendorphin without the last lysine, and its
+    first five residues are a copy of Leu-enkephalin [1]. The precursor also encodes the dynorphin A
+    forms, big dynorphin, rimorphin and leumorphin further along the chain [1]. The cited binding study
+    compared products of the opioid precursors on cloned receptors [2]. It found that peptides with an
+    arginine after the enkephalin core gain high affinity for the kappa receptor, while the core alone
+    does not have it [2].
+  modifications:
+    - position: null
+      heading: No modified position
+      text: >-
+        The record carries no modification: the peptide is nine standard residues with free ends [1].
+        UniProt annotates no modified residue anywhere in this precursor [1]. The only difference between
+        beta- and alpha-neoendorphin is one residue: the chain stops at Pro9 here and at Lys10 there [1].
+  readInstead: >-
+    The sequence gives you the formula, mass, net charge and pI shown on this page. No coordinates are
+    shown for this peptide. Open [dynorphin A(1-13)](dynorphin-a-1-13), a longer peptide from the same
+    precursor with the same first five residues and an NMR structure.
+  status: >-
+    Research-only. The record cites a UniProt entry and a 1995 binding study on cloned receptors [1][2].
+    Neither is a regulatory label or a trial registry entry [1][2]. <!-- gap: no approval or trial
+    registration in the cited sources -->

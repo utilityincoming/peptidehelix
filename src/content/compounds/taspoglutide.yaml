@@ -7,6 +7,8 @@ sequence: H[Aib]EGTFTSDVSSYLEGQAAKEFIAWLVK[Aib]R
 lastUpdated: "2026-12-23"
 changes:
   - date: "2026-12-23"
+    note: "Added cited notes on origin, modifications, pharmacology and status."
+  - date: "2026-12-23"
     note: "Added a record-specific page title and description."
   - date: "2026-12-22"
     note: "Added source quotations for receptor and half-life data."
@@ -131,3 +133,52 @@ receptorProfile:
     id: "20382695"
     url: https://pubmed.ncbi.nlm.nih.gov/20382695/
     note: "\"Taspoglutide has comparable affinity (affinity constant 1.1 +/- 0.2 nm) to the natural ligand (affinity constant 1.5 +/- 0.3 nm) for the hGLP-1 receptor and exhibits comparable potency in stimulating cAMP production\"."
+
+# Cited notes under the summary. Marks and limits: src/lib/prose.ts.
+prose:
+  references: 3
+  why: >-
+    Native GLP-1(7-36) amide lasted 50 minutes in a plasma assay outside the body [2]. Taspoglutide is
+    an analog of that amide with two substitutions, alanine at position 8 and glycine at position 35,
+    each replaced by the non-canonical residue 2-aminoisobutyric acid [1][2]. In the same assay the
+    analog lasted 9.8 hours, and purified DPP-4 did not cleave it during a one-hour incubation [2]. The
+    changes did not cost receptor binding: the affinity constant was 1.1 nM against 1.5 nM for the
+    native amide [2]. The paper presents this combination of stability and potency as the basis for
+    longer-lasting plasma levels [2].
+  modifications:
+    - position: 8
+      heading: Aib8
+      text: >-
+        Alanine is replaced by 2-aminoisobutyric acid, named in PubChem as 2-methylalanine [1]. The analog
+        as a whole was fully resistant to DPP-4 cleavage during a one-hour incubation with the purified
+        enzyme [2]. That result covers both substitutions together, not this one alone [2]. <!-- gap: no
+        separate effect of Aib8 in the cited sources -->
+    - position: 35
+      heading: Aib35
+      text: >-
+        Glycine is replaced by the same residue, 2-aminoisobutyric acid [1]. With Aib8 it gives an analog
+        that lasted 9.8 hours in the plasma assay, against 50 minutes for the native amide [2]. The abstract
+        does not report the position 35 change on its own [2]. <!-- gap: no separate effect of Aib35 in the
+        cited sources -->
+    - position: 36
+      heading: C-terminal amide at Arg36
+      text: >-
+        The chain ends at Arg36 as an amide, written in PubChem as 36-L-argininamide [1]. The parent peptide
+        in the comparison has the same terminus: it is hGLP-1(7-36)NH2 [2]. The amide is therefore carried
+        over from the native form, not introduced here [2]. <!-- gap: no stated consequence of the amide in
+        the cited sources -->
+    - position: 37
+      heading: Gly37 absent
+      text: >-
+        The glycine at position 37 of GLP-1(7-37) is not present, because the analog is built on the 7-36
+        form [1]. The sources treat this as the choice of parent peptide, not as a designed deletion [1][2].
+        <!-- gap: no stated consequence of the missing Gly37 in the cited sources -->
+  receptor: >-
+    Taspoglutide binds the human GLP-1 receptor with an affinity constant of 1.1 nM and triggers cAMP
+    production in cells that express it, at an EC50 of 0.06 nM [2]. Its half-life was 9.8 hours in
+    plasma in vitro, a measure of stability outside the body [2]. <!-- gap: no half-life measured in
+    people in the cited sources -->
+  status: >-
+    Investigational, development halted. PubChem records co-development by Ipsen and Roche, a halt to
+    the phase III trials by Roche in September 2010, and no new trials registered as of May 2013 [1].
+    <!-- gap: no trial registry number in the cited sources -->

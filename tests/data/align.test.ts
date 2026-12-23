@@ -11,6 +11,7 @@ const mk = (sequence: string, start = 1) => compoundSchema.parse({
   lastUpdated: '2025-01-01', changes: [{ date: '2025-01-01', note: 'Test sequence.' }],
   name: sequence, title: 'x', description: 'x', class: 'x', sequence, sequenceCitation: cite, numbering: { start },
   structure: { source: 'none' }, helix: { relevant: false, note: 'x' }, references: [cite], summary: 'x',
+    prose: { references: 1, why: 'x', modifications: [{ position: null, heading: 'x', text: 'x' }], status: 'x' },
 });
 
 it('aligns semaglutide to GLP-1 by 7-37 numbering', () => {

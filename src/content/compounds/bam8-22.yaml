@@ -9,6 +9,8 @@ sequence: VGRPEWWMDYQKRYG
 lastUpdated: "2026-12-23"
 changes:
   - date: "2026-12-23"
+    note: "Added cited notes on origin, modifications, pharmacology and status."
+  - date: "2026-12-23"
     note: "Added a record-specific page title and description."
   - date: "2026-12-22"
     note: "Added cited receptor targets."
@@ -77,3 +79,33 @@ receptorProfile:
     id: "36302898"
     url: https://pubmed.ncbi.nlm.nih.gov/36302898/
     note: "\"Central activation of MRGPRX1 by the endogenous opioid peptide fragment BAM8-22\"; structures of \"MRGPRX1-Gαq in complex with BAM8-22\"."
+
+# Cited notes under the summary. Marks and limits: src/lib/prose.ts.
+prose:
+  references: 3
+  why: >-
+    BAM8-22 is a native human peptide of 15 residues, cut from proenkephalin-A at positions 217–231 [1].
+    It is the C-terminal part of BAM22, without the seven residues that hold the Met-enkephalin core
+    [1]. The precursor also encodes four copies of Met-enkephalin, one Leu-enkephalin, and extended
+    enkephalins that end in RGL and RF [1]. UniProt describes BAM8-22 as a ligand of MRGPRX1 in sensory
+    neurons, where it causes itch without histamine [1]. The effect depends on place: receptor binding
+    in the periphery causes itch, while binding in the central nervous system dampens chronic pain [1].
+  modifications:
+    - position: null
+      heading: No modified position
+      text: >-
+        The record carries no modification: BAM8-22 is 15 standard residues with free ends [1]. UniProt
+        lists one modified residue in the precursor, a phosphoserine at position 251, which lies outside
+        residues 217–231 [1]. The numbers in the name count from the start of BAM22, so residue 1 here is
+        residue 8 there [1].
+  receptor: >-
+    BAM8-22 activates the human receptor MRGPRX1, which is found mainly in small-diameter sensory
+    neurons and mediates nociception and itch [2]. The cryo-EM entry shows it bound to that receptor
+    [3]. <!-- gap: no half-life in the cited sources -->
+  status: >-
+    Research-only. The cited structure paper presents MRGPRX1 as a target for non-opioid pain drugs, but
+    describes structures, not a human study [2]. The other sources are UniProt and PDB entries [1][3].
+    <!-- gap: no approval or trial registration in the cited sources -->
+  structureCaveat: >-
+    Chain L is the 15-residue peptide, but Val1, Gly2 and Gly15 are not resolved, so the model covers
+    Arg3 to Tyr14 [3]. The side chains of Arg3, Glu5 and Lys12 are incomplete [3].

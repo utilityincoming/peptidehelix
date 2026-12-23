@@ -9,6 +9,8 @@ sequence: YGGFMRRVGRPEWWMDYQKRYG
 lastUpdated: "2026-12-23"
 changes:
   - date: "2026-12-23"
+    note: "Added cited notes on origin, modifications, pharmacology and status."
+  - date: "2026-12-23"
     note: "Added a record-specific page title and description."
   - date: "2026-12-22"
     note: "Added cited receptor targets."
@@ -59,3 +61,29 @@ receptorProfile:
     id: "P01210"
     url: https://www.uniprot.org/uniprotkb/P01210
     note: "UniProt function comment for Neuropeptide BAM22: \"acting as a ligand for MRGPRX1 receptor\", citing PMID 11850634."
+
+# Cited notes under the summary. Marks and limits: src/lib/prose.ts.
+prose:
+  references: 2
+  why: >-
+    BAM22 is a native human peptide of 22 residues, cut from proenkephalin-A at positions 210–231 [1].
+    Its first five residues are a copy of Met-enkephalin, and its last 15 are annotated separately as
+    BAM8-22 [1]. The precursor also encodes three other copies of Met-enkephalin, one Leu-enkephalin,
+    and extended enkephalins that end in RGL and RF [1]. UniProt gives BAM22 two sides: an opioid one,
+    in stress-induced analgesia, inferred from related proteins, and a non-opioid one [2]. The second
+    runs through the receptor MRGPRX1 and causes itch without histamine [2].
+  modifications:
+    - position: null
+      heading: No modified position
+      text: >-
+        The record carries no modification: BAM22 is 22 standard residues with free ends [1]. UniProt lists
+        one modified residue in the precursor, a phosphoserine at position 251, which lies outside residues
+        210–231 [1]. BAM22 differs from BAM20 only in length, by Tyr21 and Gly22 at the C-terminus [1].
+  readInstead: >-
+    The sequence gives you the formula, mass, net charge and pI shown on this page. No coordinates are
+    shown for BAM22. Open [BAM8-22](bam8-22) instead: it is the last 15 residues of this chain, and it
+    has a cryo-EM model bound to MRGPRX1.
+  status: >-
+    Research-only. The record cites one source, the UniProt entry for the precursor, in two places
+    [1][2]. It is a protein database, not a regulatory label or a trial registry [1]. <!-- gap: no
+    approval or trial registration in the cited sources -->

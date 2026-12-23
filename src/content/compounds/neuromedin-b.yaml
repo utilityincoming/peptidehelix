@@ -8,6 +8,8 @@ sequence: GNLWATGHFM
 lastUpdated: "2026-12-23"
 changes:
   - date: "2026-12-23"
+    note: "Added cited notes on origin, modifications, pharmacology and status."
+  - date: "2026-12-23"
     note: "Added a record-specific page title and description."
   - date: "2026-12-22"
     note: "Added cited receptor targets."
@@ -82,3 +84,30 @@ receptorProfile:
     id: "1848080"
     url: https://pubmed.ncbi.nlm.nih.gov/1848080/
     note: "\"the NMB-R shows higher affinity binding to NMB than to GRP in BALB 3T3 fibroblasts expressing the cloned NMB-R\"."
+
+# Cited notes under the summary. Marks and limits: src/lib/prose.ts.
+prose:
+  references: 3
+  why: >-
+    Neuromedin-B is a native human peptide of 10 residues, cut from its precursor at positions 47–56
+    [1]. A longer form, neuromedin-B-32, ends at the same residue and starts 22 residues earlier, at 25
+    [1]. The rest of the precursor, from 60 to 121, is a propeptide [1]. UniProt describes contraction
+    of smooth muscle, a role in sighing through a cell cluster in the medulla that sets the breathing
+    rhythm, and a role in sneezing; all are inferred from related proteins [1]. The peptide has its own
+    receptor, which prefers it to the related peptide GRP [2].
+  modifications:
+    - position: 10
+      heading: C-terminal amide at Met10
+      text: >-
+        The chain ends in a methionine amide, annotated by UniProt at precursor position 56 [1].
+        Neuromedin-B-32 ends at the same residue and carries the same amide [1]. The NMR model includes the
+        terminal amide as a separate group [3]. <!-- gap: no stated consequence of the C-terminal amide in
+        the cited sources -->
+  receptor: >-
+    Neuromedin-B binds the neuromedin B receptor with higher affinity than GRP does, measured in mouse
+    BALB 3T3 fibroblasts that express the cloned receptor [2]. <!-- gap: no half-life in the cited
+    sources -->
+  status: >-
+    Research-only. The record cites a UniProt entry, a 1991 study of the cloned receptor and an NMR
+    structure [1][2][3]. None is a regulatory label or a trial registry entry [1][2][3]. <!-- gap: no
+    approval or trial registration in the cited sources -->

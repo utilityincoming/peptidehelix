@@ -8,6 +8,8 @@ sequence: GNHWAVGHLM
 lastUpdated: "2026-12-23"
 changes:
   - date: "2026-12-23"
+    note: "Added cited notes on origin, modifications, pharmacology and status."
+  - date: "2026-12-23"
     note: "Added a record-specific page title and description."
   - date: "2026-12-22"
     note: "Added cited receptor targets."
@@ -84,3 +86,33 @@ receptorProfile:
     id: "1325907"
     url: https://pubmed.ncbi.nlm.nih.gov/1325907/
     note: "\"The relative order of ligand affinity, GRP = neuromedin C much greater than neuromedin B\". The cloned receptor is from guinea pig uterus."
+
+# Cited notes under the summary. Marks and limits: src/lib/prose.ts.
+prose:
+  references: 3
+  why: >-
+    Neuromedin-C is a native human peptide of 10 residues, cut from the GRP precursor at positions 41–50
+    [1]. It is the C-terminal end of gastrin-releasing peptide, which spans 24–50 [1]. The precursor
+    encodes no other active peptide; the stretch from 54 to 148 is a propeptide [1]. UniProt gives
+    neuromedin-C a function of its own: it triggers itch by activating receptors on mast cells, which
+    then release their granules [1]. The cited binding study shows that the short form keeps the
+    receptor affinity of the full one, since GRP and neuromedin-C ranked equal, far ahead of neuromedin
+    B [2].
+  modifications:
+    - position: 10
+      heading: C-terminal amide at Met10
+      text: >-
+        The chain ends in a methionine amide, annotated by UniProt at precursor position 50, the same
+        residue that ends GRP [1]. The NMR entry lists the amide in the sequence but gives it no coordinates
+        [3]. <!-- gap: no stated consequence of the C-terminal amide in the cited sources -->
+  receptor: >-
+    Neuromedin-C binds the GRP type of bombesin receptor, with the same rank as GRP itself [2]. The
+    receptor in that study was cloned from guinea pig uterus and expressed in a kidney cell line [2].
+    <!-- gap: no half-life in the cited sources -->
+  status: >-
+    Research-only. The record cites a UniProt entry, a 1992 study of a guinea pig receptor and an NMR
+    structure [1][2][3]. None is a regulatory label or a trial registry entry [1][2][3]. <!-- gap: no
+    approval or trial registration in the cited sources -->
+  structureCaveat: >-
+    Chain A has all 10 residues, but the C-terminal amide at Met10 has no coordinates [3]. The peptide
+    was solved by NMR on its own, without a receptor [3].

@@ -9,6 +9,8 @@ sequence: DAEEDDSLANSSDLLKELLETGDNRERSHHQDGSDNEEEVS
 lastUpdated: "2026-12-23"
 changes:
   - date: "2026-12-23"
+    note: "Added cited notes on origin, modifications, pharmacology and status."
+  - date: "2026-12-23"
     note: "Added a record-specific page title and description."
   - date: "2026-12-22"
     note: "Documented gaps in the evidence for receptor targets and half-life."
@@ -50,3 +52,30 @@ class: Human PENK precursor product
 todos:
   - "No source naming a receptor for this peptide was found."
   - "No reported half-life was found in PubMed (searched 2026-12-22)."
+
+# Cited notes under the summary. Marks and limits: src/lib/prose.ts.
+prose:
+  references: 1
+  why: >-
+    PENK(143-183) is a native human peptide of 41 residues, cut from proenkephalin-A at positions
+    143–183 [1]. It fills the stretch between two enkephalins: a copy of Met-enkephalin ends at 140, and
+    the form that ends in RGL starts at 186 [1]. The precursor encodes four copies of Met-enkephalin in
+    all, one Leu-enkephalin, the BAM peptides, and two other segments, PENK(114-133) and PENK(237-258)
+    [1]. Those two have a recorded effect on glutamate release in the striatum [1]. This one has none
+    recorded, and its sequence holds no YGGF core [1]. <!-- gap: no function stated for PENK(143-183) in
+    the cited sources -->
+  modifications:
+    - position: null
+      heading: No modified position
+      text: >-
+        The record carries no modification: the peptide is 41 standard residues with free ends [1]. UniProt
+        lists one modified residue in the precursor, a phosphoserine at position 251, which lies outside
+        residues 143–183 [1]. None of the six serines in this segment is annotated as phosphorylated [1].
+  readInstead: >-
+    The sequence gives you the formula, mass, net charge and pI shown on this page. No coordinates are
+    shown, and no other record shares this sequence. For a structure from the same precursor, open
+    [Met-enkephalin](met-enkephalin) or [BAM8-22](bam8-22).
+  status: >-
+    Research-only. The record cites one source, a UniProt entry [1]. That is a protein database, not a
+    regulatory label or a trial registry, and it names no pharmaceutical use of this peptide [1]. <!--
+    gap: no approval or trial registration in the cited sources -->

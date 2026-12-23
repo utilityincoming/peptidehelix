@@ -9,6 +9,8 @@ sequence: MPHSFANLPLRF
 lastUpdated: "2026-12-23"
 changes:
   - date: "2026-12-23"
+    note: "Added cited notes on origin, modifications, pharmacology and status."
+  - date: "2026-12-23"
     note: "Added a record-specific page title and description."
   - date: "2026-12-22"
     note: "Added cited receptor targets."
@@ -66,3 +68,30 @@ receptorProfile:
     id: "20027225"
     url: https://pubmed.ncbi.nlm.nih.gov/20027225/
     note: "Title: \"Identification of human GnIH homologs, RFRP-1 and RFRP-3, and the cognate receptor, GPR147\". The abstract gives RFRP-1 as MPHSFANLPLRF-NH2, the sequence of this record."
+
+# Cited notes under the summary. Marks and limits: src/lib/prose.ts.
+prose:
+  references: 2
+  why: >-
+    Neuropeptide RFRP-1 is a native human peptide of 12 residues, cut from the NPVF precursor at
+    positions 81–92 [1]. It is also the C-terminal end of a longer product, NPSF, which spans 56–92 [1].
+    The precursor encodes two more peptides, RFRP-2 at 101–112 and NPVF at 124–131 [1]. UniProt
+    describes RFRP-1 as an inhibitor of cAMP production and a potent negative regulator of gonadotropin
+    synthesis and secretion [1]. The cited study isolated it from human hypothalamus together with NPVF,
+    and describes the pair as counterparts of a bird hormone that holds back gonadotropin [2].
+  modifications:
+    - position: 12
+      heading: C-terminal amide at Phe12
+      text: >-
+        The chain ends in a phenylalanine amide, annotated by UniProt at precursor position 92 [1]. The
+        cited study writes the isolated peptide with the same terminus, MPHSFANLPLRF-NH2 [2]. NPSF ends at
+        the same residue [1]. <!-- gap: no stated consequence of the C-terminal amide in the cited sources
+        -->
+  readInstead: >-
+    The sequence gives you the formula, mass, net charge and pI shown on this page. No peptide of this
+    precursor has a structure in this atlas. For the closest relative by sequence, compare [NPVF](npvf),
+    which also ends in Leu-Pro-x-Arg-Phe-amide.
+  status: >-
+    Research-only. The record cites a UniProt entry and a 2009 study that identified the peptide in
+    human hypothalamus [1][2]. Neither is a regulatory label or a trial registry entry [1][2]. <!-- gap:
+    no approval or trial registration in the cited sources -->

@@ -7,6 +7,8 @@ sequence: YADAIFTNSYRKVLGQLSARKLLQDIMSR
 lastUpdated: "2026-12-23"
 changes:
   - date: "2026-12-23"
+    note: "Added cited notes on origin, modifications, pharmacology and status."
+  - date: "2026-12-23"
     note: "Added a record-specific page title and description."
   - date: "2026-12-22"
     note: "Corrected the evidence for receptor binding."
@@ -132,3 +134,40 @@ receptorProfile:
     id: "1534126"
     url: https://pubmed.ncbi.nlm.nih.gov/1534126/
     note: "Title: \"Affinity of human growth hormone-releasing factor (1-29)NH2 analogues for GRF binding sites in rat adenopituitary.\" hGRF(1-29)NH2 is the reference peptide."
+
+# Cited notes under the summary. Marks and limits: src/lib/prose.ts.
+prose:
+  references: 5
+  why: >-
+    Sermorelin is the first 29 residues of human GHRH, made synthetically and ending in an amide [1][3].
+    The parent hormone has 44 residues, and PubChem describes GHRH(1-29) amide as its biologically
+    active fragment [1]. The cited review states that the fragment keeps its bioactivity in vitro and is
+    almost as effective as the parent at eliciting growth hormone secretion in vivo [3]. Shortening the
+    chain did not make it last: the same review names a short plasma half-life as the main drawback,
+    caused mostly by filtration in the kidney and by enzymes acting at the N-terminus [3].
+  modifications:
+    - position: 29
+      heading: C-terminal amide at Arg29
+      text: >-
+        The chain ends in an arginine amide [1]. A binding study in rat pituitary replaced the amide with a
+        free acid and measured 57% of the original affinity [2]. The authors thought the loss likely came
+        from lower proteolytic stability [2]. Acylating the other end of the chain, the N-terminus, also
+        lowered affinity in general [2].
+    - position: 30
+      heading: Residues 30–44 deleted
+      text: >-
+        The last 15 residues of GHRH are absent, from Gln30 to Leu44 [1]. The fragment that remains is the
+        one PubChem describes as biologically active [1]. The review reports that it maintains bioactivity
+        in vitro and elicits growth hormone secretion almost as effectively as the parent [3].
+  receptor: >-
+    Sermorelin binds GHRH receptors in rat pituitary, where it served as the reference peptide in an
+    affinity study [2]. The review gives a plasma half-life of about 10 to 20 minutes in humans, as a
+    background statement [3]. <!-- gap: no direct measurement of the half-life in the cited sources -->
+  status: >-
+    Not settled. PubChem describes sermorelin as used in children with growth hormone deficiency, under
+    the name Geref [1]. The other cited sources are papers and a PDB entry [2][3][4][5]. <!-- gap: no
+    agency, label or approval year for sermorelin in the cited sources -->
+  structureCaveat: >-
+    The PDB peptide, chain P, is native GHRH(1-44), not sermorelin [5]. Its coordinates cover Tyr1 to
+    Ser28, which match sermorelin residue for residue [4][5]. The model has neither Arg29 nor the
+    C-terminal amide [5].

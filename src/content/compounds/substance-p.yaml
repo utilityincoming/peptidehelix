@@ -9,6 +9,8 @@ sequence: RPKPQQFFGLM
 lastUpdated: "2026-12-23"
 changes:
   - date: "2026-12-23"
+    note: "Added cited notes on origin, modifications, pharmacology and status."
+  - date: "2026-12-23"
     note: "Added a record-specific page title and description."
   - date: "2026-12-22"
     note: "Added cited receptor targets and half-life data."
@@ -84,3 +86,31 @@ receptorProfile:
     id: "34711980"
     url: https://pubmed.ncbi.nlm.nih.gov/34711980/
     note: "\"SP activates the neurokinin-1 receptor (NK1R) to signal via Gq and Gs proteins.\" Structure of the human receptor in PDB 7RMG."
+
+# Cited notes under the summary. Marks and limits: src/lib/prose.ts.
+prose:
+  references: 4
+  why: >-
+    Substance P is a native human neuropeptide of 11 residues, cut from the precursor protachykinin-1 at
+    positions 58–68 [1]. The same precursor encodes neurokinin A at 98–107, neuropeptide K at 72–107,
+    and neuropeptide gamma, which joins 72–73 to 89–107 [1]. UniProt describes these tachykinins as
+    peptides that excite neurons, widen blood vessels and contract smooth muscle [1]. Substance P is
+    released from the endings of specific sensory nerves [1]. It acts on the neurokinin-1 receptor, and
+    also on the receptor MRGPRX2 of mast cells, where it mediates neurogenic inflammation and pain [1].
+  modifications:
+    - position: 11
+      heading: C-terminal amide at Met11
+      text: >-
+        The chain ends in a methionine amide, annotated by UniProt at precursor position 68 [1]. The model
+        in the PDB entry includes the terminal amide as a separate group [4]. UniProt places the sites cut
+        by ACE and neprilysin close to this end [1]. <!-- gap: no stated consequence of the C-terminal amide
+        in the cited sources -->
+  receptor: >-
+    Substance P activates the neurokinin-1 receptor, which then signals through both Gq and Gs [2]. In
+    six normal subjects the metabolic half-life was 1.6 minutes [3]. UniProt names ACE and neprilysin as
+    enzymes that degrade it, and places several of their cutting sites within its last five residues
+    [1].
+  status: >-
+    Research-only. The one human study cited is a 1986 measurement of the peptide in six normal subjects
+    [3]. The other sources are UniProt, a structure paper and a PDB entry [1][2][4]. <!-- gap: no label
+    or trial registry entry in the cited sources -->

@@ -7,6 +7,8 @@ sequence: GEPPPGKPADDAGLV
 lastUpdated: "2026-12-23"
 changes:
   - date: "2026-12-23"
+    note: "Added cited notes on origin, modifications, pharmacology and status."
+  - date: "2026-12-23"
     note: "Added a record-specific page title and description."
   - date: "2026-12-22"
     note: "Added cited half-life data."
@@ -80,3 +82,30 @@ halfLife:
     id: "36588717"
     url: https://pubmed.ncbi.nlm.nih.gov/36588717/
     note: "\"the elimination half-life (t1/2) of prototype BPC157 was less than 30 min\". Measured in rats and beagle dogs."
+
+# Cited notes under the summary. Marks and limits: src/lib/prose.ts.
+prose:
+  references: 3
+  why: >-
+    BPC-157 is a synthetic peptide of 15 residues [1]. A paper from a group that studies it in rats
+    describes the sequence as part of a human gastric juice protein that they call BPC [3]. PubChem
+    describes it in similar terms, as a 15-residue fragment of a gastric peptide [1]. <!-- gap: no
+    protein entry for BPC in the cited sources, so no precursor or position can be given --> In rats and
+    beagle dogs the peptide was broken down quickly into small fragments and then into single amino
+    acids [2].
+  modifications:
+    - position: null
+      heading: No modified position
+      text: >-
+        The record carries no modification: BPC-157 is a linear chain of 15 standard residues with free ends
+        [1]. The cited 2017 paper writes the same sequence,
+        Gly-Glu-Pro-Pro-Pro-Gly-Lys-Pro-Ala-Asp-Asp-Ala-Gly-Leu-Val, with no terminal group [3]. That paper
+        also describes the peptide as freely soluble in water at pH 7.0 [3].
+  receptor: >-
+    <!-- gap: no receptor named in the cited sources --> The elimination half-life of the intact peptide
+    was less than 30 minutes in rats and beagle dogs [2]. The same study traced its excretion mainly to
+    urine and bile [2]. <!-- gap: no half-life measured in people in the cited sources -->
+  status: >-
+    Investigational. PubChem lists the peptide, under the name Bepecin, in the registered trial
+    NCT02637284, a safety and pharmacokinetics study [1]. The 2017 paper mentions use in trials for
+    ulcerative colitis [3]. <!-- gap: no trial results or regulatory approval in the cited sources -->

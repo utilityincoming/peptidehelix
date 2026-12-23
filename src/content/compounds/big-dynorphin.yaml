@@ -9,6 +9,8 @@ sequence: YGGFLRRIRPKLKWDNQKRYGGFLRRQFKVVT
 lastUpdated: "2026-12-23"
 changes:
   - date: "2026-12-23"
+    note: "Added cited notes on origin, modifications, pharmacology and status."
+  - date: "2026-12-23"
     note: "Added a record-specific page title and description."
   - date: "2026-12-22"
     note: "Added cited receptor targets."
@@ -58,3 +60,31 @@ receptorProfile:
     id: "16515546"
     url: https://pubmed.ncbi.nlm.nih.gov/16515546/
     note: "\"Big Dyn activated G proteins through KOR with much greater potency, efficacy and selectivity than other dynorphins.\" The abstract says human KOR was used."
+
+# Cited notes under the summary. Marks and limits: src/lib/prose.ts.
+prose:
+  references: 2
+  why: >-
+    Big dynorphin is a native human opioid peptide of 32 residues, cut from the precursor
+    proenkephalin-B at positions 207–238 [1]. It is two opioid peptides in one chain: dynorphin A(1-17)
+    at 207–223 and rimorphin, also called dynorphin B, at 226–238, joined by Lys-Arg [1][2]. The
+    precursor also encodes the neoendorphins and leumorphin [1]. The cited study asked whether the
+    joined form behaves like its parts [2]. Its affinity for the human kappa receptor was similar to
+    that of dynorphin A, but it activated G proteins with much greater potency, efficacy and selectivity
+    [2].
+  modifications:
+    - position: null
+      heading: No modified position
+      text: >-
+        The record carries no modification: the peptide is 32 standard residues with free ends [1]. UniProt
+        annotates no modified residue anywhere in this precursor [1]. The Lys-Arg pair at positions 18 and
+        19 belongs to the encoded chain; it separates the two opioid sequences and is absent from each one
+        alone [1].
+  readInstead: >-
+    The sequence gives you the formula, mass, net charge and pI shown on this page. No coordinates are
+    shown for the joined peptide. Open [dynorphin A(1-13)](dynorphin-a-1-13), which has an NMR structure
+    of the first 13 residues, or [dynorphin A(1-17)](dynorphin-a-1-17).
+  status: >-
+    Research-only. The record cites a UniProt entry and a 2006 receptor study, which also detected the
+    peptide in human brain and cerebrospinal fluid [1][2]. Neither is a regulatory label or a trial
+    registry entry [1][2]. <!-- gap: no approval or trial registration in the cited sources -->

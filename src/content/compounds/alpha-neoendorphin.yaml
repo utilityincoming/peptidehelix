@@ -8,6 +8,8 @@ sequence: YGGFLRKYPK
 lastUpdated: "2026-12-23"
 changes:
   - date: "2026-12-23"
+    note: "Added cited notes on origin, modifications, pharmacology and status."
+  - date: "2026-12-23"
     note: "Added a record-specific page title and description."
   - date: "2026-12-22"
     note: "Added cited receptor targets."
@@ -57,3 +59,30 @@ receptorProfile:
     id: "17316701"
     url: https://pubmed.ncbi.nlm.nih.gov/17316701/
     note: "\"these peptides were potent full agonists of the hKOR\", for dynorphin A(1-17), dynorphin B(1-13) and alpha-neoendorphin."
+
+# Cited notes under the summary. Marks and limits: src/lib/prose.ts.
+prose:
+  references: 2
+  why: >-
+    Alpha-neoendorphin is a native human opioid peptide of 10 residues, cut from the precursor
+    proenkephalin-B at positions 175–184 [1]. Its first five residues are a copy of Leu-enkephalin, and
+    beta-neoendorphin is the same chain without the last lysine [1]. The precursor also encodes the
+    dynorphin A forms, big dynorphin, rimorphin and leumorphin further along the chain [1]. In cells
+    that express the human kappa receptor it is a potent full agonist, like dynorphin A(1-17) [2]. It
+    differs in what follows: after four hours it had lowered receptor numbers by about 10%, against
+    about 65% for dynorphin A(1-17) [2].
+  modifications:
+    - position: null
+      heading: No modified position
+      text: >-
+        The record carries no modification: the peptide is 10 standard residues with free ends [1]. UniProt
+        annotates no modified residue anywhere in this precursor [1]. The only difference between alpha- and
+        beta-neoendorphin is one residue, Lys10, which is present here and absent there [1].
+  readInstead: >-
+    The sequence gives you the formula, mass, net charge and pI shown on this page. No coordinates are
+    shown for this peptide. Open [dynorphin A(1-13)](dynorphin-a-1-13), a longer peptide from the same
+    precursor with the same first five residues and an NMR structure.
+  status: >-
+    Research-only. The record cites a UniProt entry and a 2007 study of receptor regulation in cultured
+    cells [1][2]. Neither is a regulatory label or a trial registry entry [1][2]. <!-- gap: no approval
+    or trial registration in the cited sources -->

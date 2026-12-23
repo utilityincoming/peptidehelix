@@ -9,6 +9,8 @@ sequence: HSDGIFTDSYSRYRKQMAVKKYLAAVLGKRYKQRVKNK
 lastUpdated: "2026-12-23"
 changes:
   - date: "2026-12-23"
+    note: "Added cited notes on origin, modifications, pharmacology and status."
+  - date: "2026-12-23"
     note: "Added a record-specific page title and description."
   - date: "2026-12-22"
     note: "Added cited receptor targets and half-life data."
@@ -87,3 +89,31 @@ receptorProfile:
     id: "8933357"
     url: https://pubmed.ncbi.nlm.nih.gov/8933357/
     note: "\"two structurally distinct receptors which recognize PACAP and VIP peptides with similar affinities (PACAP/VIP R-1, PACAP/VIP R-2), as well as a receptor that is specific for the PACAP peptide\". R-1 is VPAC1 and R-2 is VPAC2. IC50 for PACAP-38 at R-2 was 6.2 nM."
+
+# Cited notes under the summary. Marks and limits: src/lib/prose.ts.
+prose:
+  references: 4
+  why: >-
+    PACAP-38 is a native human neuropeptide of 38 residues, cut from its precursor at positions 132–169
+    [1]. The precursor yields a second active form, PACAP-27, which is the first 27 residues of the same
+    chain, and a separate peptide at 82–129 called PACAP-related peptide [1]. UniProt describes PACAP as
+    a neuropeptide with a broad set of roles, among them the growth of neuron projections [1]. It acts
+    through three receptors: two that it shares with VIP and one, the PACAP type I receptor, that
+    prefers PACAP [1][2]. The two forms do not last equally long in plasma: PACAP-38 is broken down and
+    PACAP-27 was stable [3].
+  modifications:
+    - position: 38
+      heading: C-terminal amide at Lys38
+      text: >-
+        The chain ends in a lysine amide, annotated by UniProt at precursor position 169 [1]. The shorter
+        form, PACAP-27, ends in its own amide, on Leu27 [1]. The NMR entry includes the terminal amide of
+        PACAP-38 as a separate group [4]. <!-- gap: no stated consequence of the C-terminal amide in the
+        cited sources -->
+  receptor: >-
+    PACAP-38 is recognised by three receptors, PAC1, VPAC1 and VPAC2; its IC50 at VPAC2 was 6.2 nM
+    [1][2]. In human plasma in vitro its half-life was less than 5 minutes, with DPP-4 as a major route
+    of breakdown [3]. PACAP-27 was stable under the same conditions [3].
+  status: >-
+    Research-only. The record cites a UniProt entry, a receptor-binding study, a study in human plasma
+    in vitro and an NMR structure [1][2][3][4]. None is a regulatory label or a trial registry entry
+    [1][2][3][4]. <!-- gap: no approval or trial registration in the cited sources -->

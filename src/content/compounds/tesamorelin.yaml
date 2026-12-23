@@ -7,6 +7,8 @@ sequence: YADAIFTNSYRKVLGQLSARKLLQDIMSRQQGESNQERGARARL
 lastUpdated: "2026-12-23"
 changes:
   - date: "2026-12-23"
+    note: "Added cited notes on origin, modifications, pharmacology and status."
+  - date: "2026-12-23"
     note: "Added a record-specific page title and description."
   - date: "2026-12-22"
     note: "Added source quotations for receptor and half-life data."
@@ -107,3 +109,38 @@ receptorProfile:
     id: "Tesamorelin prescribing information"
     url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3d783378-b02d-4f19-99dd-0fc91a042224
     note: "\"In vitro, tesamorelin binds and stimulates human GRF receptors with similar potency as the endogenous GRF\". The label gives GHRH as another name for GRF."
+
+# Cited notes under the summary. Marks and limits: src/lib/prose.ts.
+prose:
+  references: 4
+  why: >-
+    Tesamorelin is an analog of human growth hormone-releasing factor, the hypothalamic peptide also
+    called GHRH [1]. Shorter analogs truncate the hormone; this one keeps the full 44-residue human
+    sequence and adds a hexenoyl group to the tyrosine at the N-terminus [1]. PubChem describes the
+    result as a stabilized synthetic analogue of GHRH [2]. In vitro it binds and activates human
+    receptors with a potency similar to that of the native hormone [1]. The label describes the parent
+    as a peptide that acts on pituitary somatotroph cells and triggers the synthesis and pulsatile
+    release of growth hormone [1]. <!-- gap: no source here states which enzyme the hexenoyl group
+    protects against -->
+  modifications:
+    - position: 1
+      heading: Hexenoyl group on Tyr1
+      text: >-
+        The N-terminal amine carries a hexenoyl group, a C6 chain with a double bond at position 3, attached
+        to Tyr1 [1]. PubChem calls the resulting peptide stabilized but does not say how [2]. The label
+        reports a receptor potency similar to that of native GHRH with the group in place [1]. <!-- gap: no
+        stated mechanism for the hexenoyl group in the cited sources -->
+    - position: 44
+      heading: C-terminal amide at Leu44
+      text: >-
+        The chain ends in a leucine amide, as native GHRH does [1]. It is part of the parent sequence that
+        the label describes as the 44 amino acids of human GRF, not a change made for this analog [1]. <!--
+        gap: no stated consequence of the C-terminal amide in the cited sources -->
+  receptor: >-
+    Tesamorelin binds and activates human GHRH receptors in vitro, with a potency similar to that of the
+    native hormone [1]. The label gives a mean elimination half-life of 8 minutes in healthy subjects
+    [1]. PubChem lists longer figures as well, 26 minutes in healthy subjects and 38 minutes in patients
+    with HIV [2].
+  status: >-
+    Approved. The FDA label for EGRIFTA SV gives 2010 as the year of initial U.S. approval [1]. A cited
+    2013 paper reports two further studies in healthy volunteers, on interactions with other drugs [4].

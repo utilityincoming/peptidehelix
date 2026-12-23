@@ -8,6 +8,7 @@ const mk = (sequence: string, mods: object[] = [], start = 1) =>
     lastUpdated: '2025-01-01', changes: [{ date: '2025-01-01', note: 'Test sequence.' }],
     name: 'x', title: 'x', description: 'x', class: 'x', sequence, sequenceCitation: cite, numbering: { start }, modifications: mods,
     structure: { source: 'none' }, helix: { relevant: false, note: 'x' }, references: [cite], summary: 'x',
+    prose: { references: 1, why: 'x', modifications: [{ position: null, heading: 'x', text: 'x' }], status: 'x' },
   });
 
 it('deletion + C-terminal extension (lixisenatide-style)', () => {

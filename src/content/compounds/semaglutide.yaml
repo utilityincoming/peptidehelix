@@ -7,6 +7,8 @@ sequence: H[Aib]EGTFTSDVSSYLEGQAAKEFIAWLVRGRG
 lastUpdated: "2026-12-23"
 changes:
   - date: "2026-12-23"
+    note: "Added cited notes on origin, modifications, pharmacology and status."
+  - date: "2026-12-23"
     note: "Added a record-specific page title and description."
   - date: "2026-12-22"
     note: "Added source quotations for receptor and half-life data."
@@ -147,3 +149,50 @@ receptorProfile:
     id: "Semaglutide prescribing information"
     url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=27f15fac-7d98-4114-a2ec-92494a91da98
     note: "\"Semaglutide acts as a GLP-1 receptor agonist that selectively binds to and activates the GLP-1 receptor\"."
+
+# Cited notes under the summary. Marks and limits: src/lib/prose.ts.
+prose:
+  references: 4
+  why: >-
+    Native GLP-1 is quickly metabolized by DPP-4 and other enzymes [1]. Semaglutide was designed as a
+    longer-lasting GLP-1 analog by raising its affinity for albumin and securing full stability against
+    metabolic degradation [4]. It carries three changes to GLP-1(7-37): a non-canonical residue at
+    position 8, a fatty diacid on the Lys26 side chain, and arginine in place of lysine at position 34
+    [2][3]. Its designers name the fatty acid and the chemistry linking it to the peptide as the key
+    features for albumin affinity and receptor potency [4]. The FDA label gives albumin binding as the
+    main mechanism of protraction [2].
+  modifications:
+    - position: 8
+      heading: Aib8
+      text: >-
+        Alanine is replaced by 2-aminoisobutyric acid, a non-canonical residue [3]. The label says position
+        8 is modified to stabilise the peptide against degradation by DPP-4 [2]. DPP-4 is the enzyme that
+        quickly metabolizes native GLP-1 [1]. The change is one of the two amino acid substitutions that
+        separate the backbone from human GLP-1 [4].
+    - position: 26
+      heading: Lys26
+      text: >-
+        The lysine side-chain amine is acylated with a C18 fatty diacid through a γ-Glu and two OEG spacers
+        [1]. The label states that this group makes albumin binding possible, and that albumin binding is
+        the main mechanism of protraction [2]. It links that binding to slower renal clearance and to
+        protection from metabolic degradation [2].
+    - position: 34
+      heading: Arg34
+      text: >-
+        Lysine is replaced by arginine [3]. The label calls this a minor modification, made so that only one
+        fatty diacid attaches to the peptide [2]. With position 34 changed, Lys26 is the only lysine left in
+        the sequence and the only derivatised position [1][4]. <!-- gap: no separate effect of Arg34 on
+        half-life or potency in the cited sources -->
+  receptor: >-
+    Semaglutide is a GLP-1 receptor agonist that selectively binds to and activates the receptor [2].
+    Its measured affinity for the receptor was 0.38 nM, three-fold weaker than that of liraglutide [4].
+    The label gives an elimination half-life of approximately one week in patients with type 2 diabetes
+    [2]. PubChem gives the same figure as 168 hours and attributes it to albumin binding [1].
+  status: >-
+    Approved. The FDA label gives 2017 as the year of initial U.S. approval [2]. PubChem names the
+    brands Ozempic, Rybelsus and Wegovy, and dates the tablet to 2019 and the weight-management approval
+    to 2021 [1].
+  structureCaveat: >-
+    The crystallised peptide, chain B, is the semaglutide backbone only and does not include the Lys26
+    fatty-acid side chain [3]. Residues His7, Aib8 and Glu9 are in the crystallised sequence but were
+    not located, so the model runs from Gly10 to Gly37 [3].

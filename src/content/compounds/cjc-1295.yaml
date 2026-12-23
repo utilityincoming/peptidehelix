@@ -7,6 +7,8 @@ sequence: YADAIFTQSYRKVLAQLSARKLLQDILSRK
 lastUpdated: "2026-12-23"
 changes:
   - date: "2026-12-23"
+    note: "Added cited notes on origin, modifications, pharmacology and status."
+  - date: "2026-12-23"
     note: "Added a record-specific page title and description."
   - date: "2026-12-22"
     note: "Added source quotations for receptor and half-life data."
@@ -143,3 +145,59 @@ receptorProfile:
     id: "15817669"
     url: https://pubmed.ncbi.nlm.nih.gov/15817669/
     note: "Title: \"Human growth hormone-releasing factor (hGRF)1-29-albumin bioconjugates activate the GRF receptor on the anterior pituitary in rats\". GRF is another name for GHRH."
+
+# Cited notes under the summary. Marks and limits: src/lib/prose.ts.
+prose:
+  references: 4
+  why: >-
+    Use of GHRH is limited by its short duration of action [3]. CJC-1295 answers that by attaching
+    itself to serum albumin after it enters the blood [2]. It is a form of GHRH(1-29) with four
+    substitutions and one added lysine, whose side chain carries a maleimidopropionyl group; that group
+    bonds to the free thiol of Cys34 in albumin [1][2]. Three maleimido derivatives were compared [2].
+    Bound to human albumin, all three were more stable against DPP-4 in vitro and stayed active in rat
+    pituitary cells [2]. In rats the peptide was still present in plasma after 72 hours [2].
+  modifications:
+    - position: 2
+      heading: D-Ala2
+      text: >-
+        The L-alanine at position 2 is replaced by its mirror form, D-alanine, with no change in composition
+        [1]. The paper that introduced the molecule counts four substitutions without discussing them singly
+        in its abstract [2]. <!-- gap: no stated consequence of D-Ala2 in the cited sources -->
+    - position: 8
+      heading: Gln8
+      text: >-
+        Asparagine is replaced by glutamine [1]. It is one of the four substitutions in what the paper calls
+        the tetrasubstituted form of hGRF(1-29) [2]. <!-- gap: no stated consequence of Gln8 in the cited
+        sources -->
+    - position: 15
+      heading: Ala15
+      text: >-
+        Glycine is replaced by alanine [1]. The position lies inside the helix that native GHRH forms from
+        Ala2 to Ser28 when bound to its receptor [4]. <!-- gap: no stated consequence of Ala15 in the cited
+        sources -->
+    - position: 27
+      heading: Leu27
+      text: >-
+        Methionine is replaced by leucine [1]. With it, all four substitutions fall within the first 29
+        residues, the part kept from GHRH [1][2]. <!-- gap: no stated consequence of Leu27 in the cited
+        sources -->
+    - position: 30
+      heading: Lys30 and its linker
+      text: >-
+        Residues 30–44 of GHRH are removed, and one lysine amide takes their place [1]. The lysine side
+        chain carries a 3-maleimidopropionyl group [1]. That group bonds to Cys34 of serum albumin, and the
+        conjugate kept the peptide in rat plasma beyond 72 hours [2]. CJC-1295 was the best of the three
+        maleimido derivatives in the study [2].
+  receptor: >-
+    CJC-1295 activates the GHRH receptor on the anterior pituitary in rats [2]. In healthy adults aged
+    21 to 61 its estimated half-life was 5.8 to 8.1 days, for the form that binds albumin [3]. <!-- gap:
+    no binding data for the human GHRH receptor in the cited sources -->
+  status: >-
+    Investigational. Two randomized, placebo-controlled trials in healthy adults were published in 2006
+    [3]. The other cited sources are PubChem, a study in rats and a PDB entry [1][2][4]. <!-- gap: no
+    trial registry number or regulatory filing in the cited sources -->
+  disambiguation: >-
+    [Gap-list entry](#gaps): PubChem CID 91971820 is modeled as CJC-1295 with the DAC
+    (maleimidopropionyl) linker [1]. The name "CJC-1295" is also used in the literature for the same
+    peptide without the linker (modified GRF(1-29)); the two differ by the C7H5NO3 maleimidopropionyl
+    group [1].

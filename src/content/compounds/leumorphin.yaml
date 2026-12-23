@@ -8,6 +8,8 @@ sequence: YGGFLRRQFKVVTRSQEDPNAYSGELFDA
 lastUpdated: "2026-12-23"
 changes:
   - date: "2026-12-23"
+    note: "Added cited notes on origin, modifications, pharmacology and status."
+  - date: "2026-12-23"
     note: "Added a record-specific page title and description."
   - date: "2026-12-22"
     note: "Added cited receptor targets."
@@ -57,3 +59,30 @@ receptorProfile:
     id: "6149506"
     url: https://pubmed.ncbi.nlm.nih.gov/6149506/
     note: "\"human leumorphin has potent opioid activity and acts as an agonist at the kappa-type opioid receptor\". Tested in guinea pig ileum and rabbit vas deferens."
+
+# Cited notes under the summary. Marks and limits: src/lib/prose.ts.
+prose:
+  references: 2
+  why: >-
+    Leumorphin is a native human opioid peptide of 29 residues, cut from the C-terminal end of the
+    precursor proenkephalin-B at positions 226–254 [1]. Its first 13 residues are rimorphin, and its
+    first five are a copy of Leu-enkephalin [1]. The precursor also encodes the neoendorphins, the
+    dynorphin A forms and big dynorphin [1]. UniProt records a typical opioid activity and a possible
+    anti-apoptotic effect [1]. The cited 1984 study made the human peptide synthetically and tested it
+    on isolated tissue, where it inhibited contraction and acted through the kappa type of opioid
+    receptor [2].
+  modifications:
+    - position: null
+      heading: No modified position
+      text: >-
+        The record carries no modification: the peptide is 29 standard residues with free ends [1]. UniProt
+        annotates no modified residue anywhere in this precursor [1]. Leumorphin differs from rimorphin only
+        in length: it carries 16 more residues after Thr13, up to the last residue of the precursor [1].
+  readInstead: >-
+    The sequence gives you the formula, mass, net charge and pI shown on this page. No coordinates are
+    shown for this peptide. Open [dynorphin A(1-13)](dynorphin-a-1-13), another product of the same
+    precursor that starts with the same seven residues and has an NMR structure.
+  status: >-
+    Research-only. The record cites a UniProt entry and a 1984 study of synthetic human leumorphin on
+    isolated tissue [1][2]. Neither is a regulatory label or a trial registry entry [1][2]. <!-- gap: no
+    approval or trial registration in the cited sources -->
