@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import '../styles/registers.css';
 import { DISCLAIMER } from '../lib/seo/site';
 
 /**
@@ -14,7 +15,7 @@ const canonical = new URL(canonicalPath, Astro.site).href;
 const analytics = import.meta.env.PROD && process.env.VERCEL === '1';
 ---
 <!doctype html>
-<html lang="en" data-sheet data-folio="1">
+<html lang="en" data-register="specimen" data-sheet data-folio="1">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

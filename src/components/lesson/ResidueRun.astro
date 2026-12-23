@@ -1,0 +1,19 @@
+---
+import ResidueLetter from './ResidueLetter.astro';
+import { tokenize } from '../../lib/chem/parse';
+interface Props { value: string; sequence?: string }
+// Inline code is residue notation. An @ suffix gives the first plate position.
+const { value, sequence } = Astro.props;
+const [notation, start] = value.split('@');
+const plate = start ? tokenize(sequence ?? '') : [];
+let index = Number(start);
+const tokens = notation.match(/\[[^\]]+\]|Aib|D-[A-Za-z]+|./g) ?? [];
+---
+<span class="residue-run">{tokens.map(token => {
+  if (token === ' ') return ' ';
+  const bracket = token.startsWith('[');
+  const letter = bracket ? token.slice(1, -1) : token;
+  const position = start ? index++ : undefined;
+  if (start && plate[Number(position) - 1] !== token) throw new Error(`Plate mismatch at ${value}`);
+  return <>{bracket && '['}<ResidueLetter letter={letter} position={position} href={start ? `#position-${position}` : undefined} />{bracket && ']'}</>;
+})}</span>

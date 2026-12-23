@@ -1,0 +1,34 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Motif from '../../components/lesson/Motif.astro';
+import '../../styles/lesson.css';
+const lessons = (await getCollection('lessons')).sort((a,b) => a.data.order - b.data.order);
+const count = String(lessons.length).padStart(2, '0');
+---
+<Base title="Learn" description="A curriculum for reading peptide sequences and structures, with worked examples, self-checks and links to the original sources." path="/learn">
+  <div class="learning syllabus" data-scope="reference">
+    <div class="spine">CURRICULUM / {count} LESSONS</div>
+    <div class="syllabus-heading">
+      <h1>Learn</h1>
+      <p>No account. No email. Read in any order.</p>
+    </div>
+    <ol>
+      {lessons.map(({ id, data }) => {
+        const reserved = 'reserved' in data;
+        const Row = reserved ? 'div' : 'a';
+        return <li>
+          <Row class="lesson-row" href={reserved ? undefined : `/learn/${id}`}>
+            <span class="number">{data.lesson}</span>
+            <Motif order={data.order} />
+            <span class="row-title">{reserved ? 'Forthcoming' : data.title}</span>
+            <span class="prereq"><span aria-hidden="true">{!reserved && data.prereq === 'none' && '✓'}</span>
+              {reserved ? '—' : data.prereq === 'none' ? 'No prerequisite' : `Prerequisite · ${data.prereq}`}
+            </span>
+            <span aria-hidden="true">{!reserved && '→'}</span>
+          </Row>
+        </li>;
+      })}
+    </ol>
+  </div>
+</Base>

@@ -1,3 +1,5 @@
+import { getCollection } from 'astro:content';
+import { published } from '../lessons';
 import { allCompounds, allFamilies, familyMembers, type CompoundEntry } from '../compounds';
 import { classes } from '../classes';
 import { lastModified } from './lastmod';
@@ -26,11 +28,15 @@ export function compoundSources(c: CompoundEntry, all: CompoundEntry[]): string[
  * the built HTML after every build.
  */
 export async function indexableRoutes(): Promise<Route[]> {
+  const lessons = await getCollection('lessons');
+  const lessonFile = (id: string) => `src/content/lessons/${id}.md`;
   const all = await allCompounds();
   const families = await allFamilies();
   const allData = [...all.map((c) => compoundFile(c.id)), ...families.map((f) => familyFile(f.id))];
   return [
     { path: '/', sources: ['src/pages/index.astro', ...allData] },
+    { path: '/learn', sources: ['src/pages/learn/index.astro', ...lessons.map(l => lessonFile(l.id))] },
+    ...published(lessons).map(l => ({ path: `/learn/${l.id}`, sources: [lessonFile(l.id)] })),
     { path: '/atlas', sources: ['src/pages/atlas.astro', ...allData] },
     ...all.map((c) => ({ path: `/compounds/${c.id}`, sources: compoundSources(c, all) })),
     ...families.map((f) => ({

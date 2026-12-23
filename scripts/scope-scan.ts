@@ -46,11 +46,15 @@ export function scan(rel: string, text: string, allow: Allow[] = [], used = new 
   const lines = text.split(/\r?\n/);
   const mask = commerceMask(rel, lines);
   const prose = proseLine(rel, lines);
+  const isLesson = /^(?:src\/(?:content\/lessons|pages\/learn|components\/lesson)\/|dist\/learn[./])/.test(rel);
   const hits: string[] = [];
   lines.forEach((line, i) => {
-    const commerceHere = prose[i] && !mask[i];
+    const commerceHere = prose[i] && (isLesson || !mask[i]);
     const terms = commerceHere ? [...BANNED, ...COMMERCE] : BANNED;
     const scanned = commerceHere ? visibleProse(line) : line;
+    if (isLesson && /\bstock\b|\bUSD\b|\$\s?\d/i.test(scanned)) {
+      hits.push(`${rel}:${i + 1}: lessons must stay in reference scope`);
+    }
     for (const { term, re } of terms) {
       for (const m of scanned.matchAll(re)) {
         const ok = allow.find((a) => a.file === rel && a.term === term && line.includes(a.match));

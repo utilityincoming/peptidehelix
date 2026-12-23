@@ -1,0 +1,17 @@
+---
+import type { Lesson } from '../../lib/lessons';
+interface Props { lesson: Lesson; prereq?: { id: string; lesson: string } }
+const { lesson, prereq } = Astro.props;
+---
+<div class="lesson-heading">
+  <div class="spine">
+    <a href="/learn">← Curriculum</a>
+    <span>Lesson {lesson.lesson}</span>
+  </div>
+  <h1>{lesson.title}</h1>
+  <div class="metadata">
+    <span>{lesson.reading} read</span>
+    {prereq ? <a href={`/learn/${prereq.id}`}>Prerequisite · Lesson {prereq.lesson}</a> : <span>No prerequisite</span>}
+  </div>
+  <slot />
+</div>

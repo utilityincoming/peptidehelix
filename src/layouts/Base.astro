@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import '../styles/registers.css';
 import inter from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 import Footer from '../components/Footer.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
@@ -8,6 +9,7 @@ import { breadcrumbNode, graph, organizationNode, serializeJsonLd, webPageNode, 
 import { SITE_NAME } from '../lib/seo/site';
 
 interface Props {
+  register?: 'specimen' | 'explanation';
   title: string;
   description: string;
   /** Path for canonical URL and OG, e.g. "/compounds/glp-1". */
@@ -40,6 +42,7 @@ const {
   mainEntityId, aboutIds, dateModified, breadcrumbs, noindex = false,
   ogDescription, twitterDescription, ldDescription, folioTotal,
 } = Astro.props;
+const register = Astro.props.register ?? (path.startsWith('/compounds/') ? 'specimen' : 'explanation');
 const folio = folioTotal ? String(folioTotal) : '1';
 const ogText = ogDescription ?? description;
 const twitterText = twitterDescription ?? description;
@@ -59,7 +62,7 @@ const ld = noindex ? null : graph([
 ]);
 ---
 <!doctype html>
-<html lang="en" data-sheet data-folio={folio}>
+<html lang="en" data-register={register} data-sheet data-folio={folio}>
   <head>
     <link rel="preload" href={inter} as="font" type="font/woff2" crossorigin />
     <meta charset="utf-8" />
@@ -95,7 +98,7 @@ const ld = noindex ? null : graph([
     {ld && <script type="application/ld+json" set:html={serializeJsonLd(ld)} />}
   </head>
   <body class="min-h-screen flex flex-col font-sans antialiased">
-    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:m-2 focus:p-2 focus:bg-surface">Skip to content</a>
+    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:m-2 focus:p-2 focus:bg-surface">Skip to content ({register} register)</a>
     <WorkbenchNav path={path} />
     <main id="main" class="w-full flex-1" data-folio={folio}>
       {breadcrumbs && <Breadcrumbs crumbs={breadcrumbs} />}

@@ -1,0 +1,26 @@
+---
+import type { HTMLTag } from 'astro/types';
+import type { HastNode } from 'satteri';
+import BracketCallout from './BracketCallout.astro';
+import ResidueRun from './ResidueRun.astro';
+interface Props { nodes: HastNode[]; sequence?: string }
+const { nodes, sequence } = Astro.props;
+const text = (node: HastNode): string => node.type === 'text' ? node.value :
+  'children' in node ? node.children.map(text).join('') : '';
+---
+{nodes.map((node, i) => {
+  if (node.type === 'text') return node.value;
+  if (node.type !== 'element') return null;
+  const { tagName, children } = node;
+  if (tagName === 'code') return <ResidueRun value={text(node)} sequence={sequence} />;
+  if (tagName === 'blockquote') {
+    const example = children.find(c => c.type === 'element' && c.tagName === 'p');
+    if (!example) throw new Error('Missing bracket example');
+    return <BracketCallout sequence={text(example)}><Astro.self nodes={children} /></BracketCallout>;
+  }
+  const rowHeader = tagName === 'td' && node === nodes.find(n => n.type === 'element');
+  const Tag = (rowHeader ? 'th' : tagName) as HTMLTag;
+  const id = tagName === 'h2' ? `section-${i}` : undefined;
+  const href = tagName === 'a' ? String(node.properties.href) : undefined;
+  return <Tag id={id} href={href} scope={rowHeader ? 'row' : tagName === 'th' ? 'col' : undefined}><Astro.self nodes={children} sequence={sequence} /></Tag>;
+})}

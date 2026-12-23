@@ -1,0 +1,11 @@
+---
+import { tokenize } from '../../lib/chem/parse';
+interface Props { sequence: string }
+const tokens = tokenize(Astro.props.sequence);
+const at = tokens.findIndex(t => t.startsWith('['));
+if (at < 0) throw new Error('A bracket callout needs a bracketed residue');
+---
+<aside class="bracket" aria-label="Bracket rule">
+  <slot />
+  <p class="count-check">Count check · {at} before + 1 in brackets + {tokens.length - at - 1} after = {tokens.length} residues</p>
+</aside>
