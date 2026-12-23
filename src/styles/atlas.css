@@ -219,3 +219,8 @@ li:has(> .plate-card) { position: relative; }
     }
   }
 }
+
+/* On phones the compare control owns its column even before it becomes interactive. */
+@media screen and (scripting: enabled) and (max-width: 599px) {
+  [data-sheet] [data-atlas] li > .plate-card:has(+ .plate-choice[hidden]) { grid-column: 1; }
+}
