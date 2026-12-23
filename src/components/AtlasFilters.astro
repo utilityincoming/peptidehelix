@@ -10,7 +10,7 @@ const facets: [string, string, [string, string][]][] = [
   ['Chemistry', 'chemistry', [['all', 'All'], ['amidated', 'C-terminal amide'], ['lipidated', 'Lipidated'], ['noncanonical', 'Non-canonical (D-AA / Aib)'], ['native', 'Native']]],
 ];
 ---
-<div class="atlas-filters">
+<div class="atlas-filters" id="atlas-filters">
   {facets.map(([label, key, choices]) => <fieldset><legend>{label}</legend>
     <div>{choices.map(([value, title]) => <label>
       <input type="radio" name={key} value={value} checked={value === 'all'}/>

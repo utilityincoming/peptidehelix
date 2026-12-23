@@ -27,24 +27,21 @@ const listId = `${abs('/atlas')}#compounds`;
   breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Atlas', path: '/atlas' }]}
   jsonLd={[datasetNode(coverage), compoundListNode(listId, plates.map((c) => ({ name: c.data.name, path: `/compounds/${c.id}` })))]}
 >
-  <header class="page-head">
+  <header class="page-head" data-title="atlas">
     <h1>Compound atlas</h1>
-    <p>{coverage.compounds} compounds in {coverage.families} families. Masses are computed from the cited sequence, and backbone drawings share one scale.</p>
+    <p>{coverage.compounds} compounds in {coverage.families} families, with masses computed from the cited sequence.</p>
   </header>
-
-  <nav class="index-strip" aria-label="Family pages">
-    <p>Family pages</p>
-    <ul>{families.map((f) => <li><a href={`/analogs/${f.id}`}>{f.data.title}</a> <span>{familyMembers(all, f.id).length}</span></li>)}</ul>
-    <p>Chemistry</p>
-    <ul>{classes.map((g) => <li><a href={`/classes/${g.id}`}>{g.title}</a></li>)}</ul>
-  </nav>
 
   <ph-search class="block" data-atlas>
     <div data-role="controls" hidden>
-      <label for="q" class="min-[761px]:sr-only">Search by name, class, sequence, receptor or DOI</label>
+      <label for="q" class="sr-only">Search by name, class, sequence, receptor or DOI</label>
       <div class="atlas-query">
         <InstrumentIcon name="search" />
-        <input id="q" placeholder="Search by name, class, sequence, receptor or DOI" type="search" autocomplete="off" maxlength="100" />
+        <input id="q" placeholder="Name, class, sequence, receptor or DOI" type="search" autocomplete="off" maxlength="100" />
+      </div>
+      <div class="atlas-bar">
+        <button type="button" class="control" data-filters-toggle aria-expanded="false" aria-controls="atlas-filters">Filters <span data-role="filter-count" hidden></span></button>
+        <ul data-role="chips" aria-label="Active filters"></ul>
       </div>
       <AtlasFilters />
       <div class="atlas-count">
@@ -64,7 +61,15 @@ const listId = `${abs('/atlas')}#compounds`;
         );
       })}
     </ul>
+    <p class="note">Backbone drawings share one scale.</p>
   </ph-search>
+
+  <nav class="index-strip" aria-label="Family pages">
+    <p>Family pages</p>
+    <ul>{families.map((f) => <li><a href={`/analogs/${f.id}`}>{f.data.title}</a> <span>{familyMembers(all, f.id).length}</span></li>)}</ul>
+    <p>Chemistry</p>
+    <ul>{classes.map((g) => <li><a href={`/classes/${g.id}`}>{g.title}</a></li>)}</ul>
+  </nav>
   <CompareTray />
 </Base>
 <script>

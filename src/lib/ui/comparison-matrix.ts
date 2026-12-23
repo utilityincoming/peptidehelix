@@ -14,21 +14,20 @@ export function matrixRows(plates: Plate[]): MatrixRow[] {
       cells: plates.map((p) => ({ text: value(p), source: options.source?.(p), differs: value(p) !== reference })),
     };
   };
-  const number = (label: string, index: number, places: number, unit: string, mono = false): MatrixRow => {
+  const number = (label: string, index: number, places: number, unit: string, mono = false, source?: (p: Plate) => SourceLink | null): MatrixRow => {
     const shown = (p: Plate) => p.values[index].toFixed(places);
     return {
       label, mono,
       cells: plates.map((p, i) => {
-        // Compare what is printed, so rounding noise is never marked as a difference.
+        // Compare what is printed, so rounding noise is never marked and each delta agrees with its row.
         const differs = shown(p) !== shown(plates[0]);
-        return { text: shown(p) + unit, differs, ...(i > 0 && differs ? { delta: signed(p.values[index] - plates[0].values[index], places) } : {}) };
+        return { text: shown(p) + unit, source: source?.(p), differs, ...(i > 0 && differs ? { delta: signed(Number(shown(p)) - Number(shown(plates[0])), places) } : {}) };
       }),
     };
   };
   return [
-    number('Sequence length', 0, 0, ' residues'),
+    number('Sequence length', 0, 0, ' residues', false, (p) => p.facts.sources.sequence),
     text('Receptor targets', (p) => p.facts.targets.join(', ') || 'Not recorded', { source: (p) => p.facts.sources.targets }),
-    text('Sequence citation', (p) => p.facts.sources.sequence.label, { source: (p) => p.facts.sources.sequence }),
     text('Family', (p) => p.facts.family),
     text('Molecular formula', (p) => p.facts.formula, { mono: true }),
     number('Average mass', 1, 2, ' Da', true),
@@ -42,52 +41,61 @@ export function matrixRows(plates: Plate[]): MatrixRow[] {
   ];
 }
 
-export function drawMatrix(container: HTMLElement, plates: Plate[], onlyDifferences: boolean) {
+/** Rows where any peptide differs from the reference, and rows where all of them match it. */
+export function splitRows(plates: Plate[]): { differ: MatrixRow[]; match: MatrixRow[] } {
+  const rows = matrixRows(plates);
+  const differs = (row: MatrixRow) => row.cells.some((c) => c.differs);
+  return { differ: rows.filter(differs), match: rows.filter((row) => !differs(row)) };
+}
+
+/**
+ * Two peptides get a Difference column. With more, each difference sits in its own cell and a value
+ * that matches the reference says so.
+ */
+export function drawMatrix(container: HTMLElement, plates: Plate[], rows: MatrixRow[]) {
   const table = document.createElement('table');
   table.className = 'matrix';
   const head = table.createTHead().insertRow();
-  const corner = document.createElement('th');
-  corner.scope = 'col';
-  corner.textContent = 'Property';
-  head.append(corner);
-  plates.forEach((plate, i) => {
+  const column = (label: string) => {
     const th = document.createElement('th');
     th.scope = 'col';
+    th.textContent = label;
+    head.append(th);
+    return th;
+  };
+  column('Property');
+  plates.forEach((plate, i) => {
     const link = document.createElement('a');
     link.href = '/compounds/' + plate.slug;
     link.textContent = plate.data.name;
+    const th = column('');
     th.append(link);
     if (i === 0) {
       const tag = document.createElement('small');
       tag.textContent = 'Reference';
       th.append(tag);
     }
-    head.append(th);
   });
+  const showDifference = plates.length === 2 && rows.some((row) => row.cells.some((c) => c.differs));
+  if (showDifference) column('Difference');
   const body = table.createTBody();
-  for (const row of matrixRows(plates)) {
-    if (onlyDifferences && !row.cells.some((c) => c.differs)) continue;
+  for (const row of rows) {
     const tr = body.insertRow();
     const th = document.createElement('th');
     th.scope = 'row';
     th.textContent = row.label;
     tr.append(th);
-    for (const cell of row.cells) {
+    const mixed = plates.length > 2 && row.cells.some((c) => c.differs);
+    row.cells.forEach((cell, i) => {
       const td = tr.insertCell();
       if (row.mono) td.className = 'font-mono';
-      if (cell.differs) {
-        td.dataset.differs = '';
-        const note = document.createElement('span');
-        note.className = 'sr-only';
-        note.textContent = 'Differs: ';
+      if (cell.differs) td.dataset.differs = '';
+      td.append(cell.text);
+      const small = mixed && i > 0 ? (cell.differs ? cell.delta && `${cell.delta} vs reference` : 'Same as reference') : undefined;
+      if (small) {
+        const note = document.createElement('small');
+        note.textContent = small;
         td.append(note);
-      }
-      const sameText = cell.source?.label === cell.text;
-      if (!sameText) td.append(cell.text);
-      if (cell.delta) {
-        const delta = document.createElement('small');
-        delta.textContent = `${cell.delta} vs reference`;
-        td.append(delta);
       }
       if (cell.source) {
         const source = document.createElement('a');
@@ -97,6 +105,11 @@ export function drawMatrix(container: HTMLElement, plates: Plate[], onlyDifferen
         source.textContent = cell.source.label;
         td.append(source);
       }
+    });
+    if (showDifference) {
+      const td = tr.insertCell();
+      td.className = 'matrix-delta';
+      td.textContent = row.cells[1].delta ?? 'Differs';
     }
   }
   container.replaceChildren(table);

@@ -88,6 +88,47 @@ it('combines atlas filters with search and resets the full catalog', async () =>
   }
 });
 
+it('shows results first on a phone, with filters behind a button and removable chips', async () => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  try {
+    await page.goto(base + '/atlas');
+    expect((await page.locator('.plate-card').first().boundingBox())!.y).toBeLessThan(600);
+    const toggle = page.locator('[data-filters-toggle]');
+    const option = page.locator('.atlas-filters').getByText('VIP', { exact: true });
+    expect(await option.isVisible()).toBe(false);
+    await toggle.click();
+    expect(await toggle.getAttribute('aria-expanded')).toBe('true');
+    await option.click();
+    expect(await page.locator('.plate-card:visible').count()).toBe(3);
+    expect(await toggle.textContent()).toBe('Filters 1');
+    await page.getByRole('button', { name: 'Remove filter: VIP' }).click();
+    expect(await page.locator('.plate-card:visible').count()).toBe(await page.locator('.plate-card').count());
+    expect(await page.locator('[data-role="chips"] li').count()).toBe(0);
+  } finally {
+    await page.close();
+  }
+});
+
+it('shows the structure on the first screen and loads the 3D viewer only on request', async () => {
+  const page = await browser.newPage();
+  const requests: string[] = [];
+  page.on('request', (r: { url: () => string }) => requests.push(r.url()));
+  try {
+    await page.goto(base + '/compounds/semaglutide', { waitUntil: 'networkidle' });
+    expect((await page.locator('[data-role="stage"]').boundingBox())!.y).toBeLessThan(400);
+    await page.mouse.wheel(0, 200);
+    await page.waitForTimeout(500);
+    expect(requests.filter((u) => u.includes('/structures/'))).toEqual([]);
+    await page.locator('[data-role="load"]').click();
+    await page.waitForFunction(() => document.querySelector('.viewer-host') || !document.querySelector('[data-role="stage"]'));
+    await page.goto(base + '/compounds/bpc-157');
+    expect(await page.locator('#struct-h').count()).toBe(1);
+    expect(await page.locator('ph-viewer').count()).toBe(0);
+  } finally {
+    await page.close();
+  }
+});
+
 it('groups parent deletions and jumps using published reference numbers', async () => {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   try {
@@ -211,13 +252,18 @@ it('carries the compare selection from compound pages into the matrix', async ()
     await page.waitForSelector('.matrix');
     expect(new URL(page.url()).searchParams.get('ids')).toBe('glp-1,exenatide');
     const length = page.locator('.matrix tbody tr').first();
-    expect(await length.locator('td').nth(1).textContent()).toContain('+8 vs reference');
+    expect(await length.locator('.matrix-delta').textContent()).toBe('+8');
     expect(await length.locator('td[data-differs]').count()).toBe(1);
-    const rows = await page.locator('.matrix tbody tr').count();
-    await page.locator('#only-diff').check();
-    expect(await page.locator('.matrix tbody tr').count()).toBeLessThan(rows);
+    // Every row that differs is shown; the matching rows are folded, not dropped.
+    const differing = await page.locator('#matrix tbody tr').count();
+    expect(await page.locator('#matrix tbody tr:has(td[data-differs])').count()).toBe(differing);
+    expect(await page.locator('#matrix-h').textContent()).toBe(`${differing} values differ`);
+    const matching = page.locator('#matrix-same tbody tr');
+    expect(differing + await matching.count()).toBe(12);
+    expect(await matching.first().isVisible()).toBe(false);
+    await page.locator('#matrix-same summary').click();
+    expect(await matching.first().isVisible()).toBe(true);
     // The header row stays at the top of the frame while the frame scrolls.
-    await page.locator('#only-diff').uncheck();
     const gap = await page.locator('#matrix').evaluate((frame: HTMLElement) => {
       frame.scrollTop = frame.scrollHeight;
       return Math.abs(frame.querySelector('thead th')!.getBoundingClientRect().top - frame.getBoundingClientRect().top);

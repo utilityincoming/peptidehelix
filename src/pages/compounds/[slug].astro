@@ -77,6 +77,8 @@ const updated = lastModified(compoundSources(entry, all));
 const pairs = comparisonsFor(comparisons(all), slug).map((x) => ({ slug: x.slug, other: x.a.id === slug ? x.b : x.a }));
 const trials = trialsFor(slug);
 const structureSrc = structureFile(s);
+// A record with a structure file shows it beside the name; the others explain its absence lower down.
+const hasModel = s.source !== 'none' && !!structureSrc;
 const embedUrl = new URL(`/embed/${slug}`, Astro.site).href;
 const embedCode = `<iframe src="${embedUrl}" title="${c.name.replace(/"/g, '&quot;')} structure (PeptideHelix)" width="560" height="500" loading="lazy" style="border:0;max-width:100%"></iframe>`;
 ---
@@ -95,6 +97,7 @@ const embedCode = `<iframe src="${embedUrl}" title="${c.name.replace(/"/g, '&quo
   breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Atlas', path: '/atlas' }, { name: c.name, path: `/compounds/${slug}` }]}
 >
   <article>
+    <div class:list={['record-top', { 'with-figure': hasModel }]}>
     <header class="record-head">
       <p class="record-meta">
         <a class="family-badge" href={c.family ? `/analogs/${c.family}` : '/atlas'}>{familyTitle}</a>
@@ -104,6 +107,27 @@ const embedCode = `<iframe src="${embedUrl}" title="${c.name.replace(/"/g, '&quo
       <p class="record-class">{c.class}{c.aliases.length > 0 && <>. Also known as {c.aliases.join(', ')}</>}</p>
       <p>{c.summary}</p>
     </header>
+    {structureSrc && s.source !== 'none' && (
+      <section class="record-figure" aria-labelledby="struct-h">
+        <h2 id="struct-h">Structure <Cite n={numberOf(s.citation)} /></h2>
+            <Viewer3D manual compound={c} slug={slug} src={structureSrc} label={s.source === 'pdb' ? `PDB ${s.id}${s.chain ? ' chain ' + s.chain : ''}` : `${s.model} prediction`} residues={d.tokens.length} poster={platePath(slug)} posterAlt={thumbnailAlt(c)}>
+              <div slot="fallback">
+                <SequenceStrip tokens={d.tokens} numbers={d.numbers} modifications={c.modifications} caption={`${c.name} sequence`} />
+                {showWheel && <HelicalWheel tokens={d.tokens} numbers={d.numbers} id="wheel-fallback" />}
+              </div>
+            </Viewer3D>
+        <div class="note">
+          <p><ProvenanceBadge structure={s} />{s.source === 'pdb' && <>{' '}{s.method}.</>}</p>
+          {s.note && <p>{s.note}</p>}
+        </div>
+      </section>
+    )}
+    </div>
+
+    <div class="record-key">
+      <QuickSpecs c={c} d={d} slug={slug} />
+      {c.commerce && <CommercePanel k={c.commerce} />}
+    </div>
 
     <nav aria-label="On this page" class="page-nav">
       <ul>
@@ -116,13 +140,6 @@ const embedCode = `<iframe src="${embedUrl}" title="${c.name.replace(/"/g, '&quo
       </ul>
     </nav>
 
-    <div class="record">
-    <div class="record-rail">
-      <div class="rail-inner">
-        <QuickSpecs c={c} d={d} slug={slug} />
-        {c.commerce && <CommercePanel k={c.commerce} />}
-      </div>
-    </div>
     <div class="record-main">
     <section aria-labelledby="seq-h">
       <h2 id="seq-h">Sequence <Cite n={numberOf(c.sequenceCitation)} /></h2>
@@ -138,30 +155,16 @@ const embedCode = `<iframe src="${embedUrl}" title="${c.name.replace(/"/g, '&quo
     </section>
 
     <div class="two-up">
-      <section aria-labelledby="struct-h">
-        <h2 id="struct-h">Structure{s.source !== 'none' && <>{' '}<Cite n={numberOf(s.citation)} /></>}</h2>
-        <p class="mb-2"><ProvenanceBadge structure={s} /></p>
-        {s.source !== 'none' && structureSrc ? (
-          <>
-            <Viewer3D compound={c} slug={slug} src={structureSrc} label={s.source === 'pdb' ? `PDB ${s.id}${s.chain ? ' chain ' + s.chain : ''}` : `${s.model} prediction`} residues={d.tokens.length} poster={platePath(slug)} posterAlt={thumbnailAlt(c)}>
-              <div slot="fallback">
-                <SequenceStrip tokens={d.tokens} numbers={d.numbers} modifications={c.modifications} caption={`${c.name} sequence`} />
-                {showWheel && <HelicalWheel tokens={d.tokens} numbers={d.numbers} id="wheel-fallback" />}
-              </div>
-            </Viewer3D>
-            <div class="note">
-              {s.source === 'pdb' && <p>{s.method}.</p>}
-              {s.note && <p>{s.note}</p>}
-            </div>
-          </>
-        ) : (
+      {!hasModel && (
+        <section aria-labelledby="struct-h">
+          <h2 id="struct-h">Structure</h2>
+          <p class="mb-2"><ProvenanceBadge structure={s} /></p>
           <div class="empty-note">
             <p>No experimental or predicted structure is shown for this compound.</p>
             {s.source === 'none' && s.note && <p>{s.note}</p>}
           </div>
-        )}
-      </section>
-
+        </section>
+      )}
       <section aria-labelledby="wheel-h">
         <h2 id="wheel-h">Helical wheel{c.helix.citation && <>{' '}<Cite n={numberOf(c.helix.citation)} /></>}</h2>
         {showWheel ? (
@@ -173,12 +176,11 @@ const embedCode = `<iframe src="${embedUrl}" title="${c.name.replace(/"/g, '&quo
           <p class="empty-note">{wheelReason}</p>
         )}
       </section>
+      <section aria-labelledby="charge-h">
+        <h2 id="charge-h">Net charge vs pH</h2>
+        <ChargeChart tokens={d.tokens} charge={d.charge} pI={pI} id="charge" />
+      </section>
     </div>
-
-    <section aria-labelledby="charge-h" class="max-w-xl">
-      <h2 id="charge-h">Net charge vs pH</h2>
-      <ChargeChart tokens={d.tokens} charge={d.charge} pI={pI} id="charge" />
-    </section>
 
     <section aria-labelledby="mods-h">
       <h2 id="mods-h">Modifications</h2>
@@ -214,7 +216,6 @@ const embedCode = `<iframe src="${embedUrl}" title="${c.name.replace(/"/g, '&quo
       <textarea id="embed-code" readonly rows="3" class="w-full border border-rule bg-surface p-2 font-mono text-xs">{embedCode}</textarea>
       <p><a href={`/embed/${slug}`}>Preview the embed</a></p>
     </section>
-    </div>
     </div>
   </article>
   <CompareTray />
