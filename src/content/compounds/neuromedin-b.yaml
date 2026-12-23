@@ -1,4 +1,6 @@
 name: Neuromedin-B
+title: "Neuromedin-B — sequence, structure, data | PeptideHelix"
+description: "A 10-residue NMB 47–56 product, amidated. PDB 1C98 structure and the C-terminal amidated motif it shares with neuromedin-B-32, aligned across both records."
 aliases:
 - NMB 47–56
 nativeHormone: true

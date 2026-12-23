@@ -1,4 +1,6 @@
 name: Tesamorelin
+title: "Tesamorelin — sequence and cited properties | PeptideHelix"
+description: "A 44-residue GHRH analog acylated at the N-terminus. No deposited structure; the average label mass is given with the monoisotopic PubChem value."
 aliases: [TH9507, "TH-9507"]
 class: GHRH analog (N-terminally acylated GHRH(1-44))
 sequence: YADAIFTNSYRKVLGQLSARKLLQDIMSRQQGESNQERGARARL

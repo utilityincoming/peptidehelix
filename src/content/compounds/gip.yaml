@@ -1,4 +1,6 @@
 name: GIP (human)
+title: "GIP (human) — sequence, structure, cited data | PeptideHelix"
+description: "The native 42-residue incretin hormone. PDB 2QKH structure covering Tyr1–Lys32, and a comparison against GLP-1 with both precursors cited to UniProt."
 aliases: [Glucose-dependent insulinotropic polypeptide, Gastric inhibitory polypeptide, "GIP(1-42)"]
 nativeHormone: true
 class: Native incretin hormone

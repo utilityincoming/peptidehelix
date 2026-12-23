@@ -1,4 +1,6 @@
 name: Neuromedin-C
+title: "Neuromedin-C — sequence, structure, data | PeptideHelix"
+description: "A 10-residue GRP 41–50 product, amidated. PDB 2N0B structure, and the C-terminal decapeptide of gastrin-releasing peptide shown in place against it."
 aliases:
 - GRP 41–50
 nativeHormone: true

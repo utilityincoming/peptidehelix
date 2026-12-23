@@ -1,4 +1,6 @@
 name: Beta-neoendorphin
+title: "Beta-neoendorphin — sequence and properties | PeptideHelix"
+description: "A 9-residue PDYN 175–183 product, sequence only. Computed mass and hydropathy, one residue shorter than alpha-neoendorphin at the C-terminus."
 aliases:
 - PDYN 175–183
 nativeHormone: true

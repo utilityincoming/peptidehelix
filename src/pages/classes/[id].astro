@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import { classes, classIds } from '../../lib/classes';
 import { allCompounds, allFamilies } from '../../lib/compounds';
 import { compoundListNode } from '../../lib/seo/jsonld';
+import { pageTitle } from '../../lib/seo/meta';
 import { abs } from '../../lib/seo/site';
 import PlateCard from '../../components/PlateCard.astro';
 import CompareTray from '../../components/CompareTray.astro';
@@ -17,7 +18,7 @@ const members = (await allCompounds()).filter(c => classIds(c.data).includes(gro
 const families = await allFamilies();
 const list = abs(path) + '#plates';
 ---
-<Base title={group.title} description={group.description} path={path} pageType="CollectionPage"
+<Base title={pageTitle(group.title)} description={group.metaDescription} path={path} pageType="CollectionPage"
   breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Atlas', path: '/atlas' }, { name: group.title, path }]}
   mainEntityId={list} jsonLd={[compoundListNode(list, members.map(c => ({ name: c.data.name, path: '/compounds/' + c.id })))]}>
   <h1 class="text-3xl">{group.title}</h1>

@@ -11,6 +11,7 @@ import AlignmentTable from '../../components/AlignmentTable.astro';
 import { allCompounds, allFamilies, familyMembers, type CompoundEntry, type FamilyEntry } from '../../lib/compounds';
 import { alignFamily, NW_LABEL } from '../../lib/align';
 import { compoundListNode } from '../../lib/seo/jsonld';
+import { pageTitle } from '../../lib/seo/meta';
 import { abs, ORG_ID } from '../../lib/seo/site';
 
 export async function getStaticPaths() {
@@ -59,8 +60,8 @@ const primary = [...changes].sort((a,b) => b[1] - a[1]).slice(0, 3).map(([name])
 const targets = [...new Set(members.flatMap(m => m.data.receptorProfile?.targets ?? []))];
 ---
 <Base
-  title={`${f.title} family: lineage and aligned sequences`}
-  description={`${f.description} ${members.length} compounds aligned residue by residue, with derivations and comparisons marked.`}
+  title={pageTitle(`${f.title} family: aligned sequences`)}
+  description={f.metaDescription}
   path={`/analogs/${family.id}`}
   pageType="CollectionPage"
   mainEntityId={datasetId}

@@ -15,16 +15,16 @@ const featured = families.find((f) => f.id === 'glp-1')!;
 const topRules = RULES.slice(0, 4);
 ---
 <Base
-  title="PeptideHelix: cited peptide sequence and structure atlas"
-  description={`Every sequence is cited, or the build fails. A reference atlas of ${coverage.compounds} peptides with sequences, formulas, masses, structures and receptor targets linked to their sources.`}
+  title="PeptideHelix — a cited structure atlas for research peptides"
+  description="A structure-first reference for research peptides: sequences, PDB structures, helical wheels and computed properties, each linked to its primary source."
   path="/"
   aboutIds={[DATASET_ID]}
   jsonLd={[datasetNode(coverage)]}
 >
   <section class="home-hero" aria-labelledby="hero-h">
     <div class="hero-copy">
-      <h1 id="hero-h">Every sequence is cited. The build fails otherwise.</h1>
-      <p>A reference atlas of peptide sequence and structure. Masses are recomputed from the cited sequence, and <a href="/methodology#gaps-h">known gaps</a> are published.</p>
+      <h1 id="hero-h">A cited structure atlas for research peptides.</h1>
+      <p>{coverage.compounds} compounds. Sequences, structures and computed properties, each traced to a primary source. Known gaps are published on the <a href="/methodology#gaps-h">Methodology page</a>.</p>
       <p class="hero-actions">
         <a class="control primary" href="/atlas">Open the atlas</a>
         <a class="control" href="/methodology">How the build checks citations</a>

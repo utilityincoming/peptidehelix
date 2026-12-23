@@ -1,4 +1,6 @@
 name: GHK-Cu
+title: "GHK-Cu — sequence and cited properties | PeptideHelix"
+description: "A copper(II) tripeptide complex. Peptide-only mass and ionization curve, coordination geometry left unasserted, no structure. Formula C14H21CuN6O4."
 aliases: [Copper tripeptide-1, "Gly-His-Lys copper(II)", "GHK-Cu(II)"]
 class: Metallopeptide (copper(II) tripeptide complex)
 sequence: GHK

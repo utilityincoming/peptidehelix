@@ -1,4 +1,6 @@
 name: Teduglutide
+title: "Teduglutide — sequence and cited properties | PeptideHelix"
+description: "A 33-residue GLP-2 analog with a Gly2 substitution. No structure; the label half-life and the population PK half-life differ and both are given."
 aliases: ["[Gly2]GLP-2", ALX-0600]
 class: GLP-2 analog
 sequence: HGDGSFSDEMNTILDNLAARDFINWLIQTKITD

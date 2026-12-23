@@ -95,6 +95,10 @@ export const citedMass = z.strictObject({
 
 export const compoundSchema = z.strictObject({
   name: z.string(),
+  /** The page's complete <title>. Length is checked by scripts/check-meta.ts. */
+  title: z.string().min(1),
+  /** The page's meta description. States only what the record holds. */
+  description: z.string().min(1),
   receptorProfile: z.strictObject({ targets: z.array(z.string()).min(1), summary: z.string(), citation }).optional(),
   halfLife: z.strictObject({ summary: z.string(), citation }).optional(),
   /** Endogenous human peptide, including its native terminal chemistry. */
@@ -134,6 +138,8 @@ export type Citation = z.infer<typeof citation>;
 export const familySchema = z.strictObject({
   title: z.string(),
   description: z.string(),
+  /** Meta description of the family page. `description` is the sentence shown on the site. */
+  metaDescription: z.string().min(1),
   /** Conventional numbering used to align the family, if one exists. */
   numbering: z.strictObject({ label: z.string(), reference: z.string(), citation }).optional(),
   /** Compounds deliberately not covered yet, with the reason shown on the page. */

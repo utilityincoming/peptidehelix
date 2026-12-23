@@ -1,4 +1,6 @@
 name: Sermorelin
+title: "Sermorelin — sequence and cited properties | PeptideHelix"
+description: "A 29-residue N-terminal GHRH fragment, amidated. PDB 7CZ5, the shared GHRH entry, helical wheel, and its derivation from GHRH (1-44) marked in the lineage."
 aliases: ["GRF(1-29) amide", "Somatorelin(1-29)", GRF 1-29]
 class: GHRH analog (N-terminal fragment)
 sequence: YADAIFTNSYRKVLGQLSARKLLQDIMSR

@@ -1,4 +1,6 @@
 name: GHRH (1-44)
+title: "GHRH (1-44) — sequence, structure, cited data | PeptideHelix"
+description: "The native 44-residue releasing hormone. PDB 7CZ5 structure, computed mass with the missing label value recorded as a gap. Coordinates cover Tyr1–Ser28."
 aliases: [Somatoliberin, Growth hormone-releasing hormone, GRF, Somatorelin, "GHRH(1-44)"]
 nativeHormone: true
 class: Native releasing hormone

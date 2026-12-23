@@ -1,4 +1,6 @@
 name: Liraglutide
+title: "Liraglutide — sequence, structure, cited data | PeptideHelix"
+description: "A 31-residue lipidated GLP-1 analog. PDB 4APD structure, Lys26 side chain and Arg34 substitution recorded, primary citation for the entry still missing."
 aliases: [NN2211]
 class: Incretin analog (lipidated GLP-1 analog)
 sequence: HAEGTFTSDVSSYLEGQAAKEFIAWLVRGRG

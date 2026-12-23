@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { allCompounds } from '../../lib/compounds';
+import { fitDescription, pageTitle } from '../../lib/seo/meta';
 import { trialById, trials } from '../../lib/trials';
 
 export function getStaticPaths() {
@@ -16,8 +17,13 @@ const linked = trial.compounds.map((slug) => {
   return entry;
 });
 const path = `/trials/${trial.id}`;
+const description = fitDescription(`ClinicalTrials.gov record ${trial.id}, linked to ${linked.map((e) => e.data.name).join(', ')}.`, [
+  'Shows the registry status, phase, enrolment and named interventions.',
+  'Shows the registry status, phase, enrolment and named interventions as retrieved.',
+  'Shows the registry status, phase and enrolment.',
+]);
 ---
-<Base title={`Trial ${trial.id}`} description={`Registry cross-link ${trial.id} and the compound records it names.`} path={path}
+<Base title={pageTitle(`Trial ${trial.id}: registry cross-link`)} description={description} path={path}
   breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Atlas', path: '/atlas' }, { name: trial.id, path }]}>
   <article class="max-w-3xl">
     <h1 class="text-3xl font-bold">Trial {trial.id}</h1>

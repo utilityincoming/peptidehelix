@@ -39,6 +39,9 @@ ask only if the amendment would relax the out-of-scope tier.
   carries the scope note.
 - Page metadata (`<title>`, descriptions, OpenGraph, `robots.txt`, sitemap, feed, manifest) describes the citation atlas,
   never a shop. `scripts/check-seo-dist.ts` fails the build on storefront wording there.
+- Every page has its own title (60 characters at most, site name included) and description (140 to 160), written only
+  through `src/components/Seo.astro`. A compound's are the `title` and `description` fields of its record and state only
+  what the record holds. `scripts/check-meta.ts` fails the build on a missing, repeated or out-of-range one.
 
 ## Data
 - Every sequence, modification, structure, formula, mass and relationship carries a citation
@@ -102,13 +105,14 @@ ask only if the amendment would relax the out-of-scope tier.
 | `npm run check:data` | Strict schema + cross-record checks; warns on >0.05% mass deviation |
 | `npm run lint:scope` | Banned-term compliance scan (`scripts/scope-terms.ts`, `scope-allowlist.json`) |
 | `npm run check:prose` | Advisory prose report; add `-- --mode=block` to exit 1 on errors |
+| `npm run check:meta` | Titles and descriptions of the built pages: length, presence, no repeats (needs `dist/`) |
 | `npm run build` | Runs `check:data` and `lint:scope`, builds, then scope-lints the generated HTML |
 | `npm run serve:dist` | Serve `dist/` with the `vercel.json` headers (CSP) for local testing (port: `npm run serve:dist -- 5000`) |
 | `npx tsx scripts/fetch-structures.ts` | Re-extract PDB chains into `public/structures/` after data changes |
 
 ## Adding a compound
-1. Add `src/content/compounds/<slug>.yaml`. Every sequence, modification, structure and cited mass
-   needs a citation; anything you cannot cite goes in `todos`.
+1. Add `src/content/compounds/<slug>.yaml`. Give it a `title` and `description` for search results.
+   Every sequence, modification, structure and cited mass needs a citation; anything you cannot cite goes in `todos`.
 2. If it has a PDB structure, run `npx tsx scripts/fetch-structures.ts` and commit the new file in
    `public/structures/`.
 3. `npm run build` must pass.

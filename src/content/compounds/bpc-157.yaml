@@ -1,4 +1,6 @@
 name: BPC-157
+title: "BPC-157 — sequence and cited properties | PeptideHelix"
+description: "A synthetic 15-residue pentadecapeptide. Sequence cited to PubChem, computed mass and charge, no deposited structure on file. Four prolines, free termini."
 aliases: [Bepecin, PL 14736, PLD-116]
 class: Synthetic pentadecapeptide
 sequence: GEPPPGKPADDAGLV

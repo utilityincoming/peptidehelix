@@ -128,14 +128,5 @@ export function alignedRows(reference: ComparedSide, other: ComparedSide, derive
   return { rows, identity: Math.round(alignment.rows[1].identity * 100) };
 }
 
-/** Metadata fields stay distinct. `meta` is the one canonical sentence. */
-export function comparisonCopy(aName: string, bName: string) {
-  const meta = `${bName} and ${aName} side by side: aligned sequences, formulas, masses and structure sources, with the cited reason for the comparison.`;
-  const og = 'Plates 016 · 017. Retatrutide and tirzepatide aligned, with both lipid linkers and structures 8YW3 and 7FIM.';
-  const twitter = 'Tirzepatide (plate 017) is the reference row. Retatrutide (plate 016) is placed by a pairwise alignment on this comparison plate.';
-  const ld = 'Comparison plate of retatrutide and tirzepatide: properties, modifications and deposited Cα traces.';
-  const fields = { meta, og, twitter, ld };
-  if (new Set(Object.values(fields)).size !== 4) throw new Error('comparison metadata descriptions are not distinct');
-  if (og.includes(meta) || twitter.includes(meta) || ld.includes(meta)) throw new Error('canonical sentence repeated');
-  return fields;
-}
+/** JSON-LD description of the retatrutide and tirzepatide comparison page node. */
+export const COMPARISON_LD = 'Comparison plate of retatrutide and tirzepatide: properties, modifications and deposited Cα traces.';

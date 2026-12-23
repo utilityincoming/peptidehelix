@@ -45,8 +45,8 @@ const records = all.map(({id, data}) => {
   };
 });
 ---
-<Base path="/compare" title="Compare peptide sequences, structures and properties"
-  description="Align two to four peptides, compare molecular masses, charge, pI and hydropathy, explore linked 3D structures and export a vector figure."
+<Base path="/compare" title="Compare peptide sequences and structures | PeptideHelix"
+  description="Align two to four peptides side by side, compare molecular masses, charge, pI and hydropathy, explore linked 3D structures and export a vector figure."
   pageType="CollectionPage" mainEntityId={list}
   jsonLd={[compoundListNode(list, pairs.map(p => ({ name: p.b.data.name + ' vs ' + p.a.data.name, path: '/compare/' + p.slug })))]}>
   <header class="page-head">
