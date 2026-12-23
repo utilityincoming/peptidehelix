@@ -1,0 +1,67 @@
+---
+import { readFileSync } from 'node:fs';
+import { classify, fullName } from '../../lib/residues';
+import { rotateAboutPC1, type Vec3 } from '../../lib/backbone';
+import ResidueLetter from './ResidueLetter.astro';
+import { plateDigits } from '../../lib/plate';
+import type { Compound } from '../../lib/schema';
+
+interface Props { compound: Compound }
+const { compound } = Astro.props;
+const { structure, sequence, plate } = compound;
+if (structure.source !== 'pdb' || structure.id !== '1PLW' || !plate) throw new Error('Expected the Met-enkephalin plate');
+const pdb = readFileSync('public/structures/1plw-A.pdb', 'utf8');
+const lines = pdb.split('\n').filter(l => l.startsWith('ATOM') && l.slice(76, 78).trim() !== 'H');
+// A fixed view of 1PLW keeps the five alpha carbons in reading order.
+const points: Vec3[] = lines.map(line => {
+  const [x, y, z] = line.slice(30, 54).trim().split(/\s+/).map(Number);
+  return [z, y, -x];
+});
+const atoms = rotateAboutPC1(points, 190).map(([u, v, depth], i) => {
+  const angle = 230 * Math.PI / 180;
+  const position = Number(lines[i].slice(22, 26));
+  return {
+    x: +(240 + 36 * (u * Math.cos(angle) - v * Math.sin(angle))).toFixed(1),
+    y: +(124 + 36 * (u * Math.sin(angle) + v * Math.cos(angle))).toFixed(1),
+    depth, position, group: classify(sequence[position - 1]),
+    alpha: lines[i].slice(12, 16).trim() === 'CA',
+  };
+});
+// Heavy-atom neighbours in this chain, including the two C–S bonds.
+const bonds = atoms.flatMap((a, i) => atoms.slice(i + 1).flatMap((b, j) => {
+  const distance = Math.hypot(...points[i].map((n, k) => n - points[i + j + 1][k]));
+  return distance < 1.9 ? [{ a, b }] : [];
+}));
+---
+<figure class="sequence-plate" data-register="specimen">
+  <figcaption><span>Plate {plateDigits(plate)} / {compound.name}</span><a href={structure.citation.url}>PDB {structure.id} ↗</a></figcaption>
+  <svg viewBox="0 0 480 350" role="img" aria-label="Met-enkephalin, PDB 1PLW. The numbered alpha carbons trace the chain from tyrosine to methionine.">
+    <defs>
+      <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r=".85" fill="currentColor" opacity=".22" /></pattern>
+    </defs>
+    <rect width="480" height="350" fill="url(#dots)" />
+    <g stroke="currentColor" stroke-width="4" stroke-linecap="round">
+      {bonds.map(({ a,b }) => <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} />)}
+    </g>
+    {atoms.filter(a => !a.alpha).sort((a,b) => a.depth - b.depth).map(({ x, y, group, depth }) => (
+      <g data-class={group}>
+        <circle cx={x} cy={y} r={8 + depth * .5} stroke="var(--ground)" fill="var(--atom)" />
+        <circle cx={x - 2} cy={y - 2} r="2" fill="white" />
+      </g>
+    ))}
+    {atoms.filter(a => a.alpha).map(({ x, y, group, position }) => (
+      <g data-class={group}>
+        <circle cx={x} cy={y} r="16" fill="var(--lime)" stroke="var(--ground)" stroke-width="2" />
+        <text x={x} y={y+6} text-anchor="middle" fill="var(--ground)" font-size="18">{position}</text>
+      </g>
+    ))}
+  </svg>
+  <ol aria-label="Plate positions">
+    {[...sequence].map((letter, i) => (
+      <li id={`position-${i+1}`} tabindex="-1" title={fullName(letter)}>
+        <span>{i+1}</span><ResidueLetter letter={letter} position={i+1} />
+        <small>{classify(letter)}</small>
+      </li>
+    ))}
+  </ol>
+</figure>

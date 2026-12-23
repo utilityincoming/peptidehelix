@@ -1,0 +1,7 @@
+---
+interface Props { items: string[] }
+---
+<section class="objectives">
+  <h2>What you'll be able to do</h2>
+  <ul>{Astro.props.items.map(item => <li>{item}</li>)}</ul>
+</section>

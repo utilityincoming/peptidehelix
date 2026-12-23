@@ -1,0 +1,10 @@
+---
+import { plateDigits } from '../../lib/plate';
+interface Props { href: string; name: string; plate: number; note: string }
+const { href, name, plate, note } = Astro.props;
+---
+<section class="read-next">
+  <h2>Read this next</h2>
+  <p><a href={href}>{name}, plate {plateDigits(plate)}</a> — {note}</p>
+  <span aria-hidden="true">→</span>
+</section>

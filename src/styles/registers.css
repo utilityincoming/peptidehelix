@@ -1,0 +1,36 @@
+/* Register palettes are independent of the existing navigation's theme switch. */
+html[data-register="explanation"] {
+  --ground: #f4f6f7;
+  --foreground: #0a0c0e;
+  --cyan: #0891b2;
+  --magenta: #e040a0;
+  --secondary: #475760;
+  --hairline: #b4c0c6;
+  --link-text: #006480;
+  --emphasis: #a81b70;
+}
+[data-register="specimen"] {
+  --ground: #06080a;
+  --foreground: #edeae2;
+  --cyan: #22d3ee;
+  --magenta: #e040a0;
+  --secondary: #bcc7ca;
+  --hairline: #535c61;
+  --link-text: var(--cyan);
+  --emphasis: #fa71bb;
+}
+.lesson-hero [data-register="specimen"] { --lime: #a3e635; }
+
+@media print {
+  html[data-register], .learning [data-register] {
+    --lime: black;
+    --ground: #ffffff;
+    --foreground: #000;
+    --hairline: #777;
+    --secondary: #222;
+    --link-text: #000;
+    --emphasis: #000;
+    --cyan: #333;
+    --magenta: #666;
+  }
+}

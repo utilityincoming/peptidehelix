@@ -1,0 +1,13 @@
+---
+import { readFileSync } from 'node:fs';
+import { projectCa } from '../../lib/plate/trace';
+interface Props { order: number }
+// Decorative projections of deposited chains. No topic is assigned to a reserved row.
+const chains = ['1plw-A', '6x18-P', '2n2f-A', '7p00-P', '1jrj-A', '1c98-A', '2b19-A', '8f7w-P'];
+const chain = chains[(Astro.props.order - 1) % chains.length];
+const points = projectCa(readFileSync(`public/structures/${chain}.pdb`, 'utf8'), 104, 52, 6);
+---
+<svg class="motif" viewBox="0 0 104 52" aria-hidden="true">
+  <polyline points={points.map(p => `${p.x},${p.y}`).join(' ')} fill="none" stroke="currentColor" stroke-width="2" />
+  {points.map(({x,y}, i) => <circle cx={x} cy={y} r={points.length > 15 ? 2 : 3.6} fill={i === 0 ? 'var(--magenta)' : 'var(--cyan)'} />)}
+</svg>

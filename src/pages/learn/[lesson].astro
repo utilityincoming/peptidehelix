@@ -1,0 +1,54 @@
+---
+import { getCollection } from 'astro:content';
+import type { InferGetStaticPropsType } from 'astro';
+import { markdownToHast } from 'satteri';
+import Base from '../../layouts/Base.astro';
+import { resolveLessons } from '../../lib/lessons';
+import LessonHeader from '../../components/lesson/LessonHeader.astro';
+import LessonText from '../../components/lesson/LessonText.astro';
+import Objectives from '../../components/lesson/Objectives.astro';
+import ReadNext from '../../components/lesson/ReadNext.astro';
+import SelfCheck from '../../components/lesson/SelfCheck.astro';
+import SequencePlate from '../../components/lesson/SequencePlate.astro';
+import SourceList from '../../components/lesson/SourceList.astro';
+import '../../styles/lesson.css';
+
+export async function getStaticPaths() {
+  const pages = resolveLessons(await getCollection('lessons'), await getCollection('compounds'));
+  return pages.map(props => ({ params: { lesson: props.entry.id }, props }));
+}
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { entry, prereq, next } = Astro.props;
+const lesson = entry.data;
+const root = markdownToHast(entry.body ?? '', { features: { smartPunctuation: false } });
+if (root.type !== 'root' || !root.children.length) throw new Error(`Empty lesson: ${entry.id}`);
+const [intro, ...body] = root.children;
+if (body.filter(n => n.type === 'element' && n.tagName === 'blockquote').length > 1) {
+  throw new Error(`${entry.id}: only one bracket callout is allowed`);
+}
+const headings = body.flatMap((n, i) => n.type === 'element' && n.tagName === 'h2' && n.children[0]?.type === 'text'
+  ? [{ href: `#section-${i}`, title: n.children[0].value }] : []);
+---
+<Base title={lesson.title} description={lesson.description} path={`/learn/${entry.id}`} register="explanation">
+  <article class="learning" data-scope="reference">
+    <div class="lesson-hero">
+      <LessonHeader {lesson} {prereq}><LessonText nodes={[intro]} /></LessonHeader>
+      {lesson.lesson === '01' && <SequencePlate compound={next.data} />}
+    </div>
+    <div class="lesson-columns">
+      <nav aria-label="In this lesson">
+        <p class="spine">In this lesson</p>
+        <ol>{headings.map(h => <li><a href={h.href}>{h.title}</a></li>)}</ol>
+        <a href="#check">Check yourself</a>
+        <a href="#sources">Sources</a>
+      </nav>
+      <div class="lesson-body">
+        <Objectives items={lesson.objectives} />
+        <LessonText nodes={body} sequence={next.data.sequence} />
+        <ReadNext href={lesson.next} name={next.data.name} plate={next.data.plate!} note={lesson.readNext} />
+        <SelfCheck questions={lesson.questions} />
+        <SourceList sources={lesson.sources} />
+      </div>
+    </div>
+  </article>
+</Base>
