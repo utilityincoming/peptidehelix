@@ -1,5 +1,4 @@
 ---
-import UpdatedLine from '../components/UpdatedLine.astro';
 import HistoryBlock from '../components/HistoryBlock.astro';
 import { siteChanges } from '../lib/history';
 import FamilyBrief from '../components/FamilyBrief.astro';
@@ -30,8 +29,7 @@ const topRules = RULES.slice(0, 4);
   <section class="home-hero" aria-labelledby="hero-h">
     <div class="hero-copy">
       <h1 id="hero-h">A cited structure atlas for research peptides.</h1>
-      <p>{coverage.compounds} compounds. Sequences, structures and computed properties, each traced to a primary source. Known gaps are published on the <a href="/methodology#gaps-h">Methodology page</a>.</p>
-      <UpdatedLine lastUpdated={siteChanges[0].date} historyHref="#site-history" />
+      <p>{coverage.compounds} compounds. Sequences, structures and computed properties, each traced to a primary source. Known gaps are listed on each record.</p>
       <p class="hero-actions">
         <a class="control primary" href="/atlas">Open the atlas</a>
         <a class="control" href="/methodology">How the build checks citations</a>

@@ -2,6 +2,7 @@
 import mark from '../assets/brand/logo-mark.svg?raw';
 import { CONTACT_EMAIL, SITE_DESCRIPTION, SITE_NAME } from '../lib/seo/site';
 
+// Cloudflare replaces mail links with a scripted one that is broken without JavaScript; `email_off` opts out.
 const report = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Error report: PeptideHelix')}`;
 const columns = [
   { title: 'Atlas', links: [['All compounds', '/atlas'], ['Compare', '/compare'], ['Mass check', '/mass-check'], ['Download CSV', '/explore.csv']] },
@@ -10,6 +11,7 @@ const columns = [
 ];
 ---
 <footer class="text-sm text-muted">
+  <!--email_off-->
   <div class="footer-grid">
     <div>
       <a href="/" class="wordmark no-underline" aria-label="PeptideHelix home">
@@ -26,4 +28,5 @@ const columns = [
     ))}
     <p class="footer-close">© {new Date().getUTCFullYear()} {SITE_NAME}</p>
   </div>
+  <!--/email_off-->
 </footer>
