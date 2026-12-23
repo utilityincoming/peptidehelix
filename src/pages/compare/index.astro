@@ -51,7 +51,7 @@ const records = all.map(({id, data}) => {
   jsonLd={[compoundListNode(list, pairs.map(p => ({ name: p.b.data.name + ' vs ' + p.a.data.name, path: '/compare/' + p.slug })))]}>
   <header class="page-head">
     <h1>Compare peptides</h1>
-    <p>Choose two to four peptides. The first is the reference: values that differ from it are marked.</p>
+    <p>Choose two to four peptides. The first is the reference the others are compared with.</p>
   </header>
   <div id="comparison" hidden data-records={JSON.stringify(records)}>
     <section class="work-panel">
@@ -72,23 +72,26 @@ const records = all.map(({id, data}) => {
       </div>
     </section>
     <div id="results" class="mt-4 space-y-4">
-      <section class="work-panel" aria-labelledby="matrix-h">
-        <div class="matrix-head">
-          <h2 id="matrix-h">Comparison matrix</h2>
-          <label><input type="checkbox" id="only-diff" /> Only rows that differ</label>
-        </div>
-        <div id="matrix" class="matrix-frame" tabindex="0" role="region" aria-labelledby="matrix-h"></div>
-        <p class="note">Marked cells differ from the reference. Lengths and masses also show the difference.</p>
-      </section>
-      <section class="work-panel">
-        <h2>Aligned sequences</h2>
+      <section class="work-panel lead-panel" aria-labelledby="align-h">
+        <h2 id="align-h">Aligned sequences</h2>
+        <p id="align-summary" class="note"></p>
         <div id="alignment"></div>
+        <div id="changes"></div>
         <ResidueLegend />
         <details class="methods"><summary>How to read this alignment</summary>
           Derived rows sharing the reference numbering use published positions. Other rows use {NW_LABEL} against the first sequence.
           A dash marks a gap, an outlined residue marks a substitution or insertion, and ◆ marks an annotation.
+          A position counts as different when the residue, its presence or its annotated modification differs. Terminal modifications are listed under Termini.
           Computed similarities do not establish ancestry. Identity counts matching sequence tokens divided by reference length.
         </details>
+      </section>
+      <section class="work-panel" aria-labelledby="matrix-h">
+        <h2 id="matrix-h">Properties</h2>
+        <div id="matrix" class="matrix-frame" tabindex="0" role="region" aria-labelledby="matrix-h"></div>
+        <details id="matrix-same" class="matrix-same"><summary></summary>
+          <div class="matrix-frame"></div>
+        </details>
+        <p class="note">Values are compared as printed, against the first peptide.</p>
       </section>
       <section class="work-panel">
         <h2>Physicochemical properties</h2>

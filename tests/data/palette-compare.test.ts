@@ -8,7 +8,9 @@ import { matchRecord, findSnippet, type PaletteRecord } from '../../src/lib/pale
 import { parseCompareIds, parseQuery } from '../../src/lib/query';
 import { numberReferences } from '../../src/lib/references';
 import { compoundSchema } from '../../src/lib/schema';
-import { matrixRows } from '../../src/lib/ui/comparison-matrix';
+import { alignFamily } from '../../src/lib/align';
+import { alignmentChanges, positionsText } from '../../src/lib/ui/alignment-changes';
+import { matrixRows, splitRows } from '../../src/lib/ui/comparison-matrix';
 import type { Plate } from '../../src/lib/ui/comparison-figure';
 import { sequenceBlocks } from '../../src/lib/ui/sequence-blocks';
 import { derive } from '../../src/lib/compound';
@@ -89,7 +91,43 @@ describe('comparison matrix', () => {
   const row = (label: string) => rows.find((r) => r.label === label)!.cells;
   it('marks a length difference against the reference', () => expect(row('Sequence length')[1]).toMatchObject({ differs: true, delta: '+8' }));
   it('does not mark a difference that rounds away', () => expect(row('Average mass')[1].differs).toBe(false));
+  it('takes a delta from the printed values', () => {
+    const cells = matrixRows([plate('a', 31, 1.006, []), plate('b', 31, 2.004, [])]).find((r) => r.label === 'Average mass')!.cells;
+    expect(cells.map((c) => c.text)).toEqual(['1.01 Da', '2.00 Da']);
+    expect(cells[1].delta).toBe('+0.99');
+  });
+  it('puts every row in exactly one group', () => {
+    const { differ, match } = splitRows([plate('a', 31, 100, ['GLP-1']), plate('b', 39, 100.001, [])]);
+    expect(differ.map((r) => r.label)).toEqual(['Sequence length', 'Receptor targets', 'Monoisotopic mass']);
+    expect(differ.length + match.length).toBe(rows.length);
+  });
   it('marks different targets', () => expect(row('Receptor targets').map((c) => c.differs)).toEqual([false, true]));
+});
+
+describe('alignment changes', () => {
+  const changes = (a: string, b: string, sharesNumbering: boolean) => {
+    const [x, y] = [compounds.get(a)!, compounds.get(b)!];
+    const { rows: [reference, row] } = alignFamily({ slug: a, data: x, sharesNumbering: true }, [{ slug: a, data: x, sharesNumbering: true }, { slug: b, data: y, sharesNumbering }]);
+    return alignmentChanges(reference, row, x.modifications, y.modifications);
+  };
+  it('lists substitutions and annotated residues at their published numbers', () => {
+    const list = changes('glp-1', 'semaglutide', true);
+    expect(list.map((c) => c.label)).toEqual(['Ala8 → Aib8', 'Lys26', 'Lys34 → Arg34']);
+    expect(list[1].detail).toContain('C18 fatty diacid');
+    expect(positionsText(list)).toBe('3 positions differ');
+  });
+  it('joins a run of missing residues and shows a stereochemical label', () => {
+    const list = changes('ghrh', 'cjc-1295', true);
+    expect(list[0].label).toBe('Ala2 → D-Ala2');
+    expect(list.at(-1)).toMatchObject({ label: '31–44 missing', positions: 14 });
+  });
+  it('reports the same change in the other direction as an addition', () => {
+    expect(changes('sermorelin', 'ghrh', true).at(-1)).toMatchObject({ label: '30–44 added', positions: 15 });
+  });
+  it('finds nothing between a record and itself', () => {
+    for (const id of compounds.keys()) expect(changes(id, id, true), id).toEqual([]);
+    expect(positionsText([])).toBe('No positions differ');
+  });
 });
 
 describe('record history', () => {

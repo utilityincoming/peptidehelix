@@ -3,7 +3,8 @@ import { alignFamily, type Alignment, type Member } from '../../lib/align';
 import { CLASS_INFO, displayCode, residueClass } from '../../lib/ui/residue-class';
 import { readSelection, writeSelection } from '../../lib/compare-store';
 import { parseCompareIds } from '../../lib/query';
-import { drawMatrix } from '../../lib/ui/comparison-matrix';
+import { alignmentChanges, positionsText } from '../../lib/ui/alignment-changes';
+import { drawMatrix, splitRows } from '../../lib/ui/comparison-matrix';
 import { drawProperties, exportFigure, type Plate } from '../../lib/ui/comparison-figure';
 
 const root = document.querySelector<HTMLElement>('#comparison')!;
@@ -15,7 +16,6 @@ const save = root.querySelector<HTMLButtonElement>('#save-chart')!;
 const copy = root.querySelector<HTMLButtonElement>('#copy-url')!;
 const models = root.querySelector<HTMLElement>('#models')!;
 const initial = new URLSearchParams(location.search).get('ids');
-const onlyDiff = root.querySelector<HTMLInputElement>('#only-diff')!;
 const stored = readSelection(catalog);
 // A link decides the selection; otherwise the peptides picked in the atlas; otherwise an example.
 let selected = initial !== null ? parseCompareIds(initial, catalog) : stored.length ? stored : ['glp-1', 'semaglutide'];
@@ -88,6 +88,50 @@ function drawAlignment(alignment: Alignment, plates: Plate[]) {
   root.querySelector('#alignment')!.replaceChildren(fragment);
 }
 
+// Long lists stay folded; the alignment above already marks every position.
+const OPEN_CHANGES = 6;
+
+function drawChanges(alignment: Alignment, plates: Plate[]) {
+  const [reference, ...others] = alignment.rows;
+  const changes = others.map((row, i) => alignmentChanges(reference, row, plates[0].data.modifications, plates[i + 1].data.modifications));
+  const pair = others.length === 1;
+  root.querySelector('#align-h')!.textContent = pair ? positionsText(changes[0]) : 'Aligned sequences';
+  root.querySelector('#align-summary')!.textContent = others.map((row, i) =>
+    `${row.name} against ${reference.name}: ${pair ? '' : `${positionsText(changes[i]).toLowerCase()}, `}${Math.round(row.identity * 100)}% identity.`).join(' ');
+  root.querySelector('#changes')!.replaceChildren(...others.flatMap((row, i): HTMLElement[] => {
+    if (!changes[i].length) return [];
+    const list = document.createElement('ul');
+    list.className = 'change-list';
+    list.setAttribute('aria-label', `${row.name}: differences from ${reference.name}`);
+    for (const change of changes[i]) {
+      const item = document.createElement('li');
+      const label = document.createElement('strong');
+      label.textContent = change.label;
+      item.append(label, change.detail);
+      list.append(item);
+    }
+    if (pair && changes[i].length <= OPEN_CHANGES) return [list];
+    const details = document.createElement('details');
+    details.className = 'change-group';
+    const summary = document.createElement('summary');
+    summary.textContent = `${row.name}: list ${changes[i].length} ${changes[i].length === 1 ? 'change' : 'changes'}`;
+    details.append(summary, list);
+    return [details];
+  }));
+}
+
+function drawValues(plates: Plate[]) {
+  const { differ, match } = splitRows(plates);
+  root.querySelector('#matrix-h')!.textContent = `${differ.length} ${differ.length === 1 ? 'value differs' : 'values differ'}`;
+  const frame = root.querySelector<HTMLElement>('#matrix')!;
+  frame.hidden = differ.length === 0;
+  drawMatrix(frame, plates, differ);
+  const same = root.querySelector<HTMLDetailsElement>('#matrix-same')!;
+  same.hidden = match.length === 0;
+  same.querySelector('summary')!.textContent = `Show ${match.length} matching ${match.length === 1 ? 'value' : 'values'}`;
+  drawMatrix(same.querySelector<HTMLElement>('.matrix-frame')!, plates, match);
+}
+
 // Use curated numbering only when the selected reference is an ancestor.
 function member(plate: Plate): Member {
   let current: Plate | undefined = plate;
@@ -111,8 +155,9 @@ function render() {
   if (results.hidden) return;
   const members = plates.map(member);
   const alignment = alignFamily(members[0], members);
-  drawMatrix(root.querySelector('#matrix')!, plates, onlyDiff.checked);
   drawAlignment(alignment, plates);
+  drawChanges(alignment, plates);
+  drawValues(plates);
   drawProperties(root.querySelector('#charts')!, plates);
   models.append(...selected.map(id => template('model-' + id)));
   root.querySelector<HTMLElement>('#rotation')!.hidden = models.querySelectorAll('ph-viewer').length < 2;
@@ -123,7 +168,6 @@ for (const slot of slots) slot.addEventListener('change', () => {
   writeSelection(selected);
   render();
 });
-onlyDiff.addEventListener('change', () => drawMatrix(root.querySelector('#matrix')!, selected.map(id => catalog.get(id)!), onlyDiff.checked));
 copy.addEventListener('click', async () => {
   try {
     await navigator.clipboard.writeText(location.href);

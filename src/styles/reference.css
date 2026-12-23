@@ -274,19 +274,37 @@
 @media (max-width: 540px) { .related > div { grid-template-columns: minmax(0, 1fr); } }
 
 /* Comparison matrix: header row and first column stay in view while the frame scrolls. */
-.matrix-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; margin-bottom: 12px; }
-[data-sheet] .matrix-head h2 { margin: 0; padding: 0; border: 0; }
-.matrix-head label { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; }
 .matrix-frame { position: relative; max-height: min(75dvh, 46rem); overflow: auto; border: 1px solid var(--rule-struct); }
 [data-sheet] .matrix { border-collapse: separate; border-spacing: 0; min-width: 100%; }
 [data-sheet] .matrix :is(th, td) { min-width: 10rem; padding: 10px 12px; font-size: 13px; line-height: 1.5; border-bottom: 1px solid var(--rule-hair); border-left: 1px solid var(--rule-hair); }
+/* Compare workbench: what differs comes first. */
+[data-sheet] #comparison .work-panel > h2 { margin: 0 0 8px; padding: 0; border: 0; font-family: var(--font-serif); font-size: 24px; font-weight: 400; letter-spacing: 0; line-height: 1.25; text-transform: none; }
+[data-sheet] #comparison .lead-panel { border-color: var(--ink); }
+[data-sheet] #comparison :is(label, select, .action-link, a) { font-style: normal; }
+[data-sheet] #comparison .comparison-grid > label { font-family: var(--font-sans); font-size: 13px; font-weight: 500; }
+[data-sheet] #comparison .comparison-grid select { font-family: var(--font-sans); text-align: left; text-align-last: left; }
+[data-sheet] #alignment :is(.alignment-controls, .alignment-controls :is(label, select), .msa small) { letter-spacing: 0; text-transform: none; }
+[data-sheet] #alignment .alignment-controls { margin-top: 12px; font-size: 13px; }
+[data-sheet] #alignment .alignment-controls :is(label, select) { font-size: 13px; }
+[data-sheet] #alignment .msa small { margin-top: 4px; line-height: 1.4; }
+#alignment .track-frame { --row-width: clamp(7.5rem, 14vw, 10rem); }
+[data-sheet] #alignment .msa thead th:not(:first-child) { padding-inline: 0; text-align: center; }
+#alignment .msa td { padding-inline: 0; }
+[data-sheet] #alignment .residue { min-width: 1.6rem; padding-inline: 1px; letter-spacing: 0; text-transform: none; }
+.change-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1px; margin-block: 16px; border: 1px solid var(--rule-hair); background: var(--rule-hair); }
+[data-sheet] .change-list li { padding: 10px 14px; background: var(--surface); font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
+.change-list strong { display: block; color: var(--signal); font-family: var(--font-mono); font-size: 13px; font-weight: 600; }
+[data-sheet] .change-group summary { padding: 8px 0; font-size: 14px; }
+
 [data-sheet] .matrix thead th { position: sticky; top: 0; z-index: 2; background: var(--paper-deep); font-weight: 600; border-bottom: 1px solid var(--ink); }
 [data-sheet] .matrix :is(thead, tbody) th:first-child { position: sticky; left: 0; min-width: 9rem; border-left: 0; background: var(--paper-deep); font-weight: 500; }
 [data-sheet] .matrix thead th:first-child { z-index: 3; }
 [data-sheet] .matrix tbody tr:last-child > * { border-bottom: 0; }
-[data-sheet] .matrix td[data-differs] { background: var(--color-signal-soft); font-weight: 500; }
 [data-sheet] .matrix small { display: block; color: var(--muted); font-family: var(--font-sans); font-size: 12px; font-weight: 400; letter-spacing: 0; line-height: 1.5; text-transform: none; }
-[data-sheet] .matrix td[data-differs] small { color: var(--ink); }
+[data-sheet] .matrix td[data-differs] small, [data-sheet] .matrix .matrix-delta { color: var(--signal); }
+[data-sheet] .matrix .matrix-delta { font-family: var(--font-mono); }
+.matrix-same { margin-top: 12px; }
+[data-sheet] .matrix-same summary { padding: 8px 0; font-size: 14px; }
 [data-sheet] .matrix-source { display: block; font-family: var(--font-mono); font-size: 12px; font-weight: 400; overflow-wrap: anywhere; }
 @media (max-width: 540px) {
   [data-sheet] .matrix :is(th, td) { min-width: 8rem; }
