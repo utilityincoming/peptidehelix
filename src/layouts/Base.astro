@@ -9,8 +9,8 @@ import WorkbenchNav from '../components/WorkbenchNav.astro';
 import { breadcrumbNode, graph, organizationNode, serializeJsonLd, webPageNode, websiteNode, type Crumb, type PageNodeInput } from '../lib/seo/jsonld';
 
 interface Props {
-  /** The complete <title>, site name included. */
   register?: 'specimen' | 'explanation';
+  /** The complete <title>, site name included. */
   title: string;
   description: string;
   /** Path for canonical URL and OG, e.g. "/compounds/glp-1". */
