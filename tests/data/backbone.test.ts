@@ -67,8 +67,8 @@ describe('backbone renderer v2', () => {
   it('letter ribbon: every residue, coloured, captioned', () => {
     const svg = letterRibbonSvg(['G', 'H', 'K'], 'thumb');
     expect(svg.match(/<text [^>]*>[GHK]<\/text>/g)).toHaveLength(3);
-    expect(svg).toContain('No deposited structure');
-    expect(svg).toContain('aria-label="Sequence of 3 residues set as a letter ribbon; no deposited structure"');
+    expect(svg).toContain('No structure available');
+    expect(svg).toContain('aria-label="Sequence of 3 residues set as a letter ribbon; No structure available"');
     expect(letterRibbonSvg(['Y', '[Aib]', 'Q'], 'thumb')).toMatch(/>Aib<\/text>/);
   });
 });

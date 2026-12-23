@@ -5,6 +5,16 @@ aliases: [Glucagon-like peptide 2, "GLP-2(1-33)", "Proglucagon (126-158)"]
 nativeHormone: true
 class: Native intestinal peptide (proglucagon-derived)
 sequence: HADGSFSDEMNTILDNLAARDFINWLIQTKITD
+lastUpdated: "2026-12-23"
+changes:
+  - date: "2026-12-23"
+    note: "Added a record-specific page title and description."
+  - date: "2026-12-22"
+    note: "Added source quotations for receptor and half-life data."
+  - date: "2026-12-10"
+    note: "Added cited receptor targets and half-life data."
+  - date: "2026-12-09"
+    note: "Added the sequence and PDB 7D68 chain P."
 sequenceCitation:
   source: uniprot
   id: P01275
@@ -107,4 +117,4 @@ receptorProfile:
     source: pdb
     id: "7D68"
     url: https://www.rcsb.org/structure/7D68
-    note: "Entry title: \"Cryo-EM structure of the human glucagon-like peptide-2 receptor-Gs protein complex\". The deposited peptide has the 33-residue sequence of this record."
+    note: "Entry title: \"Cryo-EM structure of the human glucagon-like peptide-2 receptor-Gs protein complex\". The PDB peptide has the 33-residue sequence of this record."

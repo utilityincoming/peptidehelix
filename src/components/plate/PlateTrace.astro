@@ -1,4 +1,5 @@
 ---
+import StructureBadge from '../StructureBadge.astro';
 import type { PlateResidue } from '../../lib/plate/model';
 import type { TracePoint } from '../../lib/plate/trace';
 interface Props {
@@ -59,7 +60,7 @@ const titleId = `${stageId}-title`;
   <figcaption>
     <p>residues {first.resi}–{last.resi} of {residues.length} modelled</p>
     <p>2D projection; load the 3D model to rotate it.</p>
-    <p>Experimental (PDB {pdbId}). {method}.</p>
+    <p><StructureBadge state="experimental" pdb={pdbId} size="sm" /> {method}.</p>
     <p id={caveatId} class="caveat">{caveat}</p>
     <p>Source: <a href={citationUrl}>DOI {citationId}</a>, <a href={`https://pubmed.ncbi.nlm.nih.gov/${pmid}/`}>PMID {pmid}</a>.</p>
   </figcaption>

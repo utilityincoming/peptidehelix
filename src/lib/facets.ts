@@ -1,3 +1,4 @@
+import { structureProps } from './structure';
 import { classIds } from './classes';
 import { collectCitations } from './citations';
 import type { CompoundEntry } from './compounds';
@@ -11,7 +12,7 @@ export function facetsOf({ data: c }: CompoundEntry) {
   return {
     family: c.family ?? 'other',
     receptor: c.receptorProfile?.targets.map(targetValue).join(' ') ?? 'none',
-    structure: c.structure.source === 'none' ? (c.structure.sequenceOnly ? 'sequence' : 'none') : c.structure.source,
+    structure: structureProps(c.structure).state,
     chemistry: classIds(c).join(' '),
     search: [
       c.name, ...c.aliases, c.class, c.sequence, ...(c.receptorProfile?.targets ?? []),

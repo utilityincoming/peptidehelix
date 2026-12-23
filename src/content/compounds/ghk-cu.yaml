@@ -4,6 +4,14 @@ description: "A copper(II) tripeptide complex. Peptide-only mass and ionization 
 aliases: [Copper tripeptide-1, "Gly-His-Lys copper(II)", "GHK-Cu(II)"]
 class: Metallopeptide (copper(II) tripeptide complex)
 sequence: GHK
+lastUpdated: "2026-12-23"
+changes:
+  - date: "2026-12-23"
+    note: "Added a record-specific page title and description."
+  - date: "2026-12-22"
+    note: "Documented gaps in the evidence for receptor targets and half-life."
+  - date: "2026-12-08"
+    note: "Added the peptide sequence and its primary sources."
 sequenceCitation:
   source: pubchem
   id: CID 73587

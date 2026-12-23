@@ -1,9 +1,19 @@
 name: CJC-1295
 title: "CJC-1295 — sequence and cited properties | PeptideHelix"
-description: "A 30-residue GHRH analog carrying an albumin-binding DAC linker. No deposited structure, and the two literature meanings of the CJC-1295 name are recorded."
+description: "A 30-residue GHRH analog carrying an albumin-binding DAC linker. No structure available. The two literature meanings of the CJC-1295 name are recorded."
 aliases: ["Modified GRF(1-29)", DAC:GRF, "CJC-1295 with DAC"]
 class: GHRH analog (stabilized GRF(1-29) with an albumin-binding linker)
 sequence: YADAIFTQSYRKVLAQLSARKLLQDILSRK
+lastUpdated: "2026-12-23"
+changes:
+  - date: "2026-12-23"
+    note: "Added a record-specific page title and description."
+  - date: "2026-12-22"
+    note: "Added source quotations for receptor and half-life data."
+  - date: "2026-12-10"
+    note: "Added cited receptor targets and half-life data."
+  - date: "2026-12-08"
+    note: "Added the peptide sequence and its primary sources."
 sequenceCitation:
   source: pubchem
   id: CID 91971820

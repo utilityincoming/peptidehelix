@@ -6,6 +6,16 @@ aliases:
 - PDYN 207–214
 nativeHormone: true
 sequence: YGGFLRRI
+lastUpdated: "2026-12-23"
+changes:
+  - date: "2026-12-23"
+    note: "Added a record-specific page title and description."
+  - date: "2026-12-22"
+    note: "Added cited receptor targets."
+  - date: "2026-12-13"
+    note: "Linked PDB 8F7W chain P to the sequence."
+  - date: "2026-12-13"
+    note: "Added the peptide sequence from UniProt P01213."
 sequenceCitation:
   source: uniprot
   id: P01213
@@ -37,7 +47,7 @@ structure:
   numberOffset: 207
 helix:
   relevant: false
-  note: No alpha-helix record for this chain in the deposited PDB file.
+  note: No alpha-helix record for this chain in the PDB file.
   citation:
     source: pdb
     id: 8F7W

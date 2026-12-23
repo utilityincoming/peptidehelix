@@ -5,6 +5,16 @@ aliases:
 - GRP 41–50
 nativeHormone: true
 sequence: GNHWAVGHLM
+lastUpdated: "2026-12-23"
+changes:
+  - date: "2026-12-23"
+    note: "Added a record-specific page title and description."
+  - date: "2026-12-22"
+    note: "Added cited receptor targets."
+  - date: "2026-12-13"
+    note: "Linked PDB 2N0B chain A to the sequence."
+  - date: "2026-12-13"
+    note: "Added the peptide sequence from UniProt P07492."
 sequenceCitation:
   source: uniprot
   id: P07492
@@ -44,7 +54,7 @@ structure:
     note: Chain A. Solution NMR.
 helix:
   relevant: false
-  note: No alpha-helix record for this chain in the deposited PDB file.
+  note: No alpha-helix record for this chain in the PDB file.
   citation:
     source: pdb
     id: 2N0B

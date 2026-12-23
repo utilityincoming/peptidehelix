@@ -49,11 +49,7 @@ export function derive(c: Compound): Derived {
 
 export { addFormulas };
 
-export function structureLabel(s: Compound['structure']): string {
-  if (s.source === 'pdb') return `Experimental (PDB ${s.id})`;
-  if (s.source === 'predicted') return `Predicted (${s.model}, ${s.confidence})`;
-  return s.sequenceOnly ? 'Sequence only' : 'No structure available';
-}
+export { structureLabel } from './structure';
 
 /** Served path of the structure file for a compound, or null. */
 export function structureFile(s: Compound['structure']): string | null {

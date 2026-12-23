@@ -1,8 +1,13 @@
 ---
+import UpdatedLine from '../components/UpdatedLine.astro';
+import HistoryBlock from '../components/HistoryBlock.astro';
+import { siteChanges } from '../lib/history';
 import Base from '../layouts/Base.astro';
+import StructureGuide from '../components/StructureGuide.astro';
 import { DATA_LICENSE, SITE_URL } from '../lib/seo/site';
 ---
 <Base
+  dateModified={siteChanges[0].date}
   title="About: scope, data licence and embedding | PeptideHelix"
   description="What the PeptideHelix atlas covers and leaves out, the licence for reusing its data, how to embed a structure view, and what analytics are collected."
   path="/about"
@@ -11,6 +16,7 @@ import { DATA_LICENSE, SITE_URL } from '../lib/seo/site';
 >
   <article class="max-w-3xl space-y-8">
     <h1 class="text-3xl font-bold">About</h1>
+    <UpdatedLine lastUpdated={siteChanges[0].date} historyHref="#site-history" />
 
     <section aria-labelledby="scope-h">
       <h2 id="scope-h" class="text-xl font-semibold mb-2">Scope</h2>
@@ -19,6 +25,8 @@ import { DATA_LICENSE, SITE_URL } from '../lib/seo/site';
       <p class="mt-2">Dosage, route, frequency, cycle length, human-use efficacy, vendor comparisons and affiliate links are excluded everywhere.</p>
       <p class="mt-2">Pages are for research and educational reference and are not medical advice. An automated check fails the build when excluded wording appears in prose.</p>
     </section>
+
+    <StructureGuide />
 
     <section aria-labelledby="licence-h">
       <h2 id="licence-h" class="text-xl font-semibold mb-2">Data licence</h2>
@@ -41,5 +49,6 @@ import { DATA_LICENSE, SITE_URL } from '../lib/seo/site';
       <h2 id="provenance-h" class="text-xl font-semibold mb-2">Data provenance</h2>
       <p>The <a href="/methodology">methodology page</a> lists the checks that fail the build, how structures are labelled, how properties are computed, and the known data gaps. The <a href="/changelog">changelog</a> shows the latest verification run.</p>
     </section>
+    <HistoryBlock changes={siteChanges} id="site-history" />
   </article>
 </Base>

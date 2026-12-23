@@ -6,6 +6,16 @@ aliases:
 - PENK 217–231
 nativeHormone: true
 sequence: VGRPEWWMDYQKRYG
+lastUpdated: "2026-12-23"
+changes:
+  - date: "2026-12-23"
+    note: "Added a record-specific page title and description."
+  - date: "2026-12-22"
+    note: "Added cited receptor targets."
+  - date: "2026-12-13"
+    note: "Linked PDB 8JGF chain L to the sequence."
+  - date: "2026-12-13"
+    note: "Added the peptide sequence from UniProt P01210."
 sequenceCitation:
   source: uniprot
   id: P01210
@@ -37,7 +47,7 @@ structure:
   numberOffset: 7
 helix:
   relevant: false
-  note: No alpha-helix record for this chain in the deposited PDB file.
+  note: No alpha-helix record for this chain in the PDB file.
   citation:
     source: pdb
     id: 8JGF

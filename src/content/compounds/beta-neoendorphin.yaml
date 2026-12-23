@@ -5,6 +5,14 @@ aliases:
 - PDYN 175–183
 nativeHormone: true
 sequence: YGGFLRKYP
+lastUpdated: "2026-12-23"
+changes:
+  - date: "2026-12-23"
+    note: "Added a record-specific page title and description."
+  - date: "2026-12-22"
+    note: "Added cited receptor targets."
+  - date: "2026-12-13"
+    note: "Added the peptide sequence from UniProt P01213."
 sequenceCitation:
   source: uniprot
   id: P01213
@@ -25,7 +33,7 @@ family: prodynorphin
 structure:
   source: none
   sequenceOnly: true
-  note: Sequence record only. No matching chain verified in the UniProt precursor’s PDB links.
+  note: No matching chain verified in the UniProt precursor’s PDB links.
 helix:
   relevant: false
   note: No helical segment assigned in this sequence record.

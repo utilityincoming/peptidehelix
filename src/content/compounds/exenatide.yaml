@@ -4,6 +4,16 @@ description: "A 39-residue GLP-1 receptor agonist from Heloderma suspectum. PDB 
 aliases: [Exendin-4, AC2993]
 class: Incretin analog (GLP-1 receptor agonist from Heloderma suspectum)
 sequence: HGEGTFTSDLSKQMEEEAVRLFIEWLKNGGPSSGAPPPS
+lastUpdated: "2026-12-23"
+changes:
+  - date: "2026-12-23"
+    note: "Added a record-specific page title and description."
+  - date: "2026-12-22"
+    note: "Added source quotations for receptor and half-life data."
+  - date: "2026-12-10"
+    note: "Added cited receptor targets and half-life data."
+  - date: "2026-12-08"
+    note: "Added the sequence and PDB 1JRJ chain A."
 sequenceCitation:
   source: fda-label
   id: Byetta label, set ID 53d03c03-ebf7-418d-88a8-533eabd2ee4f
@@ -37,7 +47,7 @@ structure:
   chain: A
   method: Solution NMR in 30% trifluoroethanol
   note: >-
-    Deposited as exendin-4 (HGEGTFTSDLSKQMEEEAVRLFIEWLKNGGPSSGAPPPS). PDB 7MLL (CS-Rosetta model of the
+    Listed as exendin-4 (HGEGTFTSDLSKQMEEEAVRLFIEWLKNGGPSSGAPPPS). PDB 7MLL (CS-Rosetta model of the
     same peptide, with the C-terminal amide) is an alternative.
   citation:
     source: doi

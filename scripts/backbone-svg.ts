@@ -1,3 +1,4 @@
+import { structureLabel } from '../src/lib/structure';
 /**
  * Build-time generator of backbone drawings (renderer v2, src/lib/backbone.ts) into
  * public/backbones/: <slug>.svg (thumb, cards) and <slug>-plate.svg (hero, OG, compound
@@ -84,8 +85,8 @@ function main() {
       tubes++;
     } else {
       const tokens = tokenize(d.sequence);
-      thumb = letterRibbonSvg(tokens, 'thumb', d.structure.sequenceOnly);
-      plate = letterRibbonSvg(tokens, 'plate', d.structure.sequenceOnly);
+      thumb = letterRibbonSvg(tokens, 'thumb', structureLabel(d.structure));
+      plate = letterRibbonSvg(tokens, 'plate', structureLabel(d.structure));
       ribbons++;
     }
     writeFileSync(join(OUT, `${slug}.svg`), thumb);

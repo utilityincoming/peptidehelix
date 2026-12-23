@@ -2,7 +2,7 @@
 /** Strip under the name on a compound page: key values, the compare toggle and citation integrity. */
 import Formula from './Formula.astro';
 import { CLAIM_LABELS, claimsOf, tally, type ClaimKind } from '../lib/coverage';
-import { structureLabel, type Derived } from '../lib/compound';
+import type { Derived } from '../lib/compound';
 import type { Compound } from '../lib/schema';
 interface Props { c: Compound; d: Derived; slug: string }
 const { c, d, slug } = Astro.props;
@@ -20,7 +20,6 @@ const kinds = (Object.keys(CLAIM_LABELS) as ClaimKind[])
     <div><dt>Formula</dt><dd><Formula value={d.formulaString} /></dd></div>
     <div><dt>Length</dt><dd>{d.tokens.length} residues</dd></div>
     <div><dt>Receptor targets</dt><dd>{c.receptorProfile ? c.receptorProfile.targets.join(', ') : 'Not recorded'}</dd></div>
-    {c.structure.source === 'none' && <div><dt>Structure</dt><dd>{structureLabel(c.structure)}</dd></div>}
   </dl>
   <div class="specs-actions">
   <button hidden type="button" class="control compare-toggle" value={slug} data-compare-toggle aria-pressed="false">Add to compare</button>

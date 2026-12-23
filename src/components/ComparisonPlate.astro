@@ -9,6 +9,8 @@ import PlateStrip from './plate/PlateStrip.astro';
 import PlateTrace from './plate/PlateTrace.astro';
 import PlateWheels from './plate/PlateWheels.astro';
 import { NW_LABEL } from '../lib/align';
+import StructureBadge from './StructureBadge.astro';
+import { structureProps } from '../lib/structure';
 import { derive, structureFile } from '../lib/compound';
 import { plateDigits } from '../lib/plate';
 import type { CompoundEntry } from '../lib/compounds';
@@ -152,8 +154,8 @@ const modLabel = (m: Compound['modifications'][number]) => MOD_TYPE[m.type] ?? m
           {props.map((row) => (
             <tr>
               <th scope="row">{row.label}</th>
-              <td class:list={[row.mono && 'mono']}>{row.formula ? <Formula value={row.a} /> : row.a}</td>
-              <td class:list={[row.mono && 'mono']}>{row.formula ? <Formula value={row.b} /> : row.b}</td>
+              <td class:list={[row.mono && 'mono']}>{row.label === 'Structure' ? <StructureBadge {...structureProps(reference.entry.data.structure)} size="sm" /> : row.formula ? <Formula value={row.a} /> : row.a}</td>
+              <td class:list={[row.mono && 'mono']}>{row.label === 'Structure' ? <StructureBadge {...structureProps(other.entry.data.structure)} size="sm" /> : row.formula ? <Formula value={row.b} /> : row.b}</td>
             </tr>
           ))}
         </tbody>

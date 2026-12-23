@@ -1,0 +1,17 @@
+---
+import { displayDate, historyLabel, type HistoryId } from '../lib/history';
+interface Props { lastUpdated: string; historyHref: `#${HistoryId}` }
+const { lastUpdated, historyHref } = Astro.props;
+---
+<div class="updated-line">
+  Last updated <time datetime={lastUpdated}>{displayDate(lastUpdated)}</time> ·
+  <a href={historyHref}>{historyLabel(historyHref.slice(1) as HistoryId)}</a>
+</div>
+<style>
+  .updated-line {
+    border-block-start: 1px solid var(--rule-hair);
+    margin-top: 12px;
+    padding-block: 8px;
+    font: 400 11px/1.6 var(--font-mono);
+  }
+</style>

@@ -5,6 +5,16 @@ aliases: [Glucagon-like peptide 1 (7-37), GLP-1]
 nativeHormone: true
 class: Incretin peptide (proglucagon-derived)
 sequence: HAEGTFTSDVSSYLEGQAAKEFIAWLVKGRG
+lastUpdated: "2026-12-23"
+changes:
+  - date: "2026-12-23"
+    note: "Added a record-specific page title and description."
+  - date: "2026-12-22"
+    note: "Added source quotations for receptor and half-life data."
+  - date: "2026-12-10"
+    note: "Added cited receptor targets and half-life data."
+  - date: "2026-12-08"
+    note: "Added the sequence and PDB 6X18 chain P."
 sequenceCitation:
   source: uniprot
   id: P01275
@@ -27,7 +37,7 @@ structure:
   chain: P
   method: Cryo-EM, 2.1 Å, bound to GLP-1 receptor–Gs complex
   note: >-
-    The deposited peptide (chain P) is GLP-1(7-36)-NH2, not (7-37): it lacks Gly37 and
+    The PDB peptide (chain P) is GLP-1(7-36)-NH2, not (7-37): it lacks Gly37 and
     has a C-terminal amide. Residues 7-36 are otherwise identical.
   citation:
     source: doi

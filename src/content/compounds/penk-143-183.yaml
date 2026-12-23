@@ -6,6 +6,14 @@ aliases:
 - PENK 143–183
 nativeHormone: true
 sequence: DAEEDDSLANSSDLLKELLETGDNRERSHHQDGSDNEEEVS
+lastUpdated: "2026-12-23"
+changes:
+  - date: "2026-12-23"
+    note: "Added a record-specific page title and description."
+  - date: "2026-12-22"
+    note: "Documented gaps in the evidence for receptor targets and half-life."
+  - date: "2026-12-13"
+    note: "Added the peptide sequence from UniProt P01210."
 sequenceCitation:
   source: uniprot
   id: P01210
@@ -26,7 +34,7 @@ family: proenkephalin
 structure:
   source: none
   sequenceOnly: true
-  note: Sequence record only. No matching chain verified in the UniProt precursor’s PDB links.
+  note: No matching chain verified in the UniProt precursor’s PDB links.
 helix:
   relevant: false
   note: No helical segment assigned in this sequence record.

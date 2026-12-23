@@ -5,6 +5,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, basename } from 'node:path';
 import { parse } from 'yaml';
+import { dateOnly, lastModified } from '../src/lib/seo/lastmod';
 import { checkDataset } from '../src/lib/integrity';
 import { derive } from '../src/lib/compound';
 import { SITE_URL } from '../src/lib/seo/site';
@@ -24,6 +25,10 @@ const report = checkDataset(raw, families);
 const lock = JSON.parse(readFileSync(join(process.cwd(), 'plates.lock.json'), 'utf8')) as PlateLock;
 report.errors.push(...checkPlates(report.compounds.map((c) => ({ slug: c.slug, plate: c.data.plate })), lock));
 for (const { slug, data } of report.compounds) {
+  const modified = lastModified([`src/content/compounds/${slug}.yaml`]);
+  if (modified && dateOnly(modified) > data.lastUpdated) {
+    report.warnings.push({ slug, message: `Git change on ${dateOnly(modified)} is newer than lastUpdated (${data.lastUpdated})` });
+  }
   const d = derive(data);
   console.log(`  ${slug.padEnd(14)} ${d.formulaString.padEnd(18)} avg ${d.average.toFixed(3)}  mono ${d.monoisotopic.toFixed(4)}`);
 }
