@@ -8,6 +8,7 @@ const day = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', y
 export const displayDate = (iso: string) => day.format(new Date(iso));
 
 export const siteChanges = newestFirst(changeList.parse([
+  { date: '2026-12-23', note: 'Added cited notes to every record on origin, modifications, pharmacology and status.' },
   { date: '2026-12-23', note: 'Added dated histories to the atlas records and published the first sequence lesson.' },
   { date: '2026-12-22', note: 'Added receptor targets and half-life evidence to the atlas where sources were available.' },
   { date: '2026-12-13', note: 'Added 34 peptide records from UniProt and eight precursor families.' },

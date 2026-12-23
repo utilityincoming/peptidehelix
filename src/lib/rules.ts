@@ -65,6 +65,30 @@ export const RULES: Rule[] = [
     breakRecord: (r) => { r.note = 'unsourced remark'; },
   },
   {
+    id: 'unresolved-marker', title: 'Every marker in the notes resolves',
+    detail: 'A marker such as [2] must point to an entry in the reference list of its record, and the notes state how long that list is.',
+    edit: 'Marker [9] added to the status note',
+    breakRecord: (r) => { r.prose.status += ' [9]'; },
+  },
+  {
+    id: 'uncited-note', title: 'Every sentence in the notes has a marker',
+    detail: 'Origin, chemistry, pharmacology and status notes cite each sentence. What the sources do not say is written as a gap.',
+    edit: 'Markers removed from the first note',
+    breakRecord: (r) => { r.prose.why = r.prose.why.replace(/ \[\d+\]/g, ''); },
+  },
+  {
+    id: 'overlong-note', title: 'Notes stay within their word limits',
+    detail: 'Each note has a maximum length. A note that is too short fails too, unless it records a gap.',
+    edit: 'Status note repeated',
+    breakRecord: (r) => { r.prose.status += ` ${r.prose.status}`; },
+  },
+  {
+    id: 'missing-modification-note', title: 'Every modified position is explained',
+    detail: 'The notes cover each recorded modification and each non-standard residue, in position order.',
+    edit: 'Lys26 note deleted',
+    breakRecord: (r) => { r.prose.modifications = r.prose.modifications.filter((m: Draft) => m.position !== 26); },
+  },
+  {
     id: 'redundant-label', title: 'Family labels carry no redundant suffix',
     detail: 'A family is labelled "GHRH", not "GHRH peptides", and no two families share a label.',
     edit: 'Family relabelled "GHRH peptides"',
