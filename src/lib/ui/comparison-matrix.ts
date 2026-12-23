@@ -90,7 +90,10 @@ export function drawMatrix(container: HTMLElement, plates: Plate[], rows: Matrix
       const td = tr.insertCell();
       if (row.mono) td.className = 'font-mono';
       if (cell.differs) td.dataset.differs = '';
-      td.append(cell.text);
+      if (row.label === 'Structure') {
+        const model = document.getElementById('model-' + plates[i].slug) as HTMLTemplateElement;
+        td.append(model.content.querySelector('.structure-badge')!.cloneNode(true));
+      } else td.append(cell.text);
       const small = mixed && i > 0 ? (cell.differs ? cell.delta && `${cell.delta} vs reference` : 'Same as reference') : undefined;
       if (small) {
         const note = document.createElement('small');

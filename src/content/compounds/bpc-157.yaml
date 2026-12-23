@@ -1,6 +1,6 @@
 name: BPC-157
 title: "BPC-157 — sequence and cited properties | PeptideHelix"
-description: "A synthetic 15-residue pentadecapeptide. Sequence cited to PubChem, computed mass and charge, no deposited structure on file. Four prolines, free termini."
+description: "A synthetic 15-residue pentadecapeptide. Sequence cited to PubChem, computed mass and charge. No structure available. Four prolines, free termini."
 aliases: [Bepecin, PL 14736, PLD-116]
 class: Synthetic pentadecapeptide
 sequence: GEPPPGKPADDAGLV
@@ -56,8 +56,7 @@ references:
       Methods state the sequence Gly-Glu-Pro-Pro-Pro-Gly-Lys-Pro-Ala-Asp-Asp-Ala-Gly-Leu-Val, M.W. 1419.
 summary: >-
   BPC-157 is a synthetic linear peptide of 15 residues with free N- and C-termini.
-  Its sequence is proline-rich, with four prolines including a Pro-Pro-Pro run. No
-  experimental three-dimensional structure has been deposited.
+  Its sequence is proline-rich, with four prolines including a Pro-Pro-Pro run.
 todos:
   - >-
     The 1993 report introducing BPC (J Physiol Paris 1993;87:313-327, doi:10.1016/0928-4257(93)90038-u)

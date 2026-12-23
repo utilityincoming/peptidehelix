@@ -1,6 +1,6 @@
 name: Alpha-neoendorphin
 title: "Alpha-neoendorphin — sequence and properties | PeptideHelix"
-description: "A 10-residue PDYN 175–184 product. Cited sequence, computed mass and hydropathy, no deposited structure. Aligned with dynorphin A(1-17). UniProt P01213."
+description: "A 10-residue PDYN 175–184 product. Cited sequence, computed mass and hydropathy. Sequence only. Aligned with dynorphin A(1-17). UniProt P01213."
 aliases:
 - PDYN 175–184
 nativeHormone: true
@@ -25,7 +25,7 @@ family: prodynorphin
 structure:
   source: none
   sequenceOnly: true
-  note: Sequence record only. No matching chain verified in the UniProt precursor’s PDB links.
+  note: No matching chain verified in the UniProt precursor’s PDB links.
 helix:
   relevant: false
   note: No helical segment assigned in this sequence record.

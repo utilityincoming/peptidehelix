@@ -1,8 +1,7 @@
 ---
 import type { CompoundEntry, FamilyEntry } from '../lib/compounds';
-import { derive } from '../lib/compound';
+import { derive, structureLabel } from '../lib/compound';
 import { gravy, isoelectricPoint, netChargeAtPH } from '../lib/chem';
-import { structureLegend } from '../lib/ui/legend';
 import { platePath } from '../lib/ui/thumbnail';
 
 interface Props { plates: CompoundEntry[]; families: FamilyEntry[] }
@@ -16,7 +15,7 @@ const records = plates.map(({ id, data }) => {
     reference: family?.data.numbering?.reference === id,
     parent: data.derivedFrom?.slug,
     compared: data.comparedTo.map(r => r.slug),
-    source: structureLegend(data.structure), image: platePath(id),
+    source: structureLabel(data.structure), image: platePath(id),
     values: [d.average, netChargeAtPH(d.tokens, 7.4, d.charge), isoelectricPoint(d.tokens, d.charge), gravy(d.tokens)],
   };
 });

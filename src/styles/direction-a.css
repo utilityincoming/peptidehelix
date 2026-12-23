@@ -428,23 +428,6 @@ img, svg { max-width: 100%; }
   .plate-card:hover { transform: none; }
 }
 .plate-card:hover .plate-art img { opacity: 1; }
-.structure-tag {
-  grid-row: 3;
-  grid-column: 1 / -1;
-  margin-top: 8px;
-  align-self: end;
-  font-family: var(--font-sans);
-  font-style: normal;
-  font-weight: 500;
-  font-size: 11px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--muted);
-  background: transparent;
-  border-radius: 0;
-  padding: 0;
-}
-.structure-tag.deposited { background: transparent; color: var(--muted); }
 .plate-card :is(h3, h4) {
   grid-row: 4;
   grid-column: 1 / -1;

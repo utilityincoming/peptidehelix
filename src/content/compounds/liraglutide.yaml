@@ -55,7 +55,7 @@ structure:
   chain: A
   method: Solution NMR
   note: >-
-    Entry titled "Liraglutide"; the deposited polymer is the backbone only
+    Entry titled "Liraglutide"; the PDB polymer is the backbone only
     (HAEGTFTSDVSSYLEGQAAKEFIAWLVRGRG) with no palmitoyl-γGlu side chain on Lys26.
   citation:
     source: pdb

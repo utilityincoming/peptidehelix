@@ -27,7 +27,7 @@ structure:
   chain: P
   method: Cryo-EM, 2.1 Å, bound to GLP-1 receptor–Gs complex
   note: >-
-    The deposited peptide (chain P) is GLP-1(7-36)-NH2, not (7-37): it lacks Gly37 and
+    The PDB peptide (chain P) is GLP-1(7-36)-NH2, not (7-37): it lacks Gly37 and
     has a C-terminal amide. Residues 7-36 are otherwise identical.
   citation:
     source: doi

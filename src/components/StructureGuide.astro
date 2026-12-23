@@ -1,0 +1,12 @@
+---
+import StructureBadge from './StructureBadge.astro';
+---
+<section aria-labelledby="labels-h">
+    <h2 id="labels-h">How structures are labelled</h2>
+    <dl class="space-y-2">
+      <div><dt><StructureBadge state="experimental" pdb="{pdb}" size="sm" /></dt><dd class="text-muted">Coordinates determined by experiment and archived in the Protein Data Bank. If the PDB molecule differs from the compound (for example a missing side chain or a different terminus), the page says so.</dd></div>
+      <div><dt><StructureBadge state="predicted" model="{model}" confidence="{confidence}" size="sm" /></dt><dd class="text-muted">A computational model, named with its method and confidence. Predicted models are never shown as experimental and use a dashed badge.</dd></div>
+      <div><dt><StructureBadge state="sequence" size="sm" /></dt><dd class="text-muted">These plates use reviewed human UniProt peptide features. Check the accession, sequence version, precursor range and terminal annotations in the references. No matching chain was verified among the precursor’s UniProt PDB links. Partial structures on other plates show only resolved residues. Formula and mass refer to the stated sequence and listed modifications.</dd></div>
+      <div><dt><StructureBadge state="none" size="sm" /></dt><dd class="text-muted">No experimental entry was found and no prediction is published here.</dd></div>
+    </dl>
+  </section>

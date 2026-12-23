@@ -1,4 +1,5 @@
 ---
+import StructureGuide from '../components/StructureGuide.astro';
 import Base from '../layouts/Base.astro';
 import { DATA_LICENSE, SITE_URL } from '../lib/seo/site';
 ---
@@ -41,5 +42,6 @@ import { DATA_LICENSE, SITE_URL } from '../lib/seo/site';
       <h2 id="provenance-h" class="text-xl font-semibold mb-2">Data provenance</h2>
       <p>The <a href="/methodology">methodology page</a> lists the checks that fail the build, how structures are labelled, how properties are computed, and the known data gaps. The <a href="/changelog">changelog</a> shows the latest verification run.</p>
     </section>
+    <StructureGuide />
   </article>
 </Base>

@@ -5,7 +5,8 @@ import AlignmentTable from '../../components/AlignmentTable.astro';
 import CitationLink from '../../components/CitationLink.astro';
 import Formula from '../../components/Formula.astro';
 import ModificationTable from '../../components/ModificationTable.astro';
-import ProvenanceBadge from '../../components/ProvenanceBadge.astro';
+import { structureProps } from '../../lib/structure';
+import StructureBadge from '../../components/StructureBadge.astro';
 import { allCompounds, type CompoundEntry } from '../../lib/compounds';
 import { comparisonPath, comparisons, type Comparison } from '../../lib/compare';
 import { alignFamily, NW_LABEL } from '../../lib/align';
@@ -137,8 +138,8 @@ const rows: { label: string; a: string; b: string; mono?: boolean }[] = [
             </tr>
             <tr class="border-t border-rule">
               <th scope="row" class="px-3 py-2 text-left font-normal text-muted">Structure</th>
-              <td class="px-3 py-2"><ProvenanceBadge structure={a.data.structure} /></td>
-              <td class="px-3 py-2"><ProvenanceBadge structure={b.data.structure} /></td>
+              <td class="px-3 py-2"><StructureBadge {...structureProps(a.data.structure)} size="sm" /></td>
+              <td class="px-3 py-2"><StructureBadge {...structureProps(b.data.structure)} size="sm" /></td>
             </tr>
           </tbody>
         </table>

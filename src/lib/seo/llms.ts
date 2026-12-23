@@ -1,6 +1,7 @@
 import type { CompoundEntry, FamilyEntry } from '../compounds';
 import { familyMembers } from '../family-order';
 import { classes } from '../classes';
+import { LABEL, states } from '../structure';
 import { derive, structureLabel } from '../compound';
 import { plateLabel } from '../plate';
 import { comparisonPath, comparisons } from '../compare';
@@ -32,7 +33,7 @@ const HEADER = (all: CompoundEntry[]) => [
   '',
   `> ${SITE_DESCRIPTION}`,
   '',
-  `${SITE_NAME} covers chemistry and structure: sequences, modifications, formulas, masses, experimental or predicted 3D structures and residue-level properties, plus receptor targets and reported half-lives where a primary source gives them. Every sequence, structure, formula, cited mass and pharmacology value links to its primary source (UniProt, PubChem, PDB, FDA labels, DOI/PMID). Structures are labelled "Experimental (PDB id)", "Predicted (model, confidence)", "Sequence only" (no verified match in precursor PDB links) or "No structure available". ${DISCLAIMER}`,
+  `${SITE_NAME} covers chemistry and structure: sequences, modifications, formulas, masses, experimental or predicted 3D structures and residue-level properties, plus receptor targets and reported half-lives where a primary source gives them. Every sequence, structure, formula, cited mass and pharmacology value links to its primary source (UniProt, PubChem, PDB, FDA labels, DOI/PMID). Structure labels: ${states.map(state => LABEL[state]).join(' · ')}. ${DISCLAIMER}`,
   '',
   `The reference currently has ${all.length} compounds. Data and text are licensed under ${DATA_LICENSE.name} (${DATA_LICENSE.url}); credit ${SITE_NAME}.`,
 ];
