@@ -14,6 +14,10 @@ export function plateLabel(n: number, style: 'stamp' | 'prose' = 'prose'): strin
   return style === 'stamp' ? `No.${plateDigits(n)}` : `Plate ${plateDigits(n)}`;
 }
 
+/** Alt text for a compound's link-preview image: "Plate 012 · Semaglutide". */
+export const plateAlt = (c: { plate?: number; name: string }): string =>
+  c.plate === undefined ? c.name : `${plateLabel(c.plate)} · ${c.name}`;
+
 export interface PlateLock { plates: Record<string, string> }
 
 /**

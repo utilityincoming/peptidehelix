@@ -10,7 +10,7 @@ const rows = trials.flatMap((trial) => trial.compounds.map((slug) => {
   return { trial, entry };
 }));
 ---
-<Base title="Trial registry cross-links" description="ClinicalTrials.gov records that name a compound in the PeptideHelix atlas, with registry status and phase." path="/trials"
+<Base title="Trial registry cross-links | PeptideHelix" description="ClinicalTrials.gov records that name a compound in the PeptideHelix atlas. Each row links the registry identifier to the compound record it mentions." path="/trials"
   breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Trials', path: '/trials' }]}>
   <article class="max-w-3xl">
     <h1 class="text-3xl font-bold">Trials</h1>

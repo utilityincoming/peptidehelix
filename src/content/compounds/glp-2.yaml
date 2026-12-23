@@ -1,4 +1,6 @@
 name: GLP-2 (human)
+title: "GLP-2 (human) — sequence, structure, data | PeptideHelix"
+description: "The native 33-residue intestinal peptide, proglucagon 126–158. PDB 7D68 structure, with the conflicting 34-residue PubChem synonym recorded as a gap."
 aliases: [Glucagon-like peptide 2, "GLP-2(1-33)", "Proglucagon (126-158)"]
 nativeHormone: true
 class: Native intestinal peptide (proglucagon-derived)

@@ -15,7 +15,7 @@
     "check:ruo": "tsx scripts/check-ruo.ts",
     "prebuild": "npm run brand && npm run backbones && npm run check:data && npm run lint:scope",
     "build": "astro build",
-    "postbuild": "npm run lint:scope:dist && npm run check:seo && npm run check:ruo",
+    "postbuild": "npm run lint:scope:dist && npm run check:seo && npm run check:meta && npm run check:ruo",
     "preview": "astro preview",
     "serve:dist": "tsx scripts/serve-dist.mjs",
     "screenshots": "tsx scripts/screenshots.ts",
@@ -23,7 +23,8 @@
     "brand": "tsx scripts/brand-icons.ts",
     "backbones": "tsx scripts/backbone-svg.ts",
     "lighthouse": "tsx scripts/lighthouse-budget.ts",
-    "check:seo": "tsx scripts/check-seo-dist.ts"
+    "check:seo": "tsx scripts/check-seo-dist.ts",
+    "check:meta": "tsx scripts/check-meta.ts"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",

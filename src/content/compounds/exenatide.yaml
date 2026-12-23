@@ -1,4 +1,6 @@
 name: Exenatide
+title: "Exenatide — sequence, structure, cited data | PeptideHelix"
+description: "A 39-residue GLP-1 receptor agonist from Heloderma suspectum. PDB 1JRJ structure and a note that it is not a GLP-1 derivative. C-terminal Ser39 amide."
 aliases: [Exendin-4, AC2993]
 class: Incretin analog (GLP-1 receptor agonist from Heloderma suspectum)
 sequence: HGEGTFTSDLSKQMEEEAVRLFIEWLKNGGPSSGAPPPS

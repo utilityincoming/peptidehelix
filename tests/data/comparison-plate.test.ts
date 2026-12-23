@@ -3,7 +3,7 @@ import { parse } from 'yaml';
 import { describe, expect, it } from 'vitest';
 import { derive } from '../../src/lib/compound';
 import type { CompoundEntry } from '../../src/lib/compounds';
-import { alignedRows, citeLine, comparisonCopy, lipidLinker, sideProperties } from '../../src/lib/plate/compare';
+import { alignedRows, citeLine, lipidLinker, sideProperties } from '../../src/lib/plate/compare';
 import { buildChargeChart, buildResidues, registryIdentifiers, segmentWheels } from '../../src/lib/plate/model';
 import { projectCa, retrievalDate } from '../../src/lib/plate/trace';
 import type { Compound } from '../../src/lib/schema';
@@ -90,10 +90,6 @@ describe('retatrutide vs tirzepatide', () => {
       tirz.retrieved!,
     );
     expect(line).toBe(`Retatrutide (Plate 016) and Tirzepatide (Plate 017). PeptideHelix. Retrieved ${tirz.retrieved}.`);
-    const copy = comparisonCopy('Tirzepatide', 'Retatrutide');
-    expect(copy.meta).toContain('Retatrutide and Tirzepatide side by side');
-    expect(copy.og).not.toContain(copy.meta);
-    expect(new Set(Object.values(copy)).size).toBe(4);
   });
 
   it('says which tirzepatide residues are missing from 7FIM', () => {

@@ -1,4 +1,6 @@
 name: Semaglutide
+title: "Semaglutide — sequence, structure, cited data | PeptideHelix"
+description: "A 31-residue lipidated GLP-1 analog. Aib8 and Arg34 substitutions, Lys26 side chain, PDB 4ZGM structure, charge and pI curves. Formula C187H291N45O59."
 aliases: [NN9535, NNC 0113-0217]
 class: Incretin analog (lipidated GLP-1 analog)
 sequence: H[Aib]EGTFTSDVSSYLEGQAAKEFIAWLVRGRG

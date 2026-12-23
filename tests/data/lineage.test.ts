@@ -5,7 +5,7 @@ import { compoundSchema } from '../../src/lib/schema';
 const cite = { source: 'other' as const, id: 'test', url: 'https://example.org/' };
 const mk = (sequence: string, mods: object[] = [], start = 1) =>
   compoundSchema.parse({
-    name: 'x', class: 'x', sequence, sequenceCitation: cite, numbering: { start }, modifications: mods,
+    name: 'x', title: 'x', description: 'x', class: 'x', sequence, sequenceCitation: cite, numbering: { start }, modifications: mods,
     structure: { source: 'none' }, helix: { relevant: false, note: 'x' }, references: [cite], summary: 'x',
   });
 

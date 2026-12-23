@@ -1,0 +1,27 @@
+---
+/**
+ * The one place that writes a page's title, description and image alt text. Every slot is filled
+ * from the props, which are all required, so no page can fall back to shared wording.
+ * scripts/check-meta.ts checks the result in every built page.
+ */
+interface Props {
+  title: string;
+  description: string;
+  imageAlt: string;
+  /** Absolute URL of this page. */
+  canonical: string;
+  /** og:type */
+  type: 'website' | 'article';
+}
+const { title, description, imageAlt, canonical, type } = Astro.props;
+---
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+<meta property="og:type" content={type} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:image:alt" content={imageAlt} />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image:alt" content={imageAlt} />

@@ -1,4 +1,5 @@
-# Fails on main when a prose rule of severity "error" is hit.
+# Fails on main when a prose rule of severity "error" is hit, or when a built page's title or
+# description breaks a rule in scripts/check-meta.ts.
 name: RUO prose gate
 
 on:
@@ -12,6 +13,8 @@ on:
       - 'ruo.rules.json'
       - 'scope-allowlist.json'
       - 'scripts/check-prose.ts'
+      - 'scripts/check-meta.ts'
+      - 'src/lib/**'
       - '.github/workflows/ruo-gate.yml'
 
 permissions:
@@ -38,3 +41,21 @@ jobs:
       - name: Summarise
         if: always()
         run: if [ -f "$RUNNER_TEMP/ruo.md" ]; then cat "$RUNNER_TEMP/ruo.md" >> "$GITHUB_STEP_SUMMARY"; fi
+
+  meta:
+    name: Titles and descriptions (blocking)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # The check reads the built pages. The build runs it too, through postbuild.
+      - run: npx astro build
+      - name: Check titles and descriptions
+        run: npm run check:meta

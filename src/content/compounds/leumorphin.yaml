@@ -1,4 +1,6 @@
 name: Leumorphin
+title: "Leumorphin — sequence and cited properties | PeptideHelix"
+description: "A 29-residue PDYN 226–254 product, sequence only. Carries rimorphin as its N-terminal thirteen residues, with computed pI, charge and hydropathy."
 aliases:
 - PDYN 226–254
 nativeHormone: true

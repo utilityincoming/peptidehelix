@@ -1,4 +1,6 @@
 name: Rimorphin
+title: "Rimorphin — sequence and cited properties | PeptideHelix"
+description: "A 13-residue PDYN 226–238 product, sequence only. Shares its whole length with leumorphin's N-terminus and is aligned against dynorphin A(1-17)."
 aliases:
 - PDYN 226–238
 nativeHormone: true

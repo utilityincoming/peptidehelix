@@ -8,7 +8,7 @@ import { structureFile } from '../../src/lib/compound';
 const load = (s: string) => compoundSchema.parse(parse(readFileSync(`src/content/compounds/${s}.yaml`, 'utf8')));
 const cite = { source: 'other' as const, id: 't', url: 'https://example.org/' };
 const mk = (sequence: string, start = 1) => compoundSchema.parse({
-  name: sequence, class: 'x', sequence, sequenceCitation: cite, numbering: { start },
+  name: sequence, title: 'x', description: 'x', class: 'x', sequence, sequenceCitation: cite, numbering: { start },
   structure: { source: 'none' }, helix: { relevant: false, note: 'x' }, references: [cite], summary: 'x',
 });
 

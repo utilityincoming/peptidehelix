@@ -1,4 +1,6 @@
 name: Taspoglutide
+title: "Taspoglutide — sequence and cited properties | PeptideHelix"
+description: "A 30-residue GLP-1 analog with two Aib substitutions at positions 8 and 35. No deposited structure and no regulatory label to cross-check the sequence."
 aliases: [BIM-51077, R1583, Ro-5073031]
 class: Incretin analog (Aib-substituted GLP-1 analog)
 sequence: H[Aib]EGTFTSDVSSYLEGQAAKEFIAWLVK[Aib]R

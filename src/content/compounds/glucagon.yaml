@@ -1,4 +1,6 @@
 name: Glucagon (human)
+title: "Glucagon (human) — sequence, structure, data | PeptideHelix"
+description: "The native 29-residue pancreatic hormone, proglucagon 33–61. PDB 6LMK structure and the oxyntomodulin extension compared. All 29 residues are modelled."
 aliases: ["Proglucagon (33-61)", Hyperglycemic-glycogenolytic factor]
 nativeHormone: true
 class: Native pancreatic hormone (proglucagon-derived)

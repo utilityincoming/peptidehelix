@@ -7,7 +7,9 @@ import HelicalWheel from '../../components/HelicalWheel.astro';
 import CitationLink from '../../components/CitationLink.astro';
 import PlateBadge from '../../components/PlateBadge.astro';
 import { allCompounds, type CompoundEntry } from '../../lib/compounds';
-import { derive, structureFile } from '../../lib/compound';
+import { derive, structureFile, structureLabel } from '../../lib/compound';
+import { plateAlt } from '../../lib/plate';
+import { fitDescription, pageTitle } from '../../lib/seo/meta';
 import { platePath, thumbnailAlt } from '../../lib/ui/thumbnail';
 
 export async function getStaticPaths() {
@@ -20,8 +22,13 @@ const d = derive(c);
 const s = c.structure;
 const src = structureFile(s);
 const showWheel = c.helix.relevant && d.tokens.length <= 36;
+const description = fitDescription(`Embeddable view of ${c.name}, ${d.tokens.length} residues. ${structureLabel(s)}.`, [
+  'Shows the provenance label, the source citation and a link to the full record.',
+  'Shows the provenance label and a link to the full record.',
+  'Shows the provenance label, the source citation, the disclaimer and a link to the full record.',
+]);
 ---
-<Embed title={c.name} canonicalPath={`/compounds/${entry.id}`}>
+<Embed title={pageTitle(`${c.name}: embed view`)} description={description} imageAlt={plateAlt(c)} slug={entry.id}>
   <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
     <h1 class="text-lg font-semibold">
       <a href={`/compounds/${entry.id}`} target="_blank" rel="noopener" class="no-underline text-ink">{c.name}</a>

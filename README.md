@@ -17,6 +17,7 @@ Astro (static) + TypeScript + Tailwind, deployed on Vercel.
 | `npm run check:data` | Strict schema + cross-record checks; warns on >0.05% mass deviation |
 | `npm run lint:scope` | Banned-term compliance scan (see `scripts/scope-terms.ts`, `scope-allowlist.json`) |
 | `npm run check:prose` | Advisory prose report; add `-- --mode=block` to exit 1 on errors |
+| `npm run check:meta` | Titles and descriptions of the built pages: length, presence, no repeats (needs `dist/`) |
 | `npm run build` | Runs `check:data` and `lint:scope`, builds, then scope-lints the generated HTML |
 | `npm run serve:dist` | Serve `dist/` with the `vercel.json` headers (CSP) for local testing (port: `npm run serve:dist -- 5000`) |
 | `npx tsx scripts/fetch-structures.ts` | Re-extract PDB chains into `public/structures/` after data changes |
@@ -32,7 +33,7 @@ Astro (static) + TypeScript + Tailwind, deployed on Vercel.
 
 ## Adding a compound
 
-1. Add `src/content/compounds/<slug>.yaml`. Every sequence, modification, structure and cited mass needs a citation; anything you cannot cite goes in `todos`.
+1. Add `src/content/compounds/<slug>.yaml`, with a `title` and `description` for search results. Every sequence, modification, structure and cited mass needs a citation; anything you cannot cite goes in `todos`.
 2. If it has a PDB structure, run `npx tsx scripts/fetch-structures.ts` and commit the new file in `public/structures/`.
 3. `npm run build` must pass.
 
@@ -46,7 +47,7 @@ credit PeptideHelix. This does not cover the code, the name and mark, or the cit
 `/embed/[slug]` is a minimal frameable view (provenance badge, lazy 3D viewer or 2D fallback,
 disclaimer, link back). It is the only route `vercel.json` lets other sites frame
 (`frame-ancestors *`); every other page sends `frame-ancestors 'none'` and `X-Frame-Options: DENY`.
-Embed pages are `noindex`, canonicalised to the compound page, and excluded from the sitemap.
+Embed pages are `noindex`, link to the compound page, and excluded from the sitemap.
 Each compound page shows copy-ready iframe code (560×500, which fits the disclaimer down to 360 px wide).
 
 ## Analytics

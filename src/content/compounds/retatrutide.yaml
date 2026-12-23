@@ -1,4 +1,6 @@
 name: Retatrutide
+title: "Retatrutide — sequence, structure, cited data | PeptideHelix"
+description: "A 39-residue investigational GIP-based triagonist. α-methyl-Leu13, PDB 8YW3 structure, and the KEGG conflict noted in full. Read the note under Methodology."
 aliases: [LY3437943]
 class: Incretin analog (investigational; lipidated GIP-based GIP/GLP-1/glucagon receptor agonist)
 sequence: Y[Aib]QGTFTSDYSI[aMeL]LDKKAQ[Aib]AFIEYLLEGGPSSGAPPPS

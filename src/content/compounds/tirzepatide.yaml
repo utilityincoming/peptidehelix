@@ -1,4 +1,6 @@
 name: Tirzepatide
+title: "Tirzepatide — sequence, structure, cited data | PeptideHelix"
+description: "A 39-residue lipidated GIP-based peptide. Residue-level properties, PDB 7FIM structure, modification table and cited mass. Aib at positions 2 and 13."
 aliases: [LY3298176]
 class: Incretin analog (lipidated GIP-based dual GIP/GLP-1 receptor agonist)
 sequence: Y[Aib]EGTFTSDYSI[Aib]LDKIAQKAFVQWLIAGGPSSGAPPPS

@@ -1,4 +1,6 @@
 name: Oxyntomodulin (human)
+title: "Oxyntomodulin (human) — sequence, structure | PeptideHelix"
+description: "A 37-residue proglucagon-derived peptide: glucagon plus eight residues. PDB 9N0E structure, with the conflicting PubChem records documented in full."
 aliases: [Glucagon-37, OXM]
 nativeHormone: true
 class: Native peptide (proglucagon-derived)

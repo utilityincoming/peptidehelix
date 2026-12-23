@@ -1,16 +1,17 @@
 ---
 import '../styles/global.css';
+import Seo from '../components/Seo.astro';
 import { DISCLAIMER } from '../lib/seo/site';
 
 /**
  * Minimal layout for /embed/* pages, which are designed to be framed by other
  * sites (vercel.json gives /embed/* a CSP with frame-ancestors *). No site
- * navigation; not indexed. No canonical tag: noindex and a cross-page canonical are conflicting
- * signals; the visible footer link already points at the full compound page.
+ * navigation; not indexed. The canonical is the embed's own URL: noindex and a cross-page canonical
+ * are conflicting signals, and the visible footer link already points at the full compound page.
  */
-interface Props { title: string; canonicalPath: string }
-const { title, canonicalPath } = Astro.props;
-const canonical = new URL(canonicalPath, Astro.site).href;
+interface Props { title: string; description: string; imageAlt: string; slug: string }
+const { title, description, imageAlt, slug } = Astro.props;
+const fullPage = new URL(`/compounds/${slug}`, Astro.site).href;
 const analytics = import.meta.env.PROD && process.env.VERCEL === '1';
 ---
 <!doctype html>
@@ -18,9 +19,9 @@ const analytics = import.meta.env.PROD && process.env.VERCEL === '1';
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title} · PeptideHelix</title>
+    <Seo title={title} description={description} imageAlt={imageAlt} canonical={new URL(`/embed/${slug}`, Astro.site).href} type="website" />
+    <meta property="og:image" content={new URL(`/og/${slug}.png`, Astro.site).href} />
     <meta name="robots" content="noindex" />
-    <meta name="description" content={`Embeddable structure view of ${title} from PeptideHelix.`} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     {analytics && <script is:inline defer src="/_vercel/insights/script.js" />}
   </head>
@@ -30,7 +31,7 @@ const analytics = import.meta.env.PROD && process.env.VERCEL === '1';
     </main>
     <footer class="px-3 pb-3 text-xs text-muted flex flex-wrap justify-between gap-2">
       <p>{DISCLAIMER}</p>
-      <p><a href={canonical} target="_blank" rel="noopener">View on PeptideHelix</a></p>
+      <p><a href={fullPage} target="_blank" rel="noopener">View on PeptideHelix</a></p>
     </footer>
   </body>
 </html>

@@ -3,17 +3,18 @@ import '../styles/global.css';
 import inter from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 import Footer from '../components/Footer.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Seo from '../components/Seo.astro';
 import WorkbenchNav from '../components/WorkbenchNav.astro';
 import { breadcrumbNode, graph, organizationNode, serializeJsonLd, webPageNode, websiteNode, type Crumb, type PageNodeInput } from '../lib/seo/jsonld';
-import { SITE_NAME } from '../lib/seo/site';
 
 interface Props {
+  /** The complete <title>, site name included. */
   title: string;
   description: string;
   /** Path for canonical URL and OG, e.g. "/compounds/glp-1". */
   path: string;
   ogImage?: string;
-  /** Alt text for the OG image. */
+  /** Alt text for the OG image. Defaults to the page's own title. */
   ogImageAlt?: string;
   /** Page-specific JSON-LD nodes, added to the page's @graph after Organization, WebSite and WebPage. */
   jsonLd?: Record<string, unknown>[];
@@ -30,30 +31,24 @@ interface Props {
   noindex?: boolean;
   /** How many top-level sheets this page numbers, as "001 / N". */
   folioTotal?: number;
-  /** When set, these differ from `description`, which stays the one canonical sentence. */
-  ogDescription?: string;
-  twitterDescription?: string;
+  /** Description of the page node in JSON-LD, when it differs from `description`. */
   ldDescription?: string;
 }
 const {
-  title, description, path, ogImage = '/og/default.png', ogImageAlt, jsonLd = [], pageType = 'WebPage',
+  title, description, path, ogImage = '/og/default.png', ogImageAlt = title, jsonLd = [], pageType = 'WebPage',
   mainEntityId, aboutIds, dateModified, breadcrumbs, noindex = false,
-  ogDescription, twitterDescription, ldDescription, folioTotal,
+  ldDescription, folioTotal,
 } = Astro.props;
 const folio = folioTotal ? String(folioTotal) : '1';
-const ogText = ogDescription ?? description;
-const twitterText = twitterDescription ?? description;
 const ldText = ldDescription ?? description;
 const canonical = new URL(path, Astro.site).href;
 const ogUrl = new URL(ogImage, Astro.site).href;
-const fullTitle = path === '/' ? title : `${title} · PeptideHelix`;
 // Vercel Web Analytics: same-origin script (CSP script-src 'self'), only in Vercel builds.
 const analytics = import.meta.env.PROD && process.env.VERCEL === '1';
-const imageAlt = ogImageAlt ?? `${SITE_NAME}: ${title}`;
 const ld = noindex ? null : graph([
   organizationNode(),
   websiteNode(),
-  webPageNode({ type: pageType, url: canonical, name: fullTitle, description: ldText, image: ogUrl, hasBreadcrumb: !!breadcrumbs, mainEntityId, aboutIds, dateModified }),
+  webPageNode({ type: pageType, url: canonical, name: title, description: ldText, image: ogUrl, hasBreadcrumb: !!breadcrumbs, mainEntityId, aboutIds, dateModified }),
   ...(breadcrumbs ? [breadcrumbNode(canonical, breadcrumbs)] : []),
   ...jsonLd,
 ]);
@@ -64,31 +59,22 @@ const ld = noindex ? null : graph([
     <link rel="preload" href={inter} as="font" type="font/woff2" crossorigin />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{fullTitle}</title>
-    <meta name="description" content={description} />
+    <Seo title={title} description={description} imageAlt={ogImageAlt} canonical={canonical} type="website" />
     {noindex && <meta name="robots" content="noindex" />}
-    <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#15171c" media="(prefers-color-scheme: dark)" />
-    <meta property="og:type" content="website" />
     <meta property="og:site_name" content="PeptideHelix" />
     <meta property="og:locale" content="en_US" />
-    <meta property="og:title" content={fullTitle} />
-    <meta property="og:description" content={ogText} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogUrl} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={imageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={fullTitle} />
-    <meta name="twitter:description" content={twitterText} />
     <meta name="twitter:image" content={ogUrl} />
-    <meta name="twitter:image:alt" content={imageAlt} />
     <link rel="alternate" type="text/markdown" href="/llms.txt" title="PeptideHelix overview for language models" />
     <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="PeptideHelix records" />
     {analytics && <script is:inline defer src="/_vercel/insights/script.js" />}
