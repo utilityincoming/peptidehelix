@@ -5,6 +5,16 @@ aliases: ["Proglucagon (33-61)", Hyperglycemic-glycogenolytic factor]
 nativeHormone: true
 class: Native pancreatic hormone (proglucagon-derived)
 sequence: HSQGTFTSDYSKYLDSRRAQDFVQWLMNT
+lastUpdated: "2026-12-23"
+changes:
+  - date: "2026-12-23"
+    note: "Added a record-specific page title and description."
+  - date: "2026-12-22"
+    note: "Added source quotations for receptor and half-life data."
+  - date: "2026-12-10"
+    note: "Added cited receptor targets and half-life data."
+  - date: "2026-12-09"
+    note: "Added the sequence and PDB 6LMK chain E."
 sequenceCitation:
   source: uniprot
   id: P01275

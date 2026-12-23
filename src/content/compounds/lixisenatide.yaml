@@ -4,6 +4,16 @@ description: "A 44-residue exendin-4 analog with a six-lysine C-terminal extensi
 aliases: [AVE0010, ZP10A]
 class: Incretin analog (exendin-4 analog)
 sequence: HGEGTFTSDLSKQMEEEAVRLFIEWLKNGGPSSGAPPSKKKKKK
+lastUpdated: "2026-12-23"
+changes:
+  - date: "2026-12-23"
+    note: "Added a record-specific page title and description."
+  - date: "2026-12-22"
+    note: "Added source quotations for receptor and half-life data."
+  - date: "2026-12-10"
+    note: "Added cited receptor targets and half-life data."
+  - date: "2026-12-08"
+    note: "Added the peptide sequence and its primary sources."
 sequenceCitation:
   source: pubchem
   id: CID 90472060

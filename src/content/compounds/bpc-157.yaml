@@ -4,6 +4,14 @@ description: "A synthetic 15-residue pentadecapeptide. Sequence cited to PubChem
 aliases: [Bepecin, PL 14736, PLD-116]
 class: Synthetic pentadecapeptide
 sequence: GEPPPGKPADDAGLV
+lastUpdated: "2026-12-23"
+changes:
+  - date: "2026-12-23"
+    note: "Added a record-specific page title and description."
+  - date: "2026-12-22"
+    note: "Added cited half-life data."
+  - date: "2026-12-08"
+    note: "Added the peptide sequence and its primary sources."
 sequenceCitation:
   source: pubchem
   id: CID 9941957

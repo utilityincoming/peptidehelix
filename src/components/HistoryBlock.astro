@@ -1,0 +1,22 @@
+---
+import { newestFirst, historyLabel, displayDate, type HistoryId } from '../lib/history';
+import type { Compound } from '../lib/schema';
+interface Props { id: HistoryId; changes: Compound['changes'] }
+const { id, changes } = Astro.props;
+---
+<details id={id} class="change-history">
+  <summary>{historyLabel(id)}</summary>
+  <ol>
+    {newestFirst(changes).map(({ date, note }) => (
+      <li><time datetime={date}>{displayDate(date)}</time><span>{note}</span></li>
+    ))}
+  </ol>
+</details>
+<style>
+  .change-history { margin-block-start: 2rem; scroll-margin-block-start: 5rem; }
+  summary { cursor: pointer; padding-block: .75rem; }
+  summary, li { border-block-start: 1px solid var(--rule-hair); }
+  li { display: grid; grid-template-columns: max-content 1fr; gap: 1rem; padding-block: .75rem; }
+  li > span { font-family: var(--font-serif); }
+  time { font: 400 11px/1.6 var(--font-mono); padding-top: .2rem; }
+</style>

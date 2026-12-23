@@ -93,7 +93,15 @@ export const citedMass = z.strictObject({
   citation,
 });
 
+export const changeList = z.array(z.strictObject({
+  date: z.iso.date(),
+  note: z.string().trim().min(1).max(120),
+})).min(1);
+
 export const compoundSchema = z.strictObject({
+  factChecked: z.iso.date().optional(),
+  lastUpdated: z.iso.date().refine(date => date <= new Date().toISOString().slice(0, 10), 'lastUpdated cannot be in the future'),
+  changes: changeList,
   name: z.string(),
   /** The page's complete <title>. Length is checked by scripts/check-meta.ts. */
   title: z.string().min(1),
@@ -130,6 +138,8 @@ export const compoundSchema = z.strictObject({
   summary: z.string(),
   todos: z.array(z.string()).default([]),
   commerce: commerceSchema.optional(),
+}).refine(c => !c.factChecked || c.lastUpdated >= c.factChecked, {
+  path: ['lastUpdated'], message: 'lastUpdated must be on or after factChecked',
 });
 
 export type Compound = z.infer<typeof compoundSchema>;

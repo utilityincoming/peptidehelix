@@ -6,6 +6,14 @@ aliases:
 - NPVF 56–92
 nativeHormone: true
 sequence: SLNFEELKDWGPKNVIKMSTPAVNKMPHSFANLPLRF
+lastUpdated: "2026-12-23"
+changes:
+  - date: "2026-12-23"
+    note: "Added a record-specific page title and description."
+  - date: "2026-12-22"
+    note: "Documented gaps in the evidence for receptor targets and half-life."
+  - date: "2026-12-13"
+    note: "Added the peptide sequence from UniProt Q9HCQ7."
 sequenceCitation:
   source: uniprot
   id: Q9HCQ7

@@ -4,6 +4,16 @@ description: "A 31-residue lipidated GLP-1 analog. PDB 4APD structure, Lys26 sid
 aliases: [NN2211]
 class: Incretin analog (lipidated GLP-1 analog)
 sequence: HAEGTFTSDVSSYLEGQAAKEFIAWLVRGRG
+lastUpdated: "2026-12-23"
+changes:
+  - date: "2026-12-23"
+    note: "Added a record-specific page title and description."
+  - date: "2026-12-22"
+    note: "Added source quotations for receptor and half-life data."
+  - date: "2026-12-10"
+    note: "Added cited receptor targets and half-life data."
+  - date: "2026-12-08"
+    note: "Added the sequence and PDB 4APD chain A."
 sequenceCitation:
   source: pubchem
   id: CID 16134956

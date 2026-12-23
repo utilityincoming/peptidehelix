@@ -5,6 +5,16 @@ aliases: [Glucose-dependent insulinotropic polypeptide, Gastric inhibitory polyp
 nativeHormone: true
 class: Native incretin hormone
 sequence: YAEGTFISDYSIAMDKIHQQDFVNWLLAQKGKKNDWKHNITQ
+lastUpdated: "2026-12-23"
+changes:
+  - date: "2026-12-23"
+    note: "Added a record-specific page title and description."
+  - date: "2026-12-22"
+    note: "Clarified the half-life evidence for intact GIP and its metabolite."
+  - date: "2026-12-10"
+    note: "Added cited receptor targets and half-life data."
+  - date: "2026-12-08"
+    note: "Added the sequence and PDB 2QKH chain B."
 sequenceCitation:
   source: uniprot
   id: P09681

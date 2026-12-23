@@ -4,6 +4,16 @@ description: "A 29-residue N-terminal GHRH fragment, amidated. PDB 7CZ5, the sha
 aliases: ["GRF(1-29) amide", "Somatorelin(1-29)", GRF 1-29]
 class: GHRH analog (N-terminal fragment)
 sequence: YADAIFTNSYRKVLGQLSARKLLQDIMSR
+lastUpdated: "2026-12-23"
+changes:
+  - date: "2026-12-23"
+    note: "Added a record-specific page title and description."
+  - date: "2026-12-22"
+    note: "Corrected the evidence for receptor binding."
+  - date: "2026-12-10"
+    note: "Added cited receptor targets and half-life data."
+  - date: "2026-12-08"
+    note: "Added the peptide sequence and its primary sources."
 sequenceCitation:
   source: pubchem
   id: CID 16132413

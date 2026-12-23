@@ -54,6 +54,13 @@ for (const file of pages) {
   const rel = relative(dist, file).split(sep).join('/').replace(/\.html$/, '');
   const url = rel === 'index' ? `${SITE}/` : `${SITE}/${rel}`;
   const html = readFileSync(file, 'utf8');
+  const history = rel.startsWith('compounds/') ? 'record-history' : ['index', 'about'].includes(rel) ? 'site-history' : null;
+  if (history) {
+    const blocks = [...html.matchAll(/<details\b[^>]*>/g)].filter(([tag]) => tag.includes(`id="${history}"`));
+    if (!html.includes(`href="#${history}"`) || blocks.length !== 1 || /\sopen\b/.test(blocks[0][0])) {
+      fail(`${rel}: expected a local link to one collapsed #${history} block`);
+    }
+  }
   const noindex = /<meta name="robots" content="[^"]*noindex/.test(html);
   const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
   builtUrls.add(url);

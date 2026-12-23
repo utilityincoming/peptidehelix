@@ -4,6 +4,16 @@ description: "A 33-residue GLP-2 analog with a Gly2 substitution. No structure; 
 aliases: ["[Gly2]GLP-2", ALX-0600]
 class: GLP-2 analog
 sequence: HGDGSFSDEMNTILDNLAARDFINWLIQTKITD
+lastUpdated: "2026-12-23"
+changes:
+  - date: "2026-12-23"
+    note: "Added a record-specific page title and description."
+  - date: "2026-12-22"
+    note: "Added source quotations for receptor and half-life data."
+  - date: "2026-12-10"
+    note: "Added cited receptor targets and half-life data."
+  - date: "2026-12-09"
+    note: "Added the peptide sequence and its primary sources."
 sequenceCitation:
   source: fda-label
   id: Gattex label, set ID 66b69c1e-b25c-44d3-b5ff-1c1de9a516fa

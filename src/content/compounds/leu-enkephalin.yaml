@@ -5,6 +5,16 @@ aliases:
 - PDYN 175–179
 nativeHormone: true
 sequence: YGGFL
+lastUpdated: "2026-12-23"
+changes:
+  - date: "2026-12-23"
+    note: "Added a record-specific page title and description."
+  - date: "2026-12-22"
+    note: "Added cited receptor targets and half-life data."
+  - date: "2026-12-13"
+    note: "Linked PDB 5E3A chain B to the sequence."
+  - date: "2026-12-13"
+    note: "Added the peptide sequence from UniProt P01213."
 sequenceCitation:
   source: uniprot
   id: P01213

@@ -5,6 +5,16 @@ aliases: [Somatoliberin, Growth hormone-releasing hormone, GRF, Somatorelin, "GH
 nativeHormone: true
 class: Native releasing hormone
 sequence: YADAIFTNSYRKVLGQLSARKLLQDIMSRQQGESNQERGARARL
+lastUpdated: "2026-12-23"
+changes:
+  - date: "2026-12-23"
+    note: "Added a record-specific page title and description."
+  - date: "2026-12-22"
+    note: "Added source quotations for receptor and half-life data."
+  - date: "2026-12-10"
+    note: "Added cited receptor targets and half-life data."
+  - date: "2026-12-08"
+    note: "Added the sequence and PDB 7CZ5 chain P."
 sequenceCitation:
   source: uniprot
   id: P01286
