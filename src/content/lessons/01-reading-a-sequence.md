@@ -1,6 +1,5 @@
 ---
 title: Reading a sequence
-description: Learn to read a peptide sequence by class, direction and position, then work through the five residues of Met-enkephalin and check your answers.
 description: Learn to read a peptide sequence by class, direction and position, interpret brackets, then work through the five residues of Met-enkephalin.
 lesson: "01"
 prereq: none
