@@ -1,3 +1,4 @@
+import { structureLabel } from '../../lib/structure';
 import type { APIRoute, GetStaticPaths } from 'astro';
 import { allCompounds, allFamilies, type CompoundEntry } from '../../lib/compounds';
 import { derive } from '../../lib/compound';
@@ -31,7 +32,7 @@ export const GET: APIRoute = async ({ props }) => {
         plateLine: entry.data.plate !== undefined ? `${plateLabel(entry.data.plate)} · ${familyTitle}` : familyTitle,
         legend: plateLegend(entry.data),
         tokens: derive(entry.data).tokens,
-        sequenceOnly: entry.data.structure.source === 'none' && entry.data.structure.sequenceOnly,
+        caption: structureLabel(entry.data.structure),
         hasStructure: entry.data.structure.source === 'pdb',
       })
     : await renderDefaultOg(DEFAULT_ROW);

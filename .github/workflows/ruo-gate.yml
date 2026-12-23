@@ -14,6 +14,7 @@ on:
       - 'scope-allowlist.json'
       - 'scripts/check-prose.ts'
       - 'scripts/check-meta.ts'
+      - 'scripts/check-structure.ts'
       - 'src/lib/**'
       - '.github/workflows/ruo-gate.yml'
 
@@ -57,5 +58,6 @@ jobs:
       - run: npm ci
       # The check reads the built pages. The build runs it too, through postbuild.
       - run: npx astro build
+      - run: npm run check:structure
       - name: Check titles and descriptions
         run: npm run check:meta

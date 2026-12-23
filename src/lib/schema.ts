@@ -44,7 +44,7 @@ export const structure = z.discriminatedUnion('source', [
     /** PDB residue number minus plate number. */
     numberOffset: z.number().int().optional(),
     method: z.string(),
-    /** How the deposited molecule differs from this compound, if at all. */
+    /** How the PDB molecule differs from this compound, if at all. */
     note: z.string().optional(),
     citation,
   }),

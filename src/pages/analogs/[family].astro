@@ -4,7 +4,8 @@ import PeptideInspector from '../../components/PeptideInspector.astro';
 import { platePath, thumbnailAlt } from '../../lib/ui/thumbnail';
 import { tokenize } from '../../lib/chem/parse';
 import Base from '../../layouts/Base.astro';
-import ProvenanceBadge from '../../components/ProvenanceBadge.astro';
+import { structureProps } from '../../lib/structure';
+import StructureBadge from '../../components/StructureBadge.astro';
 import LineageGraph from '../../components/LineageGraph.astro';
 import CitationLink from '../../components/CitationLink.astro';
 import AlignmentTable from '../../components/AlignmentTable.astro';
@@ -76,7 +77,7 @@ const targets = [...new Set(members.flatMap(m => m.data.receptorProfile?.targets
     </div>
     <figure class="structure-plate">
       <img src={platePath(ref.id)} alt={thumbnailAlt(ref.data)} width="600" height="400"/>
-      <figcaption>{ref.data.structure.source === 'pdb' ? `PDB ${ref.data.structure.id} · Chain ${ref.data.structure.chain}` : ref.data.name}</figcaption>
+      <figcaption><StructureBadge {...structureProps(ref.data.structure)} size="sm" />{ref.data.structure.source === 'pdb' && ref.data.structure.chain && ` · Chain ${ref.data.structure.chain}`}</figcaption>
     </figure>
   </section>
   <dl class="family-metrics">
@@ -112,7 +113,7 @@ const targets = [...new Set(members.flatMap(m => m.data.receptorProfile?.targets
           <li class="compound-record" data-card={m.id}>
             <a data-peptide={m.id} href={`/compounds/${m.id}`} class="font-semibold">{m.data.name}</a>
             <span class="text-sm text-muted"> · {m.data.class}</span>{' '}
-            <ProvenanceBadge structure={m.data.structure} />
+            <StructureBadge {...structureProps(m.data.structure)} size="sm" />
             {m.data.modifications.length > 0 && (
               <ModificationSummary modifications={m.data.modifications} />
             )}

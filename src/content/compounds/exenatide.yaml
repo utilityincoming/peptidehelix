@@ -37,7 +37,7 @@ structure:
   chain: A
   method: Solution NMR in 30% trifluoroethanol
   note: >-
-    Deposited as exendin-4 (HGEGTFTSDLSKQMEEEAVRLFIEWLKNGGPSSGAPPPS). PDB 7MLL (CS-Rosetta model of the
+    Listed as exendin-4 (HGEGTFTSDLSKQMEEEAVRLFIEWLKNGGPSSGAPPPS). PDB 7MLL (CS-Rosetta model of the
     same peptide, with the C-terminal amide) is an alternative.
   citation:
     source: doi

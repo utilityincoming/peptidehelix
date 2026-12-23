@@ -129,4 +129,4 @@ export function alignedRows(reference: ComparedSide, other: ComparedSide, derive
 }
 
 /** JSON-LD description of the retatrutide and tirzepatide comparison page node. */
-export const COMPARISON_LD = 'Comparison plate of retatrutide and tirzepatide: properties, modifications and deposited Cα traces.';
+export const COMPARISON_LD = 'Comparison plate of retatrutide and tirzepatide: properties, modifications and experimental Cα traces.';

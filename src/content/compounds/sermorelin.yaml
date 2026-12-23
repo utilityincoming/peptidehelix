@@ -75,7 +75,7 @@ helix:
     source: pdb
     id: 7CZ5
     url: https://www.rcsb.org/structure/7CZ5
-    note: struct_conf records Ala P2 - Ser P28; the deposited molecule is GHRH(1-44).
+    note: struct_conf records Ala P2 - Ser P28; the PDB molecule is GHRH(1-44).
 formula:
   value: C149H246N44O42S
   citation:

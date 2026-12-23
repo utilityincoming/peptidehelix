@@ -61,7 +61,7 @@ structure:
   chain: P
   method: Cryo-EM, 3.4 Å, bound to the GLP-1 receptor–Gs complex
   note: >-
-    Coordinates cover residues 1–29 only, and the deposited polymer lists Lys20 without the fatty-diacid linker. PDB 7FIY/7FIN and 7VBI/7VBH hold
+    Coordinates cover residues 1–29 only, and the PDB polymer lists Lys20 without the fatty-diacid linker. PDB 7FIY/7FIN and 7VBI/7VBH hold
     other tirzepatide–receptor complexes.
   citation:
     source: doi

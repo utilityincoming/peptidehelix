@@ -3,7 +3,8 @@ import type { CompoundEntry } from '../lib/compounds';
 import { derive } from '../lib/compound';
 import ModificationSummary from './ModificationSummary.astro';
 import PropertyPanel from './PropertyPanel.astro';
-import ProvenanceBadge from './ProvenanceBadge.astro';
+import { structureProps } from '../lib/structure';
+import StructureBadge from './StructureBadge.astro';
 import CitationLink from './CitationLink.astro';
 interface Props { member: CompoundEntry }
 const { member: { data, id } } = Astro.props;
@@ -20,7 +21,7 @@ const refs = [...new Map(sources.map(c => [c.url, c])).values()].sort((a,b) => N
   <div class="panel-title"><span class="eyelabel">Peptide inspector</span><form method="dialog"><button class="control" autofocus>Close</button></form></div>
   <h2 id="inspector-title">{data.name}</h2>
   <p class="text-muted">{data.class}</p>
-  <ProvenanceBadge structure={data.structure}/>
+  <StructureBadge {...structureProps(data.structure)} size="sm" />
   {data.structure.note && <p class="mt-1 text-sm text-muted">{data.structure.note}</p>}
   <PropertyPanel data={data} d={d} headingId="inspector-properties"/>
   <h3>Terminal chemistry</h3>

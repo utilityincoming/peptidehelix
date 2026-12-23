@@ -73,7 +73,7 @@ it('combines atlas filters with search and resets the full catalog', async () =>
     const results = atlas.locator('[data-search]:visible');
     const total = await results.count();
     await atlas.getByText('GHRH', { exact: true }).first().click();
-    await atlas.getByText('No deposited structure', { exact: true }).first().click();
+    await atlas.getByText('No structure available', { exact: true }).first().click();
     await atlas.getByText('Non-canonical (D-AA / Aib)', { exact: true }).click();
     await atlas.getByRole('searchbox').fill('GRF');
     expect(await results.count()).toBe(1);

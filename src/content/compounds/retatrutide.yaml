@@ -59,7 +59,7 @@ structure:
   chain: P
   method: Cryo-EM, 2.68 Å, bound to the GLP-1 receptor–Gs complex
   note: >-
-    The deposited peptide covers residues 1–30 only (no Pro-rich C-terminal tail) and lists Lys17
+    The PDB peptide covers residues 1–30 only (no Pro-rich C-terminal tail) and lists Lys17
     without the fatty-diacid side chain. 8YW4, 8YW5 and 8YWF are related complexes.
   citation:
     source: doi

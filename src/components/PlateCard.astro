@@ -4,7 +4,8 @@ import { derive } from '../lib/compound';
 import PlateStamp from './PlateStamp.astro';
 import type { CompoundEntry } from '../lib/compounds';
 import { plateLabel } from '../lib/plate';
-import { structureLegend } from '../lib/ui/legend';
+import { structureProps } from '../lib/structure';
+import StructureBadge from './StructureBadge.astro';
 import { thumbnailPath } from '../lib/ui/thumbnail';
 
 interface Props {
@@ -15,7 +16,6 @@ const { c, familyTitle } = Astro.props;
 const H = 'h3' as const;
 const n = c.data.plate;
 const { tokens, average } = derive(c.data);
-const tube = c.data.structure.source === 'pdb';
 ---
 <a href={`/compounds/${c.id}`} class="plate-card no-underline">
   <span class="plate-meta">
@@ -26,9 +26,7 @@ const tube = c.data.structure.source === 'pdb';
   <span class="plate-art">
     <img src={thumbnailPath(c.id)} alt="" width="300" height="200" loading="lazy" decoding="async" />
   </span>
-  <span class:list={['structure-tag', { deposited: tube }]}>
-    <InstrumentIcon name={tube ? 'structure' : 'sequence'} />{structureLegend(c.data.structure)}
-  </span>
+  <StructureBadge {...structureProps(c.data.structure)} size="sm" />
   <H>{c.data.name}</H>
   <span class="text-sm text-muted">{c.data.class}</span>
   <span class="plate-stats">

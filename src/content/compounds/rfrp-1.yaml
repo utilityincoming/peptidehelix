@@ -1,6 +1,6 @@
 name: Neuropeptide RFRP-1
 title: "Neuropeptide RFRP-1 — sequence and properties | PeptideHelix"
-description: "A 12-residue NPVF 81–92 product. Amidated terminus recorded, computed properties, no deposited structure. Compared with NPVF. Cited to UniProt Q9HCQ7."
+description: "A 12-residue NPVF 81–92 product. Amidated terminus recorded, computed properties. Sequence only. Compared with NPVF. Cited to UniProt Q9HCQ7."
 aliases:
 - RFRP-1
 - NPVF 81–92
@@ -34,7 +34,7 @@ family: npvf
 structure:
   source: none
   sequenceOnly: true
-  note: Sequence record only. No matching chain verified in the UniProt precursor’s PDB links.
+  note: No matching chain verified in the UniProt precursor’s PDB links.
 helix:
   relevant: false
   note: No helical segment assigned in this sequence record.

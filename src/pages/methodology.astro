@@ -1,4 +1,5 @@
 ---
+import StructureGuide from '../components/StructureGuide.astro';
 import Base from '../layouts/Base.astro';
 import { PKA_SET_NAME } from '../lib/chem';
 import { allCompounds, allFamilies } from '../lib/compounds';
@@ -68,15 +69,7 @@ const stages = [
       <p>A value that cannot be cited is left out and listed under known data gaps.</p>
     </section>
 
-  <section aria-labelledby="labels-h">
-    <h2 id="labels-h">How structures are labelled</h2>
-    <dl class="space-y-2">
-      <div><dt class="font-medium">● Experimental (PDB xxxx)</dt><dd class="text-muted">Coordinates determined by experiment and deposited in the Protein Data Bank. If the deposited molecule differs from the compound (for example a missing side chain or a different terminus), the page says so.</dd></div>
-      <div><dt class="font-medium">◐ Predicted (model, confidence)</dt><dd class="text-muted">A computational model, named with its method and confidence. Predicted models are never shown as experimental and use a dashed badge.</dd></div>
-      <div><dt class="font-medium">Sequence only</dt><dd class="text-muted">These plates use reviewed human UniProt peptide features. Check the accession, sequence version, precursor range and terminal annotations in the references. No matching chain was verified among the precursor’s UniProt PDB links. Partial structures on other plates show only resolved residues. Formula and mass refer to the stated sequence and listed modifications.</dd></div>
-      <div><dt class="font-medium">○ No structure available</dt><dd class="text-muted">No experimental entry was found and no prediction is published here.</dd></div>
-    </dl>
-  </section>
+  <StructureGuide />
 
   <section aria-labelledby="methods-h">
     <h2 id="methods-h">How properties are computed</h2>

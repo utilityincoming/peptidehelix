@@ -7,7 +7,7 @@ export interface TracePoint {
 }
 
 /**
- * 2D Cα projection of a deposited chain. Principal axes, then the rotation about
+ * 2D Cα projection of a PDB chain. Principal axes, then the rotation about
  * the first axis that keeps the most of the chain in the plane. Y is flipped into
  * SVG coordinates. Only atoms present in the file are returned.
  */

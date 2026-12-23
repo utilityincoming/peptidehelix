@@ -45,7 +45,7 @@ structure:
   numberOffset: 19
 helix:
   relevant: false
-  note: No alpha-helix record for this chain in the deposited PDB file.
+  note: No alpha-helix record for this chain in the PDB file.
   citation:
     source: pdb
     id: 7XWO

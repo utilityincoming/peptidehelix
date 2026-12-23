@@ -34,7 +34,7 @@ family: npvf
 structure:
   source: none
   sequenceOnly: true
-  note: Sequence record only. No matching chain verified in the UniProt precursor’s PDB links.
+  note: No matching chain verified in the UniProt precursor’s PDB links.
 helix:
   relevant: false
   note: No helical segment assigned in this sequence record.
