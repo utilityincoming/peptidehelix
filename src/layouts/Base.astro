@@ -44,7 +44,7 @@ const register = Astro.props.register ?? (path.startsWith('/compounds/') ? 'spec
 const folio = folioTotal ? String(folioTotal) : '1';
 const ldText = ldDescription ?? description;
 // /compounds redirects to the atlas. Only its destination needs preload hints.
-const preload = path === '/' || path === '/atlas' || /^\/(?:compounds|learn|compare)(?:\/|$)/.test(path);
+const preload = path === '/' || path === '/atlas' || /^\/(?:compounds|learn|compare|analogs)(?:\/|$)/.test(path);
 const canonical = new URL(path, Astro.site).href;
 const ogUrl = new URL(ogImage, Astro.site).href;
 // Vercel Web Analytics: same-origin script (CSP script-src 'self'), only in Vercel builds.
