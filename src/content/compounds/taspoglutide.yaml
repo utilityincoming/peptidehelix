@@ -4,8 +4,10 @@ description: "A 30-residue GLP-1 analog with two Aib substitutions at positions 
 aliases: [BIM-51077, R1583, Ro-5073031]
 class: Incretin analog (Aib-substituted GLP-1 analog)
 sequence: H[Aib]EGTFTSDVSSYLEGQAAKEFIAWLVK[Aib]R
-lastUpdated: "2026-12-23"
+lastUpdated: "2026-12-24"
 changes:
+  - date: "2026-12-24"
+    note: "Added a source for the two Aib residues and a phase 3 trial number."
   - date: "2026-12-23"
     note: "Added cited notes on origin, modifications, pharmacology and status."
   - date: "2026-12-23"
@@ -111,6 +113,14 @@ references:
   - source: pubchem
     id: CID 56842233
     url: https://pubchem.ncbi.nlm.nih.gov/compound/56842233
+  - source: pmid
+    id: '21114599'
+    url: https://pubmed.ncbi.nlm.nih.gov/21114599/
+    note: 'Abstract, from the group that made the molecule (BIM-51077): of the Aib analogs tested in plasma, only the one with Aib at both 8 and 35 was fully resistant to cleavage. With plasma kallikrein or plasmin, Aib35 prevented cleavage around that residue. Aib35 analogs had more C-terminal helix than the native amide or analogs with Aib8 only.'
+  - source: other
+    id: 'ClinicalTrials.gov NCT00717457'
+    url: https://clinicaltrials.gov/study/NCT00717457
+    note: 'Phase 3, randomized, open-label study by Hoffmann-La Roche comparing taspoglutide with exenatide in type 2 diabetes. Started July 2008, completed March 2011, 1189 participants.'
 summary: >-
   Taspoglutide is human GLP-1(7-36) amide with 2-aminoisobutyric acid (Aib) in place of Ala8 and
   Gly35: a 30-residue peptide with a C-terminal Arg amide.
@@ -136,7 +146,7 @@ receptorProfile:
 
 # Cited notes under the summary. Marks and limits: src/lib/prose.ts.
 prose:
-  references: 3
+  references: 5
   why: >-
     Native GLP-1(7-36) amide lasted 50 minutes in a plasma assay outside the body [2]. Taspoglutide is
     an analog of that amide with two substitutions, alanine at position 8 and glycine at position 35,
@@ -150,16 +160,16 @@ prose:
       heading: Aib8
       text: >-
         Alanine is replaced by 2-aminoisobutyric acid, named in PubChem as 2-methylalanine [1]. The analog
-        as a whole was fully resistant to DPP-4 cleavage during a one-hour incubation with the purified
-        enzyme [2]. That result covers both substitutions together, not this one alone [2]. <!-- gap: no
-        separate effect of Aib8 in the cited sources -->
+        as a whole was fully resistant to DPP-4 during a one-hour incubation [2]. In plasma, only the analog
+        with both substitutions fully resisted cleavage, so Aib8 was not enough alone [4]. <!-- gap: no
+        figure for the analog with Aib8 alone in the cited sources -->
     - position: 35
       heading: Aib35
       text: >-
-        Glycine is replaced by the same residue, 2-aminoisobutyric acid [1]. With Aib8 it gives an analog
-        that lasted 9.8 hours in the plasma assay, against 50 minutes for the native amide [2]. The abstract
-        does not report the position 35 change on its own [2]. <!-- gap: no separate effect of Aib35 in the
-        cited sources -->
+        Glycine is replaced by the same residue, 2-aminoisobutyric acid [1]. Tested with plasma kallikrein
+        and plasmin, Aib35 prevented cleavage around this position, which the authors link to the longer
+        plasma half-life [4]. Analogs with Aib35 also had more helix at the C-terminal end than the native
+        amide [4].
     - position: 36
       heading: C-terminal amide at Arg36
       text: >-
@@ -179,6 +189,6 @@ prose:
     plasma in vitro, a measure of stability outside the body [2]. <!-- gap: no half-life measured in
     people in the cited sources -->
   status: >-
-    Investigational, development halted. PubChem records co-development by Ipsen and Roche, a halt to
-    the phase III trials by Roche in September 2010, and no new trials registered as of May 2013 [1].
-    <!-- gap: no trial registry number in the cited sources -->
+    Investigational, development halted. Roche registered phase 3 trials that include NCT00717457, a
+    comparison with exenatide [5]. PubChem records that Roche halted the phase III trials in September
+    2010, with no new trials registered as of May 2013 [1].

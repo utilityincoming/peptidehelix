@@ -4,8 +4,10 @@ description: "A 39-residue lipidated GIP-based peptide. Residue-level properties
 aliases: [LY3298176]
 class: Incretin analog (lipidated GIP-based dual GIP/GLP-1 receptor agonist)
 sequence: Y[Aib]EGTFTSDYSI[Aib]LDKIAQKAFVQWLIAGGPSSGAPPPS
-lastUpdated: "2026-12-23"
+lastUpdated: "2026-12-24"
 changes:
+  - date: "2026-12-24"
+    note: "Added sources for the two Aib residues."
   - date: "2026-12-23"
     note: "Added cited notes on origin, modifications, pharmacology and status."
   - date: "2026-12-23"
@@ -124,6 +126,14 @@ references:
   - source: pdb
     id: 7FIM
     url: https://www.rcsb.org/structure/7FIM
+  - source: pmid
+    id: '35651477'
+    url: https://pubmed.ncbi.nlm.nih.gov/35651477/
+    note: 'Open-access review of the residues of tirzepatide, 2022. Ala2 of GIP is a DPP-4 cleavage site; substitution with Aib can fully prevent the cleavage and is likely to have minimal influence on GLP-1 and GIP activity. On Aib13 it proposes that glucagon receptor activity is lost, and says this hypothesis lacks supporting evidence.'
+  - source: pmid
+    id: '43002037'
+    url: https://pubmed.ncbi.nlm.nih.gov/43002037/
+    note: 'Abstract of a solution NMR study of tirzepatide, 2026: the Aib13 region has a locally organised backbone with a short helical-like tendency, while Aib2 does not define a stable terminal structure.'
 summary: >-
   Tirzepatide is a 39-residue peptide amide built on the GIP sequence, with Aib at positions 2
   and 13 and a C20 fatty diacid attached to Lys20 through a γ-Glu and two OEG spacers. Its
@@ -153,7 +163,7 @@ receptorProfile:
 
 # Cited notes under the summary. Marks and limits: src/lib/prose.ts.
 prose:
-  references: 6
+  references: 8
   why: >-
     Tirzepatide was developed to find out whether the metabolic action of GIP adds to the established
     benefits of selective GLP-1 receptor agonists [5]. It is one peptide that acts at both receptors: a
@@ -166,15 +176,16 @@ prose:
       heading: Aib2
       text: >-
         Position 2 holds 2-aminoisobutyric acid, a residue outside the standard genetic code [2][5]. Native
-        GIP has alanine here, and both peptides make the same strong contacts with the receptor core through
-        their N-termini [4]. <!-- gap: no stated effect of Aib2 on enzymatic cleavage in the cited sources
-        -->
+        GIP has alanine here, which is a DPP-4 cleavage site [7]. A review of the design reports that Aib
+        can fully prevent that cleavage, with probably little influence on activity at either receptor [7].
     - position: 13
       heading: Aib13
       text: >-
-        Position 13 also holds 2-aminoisobutyric acid [2]. In the GLP-1 receptor complex, Aib13 is one of
-        the residues that make nonpolar contacts with the extracellular domain and the first extracellular
-        loop [4]. <!-- gap: no stated reason for the choice of Aib13 in the cited sources -->
+        Position 13 also holds 2-aminoisobutyric acid [2]. In the GLP-1 receptor complex it contacts the
+        extracellular domain and the first extracellular loop [4]. In solution, the region around it has a
+        short helix-like tendency [8]. A review proposes that it removes glucagon receptor activity, without
+        supporting evidence [7]. <!-- gap: no confirmed reason for the choice of Aib13 in the cited sources
+        -->
     - position: 20
       heading: Lys20
       text: >-
