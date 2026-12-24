@@ -68,7 +68,7 @@ ask only if the amendment would relax the out-of-scope tier.
   typed by hand. The build checks that a citation is present, well formed and linked to the identifier
   it prints. It does not check what the source says, so never describe it as doing that.
 - The compiled data and text are CC BY 4.0 (`DATA_LICENSE`). Cited source records keep their own terms, so never say the
-  licence covers them.
+  licence covers them. The code is MIT (`LICENSE`); keep the two apart.
 
 ## Design
 - Primary routes: `/atlas`, `/compare`, `/methodology`, `/changelog`. Everything else is reached from them.
