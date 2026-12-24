@@ -80,7 +80,7 @@ function drawAlignment(alignment: Alignment, plates: Plate[]) {
       const ref = alignment.columns[i].label;
       const note = [row.name, ref ? 'Ref. ' + ref : 'Insertion', cell.residue ? label + cell.number : 'Gap',
         cell.kind, ...notes.map(m => m.description)].join(' · ');
-      button.dataset.note = button.title = note;
+      button.title = note;
       button.setAttribute('aria-label', note);
       tr.insertCell().append(button);
     });
