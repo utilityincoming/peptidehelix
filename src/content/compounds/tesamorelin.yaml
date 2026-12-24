@@ -4,8 +4,10 @@ description: "A 44-residue GHRH analog acylated at the N-terminus. No structure 
 aliases: [TH9507, "TH-9507"]
 class: GHRH analog (N-terminally acylated GHRH(1-44))
 sequence: YADAIFTNSYRKVLGQLSARKLLQDIMSRQQGESNQERGARARL
-lastUpdated: "2026-12-23"
+lastUpdated: "2026-12-24"
 changes:
+  - date: "2026-12-24"
+    note: "Added a source for the effect of the hexenoyl group."
   - date: "2026-12-23"
     note: "Added cited notes on origin, modifications, pharmacology and status."
   - date: "2026-12-23"
@@ -87,6 +89,10 @@ references:
   - source: pubchem
     id: CID 16137828
     url: https://pubchem.ncbi.nlm.nih.gov/compound/16137828
+  - source: pmid
+    id: '17214611'
+    url: https://pubmed.ncbi.nlm.nih.gov/17214611/
+    note: 'Abstract, on TH9507 (tesamorelin): the trans-3-hexenoyl group on Tyr1 of hGRF(1-44)-NH2 made the peptide resistant to dipeptidyl aminopeptidase-IV and slowed its degradation in rat, dog and human plasma in vitro, compared with the natural hormone.'
 summary: >-
   Tesamorelin is full-length GHRH(1-44) with a (3E)-hexenoyl group on the N-terminal Tyr. Its
   molecular formula is C221H366N72O67S.
@@ -112,7 +118,7 @@ receptorProfile:
 
 # Cited notes under the summary. Marks and limits: src/lib/prose.ts.
 prose:
-  references: 4
+  references: 5
   why: >-
     Tesamorelin is an analog of human growth hormone-releasing factor, the hypothalamic peptide also
     called GHRH [1]. Shorter analogs truncate the hormone; this one keeps the full 44-residue human
@@ -120,16 +126,14 @@ prose:
     result as a stabilized synthetic analogue of GHRH [2]. In vitro it binds and activates human
     receptors with a potency similar to that of the native hormone [1]. The label describes the parent
     as a peptide that acts on pituitary somatotroph cells and triggers the synthesis and pulsatile
-    release of growth hormone [1]. <!-- gap: no source here states which enzyme the hexenoyl group
-    protects against -->
+    release of growth hormone [1]. The hexenoyl group makes the peptide resistant to DPP-4 [5].
   modifications:
     - position: 1
       heading: Hexenoyl group on Tyr1
       text: >-
         The N-terminal amine carries a hexenoyl group, a C6 chain with a double bond at position 3, attached
-        to Tyr1 [1]. PubChem calls the resulting peptide stabilized but does not say how [2]. The label
-        reports a receptor potency similar to that of native GHRH with the group in place [1]. <!-- gap: no
-        stated mechanism for the hexenoyl group in the cited sources -->
+        to Tyr1 [1]. The group makes the peptide resistant to DPP-4 and slowed its breakdown in rat, dog and
+        human plasma in vitro [5]. Receptor potency stays similar to that of native GHRH [1].
     - position: 44
       heading: C-terminal amide at Leu44
       text: >-

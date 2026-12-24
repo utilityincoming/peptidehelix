@@ -4,8 +4,10 @@ description: "A 30-residue GHRH analog carrying an albumin-binding DAC linker. N
 aliases: ["Modified GRF(1-29)", DAC:GRF, "CJC-1295 with DAC"]
 class: GHRH analog (stabilized GRF(1-29) with an albumin-binding linker)
 sequence: YADAIFTQSYRKVLAQLSARKLLQDILSRK
-lastUpdated: "2026-12-23"
+lastUpdated: "2026-12-24"
 changes:
+  - date: "2026-12-24"
+    note: "Added sources for the four substitutions, a trial number and an FDA notice."
   - date: "2026-12-23"
     note: "Added cited notes on origin, modifications, pharmacology and status."
   - date: "2026-12-23"
@@ -117,6 +119,22 @@ references:
   - source: pubchem
     id: CID 91971820
     url: https://pubchem.ncbi.nlm.nih.gov/compound/91971820
+  - source: pmid
+    id: '1826667'
+    url: https://pubmed.ncbi.nlm.nih.gov/1826667/
+    note: 'Abstract, on GRF analogs in porcine plasma at 37 °C: half-life 13 minutes for GRF(1-29)-NH2 and 17 minutes with Ala15 in place of Gly15. A D-amino acid at the penultimate position, or the absence of the free N-terminal amino group, completely prevented cleavage between positions 2 and 3.'
+  - source: pmid
+    id: '7937325'
+    url: https://pubmed.ncbi.nlm.nih.gov/7937325/
+    note: 'Abstract, on human GRF analogs: DPP-IV cleaves between Ala2 and Asp3 in plasma; Asn8 rearranges to Asp8 and beta-Asp8 and Met27 oxidises in aqueous solution. Thr8, Ser8 or Gln8 gave a slower rate of isomerisation. Ala15 is cited as shown earlier to enhance receptor binding affinity. CJC-1295 itself was not studied.'
+  - source: other
+    id: 'ClinicalTrials.gov NCT00267527'
+    url: https://clinicaltrials.gov/study/NCT00267527
+    note: 'Phase 2, randomized, double-blind, placebo-controlled study of CJC 1295 by ConjuChem in patients with HIV-associated visceral obesity. Started December 2005, status terminated, completion date September 2006.'
+  - source: other
+    id: 'Federal Register 91 FR 82916'
+    url: https://www.govinfo.gov/content/pkg/FR-2026-12-15/html/2026-25439.htm
+    note: 'FDA proposed rule of December 15, 2026: if finalized, it would not place CJC-1295 (free base or acetate) or CJC-1295 DAC (free base, acetate or trifluoroacetate) on the 503A list of bulk drug substances for compounding.'
 summary: >-
   CJC-1295 is a stabilized GRF(1-29) analog: D-Ala2, Gln8, Ala15 and Leu27 substitutions, with a
   C-terminal Lys30 amide carrying a 3-maleimidopropionyl linker for covalent albumin binding. Its
@@ -148,7 +166,7 @@ receptorProfile:
 
 # Cited notes under the summary. Marks and limits: src/lib/prose.ts.
 prose:
-  references: 4
+  references: 8
   why: >-
     Use of GHRH is limited by its short duration of action [3]. CJC-1295 answers that by attaching
     itself to serum albumin after it enters the blood [2]. It is a form of GHRH(1-29) with four
@@ -161,26 +179,26 @@ prose:
       heading: D-Ala2
       text: >-
         The L-alanine at position 2 is replaced by its mirror form, D-alanine, with no change in composition
-        [1]. The paper that introduced the molecule counts four substitutions without discussing them singly
-        in its abstract [2]. <!-- gap: no stated consequence of D-Ala2 in the cited sources -->
+        [1]. DPP-4 cuts native GRF in plasma between residues 2 and 3 [6]. In porcine plasma, a D-amino acid
+        at position 2 completely prevented that cut in linear GRF analogs [5].
     - position: 8
       heading: Gln8
       text: >-
-        Asparagine is replaced by glutamine [1]. It is one of the four substitutions in what the paper calls
-        the tetrasubstituted form of hGRF(1-29) [2]. <!-- gap: no stated consequence of Gln8 in the cited
-        sources -->
+        Asparagine is replaced by glutamine [1]. In water, Asn8 of GRF rearranges to aspartic acid and its
+        beta form [6]. GRF analogs with glutamine, threonine or serine at this position rearranged more
+        slowly than those with asparagine [6]. The paper notes that Gln8 does not occur naturally [6].
     - position: 15
       heading: Ala15
       text: >-
-        Glycine is replaced by alanine [1]. The position lies inside the helix that native GHRH forms from
-        Ala2 to Ser28 when bound to its receptor [4]. <!-- gap: no stated consequence of Ala15 in the cited
-        sources -->
+        Glycine is replaced by alanine [1]. The change is reported to enhance binding to the receptor [6].
+        In porcine plasma, GRF(1-29) amide with Ala15 had a half-life of 17 minutes, against 13 minutes
+        without it [5]. The position lies inside the helix that native GHRH forms on its receptor [4].
     - position: 27
       heading: Leu27
       text: >-
-        Methionine is replaced by leucine [1]. With it, all four substitutions fall within the first 29
-        residues, the part kept from GHRH [1][2]. <!-- gap: no stated consequence of Leu27 in the cited
-        sources -->
+        Methionine is replaced by leucine [1]. In water, Met27 of GRF oxidises, one of the chemical changes
+        that greatly lower its activity [6]. Replacing the residue is the stated way to prevent that
+        oxidation [6]. With Leu27, all four substitutions fall within the first 29 residues [1][2].
     - position: 30
       heading: Lys30 and its linker
       text: >-
@@ -193,9 +211,9 @@ prose:
     21 to 61 its estimated half-life was 5.8 to 8.1 days, for the form that binds albumin [3]. <!-- gap:
     no binding data for the human GHRH receptor in the cited sources -->
   status: >-
-    Investigational. Two randomized, placebo-controlled trials in healthy adults were published in 2006
-    [3]. The other cited sources are PubChem, a study in rats and a PDB entry [1][2][4]. <!-- gap: no
-    trial registry number or regulatory filing in the cited sources -->
+    Investigational. A phase 2 trial in HIV-associated visceral obesity, NCT00267527, is listed as
+    terminated in 2006 [7]. In December 2026 the FDA proposed to keep CJC-1295 off its list of bulk
+    substances for compounding [8].
   disambiguation: >-
     [Gap-list entry](#gaps): PubChem CID 91971820 is modeled as CJC-1295 with the DAC
     (maleimidopropionyl) linker [1]. The name "CJC-1295" is also used in the literature for the same

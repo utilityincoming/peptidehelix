@@ -4,8 +4,10 @@ description: "A 39-residue investigational GIP-based triagonist. α-methyl-Leu13
 aliases: [LY3437943]
 class: Incretin analog (investigational; lipidated GIP-based GIP/GLP-1/glucagon receptor agonist)
 sequence: Y[Aib]QGTFTSDYSI[aMeL]LDKKAQ[Aib]AFIEYLLEGGPSSGAPPPS
-lastUpdated: "2026-12-23"
+lastUpdated: "2026-12-24"
 changes:
+  - date: "2026-12-24"
+    note: "Added a source for the Aib residues and a phase 3 trial number."
   - date: "2026-12-23"
     note: "Added cited notes on origin, modifications, pharmacology and status."
   - date: "2026-12-23"
@@ -122,6 +124,14 @@ references:
   - source: pdb
     id: 8YW3
     url: https://www.rcsb.org/structure/8YW3
+  - source: pmid
+    id: '42942810'
+    url: https://pubmed.ncbi.nlm.nih.gov/42942810/
+    note: 'Open-access review of the design of retatrutide, 2026. The position 2 substitution lowers susceptibility to DPP-4. The sequence and the three non-canonical residues together contribute to receptor activity and stability; no separate effect is given for positions 13 and 20.'
+  - source: other
+    id: 'ClinicalTrials.gov NCT05929066'
+    url: https://clinicaltrials.gov/study/NCT05929066
+    note: 'Phase 3, randomized, double-blind, placebo-controlled study by Eli Lilly (TRIUMPH-1) in participants with obesity or overweight and without type 2 diabetes. Started July 2023, completed April 30, 2026, 2335 participants.'
 summary: >-
   Retatrutide is an investigational 39-residue peptide amide on a GIP-based backbone, with Aib
   at positions 2 and 20, α-methyl-leucine at position 13 and a C20 fatty diacid on Lys17 attached
@@ -130,7 +140,7 @@ todos:
   - The primary paper (Coskun 2022, doi 10.1016/j.cmet.2022.07.013) is not open access and was not read; the sequence comes from ChEMBL, PDB 8YW3 and an open-access LC-HRMS paper (doi 10.1002/rcm.70179).
   - KEGG D12430 shows Leu (not α-methyl-Leu) at position 13; ChEMBL, PDB 8YW3 (2ML) and doi 10.1002/rcm.70179 give α-methyl-Leu, and the cited formula only matches with α-methyl-Leu. α-methyl-Leu is used.
   - PubChem titles CID 171390338 "Triple G"; it is identified as retatrutide only through linked substance records.
-  - No approved label exists; registry entries were not consulted.
+  - No approved label exists.
 
 halfLife:
   summary: "Approximately 6 days, in people with type 2 diabetes in a phase 1b study."
@@ -151,7 +161,7 @@ receptorProfile:
 
 # Cited notes under the summary. Marks and limits: src/lib/prose.ts.
 prose:
-  references: 8
+  references: 10
   why: >-
     Retatrutide is one peptide with agonist activity at three receptors, those for GIP, GLP-1 and
     glucagon [5]. In obese mice, activity at the glucagon receptor added energy expenditure to the lower
@@ -163,16 +173,16 @@ prose:
     - position: 2
       heading: Aib2
       text: >-
-        Position 2 holds 2-aminoisobutyric acid, a non-canonical residue [2]. In the receptor complexes Aib2
-        makes hydrophobic contacts with the seventh transmembrane helix, in a pocket common to the three
-        receptors [6]. <!-- gap: no stated effect of Aib2 on enzymatic cleavage in the cited sources -->
+        Position 2 holds 2-aminoisobutyric acid, a non-canonical residue [2]. A 2026 review states that it
+        makes the peptide less susceptible to DPP-4 [9]. In the receptor complexes Aib2 makes hydrophobic
+        contacts with the seventh transmembrane helix, in a pocket common to the three receptors [6].
     - position: 13
       heading: αMeLeu13
       text: >-
-        Position 13 holds α-methyl-leucine, a non-canonical residue [2]. It is part of the hydrophobic
-        contact with the first transmembrane helix in all three receptor complexes, and in the GIP receptor
-        it also contacts Arg131 [6]. <!-- gap: no stated reason for the choice of α-methyl-leucine in the
-        cited sources -->
+        Position 13 holds α-methyl-leucine, a non-canonical residue [2]. It contacts the first transmembrane
+        helix in all three receptor complexes, and Arg131 in the GIP receptor [6]. A review credits the
+        three non-canonical residues and the sequence, together, for receptor activity and stability [9].
+        <!-- gap: no separate effect of α-methyl-leucine in the cited sources -->
     - position: 17
       heading: Lys17
       text: >-
@@ -183,7 +193,9 @@ prose:
       heading: Aib20
       text: >-
         Position 20 holds a second 2-aminoisobutyric acid [2]. The PDB sequence confirms it: residue 20 of
-        chain P is listed as AIB [7]. <!-- gap: no stated consequence of Aib20 in the cited sources -->
+        chain P is listed as AIB [7]. A review credits it, together with the other two non-canonical
+        residues and the sequence, for receptor activity and stability [9]. <!-- gap: no separate effect of
+        Aib20 in the cited sources -->
     - position: 39
       heading: C-terminal amide at Ser39
       text: >-
@@ -195,9 +207,9 @@ prose:
     bound to all three with Gs [6]. In a phase 1b study of people with type 2 diabetes the half-life was
     approximately 6 days [5]. In vitro it was more active at the GIP receptor than at the other two [8].
   status: >-
-    Investigational. The phase 1b trial in type 2 diabetes is registered as NCT04143802 [5]. Phase 3
-    trials were under way when the cited structure paper was published in 2024 [6]. <!-- gap: no phase 3
-    registry number read from the cited sources -->
+    Investigational. The phase 1b trial in type 2 diabetes is registered as NCT04143802 [5]. The phase 3
+    trial TRIUMPH-1, in obesity or overweight without type 2 diabetes, is NCT05929066, listed as
+    completed in April 2026 [10].
   disambiguation: >-
     [Gap-list entry](#gaps): PubChem titles CID 171390338 "Triple G"; it is identified as retatrutide
     only through linked substance records [3]. ChEMBL and the cited papers use the name retatrutide

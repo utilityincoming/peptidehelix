@@ -4,8 +4,10 @@ description: "A 29-residue N-terminal GHRH fragment, amidated. PDB 7CZ5, the sha
 aliases: ["GRF(1-29) amide", "Somatorelin(1-29)", GRF 1-29]
 class: GHRH analog (N-terminal fragment)
 sequence: YADAIFTNSYRKVLGQLSARKLLQDIMSR
-lastUpdated: "2026-12-23"
+lastUpdated: "2026-12-24"
 changes:
+  - date: "2026-12-24"
+    note: "Added the FDA approval and withdrawal of Geref."
   - date: "2026-12-23"
     note: "Added cited notes on origin, modifications, pharmacology and status."
   - date: "2026-12-23"
@@ -111,6 +113,10 @@ references:
   - source: pubchem
     id: CID 16132413
     url: https://pubchem.ncbi.nlm.nih.gov/compound/16132413
+  - source: other
+    id: 'Federal Register 78 FR 14095'
+    url: https://www.govinfo.gov/content/pkg/FR-2013-03-04/html/2013-04827.htm
+    note: 'FDA notice of March 4, 2013 on Geref (sermorelin acetate), held by EMD Serono: NDA 19-863 was initially approved on December 28, 1990 and NDA 20-443 on September 26, 1997. The maker told the agency in 2008 that both were discontinued and requested withdrawal; approval was withdrawn effective June 18, 2009. FDA determined that neither product left the market for reasons of safety or effectiveness.'
 summary: >-
   Sermorelin is GRF(1-29) amide: the first 29 residues of GHRH with a C-terminal amide. Its
   molecular formula is C149H246N44O42S.
@@ -137,7 +143,7 @@ receptorProfile:
 
 # Cited notes under the summary. Marks and limits: src/lib/prose.ts.
 prose:
-  references: 5
+  references: 6
   why: >-
     Sermorelin is the first 29 residues of human GHRH, made synthetically and ending in an amide [1][3].
     The parent hormone has 44 residues, and PubChem describes GHRH(1-29) amide as its biologically
@@ -164,9 +170,9 @@ prose:
     affinity study [2]. The review gives a plasma half-life of about 10 to 20 minutes in humans, as a
     background statement [3]. <!-- gap: no direct measurement of the half-life in the cited sources -->
   status: >-
-    Not settled. PubChem describes sermorelin as used in children with growth hormone deficiency, under
-    the name Geref [1]. The other cited sources are papers and a PDB entry [2][3][4][5]. <!-- gap: no
-    agency, label or approval year for sermorelin in the cited sources -->
+    Approved, since withdrawn. The FDA approved Geref, a sermorelin acetate product, in 1990 and a
+    second form in 1997 [6]. The maker discontinued both, and approval ended in 2009 [6]. The agency
+    found that safety and effectiveness were not the reasons [6].
   structureCaveat: >-
     The PDB peptide, chain P, is native GHRH(1-44), not sermorelin [5]. Its coordinates cover Tyr1 to
     Ser28, which match sermorelin residue for residue [4][5]. The model has neither Arg29 nor the

@@ -5,8 +5,10 @@ aliases: [Somatoliberin, Growth hormone-releasing hormone, GRF, Somatorelin, "GH
 nativeHormone: true
 class: Native releasing hormone
 sequence: YADAIFTNSYRKVLGQLSARKLLQDIMSRQQGESNQERGARARL
-lastUpdated: "2026-12-23"
+lastUpdated: "2026-12-24"
 changes:
+  - date: "2026-12-24"
+    note: "Added the German and Spanish authorisations of synthetic GHRH."
   - date: "2026-12-23"
     note: "Added cited notes on origin, modifications, pharmacology and status."
   - date: "2026-12-23"
@@ -81,11 +83,20 @@ references:
   - source: doi
     id: 10.1038/s41467-020-18945-0
     url: https://doi.org/10.1038/s41467-020-18945-0
+  - source: other
+    id: 'Fachinformation GHRH FERRING, 6712.00.00'
+    url: https://fachinfo.de/fi/pdf/005901/ghrh-ferring-50-mikrogramm-pulver-und-loesungsmittel-zur-herstellung-einer-injektionsloesung
+    note: 'German product information, August 2020. Prints the full 44-residue sequence of somatorelin ending in Leu-NH2, calls the product a diagnostic agent, and dates its first authorisation January 28, 1986 and its renewal May 17, 2005. Gives a half-life of 7.6 ± 1.7 minutes.'
+  - source: other
+    id: 'AEMPS CIMA 59109'
+    url: https://cima.aemps.es/cima/publico/detalle.html?nregistro=59109
+    note: 'Register of the Spanish medicines agency: GHRH 50 microgramos, active substance somatorelin acetate, holder Ferring. Authorised July 31, 1999 (the product information says August 9, 1999); revoked June 19, 2025.'
 summary: >-
   Human GHRH (somatoliberin) is a 44-residue C-terminally amidated peptide, UniProt P01286
   residues 32-75. Its biological activity resides in the N-terminal ~29 residues, the fragment
   on which sermorelin, tesamorelin and CJC-1295 are built.
 todos:
+  - 'The German product information for synthetic GHRH gives a half-life of 7.6 ± 1.7 minutes, shorter than the 29.6-minute second phase of the cited study. The record keeps the figures of the study.'
   - No PubChem/label record was found giving an experimental mass for GHRH(1-44) amide; only the computed value is reported. GHRH(1-40)-OH is an alternative circulating form and is not modeled.
 
 receptorProfile:
@@ -107,7 +118,7 @@ halfLife:
 
 # Cited notes under the summary. Marks and limits: src/lib/prose.ts.
 prose:
-  references: 6
+  references: 8
   why: >-
     GHRH, also called somatoliberin or GRF, is a native human peptide of 44 residues, cut from its
     precursor at positions 32–75 [1]. The precursor yields this one annotated peptide; the stretches on
@@ -130,9 +141,9 @@ prose:
     for distribution and 29.6 minutes for metabolism [4]. The assay recognised the C-terminal end of the
     peptide, not specifically the intact molecule [4].
   status: >-
-    Not settled. UniProt lists the names Groliberin (Pharmacia) and Somatrel (Ferring) for
-    pharmaceutical products [1]. The one regulatory label here is for tesamorelin, an analog [3]. <!--
-    gap: no agency or approval year for GHRH itself in the cited sources -->
+    Approved. The Spanish agency AEMPS authorised synthetic GHRH from Ferring in 1999 and lists it as
+    revoked in 2025 [8]. Germany had authorised the same 44-residue amide in 1986, as a diagnostic agent
+    [7].
   structureCaveat: >-
     Chain P is full-length GHRH(1-44), but only Tyr1 to Ser28 have coordinates; Arg29 to Leu44 and the
     C-terminal amide are not resolved [6]. The published model likewise contains residues 1–28 [5].
