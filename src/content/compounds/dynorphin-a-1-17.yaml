@@ -9,6 +9,8 @@ sequence: YGGFLRRIRPKLKWDNQ
 lastUpdated: "2026-12-23"
 changes:
   - date: "2026-12-23"
+    note: "Added cited notes on origin, modifications, pharmacology and status."
+  - date: "2026-12-23"
     note: "Added a record-specific page title and description."
   - date: "2026-12-22"
     note: "Added cited receptor targets and half-life data."
@@ -73,3 +75,35 @@ receptorProfile:
     id: "17316701"
     url: https://pubmed.ncbi.nlm.nih.gov/17316701/
     note: "\"these peptides were potent full agonists of the hKOR\", for dynorphin A(1-17), dynorphin B(1-13) and alpha-neoendorphin."
+
+# Cited notes under the summary. Marks and limits: src/lib/prose.ts.
+prose:
+  references: 4
+  why: >-
+    Dynorphin A(1-17) is a native human opioid peptide of 17 residues, cut from the precursor
+    proenkephalin-B at positions 207–223 [1]. The same stretch yields two shorter forms, dynorphin
+    A(1-13) and A(1-8), and one longer form, big dynorphin, which continues to 238 [1]. The precursor
+    also encodes the neoendorphins, rimorphin, leumorphin and three copies of Leu-enkephalin [1]. The
+    first five residues of dynorphin A are one of those copies [1]. UniProt describes the dynorphins as
+    peptides that regulate the kappa opioid receptor, each in a different way [1]. In cells that express
+    the human receptor this form is a potent full agonist [2].
+  modifications:
+    - position: null
+      heading: No modified position
+      text: >-
+        The record carries no modification: the peptide is 17 standard residues with free ends [1]. UniProt
+        annotates no modified residue anywhere in this precursor [1]. What separates the forms of dynorphin
+        A is where the chain is cut: this one ends at Gln17, while the shorter forms end at Lys13 and Ile8
+        [1].
+  receptor: >-
+    Dynorphin A(1-17) is a potent full agonist of the human kappa opioid receptor, measured in CHO cells
+    [2]. In freshly drawn human blood in vitro its half-life was 3 hours, and a significant amount
+    survived 4 hours [3]. In the same blood dynorphin A(1-13) lasted less than 1 minute [3].
+  status: >-
+    Research-only. The record cites a UniProt entry, a receptor study in cells, a study in drawn blood
+    and a crystal structure [1][2][3][4]. None is a regulatory label or a trial registry entry
+    [1][2][3][4]. <!-- gap: no approval or trial registration in the cited sources -->
+  structureCaveat: >-
+    Chain C is the 17-residue peptide, but Tyr1 to Gly3 and Asp15 to Gln17 are not resolved, so the
+    model covers Phe4 to Trp14 [4]. The peptide is bound to DYNA_1B7, a synthetic protein, not to an
+    opioid receptor [4].

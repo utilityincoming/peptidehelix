@@ -26,6 +26,13 @@
   line-height: 1.25;
   text-transform: none;
 }
+/* Record notes: running prose in the reading serif, headings as elsewhere on the record. */
+[data-sheet] .record-main .record-note p { font-family: var(--font-serif); font-size: 17px; line-height: 1.6; }
+[data-sheet] .record-main .record-note h3 { margin: 20px 0 4px; font-family: var(--font-sans); font-size: 15px; font-weight: 600; line-height: 1.4; }
+[data-sheet] .record-main .record-note h2 + h3 { margin-top: 0; }
+[data-sheet] .record-main .record-note .font-mono { font-size: .9em; }
+[data-sheet] .record-main .record-note h3 .font-mono { font-size: 1em; }
+[data-sheet] .record-main .record-note .gap-note { color: var(--muted); font-style: italic; }
 [data-sheet] :is(.doc, .family-index, .fail-list) h3 { margin: 0 0 4px; font-family: var(--font-sans); font-size: 16px; font-weight: 600; line-height: 1.4; }
 [data-sheet] .doc > section { margin-bottom: 40px; }
 [data-sheet] .doc p + p, [data-sheet] .doc p + :is(.table-frame, .rule-list) { margin-top: 12px; }
@@ -269,6 +276,8 @@
 [data-sheet] .cite { display: inline-block; min-width: 24px; margin-block: -4px; padding-block: 4px; line-height: 16px; text-align: center; font-family: var(--font-sans); font-size: 12px; font-weight: 500; color: var(--accent); text-decoration: none; white-space: nowrap; }
 [data-sheet] .cite:hover { text-decoration: underline; }
 [data-sheet] h2 .cite { font-size: 13px; vertical-align: 2px; }
+/* Mid-sentence, so the full stop after a marker stays against it. */
+[data-sheet] .record-note .cite { display: inline; }
 .ref-list { list-style: decimal; padding-left: 28px; }
 [data-sheet] .ref-list li { max-width: none; padding: 10px 12px 10px 4px; border-bottom: 1px solid var(--rule-hair); scroll-margin-top: calc(var(--header-height) + 56px); font-size: 13px; }
 [data-sheet] .ref-list li:target { background: var(--color-signal-soft); }

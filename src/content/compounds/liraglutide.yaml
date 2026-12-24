@@ -7,6 +7,10 @@ sequence: HAEGTFTSDVSSYLEGQAAKEFIAWLVRGRG
 lastUpdated: "2026-12-23"
 changes:
   - date: "2026-12-23"
+    note: "Added cited notes on origin, modifications, pharmacology and status."
+  - date: "2026-12-23"
+    note: "Corrected the structure note: PDB 4APD includes the palmitoyl group on Lys26."
+  - date: "2026-12-23"
     note: "Added a record-specific page title and description."
   - date: "2026-12-22"
     note: "Added source quotations for receptor and half-life data."
@@ -65,8 +69,8 @@ structure:
   chain: A
   method: Solution NMR
   note: >-
-    Entry titled "Liraglutide"; the PDB polymer is the backbone only
-    (HAEGTFTSDVSSYLEGQAAKEFIAWLVRGRG) with no palmitoyl-γGlu side chain on Lys26.
+    Entry titled "Liraglutide". All 31 residues are present, and the palmitoyl-γGlu group is modelled
+    as ligand D6M, bonded to the side-chain nitrogen of Lys26. First ensemble model shown.
   citation:
     source: pdb
     id: 4APD
@@ -137,3 +141,37 @@ receptorProfile:
     id: "Liraglutide prescribing information"
     url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a9ef4ea-c76a-4d34-a604-27c5b505f5a4
     note: "\"liraglutide activates the GLP-1 receptor, a membrane-bound cell-surface receptor\"."
+
+# Cited notes under the summary. Marks and limits: src/lib/prose.ts.
+prose:
+  references: 4
+  why: >-
+    GLP-1(7-37) has a half-life of 1.5 to 2 minutes because DPP-4 and neutral endopeptidases degrade it
+    [2]. Liraglutide is a GLP-1 analog built to last longer: a palmitic acid is attached to Lys26
+    through a glutamic acid spacer, and arginine replaces lysine at position 34 [2]. PubChem describes
+    albumin binding as the main molecular mechanism of protraction [1]. The label attributes the longer
+    profile to three things together: self-association that delays absorption, binding to plasma
+    proteins, and stability against DPP-4 and neutral endopeptidases [2]. The peptide keeps 97% sequence
+    homology with human GLP-1 [2].
+  modifications:
+    - position: 26
+      heading: Lys26
+      text: >-
+        The lysine side-chain amine is acylated with palmitic acid, a C16 fatty acid, through a γ-Glu spacer
+        [2]. This group lets the peptide bind reversibly to albumin, which slows its degradation and its
+        removal by the kidneys [1]. The label lists plasma protein binding among the reasons for the longer
+        profile [2].
+    - position: 34
+      heading: Arg34
+      text: >-
+        Lysine is replaced by arginine, which the label describes as engineering of the peptide precursor
+        [2]. The change leaves Lys26 as the remaining lysine, and that is where the fatty acid is attached
+        [2]. <!-- gap: no stated consequence of the Arg34 substitution in the cited sources -->
+  receptor: >-
+    Liraglutide activates the GLP-1 receptor, a cell-surface receptor coupled to adenylyl cyclase
+    through the G protein Gs in pancreatic beta cells [2]. The label gives a plasma half-life of 13
+    hours, against 1.5 to 2 minutes for GLP-1(7-37) [2]. PubChem gives a range of 11 to 15 hours [1].
+    <!-- gap: the label does not name the population beside its half-life -->
+  status: >-
+    Approved. The FDA label for Victoza gives 2010 as the year of initial U.S. approval [2]. PubChem
+    gives the exact date as January 25, 2010, and names the brand as Victoza [1].

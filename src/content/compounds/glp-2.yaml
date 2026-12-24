@@ -8,6 +8,8 @@ sequence: HADGSFSDEMNTILDNLAARDFINWLIQTKITD
 lastUpdated: "2026-12-23"
 changes:
   - date: "2026-12-23"
+    note: "Added cited notes on origin, modifications, pharmacology and status."
+  - date: "2026-12-23"
     note: "Added a record-specific page title and description."
   - date: "2026-12-22"
     note: "Added source quotations for receptor and half-life data."
@@ -118,3 +120,37 @@ receptorProfile:
     id: "7D68"
     url: https://www.rcsb.org/structure/7D68
     note: "Entry title: \"Cryo-EM structure of the human glucagon-like peptide-2 receptor-Gs protein complex\". The PDB peptide has the 33-residue sequence of this record."
+
+# Cited notes under the summary. Marks and limits: src/lib/prose.ts.
+prose:
+  references: 6
+  why: >-
+    GLP-2 is a native human intestinal peptide of 33 residues, cut from proglucagon at positions 146–178
+    [1]. The same precursor encodes glucagon, oxyntomodulin, glicentin and GLP-1 [1]. In intestinal L
+    cells the enzyme PCSK1 releases GLP-1, GLP-2, glicentin and oxyntomodulin, while PCSK2 in pancreatic
+    A cells releases glucagon [1]. UniProt describes a role in the growth of the small intestine and
+    names the gastrointestinal tract as the principal target [1]. The peptide becomes active only after
+    processing by prohormone convertases, and DPP-4 rapidly inactivates it in vivo [5]. In volunteers
+    the cleaved product GLP-2(3-33) appeared alongside the intact peptide [4].
+  modifications:
+    - position: null
+      heading: No modified position
+      text: >-
+        The record carries no modification: both ends of the 33-residue chain are free [1]. UniProt lists
+        phosphoserines at Ser5 and Ser7, inferred from the mouse protein and not modelled here [1]. The
+        first two residues are the site that DPP-4 removes, which leaves GLP-2(3-33) [4].
+  receptor: >-
+    GLP-2 is the endogenous ligand of the GLP-2 receptor, a class B receptor coupled to Gs [5]. The
+    cryo-EM entry holds the human receptor with this 33-residue peptide [3]. In healthy volunteers the
+    elimination half-life was 7.2 minutes for intact GLP-2 and 27.4 minutes for GLP-2(3-33) [4].
+  status: >-
+    Research-only. PubChem describes the peptide as under investigation for the basic science of short
+    bowel syndrome, and gives no registry number [2]. The other sources are UniProt, PDB and two papers
+    [1][3][4][5]. <!-- gap: no label or trial registry number in the cited sources -->
+  disambiguation: >-
+    [Gap-list entry](#gaps): PubChem CID 71300624 also lists 34-residue synonyms ending ...KITDR (e.g.
+    H-HADGSFSDEMNTILDNLAARDFINWLIQTKITDR-OH), which conflict with its 33-residue formula [2]. This
+    record follows UniProt (33 residues) and the formula [1].
+  structureCaveat: >-
+    Chain P is full-length GLP-2, but Thr32 and Asp33 are not resolved, so the model ends at Ile31 [3].
+    The model comes from the complex with the human GLP-2 receptor and Gs [3].

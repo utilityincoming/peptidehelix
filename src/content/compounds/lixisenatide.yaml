@@ -7,6 +7,8 @@ sequence: HGEGTFTSDLSKQMEEEAVRLFIEWLKNGGPSSGAPPSKKKKKK
 lastUpdated: "2026-12-23"
 changes:
   - date: "2026-12-23"
+    note: "Added cited notes on origin, modifications, pharmacology and status."
+  - date: "2026-12-23"
     note: "Added a record-specific page title and description."
   - date: "2026-12-22"
     note: "Added source quotations for receptor and half-life data."
@@ -121,3 +123,44 @@ receptorProfile:
     id: "Lixisenatide prescribing information"
     url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4bba538b-cf7c-4310-ae8f-cb711ed21bcc
     note: "\"Lixisenatide is a GLP-1 receptor agonist\". Read from the label of the insulin glargine and lixisenatide combination."
+
+# Cited notes under the summary. Marks and limits: src/lib/prose.ts.
+prose:
+  references: 4
+  why: >-
+    Lixisenatide is a 44-residue analog of exendin-4, a peptide from the lizard Heloderma suspectum [1].
+    Its systematic name in PubChem spells out the design: exendin-4(1-39) without the proline at
+    position 38, extended by six lysines, the last of them an amide [1]. The label describes it as a
+    synthetic analogue of human GLP-1 that acts as a GLP-1 receptor agonist [2]. Most of the exendin-4
+    chain, residues 1–37, is unchanged, so both changes sit at the C-terminal end [1]. <!-- gap: no
+    stated reason for the Pro38 deletion or the lysine tail in the cited sources -->
+  modifications:
+    - position: 38
+      heading: Pro38 deleted
+      text: >-
+        The proline at position 38 of exendin-4 is absent, which PubChem writes as des-38-proline [1]. The
+        serine that follows it in exendin-4 therefore becomes residue 38 of lixisenatide [1]. The label
+        gives the length, amidation and mass but does not mention the deletion [2]. <!-- gap: no stated
+        consequence of the Pro38 deletion in the cited sources -->
+    - position: 40
+      heading: Six lysines added
+      text: >-
+        Six lysines extend the C-terminus beyond the exendin-4 sequence, and bring the chain to 44 residues
+        [1]. PubChem writes the extension as penta-lysyl-lysinamide [1]. The label confirms the total
+        length, 44 amino acids, without describing the tail [2]. <!-- gap: no stated consequence of the
+        six-lysine tail in the cited sources -->
+    - position: 44
+      heading: C-terminal amide at Lys44
+      text: >-
+        The last lysine ends in an amide: the label describes a protein of 44 amino acids, amidated at
+        position 44 [2]. PubChem gives the same terminus in its sequence, which ends in Lys-NH2 [1]. <!--
+        gap: no stated consequence of the C-terminal amide in the cited sources -->
+  receptor: >-
+    Lixisenatide is a GLP-1 receptor agonist [2]. The label gives a mean terminal half-life of
+    approximately 3 hours in patients with type 2 diabetes, with elimination through glomerular
+    filtration and proteolytic degradation [2]. PubChem repeats the 3-hour figure for the same
+    population [1].
+  status: >-
+    Approved. The FDA label for the combination with insulin glargine, Soliqua 100/33, gives 2016 as the
+    year of initial U.S. approval [2]. PubChem dates the stand-alone product, Adlyxin, to July 28, 2016
+    [1].

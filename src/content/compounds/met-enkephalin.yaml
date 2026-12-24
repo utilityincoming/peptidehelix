@@ -8,6 +8,8 @@ sequence: YGGFM
 lastUpdated: "2026-12-23"
 changes:
   - date: "2026-12-23"
+    note: "Added cited notes on origin, modifications, pharmacology and status."
+  - date: "2026-12-23"
     note: "Added a record-specific page title and description."
   - date: "2026-12-22"
     note: "Added cited receptor targets and half-life data."
@@ -72,3 +74,32 @@ receptorProfile:
     id: "8624732"
     url: https://pubmed.ncbi.nlm.nih.gov/8624732/
     note: "\"Short ProEnk peptides, such as Leu- and Met-enkephalin are selective for delta\". Receptors were cloned and expressed in COS-1 cells."
+
+# Cited notes under the summary. Marks and limits: src/lib/prose.ts.
+prose:
+  references: 4
+  why: >-
+    Met-enkephalin is a native human opioid peptide of five residues, YGGFM, cut from proenkephalin-A
+    [1]. The precursor carries four copies of it, at positions 100–104, 107–111, 136–140 and 210–214
+    [1]. It also encodes one Leu-enkephalin, two extended forms of Met-enkephalin that end in RGL and
+    RF, the BAM peptides, and three longer segments [1]. The protease CTSL cleaves the precursor to
+    release Met-enkephalin [1]. UniProt describes a neuropeptide that competes with and mimics opiate
+    drugs, with roles in pain perception and stress responses [1]. The five-residue core is enough for
+    binding at the mu and delta receptors, but not at kappa [2].
+  modifications:
+    - position: null
+      heading: No modified position
+      text: >-
+        The record carries no modification: the peptide is five standard residues with free ends [1].
+        UniProt lists one modified residue in the whole precursor, a phosphoserine at position 251, and it
+        lies outside every copy of Met-enkephalin [1]. The bond that breaks first in plasma is the one
+        between Tyr1 and Gly2 [3].
+  receptor: >-
+    Met-enkephalin was selective for the delta opioid receptor in binding assays on cloned receptors in
+    COS-1 cells [2]. In diluted human platelet-poor plasma in vitro its half-life was 12.8 minutes, and
+    more than 95% of the loss was cleavage of the bond between Tyr1 and Gly2 [3]. The aminopeptidase
+    inhibitors bestatin and puromycin blocked that step [3].
+  status: >-
+    Research-only. The record cites a UniProt entry, a receptor-binding study, an in vitro plasma study
+    and an NMR structure [1][2][3][4]. None of the four is a regulatory label or a trial registry entry
+    [1][2][3][4]. <!-- gap: no approval or trial registration in the cited sources -->

@@ -8,6 +8,8 @@ sequence: YAEGTFISDYSIAMDKIHQQDFVNWLLAQKGKKNDWKHNITQ
 lastUpdated: "2026-12-23"
 changes:
   - date: "2026-12-23"
+    note: "Added cited notes on origin, modifications, pharmacology and status."
+  - date: "2026-12-23"
     note: "Added a record-specific page title and description."
   - date: "2026-12-22"
     note: "Clarified the half-life evidence for intact GIP and its metabolite."
@@ -105,3 +107,33 @@ halfLife:
     id: "11061504"
     url: https://pubmed.ncbi.nlm.nih.gov/11061504/
     note: "\"The plasma t1/2 was shorter (P < 0.0001) when determined by N-terminal compared with C-terminal assay (7.3+/-1.0 vs. 16.8+/-1.6 and 5.2+/-0.6 vs. 12.9+/-0.9 min, healthy and diabetic subjects, respectively)\". The N-terminal assay measures the intact peptide."
+
+# Cited notes under the summary. Marks and limits: src/lib/prose.ts.
+prose:
+  references: 6
+  why: >-
+    GIP is a native human hormone of 42 residues, cut from its precursor at positions 52–93 [1]. The
+    precursor yields one annotated hormone: the stretches on either side, 22–50 and 95–153, are listed
+    as propeptides [1]. GIP is one of two incretins, the gut hormones released in response to food
+    intake that potentiate insulin secretion; the other is GLP-1 [5]. UniProt describes it as a potent
+    trigger of insulin secretion and a relatively poor inhibitor of gastric acid secretion [1]. DPP-4
+    cleaves it to GIP(3-42), which no longer has the insulin-releasing action [4].
+  modifications:
+    - position: null
+      heading: No modified position
+      text: >-
+        The record carries no modification, and UniProt annotates no modified residue in this precursor [1].
+        The chain ends in a free acid at Gln42 [1]. The N-terminus is the vulnerable end: DPP-4 removes the
+        first two residues and leaves the truncated metabolite GIP(3-42) [4].
+  receptor: >-
+    GIP is the native ligand of the GIP receptor, one of the two targets named in the tirzepatide label
+    [3]. In healthy subjects intact GIP had a plasma half-life of 7.3 minutes, measured with an assay
+    specific for the N-terminus [4]. In subjects with type 2 diabetes the figure was 5.2 minutes [4].
+  status: >-
+    Research-only. The one regulatory label on this record is for tirzepatide, which is based on the GIP
+    sequence but is a different molecule [3]. The half-life comes from a study in healthy and diabetic
+    subjects [4]. <!-- gap: no label or trial registry entry for native GIP in the cited sources -->
+  structureCaveat: >-
+    Chain B is full-length GIP(1-42), but Lys33 to Gln42 are not resolved, so the model ends at Lys32
+    [6]. The partner in the crystal is the extracellular domain of the GIP receptor, not the whole
+    receptor [5].

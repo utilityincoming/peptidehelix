@@ -7,6 +7,8 @@ sequence: HGDGSFSDEMNTILDNLAARDFINWLIQTKITD
 lastUpdated: "2026-12-23"
 changes:
   - date: "2026-12-23"
+    note: "Added cited notes on origin, modifications, pharmacology and status."
+  - date: "2026-12-23"
     note: "Added a record-specific page title and description."
   - date: "2026-12-22"
     note: "Added source quotations for receptor and half-life data."
@@ -114,3 +116,32 @@ receptorProfile:
     id: "Teduglutide prescribing information"
     url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=66b69c1e-b25c-44d3-b5ff-1c1de9a516fa
     note: "\"Teduglutide binds to the glucagon-like peptide-2 receptors located in intestinal subpopulations of enteroendocrine cells\"."
+
+# Cited notes under the summary. Marks and limits: src/lib/prose.ts.
+prose:
+  references: 4
+  why: >-
+    Native GLP-2 is cut by the enzyme DPP-4, which limits how long it lasts [2]. Teduglutide is a
+    33-residue analog that differs from human GLP-2 by one amino acid: the alanine at position 2 is
+    replaced by glycine [2]. PubChem states the significance of the change directly: the analog is more
+    resistant to DPP-4 and acts for longer than the native peptide [2]. Its potency at the GLP-2
+    receptor is described as equivalent to that of native GLP-2 [2]. The label describes the parent as a
+    peptide secreted by L cells of the distal intestine, and the analog as made in a strain of
+    Escherichia coli [1].
+  modifications:
+    - position: 2
+      heading: Gly2
+      text: >-
+        Alanine is replaced by glycine, the only difference from human GLP-2 [2]. The substitution makes the
+        peptide more resistant to proteolysis by DPP-4, so it lasts longer in the circulation than native
+        GLP-2 [2]. The label lists the residue in full, as the glycyl that follows the N-terminal histidyl
+        [1].
+  receptor: >-
+    Teduglutide binds the GLP-2 receptors of intestinal enteroendocrine cells, myofibroblasts and
+    enteric neurons [1]. The label gives a mean terminal half-life of approximately 2 hours in healthy
+    subjects and 1.3 hours in subjects with short bowel syndrome [1]. A population analysis of 219
+    patients with that condition reports 1.47 hours [4].
+  status: >-
+    Approved. The FDA label for Gattex gives 2012 as the year of initial U.S. approval [1]. PubChem
+    gives the exact date as December 21, 2012 [2]. The cited population analysis names short bowel
+    syndrome as the approved use [4].

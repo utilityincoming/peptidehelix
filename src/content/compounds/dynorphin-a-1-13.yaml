@@ -9,6 +9,8 @@ sequence: YGGFLRRIRPKLK
 lastUpdated: "2026-12-23"
 changes:
   - date: "2026-12-23"
+    note: "Added cited notes on origin, modifications, pharmacology and status."
+  - date: "2026-12-23"
     note: "Added a record-specific page title and description."
   - date: "2026-12-22"
     note: "Added cited receptor targets and half-life data."
@@ -81,3 +83,31 @@ receptorProfile:
     id: "39198447"
     url: https://pubmed.ncbi.nlm.nih.gov/39198447/
     note: "\"the kappa opioid receptor and its native agonist dynorphin A 1-13\"; measured affinity 3.1 nM."
+
+# Cited notes under the summary. Marks and limits: src/lib/prose.ts.
+prose:
+  references: 4
+  why: >-
+    Dynorphin A(1-13) is a native human opioid peptide of 13 residues, cut from the precursor
+    proenkephalin-B at positions 207–219 [1]. It is dynorphin A(1-17) without the last four residues,
+    and it contains the shorter form A(1-8) [1]. The precursor also encodes big dynorphin, the
+    neoendorphins, rimorphin, leumorphin and three copies of Leu-enkephalin [1]. UniProt states that
+    A(1-13) is 700 times more potent than Leu-enkephalin, a figure inferred from a related protein [1].
+    The two peptides share their first five residues, so the difference lies in the eight that follow
+    [1].
+  modifications:
+    - position: null
+      heading: No modified position
+      text: >-
+        The record carries no modification: the peptide is 13 standard residues with free ends [1]. UniProt
+        annotates no modified residue anywhere in this precursor [1]. The C-terminal lysine is the weak
+        point in plasma, where carboxypeptidases remove it to give dynorphin A(1-12), the main product of
+        breakdown [3].
+  receptor: >-
+    Dynorphin A(1-13) is an agonist of the kappa opioid receptor, with a measured affinity of 3.1 nM
+    [2]. In human plasma and blood at 37 °C in vitro its half-life was less than 1 minute [3].
+    Carboxypeptidases did most of the work, and aminopeptidases a smaller share [3].
+  status: >-
+    Research-only. The record cites a UniProt entry, a receptor paper, a study in human plasma and blood
+    in vitro, and an NMR structure [1][2][3][4]. None is a regulatory label or a trial registry entry
+    [1][2][3][4]. <!-- gap: no approval or trial registration in the cited sources -->

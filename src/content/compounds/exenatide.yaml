@@ -7,6 +7,8 @@ sequence: HGEGTFTSDLSKQMEEEAVRLFIEWLKNGGPSSGAPPPS
 lastUpdated: "2026-12-23"
 changes:
   - date: "2026-12-23"
+    note: "Added cited notes on origin, modifications, pharmacology and status."
+  - date: "2026-12-23"
     note: "Added a record-specific page title and description."
   - date: "2026-12-22"
     note: "Added source quotations for receptor and half-life data."
@@ -122,3 +124,37 @@ receptorProfile:
     id: "Exenatide prescribing information"
     url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=53d03c03-ebf7-418d-88a8-533eabd2ee4f
     note: "\"Exenatide has been shown to bind and activate the human GLP-1 receptor in vitro.\""
+
+# Cited notes under the summary. Marks and limits: src/lib/prose.ts.
+prose:
+  references: 6
+  why: >-
+    Exenatide is the synthetic form of exendin-4, a 39-residue peptide first identified in the lizard
+    Heloderma suspectum [1]. UniProt locates its expression in the venom gland and describes it as a
+    venom protein that mimics GLP-1 [5]. The precursor holds one annotated peptide, residues 48–86,
+    behind a signal sequence and a propeptide [5]. The sequence overlaps human GLP-1 only in part, yet
+    it binds and activates the human GLP-1 receptor in vitro [1]. NMR work traces one structural
+    difference to residue 16: exendin-4 has a helix-favouring glutamate where GLP-1 has a flexible
+    glycine, and its helix is the more regular of the two [3].
+  modifications:
+    - position: 39
+      heading: C-terminal amide at Ser39
+      text: >-
+        The chain ends in an amide instead of a free acid: the label describes exenatide as a 39-residue
+        peptide amide, with Ser39 as the amidated residue [1]. UniProt annotates the same serine amide on
+        the lizard peptide, so the change is native, not synthetic [5]. <!-- gap: no stated consequence of
+        the C-terminal amide in the cited sources -->
+  receptor: >-
+    Exenatide is a GLP-1 receptor agonist: the label states that it binds and activates the human
+    receptor in vitro [1]. PubChem gives a dissociation constant of 136 pM for exendin-4 [6]. The label
+    gives a mean terminal half-life of 2.4 hours in humans and describes elimination mainly by
+    glomerular filtration [1].
+  status: >-
+    Approved. The FDA label for Byetta gives 2005 as the year of initial U.S. approval [1]. PubChem
+    gives the exact date as April 28, 2005, and also names the extended-release product Bydureon [2].
+  disambiguation: >-
+    [Gap-list entry](#gaps): PubChem lists exenatide (CID 45588096) and exendin-4 (CID 56927919) as
+    separate records with identical formula and mass; they are modeled as one compound [2][6].
+  structureCaveat: >-
+    Chain A holds all 39 residues of exendin-4, in 30% trifluoroethanol [4]. The entry lists the chain
+    without the C-terminal amide that exenatide carries at Ser39 [1][4].

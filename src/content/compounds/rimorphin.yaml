@@ -8,6 +8,8 @@ sequence: YGGFLRRQFKVVT
 lastUpdated: "2026-12-23"
 changes:
   - date: "2026-12-23"
+    note: "Added cited notes on origin, modifications, pharmacology and status."
+  - date: "2026-12-23"
     note: "Added a record-specific page title and description."
   - date: "2026-12-22"
     note: "Added cited receptor targets."
@@ -56,3 +58,29 @@ receptorProfile:
     id: "17316701"
     url: https://pubmed.ncbi.nlm.nih.gov/17316701/
     note: "\"these peptides were potent full agonists of the hKOR\", for dynorphin A(1-17), dynorphin B(1-13) and alpha-neoendorphin. Rimorphin is dynorphin B(1-13)."
+
+# Cited notes under the summary. Marks and limits: src/lib/prose.ts.
+prose:
+  references: 2
+  why: >-
+    Rimorphin, also called dynorphin B(1-13), is a native human opioid peptide of 13 residues, cut from
+    the precursor proenkephalin-B at positions 226–238 [1][2]. Two longer products contain it:
+    leumorphin, which starts at the same residue and runs to 254, and big dynorphin, which ends with it
+    [1]. The precursor also encodes the neoendorphins and the dynorphin A forms [1]. The first five
+    residues are a copy of Leu-enkephalin [1]. In cells that express the human kappa receptor, rimorphin
+    is a potent full agonist, as are dynorphin A(1-17) and alpha-neoendorphin [2].
+  modifications:
+    - position: null
+      heading: No modified position
+      text: >-
+        The record carries no modification: the peptide is 13 standard residues with free ends [1]. UniProt
+        annotates no modified residue anywhere in this precursor [1]. Rimorphin and dynorphin A(1-13) have
+        the same length and the same first seven residues, and differ in the last six [1].
+  readInstead: >-
+    The sequence gives you the formula, mass, net charge and pI shown on this page. No coordinates are
+    shown for this peptide. Open [dynorphin A(1-13)](dynorphin-a-1-13), a product of the same precursor
+    with the same length, the same first seven residues and an NMR structure.
+  status: >-
+    Research-only. The record cites a UniProt entry and a 2007 study of receptor regulation in cultured
+    cells [1][2]. Neither is a regulatory label or a trial registry entry [1][2]. <!-- gap: no approval
+    or trial registration in the cited sources -->

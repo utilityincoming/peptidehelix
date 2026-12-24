@@ -9,6 +9,8 @@ sequence: DADSSIEKQVALLKALYGHGQISHKRHKTDSFVGLM
 lastUpdated: "2026-12-23"
 changes:
   - date: "2026-12-23"
+    note: "Added cited notes on origin, modifications, pharmacology and status."
+  - date: "2026-12-23"
     note: "Added a record-specific page title and description."
   - date: "2026-12-22"
     note: "Added cited receptor targets and half-life data."
@@ -89,3 +91,32 @@ receptorProfile:
     id: "1311427"
     url: https://pubmed.ncbi.nlm.nih.gov/1311427/
     note: "\"NPK, NP gamma and NKA were equipotent in competing 125I-NKA from NK2 receptors in crude hamster bladder membranes.\""
+
+# Cited notes under the summary. Marks and limits: src/lib/prose.ts.
+prose:
+  references: 4
+  why: >-
+    Neuropeptide K is a native human peptide of 36 residues, cut from the precursor protachykinin-1 at
+    positions 72–107 [1]. It is neurokinin A with 26 more residues at the N-terminus [1][2]. The
+    precursor also encodes substance P at 58–68 and neuropeptide gamma, a shorter extension of the same
+    neurokinin A core [1]. The cited binding study asked what the long extension does [2]. In hamster
+    bladder it found no influence on binding to the neurokinin-2 receptor or on muscle contraction [2].
+    In guinea pigs part of the peptide was cleaved to neurokinin A in the circulation [3].
+  modifications:
+    - position: 36
+      heading: C-terminal amide at Met36
+      text: >-
+        The chain ends in a methionine amide, annotated by UniProt at precursor position 107, the same
+        residue that ends neurokinin A [1]. The NMR entry has all 36 residues but no separate group for the
+        amide [4]. <!-- gap: no stated consequence of the C-terminal amide in the cited sources -->
+  receptor: >-
+    Neuropeptide K binds the neurokinin-2 receptor in hamster bladder membranes, as strongly as
+    neurokinin A does [2]. In guinea pigs it left the plasma in two phases, with half-lives of 0.9 and 6
+    minutes [3]. <!-- gap: no half-life measured in people in the cited sources -->
+  status: >-
+    Research-only. The record cites a UniProt entry, a study on hamster tissue, a pharmacokinetic study
+    in guinea pigs and an NMR structure [1][2][3][4]. None is a regulatory label or a trial registry
+    entry [1][2][3][4]. <!-- gap: no approval or trial registration in the cited sources -->
+  structureCaveat: >-
+    Chain A has all 36 residues, but the C-terminal amide at Met36 is not a separate group in the model
+    [4]. The peptide was solved by NMR on its own, without a receptor [4].

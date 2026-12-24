@@ -7,6 +7,8 @@ sequence: GHK
 lastUpdated: "2026-12-23"
 changes:
   - date: "2026-12-23"
+    note: "Added cited notes on origin, modifications, pharmacology and status."
+  - date: "2026-12-23"
     note: "Added a record-specific page title and description."
   - date: "2026-12-22"
     note: "Documented gaps in the evidence for receptor targets and half-life."
@@ -99,3 +101,32 @@ todos:
   - No self-hostable experimental structure; a CSD crystal structure exists but its coordinates are not redistributed.
   - "No receptor target is recorded. PMID 8545239 reports that Gly-His-Lys interacts with angiotensin II AT1 receptors, but it does not describe the copper complex."
   - "No half-life for the copper complex was found."
+
+# Cited notes under the summary. Marks and limits: src/lib/prose.ts.
+prose:
+  references: 3
+  why: >-
+    GHK is a naturally occurring tripeptide of glycine, histidine and lysine, and is found in human
+    plasma [1][2]. It drew attention through a growth-modulating activity seen in plasma, and its
+    capacity to bind copper(II) then opened a wider field of study [2]. GHK-Cu is the 1:1 complex of the
+    two [2]. The cited review stresses that the name covers more than one chemical state: copper
+    exchanges fast, and other ligands in skin, wound fluid and plasma compete for it [2]. It regards the
+    1:1 complex as the dominant target of a preparation, not as a fixed species [2]. <!-- gap: no
+    precursor protein for GHK named in the cited sources -->
+  modifications:
+    - position: null
+      heading: Copper(II) on the whole molecule
+      text: >-
+        One copper(II) ion is held by three nitrogen donors: the N-terminal amine, one deprotonated amide
+        and the His2 imidazole [2]. The fourth equatorial position is labile and can take an oxygen donor or
+        another ligand [2]. The complex is a dimer in the crystal and mostly a monomer in solution [2].
+        PubChem gives the ion as C14H21CuN6O4 with a charge of −1 [3].
+  receptor: >-
+    <!-- gap: no receptor and no measured half-life for the copper complex in the cited sources --> The
+    review expects free GHK to have a short systemic half-life, because peptidases in serum and tissue
+    cleave it, but gives no figure [2]. It adds that peptide and copper can separate in vivo, so each
+    needs its own measurement [2].
+  status: >-
+    Investigational. The review names a phase 2 acute-wound study, NCT07437586, as recruiting and
+    without efficacy results [2]. It describes GHK-Cu as promising but unproven, not as a clinically
+    validated drug [2].

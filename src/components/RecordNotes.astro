@@ -1,0 +1,35 @@
+---
+/** The cited notes that open a record: src/lib/prose.ts holds the marks, the word limits and the checks. */
+import Prose from './Prose.astro';
+import { parseProse } from '../lib/prose';
+import type { Compound } from '../lib/schema';
+
+interface Props { c: Compound }
+const { prose } = Astro.props.c;
+const after = [
+  { id: 'receptor-h', title: 'Receptor and half-life', text: prose.receptor },
+  { id: 'read-h', title: 'What to read instead', text: prose.readInstead },
+  { id: 'status-h', title: 'Clinical status', text: prose.status },
+  { id: 'name-h', title: 'Disambiguation', text: prose.disambiguation },
+  { id: 'caveat-h', title: 'Structure caveat', text: prose.structureCaveat },
+].flatMap((b) => (b.text ? [{ ...b, text: b.text }] : []));
+---
+<section class="record-note" aria-labelledby="why-h">
+  <h2 id="why-h">Why this molecule exists</h2>
+  <Prose text={prose.why} />
+</section>
+<section class="record-note" aria-labelledby="changes-h">
+  <h2 id="changes-h">What each modification does</h2>
+  {prose.modifications.map((m) => (
+    <Fragment>
+      <h3>{parseProse(m.heading).map((s) => ('text' in s ? (s.kind === 'mono' ? <span class="font-mono">{s.text}</span> : s.text) : null))}</h3>
+      <Prose text={m.text} />
+    </Fragment>
+  ))}
+</section>
+{after.map((b) => (
+  <section class="record-note" aria-labelledby={b.id}>
+    <h2 id={b.id}>{b.title}</h2>
+    <Prose text={b.text} />
+  </section>
+))}

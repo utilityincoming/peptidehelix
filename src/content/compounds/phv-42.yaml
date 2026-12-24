@@ -9,6 +9,8 @@ sequence: HADGVFTSDFSKLLGQLSAKKYLESLMGKRVSSNISEDPVPV
 lastUpdated: "2026-12-23"
 changes:
   - date: "2026-12-23"
+    note: "Added cited notes on origin, modifications, pharmacology and status."
+  - date: "2026-12-23"
     note: "Added a record-specific page title and description."
   - date: "2026-12-22"
     note: "Documented gaps in the evidence for receptor targets and half-life."
@@ -49,3 +51,30 @@ class: Human VIP precursor product
 todos:
   - "No receptor target is recorded. PMID 11897689 reports activation of a goldfish receptor by human PHV (EC50 43 nM); no human receptor was found."
   - "PMID 2162275 reports a \"long half-life\" for PHV compared with VIP and PHM, without a figure in the abstract."
+
+# Cited notes under the summary. Marks and limits: src/lib/prose.ts.
+prose:
+  references: 1
+  why: >-
+    PHV-42 is a native human peptide of 42 residues, cut from the VIP precursor at positions 81–122 [1].
+    It is an extended form of PHM-27: both start at residue 81, and PHM-27 stops at 107 [1]. The third
+    peptide of the precursor, VIP, follows at 125–152 [1]. UniProt records one function for PHV-42, that
+    it widens blood vessels, and says the same of PHM-27 [1]. For PHM-27 the entry also names a
+    receptor, the calcitonin receptor; for PHV-42 it names none [1]. <!-- gap: no receptor stated for
+    PHV-42 in the cited sources -->
+  modifications:
+    - position: null
+      heading: No modified position
+      text: >-
+        The record carries no modification: the peptide is 42 standard residues with a free C-terminal acid
+        at Val42 [1]. UniProt annotates a methionine amide at precursor position 107, but that belongs to
+        the shorter PHM-27, whose chain ends there [1]. In PHV-42 the same residue, Met27, lies inside the
+        chain [1].
+  readInstead: >-
+    The sequence gives you the formula, mass, net charge and pI shown on this page. No coordinates are
+    shown for PHV-42. Open [VIP](vip), a product of the same precursor with a receptor-bound cryo-EM
+    model, or [PHM-27](phm-27) to compare the shorter form.
+  status: >-
+    Research-only. The record cites one source, the UniProt entry for the VIP precursor [1]. That is a
+    protein database, not a regulatory label or a trial registry, and it names no pharmaceutical use of
+    PHV-42 [1]. <!-- gap: no approval or trial registration in the cited sources -->

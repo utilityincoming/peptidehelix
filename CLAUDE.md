@@ -12,6 +12,12 @@ ask only if the amendment would relax the out-of-scope tier.
     ("in healthy subjects", "in an in vitro plasma assay"), worded as the source words it.
   Both follow the Data rules below: primary citation, value read from the source, quoted in `note`.
   They are reported values, never framed as a benefit, indication or reason to use a compound.
+- Record notes (`prose` on a compound record) explain what the record already holds: why the molecule exists, what each
+  modification does, receptor and half-life, regulatory status, a second meaning of the name, and what the PDB model lacks.
+  - Every sentence carries `[n]`, the number of an entry in that record's own reference list. Never add a source to
+    support a note. What the sources do not say is written `<!-- gap: what is missing -->`, which readers see in place.
+  - An effect is stated only as the cited source reports it. Status gives the agency and year, or the trial
+    registry ID, with no indication longer than one clause. The out-of-scope tier below applies in full.
 - Three tiers. Chemistry and structure are stated on every page. Price, vial size, availability,
   lot, purity, testing laboratory, certificate of analysis and shipping appear only in commerce
   surfaces (`commerce` on a compound record and the material panel). Dosage, route,
@@ -68,6 +74,7 @@ ask only if the amendment would relax the out-of-scope tier.
 - Primary routes: `/atlas`, `/compare`, `/methodology`, `/changelog`. Everything else is reached from them.
 - Neutral surfaces and 1px rules. No gradients, storefront badges or marketing copy.
 - Monospace only for sequences, masses, formulas, identifiers (CAS, PubChem, DOI), code and commit hashes.
+  In record notes, also for every number and residue position. The notes are set in the serif face.
 - State is always a word as well as a colour.
 
 ## Security and performance
@@ -114,6 +121,9 @@ ask only if the amendment would relax the out-of-scope tier.
 ## Adding a compound
 1. Add `src/content/compounds/<slug>.yaml`. Give it a `title` and `description` for search results.
    Every sequence, modification, structure and cited mass needs a citation; anything you cannot cite goes in `todos`.
-2. If it has a PDB structure, run `npx tsx scripts/fetch-structures.ts` and commit the new file in
+2. Write its `prose` notes. `src/lib/prose.ts` holds the marks, the word limits and the checks: every marker resolves,
+   every modified position is covered in order, and a PDB model that differs from the compound needs a `structureCaveat`.
+   A sequence-only record has `readInstead` in place of `receptor`. `references` is the length of the reference list.
+3. If it has a PDB structure, run `npx tsx scripts/fetch-structures.ts` and commit the new file in
    `public/structures/`.
-3. `npm run build` must pass.
+4. `npm run build` must pass.

@@ -9,6 +9,8 @@ sequence: SAGATANLPLRS
 lastUpdated: "2026-12-23"
 changes:
   - date: "2026-12-23"
+    note: "Added cited notes on origin, modifications, pharmacology and status."
+  - date: "2026-12-23"
     note: "Added a record-specific page title and description."
   - date: "2026-12-22"
     note: "Documented gaps in the evidence for receptor targets and half-life."
@@ -50,3 +52,29 @@ class: Human NPVF precursor product
 todos:
   - "No receptor target is recorded. PMID 11025660 reports that cells with the receptor OT7T022 respond to RFRP-1 and RFRP-3 \"but not to hRFRP-2\"."
   - "No reported half-life was found in PubMed (searched 2026-12-22)."
+
+# Cited notes under the summary. Marks and limits: src/lib/prose.ts.
+prose:
+  references: 1
+  why: >-
+    Neuropeptide RFRP-2 is a native human peptide of 12 residues, cut from the NPVF precursor at
+    positions 101–112 [1]. The precursor encodes three other peptides: NPSF at 56–92, RFRP-1 at 81–92
+    and NPVF at 124–131 [1]. UniProt sets RFRP-2 apart from its neighbours by what it does not do [1].
+    RFRP-1 and NPVF inhibit the production of cAMP, and RFRP-2 showed no such activity [1]. RFRP-1 and
+    NPVF have also been detected in the hypothalamus, while the entry gives no tissue for RFRP-2 [1].
+    <!-- gap: no positive function or receptor stated for RFRP-2 in the cited sources -->
+  modifications:
+    - position: null
+      heading: No modified position
+      text: >-
+        The record carries no modification: the peptide is 12 standard residues with free ends [1]. UniProt
+        annotates two amides in the precursor, on Phe92 and Phe131, which end RFRP-1 and NPVF [1]. RFRP-2
+        ends in Arg-Ser, not in the Arg-Phe-amide of those two [1].
+  readInstead: >-
+    The sequence gives you the formula, mass, net charge and pI shown on this page. No peptide of this
+    precursor has a structure in this atlas. To compare it with its neighbours, open [RFRP-1](rfrp-1) or
+    [NPVF](npvf), which have a recorded function.
+  status: >-
+    Research-only. The record cites one source, a UniProt entry [1]. That is a protein database, not a
+    regulatory label or a trial registry, and it names no pharmaceutical use of RFRP-2 [1]. <!-- gap: no
+    approval or trial registration in the cited sources -->

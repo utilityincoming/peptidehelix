@@ -10,6 +10,8 @@ sequence: YGGFMRGL
 lastUpdated: "2026-12-23"
 changes:
   - date: "2026-12-23"
+    note: "Added cited notes on origin, modifications, pharmacology and status."
+  - date: "2026-12-23"
     note: "Added a record-specific page title and description."
   - date: "2026-12-22"
     note: "Added cited receptor targets."
@@ -59,3 +61,31 @@ receptorProfile:
     id: "8624732"
     url: https://pubmed.ncbi.nlm.nih.gov/8624732/
     note: "\"C-terminally extended peptides such as Met-Enk-Arg-Gly-Leu and Met-Enk-Arg-Phe have a high affinity to micro, delta and kappa.\" Receptors were cloned and expressed in COS-1 cells."
+
+# Cited notes under the summary. Marks and limits: src/lib/prose.ts.
+prose:
+  references: 2
+  why: >-
+    Met-enkephalin-RGL is a native human peptide of eight residues, cut from proenkephalin-A at
+    positions 186–193 [1]. It is Met-enkephalin with three more residues, Arg-Gly-Leu, at the C-terminus
+    [1]. The precursor holds one copy, beside four copies of plain Met-enkephalin, one Leu-enkephalin,
+    the seven-residue form that ends in Arg-Phe, and the BAM peptides [1]. The extension changes the
+    receptor profile: short enkephalins are selective for delta, while this peptide and the Arg-Phe form
+    have high affinity for mu, delta and kappa [2]. UniProt notes that the enzyme ACE probably cleaves
+    it [1].
+  modifications:
+    - position: null
+      heading: No modified position
+      text: >-
+        The record carries no modification: the peptide is eight standard residues with free ends [1].
+        UniProt lists one modified residue in the precursor, a phosphoserine at position 251, which lies
+        outside residues 186–193 [1]. The Arg-Gly-Leu tail is part of the encoded sequence, not something
+        added after translation [1].
+  readInstead: >-
+    The sequence gives you the formula, mass, net charge and pI shown on this page. No coordinates are
+    shown for this peptide. Open [Met-enkephalin](met-enkephalin) instead: it is the same first five
+    residues, and it has an NMR structure.
+  status: >-
+    Research-only. The record cites a UniProt entry and a 1995 binding study on cloned receptors [1][2].
+    Neither is a regulatory label or a trial registry entry [1][2]. <!-- gap: no approval or trial
+    registration in the cited sources -->

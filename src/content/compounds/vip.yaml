@@ -9,6 +9,8 @@ sequence: HSDAVFTDNYTRLRKQMAVKKYLNSILN
 lastUpdated: "2026-12-23"
 changes:
   - date: "2026-12-23"
+    note: "Added cited notes on origin, modifications, pharmacology and status."
+  - date: "2026-12-23"
     note: "Added a record-specific page title and description."
   - date: "2026-12-22"
     note: "Added cited receptor targets and half-life data."
@@ -81,3 +83,34 @@ receptorProfile:
     id: "8933357"
     url: https://pubmed.ncbi.nlm.nih.gov/8933357/
     note: "\"two structurally distinct receptors which recognize PACAP and VIP peptides with similar affinities (PACAP/VIP R-1, PACAP/VIP R-2)\". R-1 is VPAC1 and R-2 is VPAC2. IC50 for VIP at R-2 was 9.4 nM."
+
+# Cited notes under the summary. Marks and limits: src/lib/prose.ts.
+prose:
+  references: 4
+  why: >-
+    VIP is a native human neuropeptide of 28 residues, cut from its precursor at positions 125–152 [1].
+    The same precursor encodes two more peptides, PHM-27 at 81–107 and PHV-42 at 81–122, which share a
+    start and differ in length [1]. UniProt describes VIP as abundant in the central and peripheral
+    nervous systems, where it acts through two receptors shared with PACAP [1]. It relaxes the smooth
+    muscle of the trachea, stomach and gall bladder and widens blood vessels [1]. The cited binding
+    study separates those two receptors, which take VIP and PACAP with similar affinity, from a third
+    that is specific for PACAP [2].
+  modifications:
+    - position: 28
+      heading: C-terminal amide at Asn28
+      text: >-
+        The chain ends in an asparagine amide, annotated by UniProt at precursor position 152 [1]. The
+        peptide PHM-27, from the same precursor, also ends in an amide, on Met27 [1]. The cryo-EM entry
+        lists the 28 residues without a separate group for the amide [4]. <!-- gap: no stated consequence of
+        the C-terminal amide in the cited sources -->
+  receptor: >-
+    VIP binds two receptors, now called VPAC1 and VPAC2; its IC50 at the second was 9.4 nM [1][2]. The
+    cryo-EM entry shows it on VPAC1 with Gs [4]. In four healthy volunteers the plasma level fell with a
+    half-time of 1 minute [3].
+  status: >-
+    Research-only. The one human study cited measured how fast the peptide disappears from plasma in
+    four healthy volunteers, in 1978 [3]. The other sources are UniProt, a binding study and a PDB entry
+    [1][2][4]. <!-- gap: no label or trial registry entry in the cited sources -->
+  structureCaveat: >-
+    Chain P has all 28 residues, but the C-terminal amide at Asn28 is not a separate group in the model
+    [4]. The peptide is shown as it sits on the VPAC1 receptor, with a Gs protein [4].

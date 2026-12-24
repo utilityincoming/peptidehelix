@@ -9,6 +9,8 @@ sequence: HSDGIFTDSYSRYRKQMAVKKYLAAVL
 lastUpdated: "2026-12-23"
 changes:
   - date: "2026-12-23"
+    note: "Added cited notes on origin, modifications, pharmacology and status."
+  - date: "2026-12-23"
     note: "Added a record-specific page title and description."
   - date: "2026-12-22"
     note: "Added cited receptor targets."
@@ -87,3 +89,32 @@ receptorProfile:
     id: "36385145"
     url: https://pubmed.ncbi.nlm.nih.gov/36385145/
     note: "\"structures of active, Gs-coupled, VIP-VPAC1R, PACAP27-VPAC1R, and PACAP27-PAC1R complexes\" (PDB 8E3X, 8E3Y)."
+
+# Cited notes under the summary. Marks and limits: src/lib/prose.ts.
+prose:
+  references: 3
+  why: >-
+    PACAP-27 is a native human neuropeptide of 27 residues, cut from its precursor at positions 132–158
+    [1]. It is the shorter of two active forms: PACAP-38 starts at the same residue and carries 11 more
+    at the C-terminus [1]. The precursor also yields PACAP-related peptide, from positions 82–129 [1].
+    UniProt describes PACAP as a neuropeptide that acts through three receptors of class B1: the two VIP
+    receptors and the PACAP type I receptor [1]. The cited structures compare PACAP-27 with VIP on the
+    same receptor, and find more stable contacts for PACAP-27 [2].
+  modifications:
+    - position: 27
+      heading: C-terminal amide at Leu27
+      text: >-
+        The chain ends in a leucine amide, annotated by UniProt at precursor position 158 [1]. In PACAP-38
+        the same leucine is an ordinary residue inside the chain, and the amide sits on Lys38 instead [1].
+        <!-- gap: no stated consequence of the C-terminal amide in the cited sources -->
+  receptor: >-
+    PACAP-27 activates the human receptors PAC1 and VPAC1: cryo-EM structures show it bound to the
+    active form of each, with Gs [2]. The entry shown on this page is the PAC1 complex [3]. <!-- gap: no
+    half-life in the cited sources -->
+  status: >-
+    Research-only. The record cites a UniProt entry, a structure paper and a PDB entry [1][2][3]. None
+    is a regulatory label or a trial registry entry [1][2][3]. <!-- gap: no approval or trial
+    registration in the cited sources -->
+  structureCaveat: >-
+    Chain P has all 27 residues, but the C-terminal amide at Leu27 is not a separate group in the model
+    [3]. The peptide is shown as it sits on the PAC1 receptor, with a Gs protein [3].

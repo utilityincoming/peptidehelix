@@ -8,6 +8,8 @@ sequence: YGGFL
 lastUpdated: "2026-12-23"
 changes:
   - date: "2026-12-23"
+    note: "Added cited notes on origin, modifications, pharmacology and status."
+  - date: "2026-12-23"
     note: "Added a record-specific page title and description."
   - date: "2026-12-22"
     note: "Added cited receptor targets and half-life data."
@@ -80,3 +82,33 @@ receptorProfile:
     id: "8624732"
     url: https://pubmed.ncbi.nlm.nih.gov/8624732/
     note: "\"Short ProEnk peptides, such as Leu- and Met-enkephalin are selective for delta\". Receptors were cloned and expressed in COS-1 cells."
+
+# Cited notes under the summary. Marks and limits: src/lib/prose.ts.
+prose:
+  references: 4
+  why: >-
+    Leu-enkephalin is a native human opioid peptide of five residues, YGGFL [1]. This record follows the
+    dynorphin precursor, proenkephalin-B, which carries three copies, at positions 175–179, 207–211 and
+    226–230 [1]. Each copy is also the start of a longer peptide: alpha-neoendorphin at 175, dynorphin A
+    at 207 and rimorphin at 226 [1]. The binding study cited here groups Leu-enkephalin with the short
+    peptides of the other precursor, proenkephalin [2]. UniProt describes a peptide that competes with
+    and mimics opiate drugs, with roles in pain perception and stress responses [1]. An enkephalin core
+    of this kind is enough for the mu and delta receptors, but not for kappa [2].
+  modifications:
+    - position: null
+      heading: No modified position
+      text: >-
+        The record carries no modification: the peptide is five standard residues with free ends [1].
+        UniProt annotates no modified residue anywhere in this precursor [1]. The same five residues, YGGFL,
+        open every dynorphin and neoendorphin that the precursor encodes, so the core is shared and only the
+        C-terminal extension differs [1].
+  receptor: >-
+    Leu-enkephalin was selective for the delta opioid receptor in binding assays on cloned receptors in
+    COS-1 cells [2]. In pooled human plasma in vitro its half-life was 11.8 minutes [3]. The
+    aminopeptidase inhibitor bacitracin lengthened that to 31.3 minutes [3]. The PDB entry on this
+    record shows the peptide bound to an enzyme, human DPP3, not to a receptor [4].
+  status: >-
+    Research-only. The record cites a UniProt entry, a receptor-binding study, an in vitro plasma study
+    and an enzyme-bound crystal structure [1][2][3][4]. None of the four is a regulatory label or a
+    trial registry entry [1][2][3][4]. <!-- gap: no approval or trial registration in the cited sources
+    -->

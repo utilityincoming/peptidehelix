@@ -7,6 +7,8 @@ sequence: Y[Aib]EGTFTSDYSI[Aib]LDKIAQKAFVQWLIAGGPSSGAPPPS
 lastUpdated: "2026-12-23"
 changes:
   - date: "2026-12-23"
+    note: "Added cited notes on origin, modifications, pharmacology and status."
+  - date: "2026-12-23"
     note: "Added a record-specific page title and description."
   - date: "2026-12-22"
     note: "Added source quotations for receptor and half-life data."
@@ -148,3 +150,57 @@ receptorProfile:
     id: "Tirzepatide prescribing information"
     url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0818426a-53eb-4db7-9609-bbae1e7a3964
     note: "\"Tirzepatide is a GIP receptor and GLP-1 receptor agonist.\""
+
+# Cited notes under the summary. Marks and limits: src/lib/prose.ts.
+prose:
+  references: 6
+  why: >-
+    Tirzepatide was developed to find out whether the metabolic action of GIP adds to the established
+    benefits of selective GLP-1 receptor agonists [5]. It is one peptide that acts at both receptors: a
+    39-residue chain based on the GIP sequence, with 2-aminoisobutyric acid at positions 2 and 13, a
+    C-terminal amide, and a fatty diacid on Lys20 [2]. Its affinity for the GIP receptor is comparable
+    to that of native GIP, while its affinity for the GLP-1 receptor is about five-fold weaker than that
+    of GLP-1 [5]. The fatty diacid makes albumin binding possible and prolongs the half-life [2].
+  modifications:
+    - position: 2
+      heading: Aib2
+      text: >-
+        Position 2 holds 2-aminoisobutyric acid, a residue outside the standard genetic code [2][5]. Native
+        GIP has alanine here, and both peptides make the same strong contacts with the receptor core through
+        their N-termini [4]. <!-- gap: no stated effect of Aib2 on enzymatic cleavage in the cited sources
+        -->
+    - position: 13
+      heading: Aib13
+      text: >-
+        Position 13 also holds 2-aminoisobutyric acid [2]. In the GLP-1 receptor complex, Aib13 is one of
+        the residues that make nonpolar contacts with the extracellular domain and the first extracellular
+        loop [4]. <!-- gap: no stated reason for the choice of Aib13 in the cited sources -->
+    - position: 20
+      heading: Lys20
+      text: >-
+        The lysine side-chain amine carries 1,20-eicosanedioic acid, a C20 fatty diacid, through a linker
+        [2]. The label says this group makes albumin binding possible and prolongs the half-life [2]. A
+        version without the group kept high affinity and potency at both receptors [4].
+    - position: 39
+      heading: C-terminal amide at Ser39
+      text: >-
+        The chain ends in an amide at Ser39 [2]. The discovery paper gives the same composition, a linear
+        peptide of 39 amino acids with an amidated C-terminus [5]. The model of the receptor-bound peptide
+        does not reach it [1]. <!-- gap: no stated consequence of the C-terminal amide in the cited sources
+        -->
+  receptor: >-
+    Tirzepatide is an agonist at both the GIP and GLP-1 receptors, with inhibition constants of 0.135 nM
+    and 4.23 nM [2][5]. The label gives an elimination half-life of approximately 5 days, from a
+    population analysis [2]. <!-- gap: the label does not describe the population beside its half-life
+    -->
+  status: >-
+    Approved. The FDA label for Mounjaro gives 2022 as the year of initial U.S. approval [2]. The early
+    human study in the discovery paper is registered at ClinicalTrials.gov as NCT02759107 [5].
+  disambiguation: >-
+    [Gap-list entry](#gaps): PubChem holds several untitled records with this formula (CIDs 166567236,
+    168009818, 163285897, 166639051, 172915556); CID 166567236 was used because it carries the
+    tirzepatide synonyms [3].
+  structureCaveat: >-
+    Chain P is resolved from Tyr1 to Gly29; residues 30–39, with the C-terminal amide, are missing [1].
+    The fatty diacid and linker on Lys20 were not resolved either, which the authors attribute to high
+    conformational flexibility [4].

@@ -8,6 +8,8 @@ sequence: HAEGTFTSDVSSYLEGQAAKEFIAWLVKGRG
 lastUpdated: "2026-12-23"
 changes:
   - date: "2026-12-23"
+    note: "Added cited notes on origin, modifications, pharmacology and status."
+  - date: "2026-12-23"
     note: "Added a record-specific page title and description."
   - date: "2026-12-22"
     note: "Added source quotations for receptor and half-life data."
@@ -112,3 +114,35 @@ receptorProfile:
     id: "Liraglutide prescribing information"
     url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a9ef4ea-c76a-4d34-a604-27c5b505f5a4
     note: "\"Like GLP-1(7-37), liraglutide activates the GLP-1 receptor\"; the label calls GLP-1(7-37) \"endogenous human GLP-1(7-37)\"."
+
+# Cited notes under the summary. Marks and limits: src/lib/prose.ts.
+prose:
+  references: 7
+  why: >-
+    GLP-1(7-37) is a native human peptide hormone of 31 residues, cut from proglucagon at positions
+    98–128 [1]. The same precursor encodes glucagon at 53–81, oxyntomodulin at 53–89, glicentin at 21–89
+    and GLP-2 at 146–178 [1]. Which peptide is released depends on the tissue: the enzyme PCSK1 in
+    intestinal L cells yields GLP-1, while PCSK2 in pancreatic A cells yields glucagon [1]. UniProt
+    describes GLP-1 as a potent trigger of glucose-dependent insulin release [1]. DPP-4 and neutral
+    endopeptidases degrade it, which gives it a half-life of 1.5 to 2 minutes [3]. The analog
+    liraglutide is stable against both enzymes [3].
+  modifications:
+    - position: null
+      heading: No modified position
+      text: >-
+        This record is the unmodified 7-37 form, with a free C-terminal acid [1]. UniProt annotates an
+        amidated 7-36 form, and states that amidation matters neither for the metabolism of GLP-1 nor for
+        its effects on the endocrine pancreas [1]. It also lists phosphoserines at Ser14 and Ser17, inferred
+        from the mouse protein and not modelled here [1].
+  receptor: >-
+    GLP-1(7-37) is an endogenous activator of the GLP-1 receptor [3]. A cryo-EM structure shows the 7-36
+    amide bound to the human receptor and Gs [4][6]. The liraglutide label gives a half-life of 1.5 to 2
+    minutes for GLP-1(7-37), due to degradation by DPP-4 and neutral endopeptidases [3]. <!-- gap: the
+    label does not give the population for the GLP-1 half-life -->
+  status: >-
+    Research-only. The one regulatory label on this record is for liraglutide, a different molecule [3].
+    The UniProt and PubChem entries cited here give no approval of native GLP-1 itself [1][2]. <!-- gap:
+    no label or trial registry entry for native GLP-1 in the cited sources -->
+  structureCaveat: >-
+    Chain P of the cryo-EM model is GLP-1(7-36) amide, not the 7-37 peptide of this record [6]. It lacks
+    Gly37 and ends in an amide at Arg36; residues 7–36 are the same and all of them are resolved [6].

@@ -9,6 +9,8 @@ sequence: HKTDSFVGLM
 lastUpdated: "2026-12-23"
 changes:
   - date: "2026-12-23"
+    note: "Added cited notes on origin, modifications, pharmacology and status."
+  - date: "2026-12-23"
     note: "Added a record-specific page title and description."
   - date: "2026-12-22"
     note: "Added cited receptor targets and half-life data."
@@ -90,3 +92,34 @@ receptorProfile:
     id: "35882833"
     url: https://pubmed.ncbi.nlm.nih.gov/35882833/
     note: "Title: \"Structural insights into the activation of neurokinin 2 receptor by neurokinin A.\" PDB 7XWO: \"Neurokinin A bound to active human neurokinin 2 receptor\"."
+
+# Cited notes under the summary. Marks and limits: src/lib/prose.ts.
+prose:
+  references: 4
+  why: >-
+    Neurokinin A is a native human neuropeptide of 10 residues, cut from the precursor protachykinin-1
+    at positions 98–107 [1]. Two longer products contain it at their C-terminal end: neuropeptide K,
+    from 72, and neuropeptide gamma, which joins 72–73 to 89–107 [1]. The precursor also encodes
+    substance P, at 58–68 [1]. UniProt describes these tachykinins as peptides that excite neurons,
+    widen blood vessels and contract smooth muscle [1]. Each has a preferred receptor: neurokinin A is a
+    ligand of the neurokinin-2 receptor, and substance P of the neurokinin-1 receptor [1].
+  modifications:
+    - position: 10
+      heading: C-terminal amide at Met10
+      text: >-
+        The chain ends in a methionine amide, annotated by UniProt at precursor position 107 [1].
+        Neuropeptide K ends at the same residue and carries the same amide [1]. The peptide in the cryo-EM
+        entry has an extra alanine at this end instead [4]. <!-- gap: no stated consequence of the
+        C-terminal amide in the cited sources -->
+  receptor: >-
+    Neurokinin A activates the human neurokinin-2 receptor, and the cryo-EM entry shows the two together
+    [2][4]. In guinea pigs the plasma half-life, measured by an immunoassay, was less than 2 minutes
+    [3]. <!-- gap: no half-life measured in people in the cited sources -->
+  status: >-
+    Research-only. The record cites a UniProt entry, a structure paper, a pharmacokinetic study in
+    guinea pigs and a PDB entry [1][2][3][4]. None is a regulatory label or a trial registry entry
+    [1][2][3][4]. <!-- gap: no approval or trial registration in the cited sources -->
+  structureCaveat: >-
+    Chain D has all 10 residues of neurokinin A, numbered 20–29, but not the C-terminal amide [4]. The
+    sequence in the entry adds an alanine after Met10, and only one nitrogen atom of it is in the model
+    [4].

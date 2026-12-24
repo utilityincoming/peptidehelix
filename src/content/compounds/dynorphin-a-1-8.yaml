@@ -9,6 +9,8 @@ sequence: YGGFLRRI
 lastUpdated: "2026-12-23"
 changes:
   - date: "2026-12-23"
+    note: "Added cited notes on origin, modifications, pharmacology and status."
+  - date: "2026-12-23"
     note: "Added a record-specific page title and description."
   - date: "2026-12-22"
     note: "Added cited receptor targets."
@@ -77,3 +79,31 @@ receptorProfile:
     id: "2871501"
     url: https://pubmed.ncbi.nlm.nih.gov/2871501/
     note: "Title: \"Dynorphin 1-8 binds to opiate kappa receptors in the neurohypophysis.\" Described as \"a preferential kappa agonist\"."
+
+# Cited notes under the summary. Marks and limits: src/lib/prose.ts.
+prose:
+  references: 3
+  why: >-
+    Dynorphin A(1-8) is a native human opioid peptide of eight residues, cut from the precursor
+    proenkephalin-B at positions 207–214 [1]. It is the shortest of the three dynorphin A forms that
+    UniProt lists; the others run to 219 and 223 [1]. Its first five residues are a copy of
+    Leu-enkephalin, followed by Arg-Arg-Ile [1]. The precursor also encodes big dynorphin, the
+    neoendorphins, rimorphin and leumorphin [1]. The peptide was studied early on in the neurohypophysis
+    of the rat, the posterior lobe of the pituitary, where it binds kappa receptors [2]. UniProt
+    describes the dynorphins as peptides that regulate the kappa receptor, each in a different way [1].
+  modifications:
+    - position: null
+      heading: No modified position
+      text: >-
+        The record carries no modification: the peptide is eight standard residues with free ends [1].
+        UniProt annotates no modified residue anywhere in this precursor [1]. The peptide differs from the
+        longer dynorphin A forms only in where the chain ends, which is Ile8 here [1]. The receptor-bound
+        model contains all eight residues [3].
+  receptor: >-
+    Dynorphin A(1-8) binds kappa opioid receptors in membranes of the rat neurohypophysis, and the paper
+    calls it a preferential kappa agonist [2]. The cryo-EM entry shows it bound to the human kappa
+    receptor with Gi [3]. <!-- gap: no half-life in the cited sources -->
+  status: >-
+    Research-only. The record cites a UniProt entry, a 1986 study in rat tissue and a receptor structure
+    [1][2][3]. None is a regulatory label or a trial registry entry [1][2][3]. <!-- gap: no approval or
+    trial registration in the cited sources -->

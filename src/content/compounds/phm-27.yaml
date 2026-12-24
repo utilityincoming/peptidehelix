@@ -9,6 +9,8 @@ sequence: HADGVFTSDFSKLLGQLSAKKYLESLM
 lastUpdated: "2026-12-23"
 changes:
   - date: "2026-12-23"
+    note: "Added cited notes on origin, modifications, pharmacology and status."
+  - date: "2026-12-23"
     note: "Added a record-specific page title and description."
   - date: "2026-12-22"
     note: "Added cited receptor targets."
@@ -65,3 +67,30 @@ receptorProfile:
     id: "15013843"
     url: https://pubmed.ncbi.nlm.nih.gov/15013843/
     note: "\"PHM-27 was a potent agonist at the hCTr, with similar efficacy as human calcitonin, and a potency of 11 nM.\""
+
+# Cited notes under the summary. Marks and limits: src/lib/prose.ts.
+prose:
+  references: 2
+  why: >-
+    PHM-27 is a native human peptide of 27 residues, cut from the VIP precursor at positions 81–107 [1].
+    The precursor encodes two more peptides: PHV-42, which has the same start and runs to 122, and VIP
+    itself at 125–152 [1]. UniProt records that PHM-27 widens blood vessels [1]. The second paper on
+    this record looked for something else: it screened about 200 peptides against the human calcitonin
+    receptor, and PHM-27 came out as a potent agonist [2]. It had no activity at three related receptors
+    tested, those for parathyroid hormone, CRF and GLP-1 [2].
+  modifications:
+    - position: 27
+      heading: C-terminal amide at Met27
+      text: >-
+        The chain ends in a methionine amide, annotated by UniProt at precursor position 107 [1]. The longer
+        peptide PHV-42 runs on through that position, so there the same methionine is an ordinary residue
+        inside the chain [1]. <!-- gap: no stated consequence of the C-terminal amide in the cited sources
+        -->
+  readInstead: >-
+    The sequence gives you the formula, mass, net charge and pI shown on this page. No coordinates are
+    shown for PHM-27. Open [VIP](vip) instead: it comes from the same precursor, has a related sequence
+    of 28 residues, and has a receptor-bound cryo-EM model.
+  status: >-
+    Research-only. The record cites a UniProt entry and a 2004 screen on cells that express the human
+    calcitonin receptor [1][2]. Neither is a regulatory label or a trial registry entry [1][2]. <!--
+    gap: no approval or trial registration in the cited sources -->

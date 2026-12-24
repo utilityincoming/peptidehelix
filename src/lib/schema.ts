@@ -98,6 +98,28 @@ export const changeList = z.array(z.strictObject({
   note: z.string().trim().min(1).max(120),
 })).min(1);
 
+/**
+ * Cited paragraphs shown under the summary. The marks they use are described in src/lib/prose.ts,
+ * which also checks length, markers and coverage.
+ */
+export const proseSchema = z.strictObject({
+  /** Length of the numbered reference list the markers were written against. */
+  references: z.number().int().min(1),
+  why: z.string().min(1),
+  /** One entry per modified position, in position order; `position: null` for the whole molecule. */
+  modifications: z.array(z.strictObject({
+    position: z.number().int().nullable(),
+    heading: z.string().min(1).max(60),
+    text: z.string().min(1),
+  })).min(1),
+  receptor: z.string().min(1).optional(),
+  /** Takes the place of `receptor` on sequence-only records. */
+  readInstead: z.string().min(1).optional(),
+  status: z.string().min(1),
+  disambiguation: z.string().min(1).optional(),
+  structureCaveat: z.string().min(1).optional(),
+});
+
 export const compoundSchema = z.strictObject({
   factChecked: z.iso.date().optional(),
   lastUpdated: z.iso.date().refine(date => date <= new Date().toISOString().slice(0, 10), 'lastUpdated cannot be in the future'),
@@ -138,6 +160,7 @@ export const compoundSchema = z.strictObject({
   summary: z.string(),
   /** What could not be cited or settled. Shown to readers as "Known gaps" on the record and on /methodology. */
   todos: z.array(z.string()).default([]),
+  prose: proseSchema,
   commerce: commerceSchema.optional(),
 }).refine(c => !c.factChecked || c.lastUpdated >= c.factChecked, {
   path: ['lastUpdated'], message: 'lastUpdated must be on or after factChecked',

@@ -7,7 +7,8 @@ import { join, basename } from 'node:path';
 import { parse } from 'yaml';
 import { dateOnly, lastModified } from '../src/lib/seo/lastmod';
 import { checkDataset } from '../src/lib/integrity';
-import { derive } from '../src/lib/compound';
+import { derive, structureFile } from '../src/lib/compound';
+import { modelDifferences } from '../src/lib/prose';
 import { SITE_URL } from '../src/lib/seo/site';
 import { checkPlates, type PlateLock } from '../src/lib/plate';
 
@@ -36,6 +37,16 @@ for (const { slug, data } of report.compounds) {
   const url = data.commerce?.coa_url && new URL(data.commerce.coa_url);
   if (url && url.origin === SITE_URL && !existsSync(join(process.cwd(), 'public', decodeURIComponent(url.pathname)))) {
     report.errors.push({ slug, message: `certificate ${url.pathname} is not in public/` });
+  }
+}
+for (const { slug, data } of report.compounds) {
+  const file = data.structure.source === 'pdb' ? structureFile(data.structure) : null;
+  if (!file) continue;
+  const path = join(process.cwd(), 'public', file);
+  if (!existsSync(path)) { report.errors.push({ slug, message: `structure file ${file} is not in public/` }); continue; }
+  const differences = modelDifferences(data, readFileSync(path, 'utf8'));
+  if (differences.length && !data.prose.structureCaveat) {
+    report.errors.push({ slug, message: `prose.structureCaveat: required, the PDB model differs from the compound (${differences.join('; ')})` });
   }
 }
 for (const w of report.warnings) console.warn(`WARN  ${w.slug}: ${w.message}`);

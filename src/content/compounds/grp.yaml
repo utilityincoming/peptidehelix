@@ -9,6 +9,8 @@ sequence: VPLPAGGGTVLTKMYPRGNHWAVGHLM
 lastUpdated: "2026-12-23"
 changes:
   - date: "2026-12-23"
+    note: "Added cited notes on origin, modifications, pharmacology and status."
+  - date: "2026-12-23"
     note: "Added a record-specific page title and description."
   - date: "2026-12-22"
     note: "Added cited receptor targets."
@@ -76,3 +78,33 @@ receptorProfile:
     id: "36724251"
     url: https://pubmed.ncbi.nlm.nih.gov/36724251/
     note: "\"GRPR bound to the endogenous peptide agonist gastrin-releasing peptide\" (PDB 7W3Z)."
+
+# Cited notes under the summary. Marks and limits: src/lib/prose.ts.
+prose:
+  references: 3
+  why: >-
+    Gastrin-releasing peptide is a native human peptide of 27 residues, cut from its precursor at
+    positions 24–50, directly after the signal sequence [1]. The precursor encodes one more active
+    peptide, neuromedin-C, which is the last 10 residues of GRP; the rest, from 54 to 148, is a
+    propeptide [1]. UniProt describes the release of gastrin and other gastrointestinal hormones, which
+    gives the peptide its name, and a second role in passing itch signals through the spinal cord [1].
+    Both are inferred from related proteins [1]. Its receptor belongs to the bombesin family [2].
+  modifications:
+    - position: 27
+      heading: C-terminal amide at Met27
+      text: >-
+        The chain ends in a methionine amide, annotated by UniProt at precursor position 50 [1].
+        Neuromedin-C ends at the same residue and carries the same amide [1]. The cryo-EM model includes the
+        terminal amide as a separate group [3]. <!-- gap: no stated consequence of the C-terminal amide in
+        the cited sources -->
+  receptor: >-
+    GRP is the endogenous agonist of the gastrin-releasing peptide receptor, a member of the bombesin
+    receptor family that signals through Gq [2]. The cryo-EM entry shows it bound to the human receptor
+    [3]. <!-- gap: no half-life in the cited sources -->
+  status: >-
+    Research-only. The record cites a UniProt entry, a structure paper and a PDB entry [1][2][3]. None
+    is a regulatory label or a trial registry entry [1][2][3]. <!-- gap: no approval or trial
+    registration in the cited sources -->
+  structureCaveat: >-
+    Chain L is the C-terminal part of GRP only: it covers Pro16 to Met27 and the terminal amide [3].
+    Residues 1–15 are not in the model, so more than half of the peptide is missing [3].

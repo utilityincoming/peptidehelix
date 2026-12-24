@@ -10,6 +10,8 @@ sequence: YGGFMRF
 lastUpdated: "2026-12-23"
 changes:
   - date: "2026-12-23"
+    note: "Added cited notes on origin, modifications, pharmacology and status."
+  - date: "2026-12-23"
     note: "Added a record-specific page title and description."
   - date: "2026-12-22"
     note: "Added cited receptor targets and half-life data."
@@ -64,3 +66,31 @@ receptorProfile:
     id: "8624732"
     url: https://pubmed.ncbi.nlm.nih.gov/8624732/
     note: "\"C-terminally extended peptides such as Met-Enk-Arg-Gly-Leu and Met-Enk-Arg-Phe have a high affinity to micro, delta and kappa.\" Receptors were cloned and expressed in COS-1 cells."
+
+# Cited notes under the summary. Marks and limits: src/lib/prose.ts.
+prose:
+  references: 3
+  why: >-
+    Met-enkephalin-RF is a native human peptide of seven residues, cut from the C-terminal end of
+    proenkephalin-A at positions 261–267 [1]. It is Met-enkephalin with two more residues, Arg-Phe, at
+    the C-terminus [1]. The same precursor encodes four copies of Met-enkephalin, one Leu-enkephalin,
+    the form that ends in Arg-Gly-Leu, and the BAM peptides [1]. UniProt describes it as a strong ligand
+    of the mu opioid receptor, and notes that ACE converts it to Met-enkephalin in the nucleus accumbens
+    [1]. The peptide has been measured in human and rabbit plasma, though its source in the circulation
+    was not known [3].
+  modifications:
+    - position: null
+      heading: No modified position
+      text: >-
+        The record carries no modification: the peptide is seven standard residues with free ends [1].
+        UniProt lists one modified residue in the precursor, a phosphoserine at position 251, which lies
+        outside residues 261–267 [1]. The Arg-Phe tail is encoded in the precursor, and ACE removes it to
+        leave Met-enkephalin [1].
+  readInstead: >-
+    The sequence gives you the formula, mass, net charge and pI shown on this page. No coordinates are
+    shown for this peptide. Open [Met-enkephalin](met-enkephalin) instead: it is the same first five
+    residues, and it has an NMR structure.
+  status: >-
+    Research-only. The record cites a UniProt entry, a binding study on cloned receptors and a plasma
+    study in rabbits [1][2][3]. None is a regulatory label or a trial registry entry [1][2][3]. <!--
+    gap: no approval or trial registration in the cited sources -->
