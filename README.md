@@ -39,8 +39,10 @@ Astro (static) + TypeScript + Tailwind, deployed on Vercel.
 
 ## Licence
 
-The compiled records, text and drawings are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/);
-credit PeptideHelix. This does not cover the code, the name and mark, or the cited source records.
+- **Code:** [MIT](LICENSE).
+- **Compiled records, text and drawings:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); credit PeptideHelix.
+  These are `src/content/`, the prose on the pages, and the drawings in `public/backbones/`. The MIT licence does not cover them.
+- **Neither licence covers** the PeptideHelix name and mark, or the cited source records, which keep their own terms.
 
 ## Embeds
 

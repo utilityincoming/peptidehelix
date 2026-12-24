@@ -3,6 +3,7 @@
   "type": "module",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "scripts": {
     "assets": "node scripts/fonts.mjs && node scripts/hero.mjs",
     "check:assets": "node scripts/check-assets.mjs",
