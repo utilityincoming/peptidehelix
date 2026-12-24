@@ -14,8 +14,11 @@ ask only if the amendment would relax the out-of-scope tier.
   They are reported values, never framed as a benefit, indication or reason to use a compound.
 - Record notes (`prose` on a compound record) explain what the record already holds: why the molecule exists, what each
   modification does, receptor and half-life, regulatory status, a second meaning of the name, and what the PDB model lacks.
-  - Every sentence carries `[n]`, the number of an entry in that record's own reference list. Never add a source to
-    support a note. What the sources do not say is written `<!-- gap: what is missing -->`, which readers see in place.
+  - Every sentence carries `[n]`, the number of an entry in that record's own reference list. A source is added for
+    a note only to close a gap the record already shows, after it was fetched and read. Append it to the end of the record's
+    `references`, so the numbers in use stay the same, with what was read in its `note`. A source that covers only part
+    of the question leaves the gap in place for the rest. What the sources do not say is written
+    `<!-- gap: what is missing -->`, which readers see in place.
   - An effect is stated only as the cited source reports it. Status gives the agency and year, or the trial
     registry ID, with no indication longer than one clause. The out-of-scope tier below applies in full.
 - Three tiers. Chemistry and structure are stated on every page. Price, vial size, availability,
