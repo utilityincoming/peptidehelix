@@ -14,7 +14,7 @@ const hero = all.find((c) => c.id === 'semaglutide')!;
 const s = hero.data.structure;
 const heroSource = s.source === 'pdb' ? `PDB ${s.id}${s.chain ? ` chain ${s.chain}` : ''}` : null;
 const featured = families.find((f) => f.id === 'glp-1')!;
-const heroSizes = '(max-width: 600px) 100vw, (max-width: 1200px) 80vw, 1200px';
+const heroSizes = '(max-width: 699px) 144px, 286px';
 const heroSet = (format: string) => [640, 960, 1200].map(w => `/hero/ribbon-${w}.${format} ${w}w`).join(', ');
 const topRules = RULES.slice(0, 4);
 ---
@@ -29,7 +29,7 @@ const topRules = RULES.slice(0, 4);
   <section class="home-hero" aria-labelledby="hero-h">
     <div class="hero-copy">
       <h1 id="hero-h">A cited structure atlas for research peptides.</h1>
-      <p>{coverage.compounds} compounds. Sequences, structures and computed properties, each traced to a primary source. Known gaps are listed on each record.</p>
+      <p>Sequences, structures and computed properties, each traced to a primary source. Known gaps are listed on each record.</p>
       <p class="hero-actions">
         <a class="control primary" href="/atlas">Open the atlas</a>
         <a class="control" href="/methodology">How the build checks citations</a>
@@ -73,8 +73,8 @@ const topRules = RULES.slice(0, 4);
   </section>
 
   <section aria-labelledby="tools-h">
-    <h2 id="tools-h">Tools</h2>
-    <p><a href="/mass-check">Mass check</a>: compare a reported mass with the expected mass for a sequence. <a href="/compare">Compare</a>: align two to four peptides and compare their properties.</p>
+    <h2 id="tools-h">Tools and lessons</h2>
+    <p><a href="/mass-check">Mass check</a>: compare a reported mass with the expected mass for a sequence. <a href="/compare">Compare</a>: align two to four peptides and compare their properties. <a href="/learn">Learn</a>: read peptide sequences and structures, lesson by lesson.</p>
   </section>
   <HistoryBlock changes={siteChanges} id="site-history" />
 </Base>

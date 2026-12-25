@@ -98,24 +98,27 @@
 [data-sheet] kbd { padding: 1px 5px; border: 1px solid var(--rule-struct); font-family: var(--font-sans); letter-spacing: 0; text-transform: none; }
 @media (max-width: 760px) { .palette-help { display: none; } }
 
-/* Home. */
-[data-sheet] main > .home-hero { align-items: center; margin-bottom: 32px; padding: 16px 0 0; }
-[data-sheet] .home-hero h1 { max-width: 16ch; margin: 0 0 16px; }
-[data-sheet] .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+/* Home. The headline is smaller than --h1 so the families show without scrolling. */
+[data-sheet] main > .home-hero { grid-template-columns: minmax(0, 1fr) 320px; gap: 32px; align-items: center; margin-bottom: 24px; padding: 0; }
+[data-sheet] .home-hero h1 { max-width: 24ch; margin: 0 0 12px; font-size: 44px; line-height: 1.1; }
+[data-sheet] .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
 [data-sheet] .ribbon-stage { border: 1px solid var(--rule-hair); padding: 16px; background: var(--surface); }
-[data-sheet] .proof { border: 1px solid var(--ink) !important; background: var(--surface) !important; }
-.proof dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.proof dl > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding: 16px 20px; border-left: 1px solid var(--rule-hair); }
-.proof dl > div:first-child { border-left: 0; }
-[data-sheet] .proof dt { color: var(--muted); font-size: 13px; line-height: 1.4; }
-[data-sheet] .proof dd { color: var(--ink); font-size: 32px; font-weight: 500; line-height: 1.2; }
-[data-sheet] .proof [data-ok] dd { color: var(--accent); }
-[data-sheet] .proof > p { max-width: none; padding: 10px 20px; border-top: 1px solid var(--rule-hair); color: var(--muted); font-size: 13px; }
-@media (max-width: 760px) {
-  .proof dl { grid-template-columns: 1fr 1fr; }
-  .proof dl > div:nth-child(odd) { border-left: 0; }
-  .proof dl > div:nth-child(n + 3) { border-top: 1px solid var(--rule-hair); }
+[data-sheet] .ribbon-stage a { margin: 0; }
+@media (max-width: 899px) { [data-sheet] .home-hero h1 { font-size: 36px; } }
+@media (max-width: 699px) {
+  [data-sheet] main > .home-hero { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  [data-sheet] .home-hero h1 { font-size: 32px; }
+  [data-sheet] .ribbon-stage { flex-direction: row; align-items: center; gap: 16px; padding: 8px 12px; }
+  [data-sheet] .ribbon-stage a { flex: 0 0 144px; }
+  [data-sheet] .ribbon-stage figcaption { margin: 0; padding: 0; border: 0; }
 }
+.proof { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 32px; }
+.proof dl { display: flex; flex-wrap: wrap; gap: 4px 24px; }
+.proof dl > div { display: flex; flex-direction: row-reverse; align-items: baseline; gap: 6px; }
+[data-sheet] .proof :is(dt, dd, p) { max-width: none; margin: 0; font-size: 13px; line-height: 1.6; }
+[data-sheet] .proof :is(dt, p) { color: var(--muted); }
+[data-sheet] .proof dd { color: var(--ink); font-weight: 600; }
+[data-sheet] .proof [data-ok] dd { color: var(--accent); }
 .family-index, .fail-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 1px; overflow: hidden; border: 1px solid var(--rule-hair); background: var(--surface); }
 .family-index li, .fail-list li { padding: 16px; outline: 1px solid var(--rule-hair); }
 [data-sheet] :is(.family-index, .fail-list) p { color: var(--muted); font-size: 13px; line-height: 1.5; }
