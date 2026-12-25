@@ -156,6 +156,11 @@ describe('lesson 03 figures', () => {
     const moments = helical.map(c => hydrophobicMoment(tokenize(c.sequence)));
     expect(Math.min(...moments).toFixed(2)).toBe('0.08');
     expect(Math.max(...moments).toFixed(2)).toBe('0.62');
+    const ranked = helical.map((c, i) => ({ name: c.name, mu: moments[i] })).sort((a, b) => b.mu - a.mu);
+    expect(ranked.slice(0, 2).map(r => r.name)).toEqual([record('neuromedin-b').name, record('kisspeptin-10').name]);
+    expect(lesson).toContain(`second-highest moment of those ${helical.length} records, 0.59`);
+    expect(Math.floor(ranked[0].mu / hydrophobicMoment(tokenize(record('glp-1').sequence)))).toBe(7);
+    expect(lesson).toContain('not seven times as amphipathic as GLP-1');
     for (const [slug, mu] of [['vip', '0.52'], ['neuromedin-b', '0.62'], ['kisspeptin-10', '0.59'], ['glp-1', '0.08'], ['gip', '0.08']] as const) {
       expect(hydrophobicMoment(tokenize(record(slug).sequence)).toFixed(2), slug).toBe(mu);
       expect(lesson).toContain(mu);
@@ -167,12 +172,22 @@ describe('lesson 03 figures', () => {
     expect(RESIDUES['W'].hydropathy).toBe(-0.9);
     expect(residueClass('Y')).toBe('hydrophobic');
     expect(residueClass('W')).toBe('hydrophobic');
-    expect(RESIDUES['[Nle]'].hydropathy).toBeNull();
     expect(lesson).toContain('−1.3 and −0.9');
-    const mt2 = record('melanotan-ii');
-    expect(tokenize(mt2.sequence).length).toBe(7);
-    expect(lesson).toContain(`\`${mt2.sequence}\``);
+    const sema = record('semaglutide');
+    const tokens = tokenize(sema.sequence);
+    const page = readFileSync('src/pages/compounds/[slug].astro', 'utf8');
+    const wheelMax = Number(page.match(/WHEEL_MAX = (\d+)/)?.[1]);
+    expect(lesson).toContain(`no more than ${wheelMax} residues`);
+    expect(sema.helix.relevant && tokens.length <= wheelMax).toBe(true); // Its page shows the wheel
+    expect(tokens.filter(t => RESIDUES[t].hydropathy === null)).toEqual(['[Aib]']);
+    expect(lesson).toContain(`\`${sema.sequence}\``);
+    expect(lesson).toContain(`one residue in ${tokens.length} contributes nothing`);
+    expect(lesson).toContain(`the ${tokens.length - 1} that remain`);
     expect(record('kisspeptin-10').helix.note).toContain('3-10 helix');
     expect(vip.helix.note).toContain('2–26');
+    const cases = lesson.split('## When the wheel means nothing')[1].match(/^\*\*[^*]+\.\*\*/gm);
+    expect(cases).toHaveLength(4);
+    expect(lesson).toContain('Name four cases');
+    expect(lesson).toContain('Here are four cases');
   });
 });
