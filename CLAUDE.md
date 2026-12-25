@@ -96,7 +96,7 @@ ask only if the amendment would relax the out-of-scope tier.
 - All user and URL input goes through the validators in `src/lib/chem/parse.ts` (sequences, numbers)
   and `src/lib/query.ts` (search text, compare selections). The compare selection is kept in
   `sessionStorage` as compound IDs and is validated again when read.
-- Lighthouse budget: ≥ 95 in every category on home and compound pages.
+- Lighthouse budget: ≥ 95 in every category on each page listed in `scripts/lighthouse-budget.ts`.
 
 ## Workflow
 - `npm run build` (which runs the data check and scope lint) and CI must pass before anything
