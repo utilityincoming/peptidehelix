@@ -8,6 +8,7 @@ const day = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', y
 export const displayDate = (iso: string) => day.format(new Date(iso));
 
 export const siteChanges = newestFirst(changeList.parse([
+  { date: '2026-12-25', note: 'Added the melanocortin family: alpha-MSH with melanotan II and bremelanotide.' },
   { date: '2026-12-25', note: 'Published the second lesson, on reading modifications.' },
   { date: '2026-12-24', note: 'Added sources that close gaps in the notes of eight GHRH and incretin records.' },
   { date: '2026-12-23', note: 'Added cited notes to every record on origin, modifications, pharmacology and status.' },

@@ -1,0 +1,141 @@
+name: Alpha-MSH
+title: "Alpha-MSH — sequence, structure, cited data | PeptideHelix"
+description: "The 13-residue melanocortin cut from human POMC, acetylated at Ser1 and amidated at Val13, with its cryo-EM structure bound to the melanocortin-4 receptor."
+aliases: ["α-MSH", "Alpha-melanocyte-stimulating hormone", "Alpha-intermedin", "Melanotropin alpha"]
+class: Human POMC precursor product
+sequence: SYSMEHFRWGKPV
+nativeHormone: true
+lastUpdated: "2026-12-25"
+changes:
+  - date: "2026-12-25"
+    note: "Added the record with its sequence, terminal groups, structure and cited notes."
+sequenceCitation:
+  source: uniprot
+  id: P01189
+  url: https://www.uniprot.org/uniprotkb/P01189/entry
+  note: >-
+    Human POMC, peptide feature "Melanocyte-stimulating hormone alpha", residues 138-150
+    (SYSMEHFRWGKPV). Sequence version 2.
+numbering:
+  start: 1
+modifications:
+  - position: 1
+    type: other
+    description: N-terminal acetyl on Ser1
+    formulaDelta: C2H2O
+    blocksNTerm: true
+    citation: &msh53
+      source: pdb
+      id: 7F53
+      url: https://www.rcsb.org/structure/7F53
+      note: >-
+        Chain L is written (ACE)SYSMEHFRWGKPV(NH2); REMARK 465 lists ACE 0 and NH2 14 as having no
+        coordinates. All 13 residues Ser1-Val13 are modeled. Electron microscopy.
+  - position: 13
+    type: amidation
+    description: C-terminal Val amide
+    citation:
+      source: uniprot
+      id: P01189
+      url: https://www.uniprot.org/uniprotkb/P01189/entry
+      note: 'MOD_RES 150: "Valine amide" (by similarity), the last residue of the alpha-MSH peptide feature.'
+derivedFrom: null
+comparedTo: []
+plate: 70
+family: melanocortin
+structure:
+  source: pdb
+  id: 7F53
+  chain: L
+  method: Electron microscopy, 3.00 A (alpha-MSH bound to MC4R with Gs and Nb35)
+  note: Ser1-Val13 are modeled; the acetyl and amide groups in the entry's sequence have no coordinates.
+  citation: *msh53
+helix:
+  relevant: false
+  note: No helix record for chain L in PDB 7F53; the 13-residue chain is modeled without one.
+  citation: *msh53
+formula:
+  value: C77H109N21O19S
+  citation: &msh5995
+    source: pubchem
+    id: CID 16133793
+    url: https://pubchem.ncbi.nlm.nih.gov/compound/16133793
+    note: >-
+      Record "Alpha msh" (CAS 581-05-5), read from the NCBI E-utilities summary: molecular formula
+      C77H109N21O19S, molecular weight 1664.9. The formula includes both terminal groups.
+citedMasses:
+  - kind: average
+    value: 1664.9
+    citation: *msh5995
+references:
+  - source: pmid
+    id: '2555512'
+    url: https://pubmed.ncbi.nlm.nih.gov/2555512/
+    note: >-
+      Abstract gives alpha-MSH as Ac-Ser-Tyr-Ser-Met-Glu-His-Phe-Arg-Trp-Gly-Lys-Pro-Val-NH2, and the
+      analog Ac-[Nle4,Asp5,D-Phe7,Lys10]-alpha-MSH4-10-NH2 as a cyclic lactam of that fragment.
+  - source: pmid
+    id: '6869528'
+    url: https://pubmed.ncbi.nlm.nih.gov/6869528/
+    note: >-
+      Abstract compares desacetyl, monoacetyl and diacetyl alpha-MSH: "The half-life for elimination
+      from rabbit plasma both in vitro and in vivo was shortest for the desacetyl form and longest for
+      the diacetyl peptide." No value is given in the abstract.
+summary: >-
+  Alpha-MSH is the 13-residue melanocortin cut from human pro-opiomelanocortin at residues 138-150. It
+  carries an acetyl group on Ser1 and an amide on Val13, and its molecular formula is C77H109N21O19S.
+todos:
+  - >-
+    No numeric half-life for alpha-MSH was found: the cited 1983 comparison of the three acetyl forms
+    reports only their order, measured in rabbit plasma.
+  - >-
+    The acetyl group on Ser1 is recorded from the PDB entry. UniProt annotates
+    N-acetylserine at the same precursor residue for corticotropin rather than for alpha-MSH.
+receptorProfile:
+  targets: ["MC4"]
+  summary: "The endogenous peptide ligand of the melanocortin-4 receptor."
+  citation:
+    source: doi
+    id: 10.1038/s41422-021-00552-3
+    url: https://doi.org/10.1038/s41422-021-00552-3
+    note: >-
+      "four high-resolution structures of full-length MC4R in complex with the heterotrimeric Gs
+      protein stimulated by the endogenous peptide ligand alpha-MSH, FDA-approved drugs afamelanotide
+      (Scenesse) and bremelanotide (Vyleesi), and a selective small-molecule ligand THIQ".
+prose:
+  references: 6
+  why: >-
+    Alpha-MSH is one of the peptides cut from pro-opiomelanocortin, the precursor that also yields
+    corticotropin [1]. UniProt places it at residues 138 to 150, the thirteen residues that also open
+    corticotropin [1]. Both of its ends are capped: an acetyl group on Ser1 and an amide on Val13
+    [1][2]. A 1989 paper on melanotropin analogs writes the hormone as
+    Ac-Ser-Tyr-Ser-Met-Glu-His-Phe-Arg-Trp-Gly-Lys-Pro-Val-NH2, the same thirteen residues [5]. A
+    cryo-EM study published in 2021 reports the peptide bound to the melanocortin-4 receptor and a
+    binding mode shared with the other peptide agonists it compared [4].
+  modifications:
+    - position: 1
+      heading: N-acetyl Ser1
+      text: >-
+        The amino group of Ser1 carries an acetyl group, which adds C2H2O and leaves no free
+        N-terminus [2]. The chain in PDB 7F53 is written with an ACE group before Ser1,
+        although that group has no coordinates in the map [2]. Acetylation slows degradation of the
+        peptide inside and outside the circulation [6].
+    - position: 13
+      heading: C-terminal amide at Val13
+      text: >-
+        The chain ends in a valine amide, annotated by UniProt at precursor residue 150 [1]. The
+        entry's chain carries an NH2 group after Val13, again without coordinates [2]. The cited
+        molecular formula, C77H109N21O19S, counts both terminal groups [3]. <!-- gap: no source read
+        states what the C-terminal amide contributes -->
+  receptor: >-
+    Alpha-MSH is the endogenous peptide ligand of the melanocortin-4 receptor, and the 2021 structures
+    report a conserved binding mode across the peptide agonists studied [4]. The three acetyl forms of
+    the hormone differ in how fast they leave rabbit plasma, the desacetyl form fastest [6]. <!-- gap:
+    no numeric half-life for alpha-MSH in the sources read -->
+  status: >-
+    Research-only. The sources read here are UniProt, a receptor structure and its paper, a PubChem
+    record and two older papers [1][2][3][4][5][6]. <!-- gap: no label or trial registry entry for
+    alpha-MSH itself in the sources read -->
+  structureCaveat: >-
+    The acetyl group before Ser1 and the amide after Val13 are both in the sequence of chain L in the
+    entry, but neither has coordinates, so the model shows the thirteen residues without its two caps [2].

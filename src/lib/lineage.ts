@@ -21,6 +21,7 @@ export function applyDerivation(parent: Compound, child: Compound): DeriveResult
   const mods = child.modifications;
   const deleted = new Set<number>();
 
+
   for (const m of mods.filter((x) => x.type === 'deletion')) {
     if (m.position === null) return { ok: false, error: 'deletion needs a position' };
     const at = cur.find((x) => x.n === m.position);
@@ -35,7 +36,7 @@ export function applyDerivation(parent: Compound, child: Compound): DeriveResult
     if (!at) return { ok: false, error: `substitution at ${m.position}: no parent residue there` };
     if (!m.from) return { ok: false, error: `substitution at ${m.position}: "from" is required` };
     if (m.from !== at.t) return { ok: false, error: `substitution at ${m.position}: parent residue is ${at.t}, not ${m.from}` };
-    const now = childSeqAt(child, m.position, deleted);
+    const now = childSeqAt(child, cur, m.position);
     if (!now) return { ok: false, error: `substitution at ${m.position}: outside this compound's sequence` };
     at.t = now;
   }
@@ -55,10 +56,15 @@ export function applyDerivation(parent: Compound, child: Compound): DeriveResult
   return { ok: true, tokens: cur };
 }
 
-/** The child's residue at a shared number, skipping numbers removed by deletions before it. */
-function childSeqAt(child: Compound, n: number, deleted: Set<number>): string {
-  const shift = [...deleted].filter((d) => d < n).length;
-  return tokenize(child.sequence)[n - child.numbering.start - shift] ?? '';
+/**
+  * The child's residue at a shared (parent) number. The residues kept after the deletions are the
+  * child's residues in order, so the child's index is this number's place in `kept` — which holds
+  * whether the deletions are at the C-terminus (CJC-1295) or at the N-terminus, where the child is
+  * renumbered onto the parent (melanotan II, numbered 4-10 of alpha-MSH).
+  */
+function childSeqAt(child: Compound, kept: NumberedToken[], n: number): string {
+  const index = kept.findIndex((x) => x.n === n);
+  return index === -1 ? '' : tokenize(child.sequence)[index] ?? '';
 }
 
 /** Errors for a derivedFrom relation: result must equal the child's sequence and numbering. */

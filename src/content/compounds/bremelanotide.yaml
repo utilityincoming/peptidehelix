@@ -1,0 +1,187 @@
+name: Bremelanotide
+title: "Bremelanotide — sequence and structure data | PeptideHelix"
+description: "The cyclic lactam heptapeptide of alpha-MSH residues 4 to 10 ending in a free acid, with its cryo-EM structure bound to the melanocortin-4 receptor."
+aliases: ["PT-141", "PT141", "Vyleesi"]
+class: Alpha-MSH analog (cyclic lactam of residues 4-10, free acid)
+sequence: "[Nle]DHFRWK"
+lastUpdated: "2026-12-25"
+changes:
+  - date: "2026-12-25"
+    note: "Added the record with its sequence, lactam, structure, receptor order and half-life."
+sequenceCitation: &vyleesi
+  source: fda-label
+  id: Vyleesi (bremelanotide) label, set ID f1d0c1b5-2f39-4bad-a6a4-0066e3ad5dcf
+  url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f1d0c1b5-2f39-4bad-a6a4-0066e3ad5dcf
+  note: >-
+    "Bremelanotide is a synthetic, cyclic heptapeptide with a free acid at the carboxyl terminus and
+    an acetylated amino group", written Ac-Nle-cyclo-(Asp-His-D-Phe-Arg-Trp-Lys)-OH, with the
+    molecular formula C50H68N14O10 and a molecular weight of 1025.2 for the free base.
+numbering:
+  start: 4
+  citation: &scaffold
+    source: pmid
+    id: '2555512'
+    url: https://pubmed.ncbi.nlm.nih.gov/2555512/
+    note: >-
+      The scaffold is numbered on alpha-MSH: the abstract gives
+      Ac-[Nle4,Asp5,D-Phe7,Lys10]-alpha-MSH4-10-NH2, a lactam between the side chains of Asp5 and
+      Lys10, and alpha-MSH as Ac-Ser-Tyr-Ser-Met-Glu-His-Phe-Arg-Trp-Gly-Lys-Pro-Val-NH2.
+modifications:
+  - position: 4
+    type: other
+    description: N-terminal acetyl on Nle4
+    formulaDelta: C2H2O
+    blocksNTerm: true
+    citation: *vyleesi
+  - position: 5
+    type: cyclization
+    description: >-
+      Lactam between the Asp5 side-chain carboxyl and the Lys10 side-chain amine, closing a ring of
+      six residues
+    formulaDelta: H-2O-1
+    blocksSideChain: true
+    citation: *vyleesi
+  - position: 7
+    type: other
+    residueLabel: D-Phe
+    description: L-Phe -> D-Phe (stereochemistry only; no change in composition)
+    citation: *vyleesi
+  - position: 10
+    type: other
+    description: Lys10 side-chain amine taken up by the lactam; the chain ends in a free acid
+    blocksSideChain: true
+    citation: *vyleesi
+derivedFrom:
+  slug: melanotan-ii
+  citation:
+    source: pmid
+    id: '23121206'
+    url: https://pubmed.ncbi.nlm.nih.gov/23121206/
+    note: >-
+      Abstract: "Melanotan products ... have three main formulations (Melanotan I, Melanotan II, and
+      bremelanotide)" and "Bremelanotide is a variation of Melanotan II". The two sequences are the
+      same seven residues; the label gives this one a free acid in place of the amide.
+comparedTo: []
+plate: 72
+family: melanocortin
+structure:
+  source: pdb
+  id: 7F55
+  chain: L
+  numberOffset: -3
+  method: Electron microscopy, 3.10 A (bremelanotide bound to MC4R with Gs and Nb35)
+  note: >-
+    Chain L is (NLE)DH(DPN)RWK, numbered 1-7 in the entry, which is 4-10 here. The model holds the
+    lactam bond between the Asp5 and Lys10 side chains but no acetyl group on Nle4.
+  citation: &brpdb
+    source: pdb
+    id: 7F55
+    url: https://www.rcsb.org/structure/7F55
+    note: >-
+      Chain L entity (NLE)DH(DPN)RWK, residues 1-7, no residue listed as missing. The Asp CG to Lys NZ
+      distance in the model's coordinates is 1.25 A, the lactam bond. No ACE group is present.
+      Electron microscopy.
+helix:
+  relevant: false
+  note: No helix record for chain L in PDB 7F55; the seven residues are held in a lactam ring.
+  citation: *brpdb
+formula:
+  value: C50H68N14O10
+  citation: *vyleesi
+citedMasses:
+  - kind: average
+    value: 1025.2
+    citation: *vyleesi
+references:
+  - source: doi
+    id: 10.1038/s41422-021-00552-3
+    url: https://doi.org/10.1038/s41422-021-00552-3
+    note: >-
+      The paper reporting PDB 7F55: "four high-resolution structures of full-length MC4R in complex
+      with the heterotrimeric Gs protein stimulated by the endogenous peptide ligand alpha-MSH,
+      FDA-approved drugs afamelanotide (Scenesse) and bremelanotide (Vyleesi), and a selective
+      small-molecule ligand THIQ".
+  - source: pubchem
+    id: CID 91971505
+    url: https://pubchem.ncbi.nlm.nih.gov/compound/91971505
+    note: >-
+      "Bremelanotide Acetate" (CAS 1607799-13-2), read from the NCBI E-utilities summary: molecular
+      formula C52H72N14O12, molecular weight 1085.2. That is the acetate salt, not the free base.
+summary: >-
+  Bremelanotide is a cyclic heptapeptide built on residues 4 to 10 of alpha-MSH, with norleucine at 4,
+  aspartic acid at 5, D-phenylalanine at 7 and lysine at 10, whose side chains close a lactam ring. It
+  ends in a free acid, and its molecular formula is C50H68N14O10.
+todos:
+  - >-
+    The model carries no acetyl group on Nle4, although the label states that the amino
+    group is acetylated.
+  - >-
+    The order of potency across the five melanocortin receptors is recorded as the label states it,
+    without figures: no affinity or potency values were read.
+halfLife:
+  summary: "Mean terminal half-life of about 2.7 hours, range 1.9 to 4.0 hours."
+  citation:
+    source: fda-label
+    id: Vyleesi (bremelanotide) label, set ID f1d0c1b5-2f39-4bad-a6a4-0066e3ad5dcf
+    url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f1d0c1b5-2f39-4bad-a6a4-0066e3ad5dcf
+    note: >-
+      Clinical pharmacology section: "the mean terminal half-life of bremelanotide is approximately
+      2.7 hours (range: 1.9 - 4.0 hours)".
+receptorProfile:
+  targets: ["MC1", "MC4", "MC3", "MC5", "MC2"]
+  summary: "Non-selective melanocortin receptor agonist, in the label's order of potency."
+  citation:
+    source: fda-label
+    id: Vyleesi (bremelanotide) label, set ID f1d0c1b5-2f39-4bad-a6a4-0066e3ad5dcf
+    url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f1d0c1b5-2f39-4bad-a6a4-0066e3ad5dcf
+    note: >-
+      "a melanocortin receptor (MCR) agonist that nonselectively activates several receptor subtypes
+      with the following order of potency: MC1R, MC4R, MC3R, MC5R, MC2R".
+prose:
+  references: 6
+  why: >-
+    Bremelanotide is the same seven residues as melanotan II, tied into the same ring, but its chain
+    ends in a free acid instead of an amide [1][3]. The label writes it as
+    Ac-Nle-cyclo-(Asp-His-D-Phe-Arg-Trp-Lys)-OH and gives the formula C50H68N14O10 [1]. The numbering
+    used here, 4 to 10, comes from the alpha-MSH fragment the scaffold was built on [2]. A 2021
+    cryo-EM study reports the peptide bound to the melanocortin-4 receptor, one of four structures of
+    that receptor in the same paper [5]. A 2012 report places it among the melanotan formulations
+    [3].
+  modifications:
+    - position: 4
+      heading: Nle4 and its acetyl group
+      text: >-
+        Position 4 holds norleucine, the straight-chain isomer of leucine, in place of the methionine
+        of alpha-MSH [1][2]. Its amino group is acetylated, which adds C2H2O and leaves no free
+        N-terminus [1]. The model shows the residue but carries no acetyl group on it [4].
+    - position: 5
+      heading: Asp5 and the lactam
+      text: >-
+        The aspartic acid at position 5 forms an amide bond from its side-chain carboxyl to the
+        side-chain amine of Lys10, losing H2O and closing a ring of six residues [1][2]. In the model's
+        coordinates those two side-chain atoms are 1.25 A apart, the bond itself [4].
+    - position: 7
+      heading: D-Phe7
+      text: >-
+        Position 7 holds D-phenylalanine, the mirror form, written DPN in the entry's chain [1][4].
+        Its composition is that of phenylalanine, so the change is recorded for the reader and not
+        counted in the formula [1]. It lies inside the lactam ring, in the His-Phe-Arg-Trp stretch the
+        scaffold keeps from the hormone [2].
+    - position: 10
+      heading: Lys10 and the free acid
+      text: >-
+        Lysine at position 10 gives the ring its second half, and its side-chain amine is no longer
+        free [1][2]. Unlike melanotan II, the chain ends in a free acid rather than an amide, which is
+        the one difference between the two peptides [1][3].
+  receptor: >-
+    The label describes bremelanotide as a melanocortin receptor agonist that nonselectively activates
+    several subtypes, in the order MC1R, MC4R, MC3R, MC5R, MC2R [1]. Its mean terminal half-life is
+    about 2.7 hours, with a range of 1.9 to 4.0 hours [1]. The 2021 structure shows it bound to the
+    melanocortin-4 receptor [5].
+  status: >-
+    Approved. The label gives 2019 as the year of initial U.S. approval, for acquired, generalized
+    hypoactive sexual desire disorder in premenopausal women [1]. The same label states that the
+    mechanism of action in that condition is unknown [1].
+  structureCaveat: >-
+    The chain is numbered 1 to 7 in the entry and shown here as 4 to 10 [4]. It holds the lactam bond, but no
+    acetyl group stands on Nle4, so the model lacks the cap the label describes [1][4].
