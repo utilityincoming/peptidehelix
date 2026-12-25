@@ -32,7 +32,7 @@ class AlignmentViewer extends HTMLElement {
     const inspect = (event: Event) => {
       if (!(event.target instanceof Element)) return;
       const cell = event.target.closest<HTMLButtonElement>('.residue');
-      if (cell) note.textContent = cell.dataset.note ?? '';
+      if (cell) note.textContent = cell.title;
       if (cell && event.type === 'focusin') {
         active.tabIndex = -1;
         cell.tabIndex = 0;

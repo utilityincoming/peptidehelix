@@ -13,7 +13,7 @@ for (const format of ['avif', 'webp']) {
 for (const file of globSync('dist/**/*.html')) {
   const html = readFileSync(file, 'utf8');
   const hints = [...html.matchAll(/<link\b[^>]*rel="preload"[^>]*as="font"[^>]*>/g)].map(([tag]) => tag.match(/href="([^"]+)"/)?.[1]);
-  const preloaded = /^dist\/(?:(?:index|atlas|learn|compare)\.html|(?:compounds|learn|compare)\/)/.test(file);
+  const preloaded = /^dist\/(?:(?:index|atlas|learn|compare)\.html|(?:compounds|learn|compare|analogs)\/)/.test(file);
   assert.deepEqual(hints.sort(), preloaded ? ['/fonts/inter.woff2', '/fonts/serif.woff2'] : [], file);
   assert(!/cloudflareinsights|data-cf-beacon/i.test(html), 'Unexpected analytics on ' + file);
   assert((html.match(/\/_vercel\/insights\/script\.js/g) ?? []).length <= 1, 'Multiple analytics scripts on ' + file);

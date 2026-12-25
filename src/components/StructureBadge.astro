@@ -11,22 +11,3 @@ const text = label(state, Astro.props);
   data-model={model} data-confidence={confidence} role="img" aria-label={text}>
   <span aria-hidden="true">{MARKER[state]}</span> {text}
 </span>
-<style>
-  .structure-badge {
-    display: inline-flex;
-    align-items: baseline;
-    gap: .4em;
-    width: fit-content;
-    max-width: 100%;
-    border: 1px solid currentColor;
-    padding: .2rem .45rem;
-    font: 500 14px/1.4 var(--font-sans);
-    letter-spacing: normal;
-    text-transform: none;
-    overflow-wrap: anywhere;
-  }
-  .structure-badge[data-size="sm"] { font-size: 12px; }
-  .structure-badge[data-structure="predicted"] { border-style: dashed; }
-  .structure-badge:is([data-structure="sequence"], [data-structure="none"]) { border-color: var(--rule-hair); }
-  .structure-badge[data-structure="none"] { color: var(--muted); }
-</style>

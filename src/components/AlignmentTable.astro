@@ -38,7 +38,7 @@ const first = positions[0];
               const cls = residueLabel ? 'nonstandard' : c.residue ? residueClass(c.residue) : null;
               const label = residueLabel ?? (c.residue ? displayCode(c.residue) : '–');
               const descriptor = [r.name, columns[i].refNumber === null ? 'Insertion' : `Ref. ${columns[i].refNumber}`, c.residue ? `${label}${c.number} · ${CLASS_INFO[cls!].label}` : 'Gap', c.kind === 'substitution' ? 'Substitution' : '', ...mods.filter(m => m.position === c.number && c.mods.includes(m.type)).map(m => m.description)].filter(Boolean).join(' · ');
-              return <td><button type="button" tabindex="-1" class:list={['residue', cls && CLASS_INFO[cls].text]} data-modified={cls === 'nonstandard' || undefined} data-annotated={c.mods.length > 0 || undefined} title={descriptor} data-kind={c.kind} data-note={descriptor} aria-label={descriptor}>{label}{c.mods.length > 0 && <sup>◆</sup>}</button></td>;
+              return <td><button type="button" tabindex="-1" class:list={['residue', cls && CLASS_INFO[cls].text]} data-modified={cls === 'nonstandard' || undefined} data-annotated={c.mods.length > 0 || undefined} title={descriptor} data-kind={c.kind} aria-label={descriptor}>{label}{c.mods.length > 0 && <sup>◆</sup>}</button></td>;
             })}
           </tr>;
         })}</tbody>
