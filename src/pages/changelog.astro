@@ -51,6 +51,7 @@ const stamp = `${builtAt.slice(0, 10)} ${builtAt.slice(11, 16)} UTC`;
         <div><dt>Built</dt><dd><time datetime={builtAt}>{stamp}</time></dd></div>
         <div><dt>Commit</dt><dd>{buildCommit ? <code title={buildCommit}>{buildCommit.slice(0, 12)}</code> : 'Not available for this build'}</dd></div>
         <div><dt>Uncited values</dt><dd>{coverage.uncited}</dd></div>
+        <div><dt>Distinct sources</dt><dd>{coverage.sources}</dd></div>
         <div><dt>Mass warnings</dt><dd>{report.warnings.length}</dd></div>
       </dl>
       <p>The <a href="/methodology">methodology page</a> lists what is checked and what is not.</p>

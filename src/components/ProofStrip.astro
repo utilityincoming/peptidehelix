@@ -7,13 +7,13 @@ const n = (x: number) => x.toLocaleString('en');
 ---
 <section class="proof" aria-label="Dataset check">
   <dl>
-    <div><dt>Compounds</dt><dd>{n(c.compounds)}</dd></div>
-    <div><dt>Citations checked</dt><dd>{n(c.citations)}</dd></div>
-    <div><dt>Families covered</dt><dd>{n(c.families)}</dd></div>
-    <div data-ok={c.uncited === 0 ? '' : undefined}><dt>Uncited values</dt><dd>{n(c.uncited)}</dd></div>
+    <div><dt>compounds</dt><dd>{n(c.compounds)}</dd></div>
+    <div><dt>citations checked</dt><dd>{n(c.citations)}</dd></div>
+    <div><dt>families</dt><dd>{n(c.families)}</dd></div>
+    <div data-ok={c.uncited === 0 ? '' : undefined}><dt>uncited values</dt><dd>{n(c.uncited)}</dd></div>
   </dl>
   <p>
     Checked <time datetime={builtAt}>{builtAt.slice(0, 10)}</time>{buildCommit && <> at commit <code>{buildCommit.slice(0, 7)}</code></>}.{' '}
-    {n(c.cited)} of {n(c.claims)} stated values are cited, from {n(c.sources)} distinct sources. <a href="/changelog">See the run</a>
+    <a href="/changelog">See the run</a>
   </p>
 </section>
