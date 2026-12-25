@@ -8,6 +8,8 @@ nativeHormone: true
 lastUpdated: "2026-12-25"
 changes:
   - date: "2026-12-25"
+    note: "Added a second citation for the kisspeptin lengths and removed an uncited structure detail."
+  - date: "2026-12-25"
     note: "Added the record with its sequence, C-terminal amide, structure and cited notes."
 sequenceCitation: &kiss1
   source: uniprot
@@ -48,7 +50,7 @@ structure:
       coordinates. HELIX record: a 3-10 helix from Asn212 to Phe216. Electron microscopy.
 helix:
   relevant: true
-  note: A 3-10 helix runs from Asn2 to Phe6 in chain L of PDB 8ZJD; the rest of the chain is extended.
+  note: A 3-10 helix runs from Asn2 to Phe6 in chain L of PDB 8ZJD.
   citation: *kp8zjd
 formula:
   value: C63H83N17O14
@@ -138,9 +140,9 @@ prose:
   why: >-
     Kisspeptin-10 is the last ten residues of the human KISS1 precursor, numbered 112 to 121 [1]. The
     gene was first described as a metastasis suppressor, and the peptide it encodes was isolated from
-    human placenta in 2001 as a 54-residue amidated chain named metastin [6]. Shorter kisspeptins of
+    human placenta in 2001 as a 54-residue amidated chain named metastin [6]. Kisspeptins of
     54, 14, 13 and 10 residues were found, all sharing this C-terminal stretch and its RF-amide end
-    [3]. The ten residues are therefore a fragment, not a separate gene product [1][6]. A 2024 cryo-EM
+    [3][4]. The ten residues are therefore a fragment, not a separate gene product [1][6]. A 2024 cryo-EM
     study reports them bound to the kisspeptin receptor [8].
   modifications:
     - position: 10
