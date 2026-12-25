@@ -8,6 +8,9 @@ import { averageMass, MOD_DELTAS, formulaMass, netChargeAtPH, tokenize } from '.
 import { derive } from '../src/lib/compound';
 import { compoundSchema } from '../src/lib/schema';
 import { residueClass } from '../src/lib/ui/residue-class';
+import { helicalWheelLayout, hydrophobicMoment } from '../src/lib/chem/wheel';
+import { RESIDUES } from '../src/lib/chem/residues';
+import { readdirSync } from 'node:fs';
 import { scanFile, scopeOf } from '../scripts/check-prose';
 
 describe('residue notation', () => {
@@ -116,5 +119,60 @@ describe('lesson 02 figures', () => {
       expect(lesson).toContain(netChargeAtPH(tokens, 7.4, charge).toFixed(2).replace('-', '−'));
       expect(lesson).toContain(`\`${c.sequence}\``);
     }
+  });
+});
+
+describe('lesson 03 figures', () => {
+  const lesson = readFileSync('src/content/lessons/03-reading-a-helical-wheel.md', 'utf8');
+  const record = (slug: string) => compoundSchema.parse(parse(readFileSync(`src/content/compounds/${slug}.yaml`, 'utf8')));
+  const vip = record('vip');
+  const wheel = (c: ReturnType<typeof record>) => helicalWheelLayout(tokenize(c.sequence), 1)
+    .map((p, i) => ({ ...p, n: i + c.numbering.start }));
+
+  it('puts residues 1 and 19 of VIP on the same spoke', () => {
+    const pts = wheel(vip);
+    expect(pts.length).toBe(28);
+    const spoke = pts.filter(p => p.angleDeg === 0).map(p => `${RESIDUES[p.residue].three}${p.n}`);
+    expect(spoke).toEqual(['His1', 'Val19']);
+    expect(lesson).toContain('His1 and Val19 share the 0° spoke');
+  });
+
+  it('states the two halves of the VIP wheel as the record gives them', () => {
+    const pts = wheel(vip);
+    const half = (inside: boolean) => pts.filter(p => (((p.angleDeg - 230 + 360) % 360) < 180) === inside);
+    for (const inside of [true, false]) {
+      const side = half(inside);
+      const mean = side.reduce((t, p) => t + p.hydropathy!, 0) / side.length;
+      // Em dash for the minus sign, as the table prints it.
+      expect(lesson).toContain(`| ${mean.toFixed(2).replace('-', '−')} |`);
+      expect(lesson).toContain(side.map(p => `${RESIDUES[p.residue].three}${p.n}`).join(', '));
+    }
+  });
+
+  it('states the moments and the count of records with a helix', () => {
+    const helical = readdirSync('src/content/compounds').filter(f => f.endsWith('.yaml'))
+      .map(f => record(f.replace('.yaml', ''))).filter(c => c.helix.relevant);
+    expect(lesson).toContain(`the ${helical.length} records here with a recorded helix`);
+    const moments = helical.map(c => hydrophobicMoment(tokenize(c.sequence)));
+    expect(Math.min(...moments).toFixed(2)).toBe('0.08');
+    expect(Math.max(...moments).toFixed(2)).toBe('0.62');
+    for (const [slug, mu] of [['vip', '0.52'], ['neuromedin-b', '0.62'], ['kisspeptin-10', '0.59'], ['glp-1', '0.08'], ['gip', '0.08']] as const) {
+      expect(hydrophobicMoment(tokenize(record(slug).sequence)).toFixed(2), slug).toBe(mu);
+      expect(lesson).toContain(mu);
+    }
+  });
+
+  it('states the caveats the records and the residue table carry', () => {
+    expect(RESIDUES['Y'].hydropathy).toBe(-1.3);
+    expect(RESIDUES['W'].hydropathy).toBe(-0.9);
+    expect(residueClass('Y')).toBe('hydrophobic');
+    expect(residueClass('W')).toBe('hydrophobic');
+    expect(RESIDUES['[Nle]'].hydropathy).toBeNull();
+    expect(lesson).toContain('−1.3 and −0.9');
+    const mt2 = record('melanotan-ii');
+    expect(tokenize(mt2.sequence).length).toBe(7);
+    expect(lesson).toContain(`\`${mt2.sequence}\``);
+    expect(record('kisspeptin-10').helix.note).toContain('3-10 helix');
+    expect(vip.helix.note).toContain('2–26');
   });
 });
