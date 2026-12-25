@@ -1,0 +1,168 @@
+name: Kisspeptin-10
+title: "Kisspeptin-10 — sequence and structure data | PeptideHelix"
+description: "The 10-residue C-terminal fragment of human KISS1, amidated at Phe10, with its cryo-EM structure bound to the kisspeptin receptor and cited half-life."
+aliases: ["KP-10", "Metastin 45-54", "Kisspeptin-112-121", "Kisspeptin(45-54)"]
+class: Human KISS1 precursor product
+sequence: YNWNSFGLRF
+nativeHormone: true
+lastUpdated: "2026-12-25"
+changes:
+  - date: "2026-12-25"
+    note: "Added the record with its sequence, C-terminal amide, structure and cited notes."
+sequenceCitation: &kiss1
+  source: uniprot
+  id: Q15726
+  url: https://www.uniprot.org/uniprotkb/Q15726/entry
+  note: >-
+    Human KISS1, peptide feature "Kisspeptin-10", residues 112-121 (YNWNSFGLRF). Sequence version 4.
+numbering:
+  start: 1
+modifications:
+  - position: 10
+    type: amidation
+    description: C-terminal Phe amide
+    citation:
+      source: uniprot
+      id: Q15726
+      url: https://www.uniprot.org/uniprotkb/Q15726/entry
+      note: 'MOD_RES 121: "Phenylalanine amide" (ECO:0000269, PubMed:11385580), the last residue of the kisspeptin-10 feature.'
+derivedFrom: null
+comparedTo: []
+plate: 73
+family: null
+structure:
+  source: pdb
+  id: 8ZJD
+  chain: L
+  numberOffset: 210
+  method: Electron microscopy, 3.06 A (kisspeptin-10 bound to KISS1R with Gq)
+  note: >-
+    Chain L is numbered 211-221 in the entry, which is 1-11 here. An eleventh residue, alanine, stands
+    where the C-terminal amide belongs, and no amide group is modeled.
+  citation: &kp8zjd
+    source: pdb
+    id: 8ZJD
+    url: https://www.rcsb.org/structure/8ZJD
+    note: >-
+      Chain L, SEQRES TYR ASN TRP ASN SER PHE GLY LEU ARG PHE ALA, residues 211-221, all with
+      coordinates. HELIX record: a 3-10 helix from Asn212 to Phe216. Electron microscopy.
+helix:
+  relevant: true
+  note: A 3-10 helix runs from Asn2 to Phe6 in chain L of PDB 8ZJD; the rest of the chain is extended.
+  citation: *kp8zjd
+formula:
+  value: C63H83N17O14
+  citation: &kpcid
+    source: pubchem
+    id: CID 25240297
+    url: https://pubchem.ncbi.nlm.nih.gov/compound/25240297
+    note: >-
+      "Kisspeptin-10 (human)" (CAS 374675-21-5), read from the NCBI E-utilities summary: molecular
+      formula C63H83N17O14, molecular weight 1302.4. The formula includes the C-terminal amide.
+citedMasses:
+  - kind: average
+    value: 1302.4
+    citation: *kpcid
+references:
+  - source: pmid
+    id: '11385580'
+    url: https://pubmed.ncbi.nlm.nih.gov/11385580/
+    note: >-
+      Abstract: KiSS-1 "encodes a carboxy-terminally amidated peptide with 54 amino-acid residues,
+      which we have isolated from human placenta as the endogenous ligand of an orphan G-protein-coupled
+      receptor (hOT7T175) and have named 'metastin'".
+  - source: pmid
+    id: '23524040'
+    url: https://pubmed.ncbi.nlm.nih.gov/23524040/
+    note: >-
+      Abstract names the peptide "Kisspeptin-10 ((45)YNWNSFGLRF-NH2(54), kisspeptin-112-121 or metastin
+      45-54, NSC 741805)" and reports that it "degraded rapidly with decomposition half-lives of 6.8
+      min, 2.9 min and 1.7 min at 4 degrees C, 25 degrees C, and 37 degrees C, respectively" in rat
+      plasma. The principal decomposition product lacks the N-terminal tyrosine.
+  - source: doi
+    id: 10.1016/j.celrep.2024.114389
+    url: https://doi.org/10.1016/j.celrep.2024.114389
+    note: >-
+      The paper reporting PDB 8ZJD: "we present cryo-EM structures of KISS1R bound to the endogenous
+      agonist kisspeptin-10 and a synthetic analog TAK-448", and KISS1R "displays a distinct 40
+      degrees angular deviation in its intracellular TM6 region compared to other Gq-coupled receptors".
+  - source: other
+    id: 'ClinicalTrials.gov NCT03315325'
+    url: https://clinicaltrials.gov/study/NCT03315325
+    note: >-
+      "Age-dependent Changes in the Responsiveness of Hypothalamic Pituitary Gonadal Axis in Men",
+      listed as phase 3 and completed, started 8 August 2014. The intervention is named "Human
+      kisspeptin-10 (metastin 45-54)".
+  - source: other
+    id: 'Federal Register 91 FR 82916'
+    url: https://www.govinfo.gov/content/pkg/FR-2026-12-15/html/2026-25439.htm
+    note: >-
+      FDA proposed rule of December 15, 2026, on kisspeptin-10: "There is no approved product in any
+      country containing kisspeptin-10, nor is kisspeptin-10 found in the European or Japanese
+      pharmacopeias", and the agency states that it "is not physically and chemically well
+      characterized".
+summary: >-
+  Kisspeptin-10 is the 10-residue C-terminal fragment of the human KISS1 precursor, residues 112-121,
+  ending in a phenylalanine amide. It is the shortest of the kisspeptins, and its molecular formula is
+  C63H83N17O14.
+todos:
+  - >-
+    The same ten residues are numbered three ways in the literature: 112-121 on the KISS1 precursor,
+    45-54 on metastin, and 1-10 here.
+  - >-
+    No half-life measured in people was found. The cited value of about four minutes was measured in
+    the bloodstream of male mice.
+  - >-
+    UniProt annotates a phosphotyrosine at precursor residue 112, the first residue of this peptide.
+    No source was read on whether the free fragment carries it.
+halfLife:
+  summary: "About 4 minutes in the bloodstream, in male mice."
+  citation:
+    source: pmid
+    id: '28464043'
+    url: https://pubmed.ncbi.nlm.nih.gov/28464043/
+    note: '"We found that KP-54 has a half-life of ~32 min in the bloodstream, while KP-10 has a half-life of ~4 min." Male mice.'
+receptorProfile:
+  targets: ["KISS1R"]
+  summary: "Natural ligand of the kisspeptin receptor KISS1R, also called GPR54."
+  citation:
+    source: pmid
+    id: '11457843'
+    url: https://pubmed.ncbi.nlm.nih.gov/11457843/
+    note: >-
+      "The metastasis suppressor gene KiSS-1 encodes kisspeptins, the natural ligands of the orphan G
+      protein-coupled receptor GPR54." The peptides "bound with low nanomolar affinities to rat and
+      human GPR54".
+prose:
+  references: 10
+  why: >-
+    Kisspeptin-10 is the last ten residues of the human KISS1 precursor, numbered 112 to 121 [1]. The
+    gene was first described as a metastasis suppressor, and the peptide it encodes was isolated from
+    human placenta in 2001 as a 54-residue amidated chain named metastin [6]. Shorter kisspeptins of
+    54, 14, 13 and 10 residues were found, all sharing this C-terminal stretch and its RF-amide end
+    [3]. The ten residues are therefore a fragment, not a separate gene product [1][6]. A 2024 cryo-EM
+    study reports them bound to the kisspeptin receptor [8].
+  modifications:
+    - position: 10
+      heading: C-terminal amide at Phe10
+      text: >-
+        The chain ends in a phenylalanine amide, annotated by UniProt at precursor residue 121 [1].
+        The 2001 isolation paper describes the parent peptide as carboxy-terminally amidated [6]. That
+        RF-amide end is shared by every kisspeptin [3]. The cited molecular formula counts the amide
+        [2].
+  receptor: >-
+    Kisspeptins are the natural ligands of the receptor KISS1R, first known as the orphan receptor
+    GPR54, and bound it with low nanomolar affinities in rat and human form [3]. In male mice the
+    peptide had a half-life of about four minutes in the bloodstream, against about 32 minutes for the
+    54-residue form [4]. In rat plasma it decomposed with half-lives of 6.8, 2.9 and 1.7 minutes at 4,
+    25 and 37 degrees C, losing its N-terminal tyrosine first [7].
+  status: >-
+    Investigational. A phase 3 study of the hypothalamic pituitary gonadal axis in men, NCT03315325,
+    is listed as completed [9]. In December 2026 the FDA stated that no approved product containing
+    kisspeptin-10 exists in any country [10].
+  disambiguation: >-
+    [Gap-list entry](#gaps): The same ten residues are numbered three ways in the literature: 112-121
+    on the KISS1 precursor, 45-54 on metastin, and 1-10 here [1][7].
+  structureCaveat: >-
+    Chain L of the entry holds an eleventh residue, alanine, where the C-terminal amide belongs, so
+    the model ends in a residue the peptide does not have and shows no amide group [5].
