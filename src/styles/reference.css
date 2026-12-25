@@ -355,3 +355,9 @@
 .structure-badge[data-size][data-structure="predicted"] { border-style: dashed; }
 .structure-badge[data-size]:is([data-structure="sequence"], [data-structure="none"]) { border-color: var(--rule-hair); }
 .structure-badge[data-size][data-structure="none"] { color: var(--muted); }
+
+/* Compare draws its tool in the browser. Until then the cited list starts below the first screen, so it does not jump.
+   Without scripting the tool stays out of the page and the list follows the introduction. */
+@media (scripting: enabled) {
+  #comparison[hidden] ~ .work-panel { margin-top: 100vh; }
+}
