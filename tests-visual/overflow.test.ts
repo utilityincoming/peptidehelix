@@ -130,18 +130,18 @@ it('shows the structure on the first screen and loads the 3D viewer only on requ
 });
 
 it('keeps the compare page still while its tool loads, and leaves it out without scripting', async () => {
-  for (const width of [390, 1280]) {
+  for (const [width, query] of [[390, ''], [1280, ''], [390, '?ids=glp-1'], [1280, '?ids=glp-1'], [1280, '?ids=']] as const) {
     const page = await browser.newPage({ viewport: { width, height: 850 } });
     try {
       // Delay scripts so the page is painted before the tool draws.
       await page.route('**/*.js', async (route: { continue: () => Promise<void> }) => { await new Promise(r => setTimeout(r, 400)); await route.continue(); });
-      await page.goto(base + '/compare', { waitUntil: 'networkidle' });
+      await page.goto(base + '/compare' + query, { waitUntil: 'networkidle' });
       expect(await page.locator('#comparison').isVisible()).toBe(true);
       const shift = await page.evaluate(() => new Promise<number>(resolve => {
         new PerformanceObserver(list => resolve(list.getEntries().reduce((sum, e) => sum + (e as unknown as { value: number }).value, 0))).observe({ type: 'layout-shift', buffered: true });
         setTimeout(() => resolve(0), 500);
       }));
-      expect(shift).toBeLessThan(0.05);
+      expect(shift, `${width}px ${query}`).toBeLessThan(0.05);
     } finally {
       await page.close();
     }

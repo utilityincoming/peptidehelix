@@ -137,7 +137,7 @@ const records = all.map(({id, data}) => {
       </article>
     </template>;
   })}
-  <section class="work-panel mt-6">
+  <section id="cited" class="work-panel mt-6">
     <h2>Cited comparisons</h2>
     <ul class="grid gap-3 sm:grid-cols-2 text-sm">
       {pairs.map(p => <li><a href={'/compare/' + p.slug}>{p.b.data.name} vs {p.a.data.name}</a></li>)}
