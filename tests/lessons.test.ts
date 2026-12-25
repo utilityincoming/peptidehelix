@@ -4,6 +4,9 @@ import { describe, expect, it } from 'vitest';
 import { classify, fullName } from '../src/lib/residues';
 import { lessonSchema, resolveLessons } from '../src/lib/lessons';
 import { scan } from '../scripts/scope-scan';
+import { averageMass, MOD_DELTAS, formulaMass, netChargeAtPH, tokenize } from '../src/lib/chem';
+import { derive } from '../src/lib/compound';
+import { compoundSchema } from '../src/lib/schema';
 import { residueClass } from '../src/lib/ui/residue-class';
 import { scanFile, scopeOf } from '../scripts/check-prose';
 
@@ -70,6 +73,37 @@ describe('lesson publication', () => {
     for (const term of ['price', 'stock', '$29', 'dose']) {
       expect(scan(file, term)).not.toHaveLength(0);
       expect(scan('dist/learn/01.html', term)).not.toHaveLength(0);
+    }
+  });
+});
+
+describe('lesson 02 figures', () => {
+  const lesson = readFileSync('src/content/lessons/02-reading-a-modification.md', 'utf8');
+  const record = (slug: string) => compoundSchema.parse(parse(readFileSync(`src/content/compounds/${slug}.yaml`, 'utf8')));
+  const [glp1, sema] = [record('glp-1'), record('semaglutide')];
+
+  it('states the mass steps the records give', () => {
+    const letters = tokenize(glp1.sequence);
+    const steps = [averageMass(letters)];
+    for (const position of [8, 34]) {
+      letters[position - glp1.numbering.start] = tokenize(sema.sequence)[position - sema.numbering.start];
+      steps.push(averageMass(letters));
+    }
+    steps.push(derive(sema).average);
+    expect(letters).toEqual(tokenize(sema.sequence));
+    steps.forEach((total, i) => {
+      expect(lesson).toContain(`| ${total.toFixed(2)} |`);
+      if (i) expect(lesson).toContain(`| +${(total - steps[i - 1]).toFixed(2)} |`);
+    });
+    expect(sema.citedMasses.find(m => m.kind === 'average')?.value).toBe(4113.58);
+    expect(formulaMass(MOD_DELTAS.amidation, 'avg')).toBeCloseTo(-1, 1);
+  });
+
+  it('states the net charges and sequences the records give', () => {
+    for (const c of [glp1, sema]) {
+      const { tokens, charge } = derive(c);
+      expect(lesson).toContain(netChargeAtPH(tokens, 7.4, charge).toFixed(2).replace('-', '−'));
+      expect(lesson).toContain(`\`${c.sequence}\``);
     }
   });
 });

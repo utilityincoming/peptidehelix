@@ -50,6 +50,13 @@ body:has(.learning) > a[href="#main"]:focus {
 .sequence-plate li:target { outline: 1px solid var(--foreground); }
 .sequence-plate .residue-letter { margin-left: .3rem; font-size: 1.5rem; }
 .sequence-plate small { display: block; font: .75rem/1.6 var(--font-mono); text-transform: none; letter-spacing: 0; color: var(--secondary); }
+.modification-plate ol { grid-template-columns: repeat(7, 1fr); margin-top: 1rem; }
+.modification-plate li { min-height: 4.6rem; padding-block: .3rem; font-size: .75rem; }
+.modification-plate li > span:first-child { display: block; color: var(--secondary); }
+.learning .modification-plate .residue-letter { margin: 0; padding: 0; font-size: 1.3rem; color: inherit; background: none; }
+.learning .modification-plate li.changed, .modification-plate li.changed :is(span, small) { color: var(--ground); }
+.modification-plate li.changed { background: var(--lime); }
+.modification-plate small { font: .75rem/1.2 var(--font-sans); }
 .learning [data-class="hydrophobic"] { --tint: var(--link-text); --atom: var(--cyan); }
 .learning [data-class="structural"] { --tint: var(--emphasis); --atom: var(--magenta); }
 .learning [data-class="polar"] { --tint: #00674f; }
@@ -151,6 +158,10 @@ body:has(.learning) > a[href="#main"]:focus {
   .learning .sequence-plate figcaption { font-size: .75rem; }
   .sequence-plate small { display: none; }
   .learning table { font-size: .825rem; }
+  .learning th[scope="row"] { white-space: normal; overflow-wrap: normal; word-break: normal; }
+  .learning .modification-plate { padding-inline: .5rem; }
+  .modification-plate small { display: block; }
+  .learning .modification-plate .residue-letter { font-size: 1.1rem; }
   .learning td:nth-child(2) { width: 24%; }
   .learning :is(th,td) { padding-right: .35rem; }
   .learning th[scope="col"] { font-size: .75rem; }
