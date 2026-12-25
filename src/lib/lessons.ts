@@ -6,6 +6,8 @@ const source = z.strictObject({
   citation: text,
   doi: z.string().regex(/^10\.\d{4,9}\/\S+$/).optional(),
   pmid: z.string().regex(/^\d+$/).optional(),
+  /** Set ID of an FDA label on DailyMed. */
+  dailymed: z.uuid().optional(),
 });
 export type Source = z.infer<typeof source>;
 

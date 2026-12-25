@@ -99,6 +99,17 @@ describe('lesson 02 figures', () => {
     expect(formulaMass(MOD_DELTAS.amidation, 'avg')).toBeCloseTo(-1, 1);
   });
 
+  it('links every listed source in the text', () => {
+    const [, front, body] = lesson.split(/^---$/m);
+    const { sources } = lessonSchema.parse(parse(front)) as { sources: { citation: string; doi?: string; dailymed?: string }[] };
+    // The DPP-4 paper is linked through PubMed, where its abstract is free to read.
+    const linked: Record<string, string> = { '10.1111/j.1432-1033.1993.tb17986.x': 'pubmed.ncbi.nlm.nih.gov/8100523' };
+    for (const { citation, doi, dailymed } of sources) {
+      const id = doi ?? dailymed!;
+      expect(body.includes(linked[id] ?? id), citation).toBe(true);
+    }
+  });
+
   it('states the net charges and sequences the records give', () => {
     for (const c of [glp1, sema]) {
       const { tokens, charge } = derive(c);
