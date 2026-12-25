@@ -39,7 +39,7 @@ body:has(.learning) > a[href="#main"]:focus {
   background: var(--ground); color: var(--foreground); padding: clamp(.9rem, 2vw, 1.6rem);
   border: 1px solid var(--ground);
 }
-.learning .sequence-plate figcaption { justify-content: space-between; color: inherit; font-size: .7rem; gap: .4rem; }
+.learning .sequence-plate figcaption { justify-content: space-between; color: inherit; font-size: .75rem; gap: .4rem; }
 .sequence-plate svg { display: block; width: 100%; margin-block: .75rem; }
 .sequence-plate ol { display: grid; grid-template-columns: repeat(5,1fr); }
 .sequence-plate li {
@@ -49,7 +49,7 @@ body:has(.learning) > a[href="#main"]:focus {
 .sequence-plate li + li { border-left: 1px solid var(--hairline); }
 .sequence-plate li:target { outline: 1px solid var(--foreground); }
 .sequence-plate .residue-letter { margin-left: .3rem; font-size: 1.5rem; }
-.sequence-plate small { display: block; font: .7rem/1.6 var(--font-mono); text-transform: none; letter-spacing: 0; color: var(--secondary); }
+.sequence-plate small { display: block; font: .75rem/1.6 var(--font-mono); text-transform: none; letter-spacing: 0; color: var(--secondary); }
 .learning [data-class="hydrophobic"] { --tint: var(--link-text); --atom: var(--cyan); }
 .learning [data-class="structural"] { --tint: var(--emphasis); --atom: var(--magenta); }
 .learning [data-class="polar"] { --tint: #00674f; }
@@ -126,7 +126,7 @@ body:has(.learning) > a[href="#main"]:focus {
 
 @media (max-width: 1120px) {
   .lesson-hero { gap: 3%; }
-  .sequence-plate small { font: .65rem/1.6 var(--font-sans); }
+  .sequence-plate small { font: .75rem/1.6 var(--font-sans); }
 }
 @media (max-width: 960px) {
   .lesson-columns { display: block; max-width: 45rem; margin-inline: auto; }
@@ -142,18 +142,18 @@ body:has(.learning) > a[href="#main"]:focus {
   .read-next p { grid-column: 1 / -1; }
   .syllabus .lesson-row { grid-template-columns: 1.5rem 15% 1fr 1.3rem; gap: .3rem .75rem; }
   .syllabus .lesson-row > :is(.number,.motif) { grid-row: span 2; }
-  .syllabus .prereq { grid-area: 2 / 3 / 3 / 5; font-size: .68rem; }
+  .syllabus .prereq { grid-area: 2 / 3 / 3 / 5; font-size: .75rem; }
   .syllabus .row-title { font-size: 1.25rem; }
 }
 @media (max-width: 520px) {
-  .learning .metadata, .learning .spine { font-size: .6875rem; gap: .6rem; }
+  .learning .metadata, .learning .spine { font-size: .75rem; gap: .6rem; }
   .metadata span + * { padding-left: .6rem; }
-  .learning .sequence-plate figcaption { font-size: .6rem; }
+  .learning .sequence-plate figcaption { font-size: .75rem; }
   .sequence-plate small { display: none; }
   .learning table { font-size: .825rem; }
   .learning td:nth-child(2) { width: 24%; }
   .learning :is(th,td) { padding-right: .35rem; }
-  .learning th[scope="col"] { font-size: .7rem; }
+  .learning th[scope="col"] { font-size: .75rem; }
   .learning .bracket { padding: .85rem; }
 }
 @media print {

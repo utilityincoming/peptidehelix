@@ -47,7 +47,7 @@ main p, main li, main dd { font-size: 16px; line-height: 1.6; max-width: 68ch; }
   font-family: var(--font-sans);
   font-style: normal;
   font-weight: 500;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -62,7 +62,7 @@ main p, main li, main dd { font-size: 16px; line-height: 1.6; max-width: 68ch; }
   letter-spacing: 0;
   text-transform: none;
 }
-.text-xs.font-mono, .plate-stats, kbd, .font-mono.text-xs { font-size: 11px; }
+.text-xs.font-mono, .plate-stats, kbd, .font-mono.text-xs { font-size: 12px; }
 
 a { color: var(--accent); }
 .wordmark, .wordmark b { color: var(--ink); text-decoration: none; }
@@ -114,7 +114,7 @@ button, .atlas-filters span, .explorer-switch button, .family-key button,
 .compare-tray, .action-link, .nav-pop a, #global-search li a {
   font-family: var(--font-sans);
   font-weight: 500;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -165,7 +165,7 @@ button:active, .control:active, .search-launch:active, .theme-switch:active,
 .desktop-link {
   font-family: var(--font-sans);
   font-weight: 500;
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--ink);
@@ -206,7 +206,7 @@ button:active, .control:active, .search-launch:active, .theme-switch:active,
   content: attr(data-plates);
   font-family: var(--font-mono);
   font-weight: 400;
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0;
   color: var(--muted);
 }
@@ -219,7 +219,7 @@ button:active, .control:active, .search-launch:active, .theme-switch:active,
   background: transparent;
   color: var(--accent);
   border: 1px solid var(--rule-struct);
-  font-size: 11px;
+  font-size: 12px;
 }
 .ribbon-stage { display: flex; flex-direction: column; border-top: 1px solid var(--rule-hair); padding-top: 12px; }
 .ribbon-stage::before { content: none; }
@@ -273,7 +273,7 @@ main > section::after {
   text-align: right;
   font-family: var(--font-mono);
   font-weight: 400;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0;
@@ -291,7 +291,7 @@ main > section h2::before {
   flex: none;
   font-family: var(--font-mono);
   font-weight: 400;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1;
   letter-spacing: 0;
   color: var(--muted);
@@ -387,7 +387,7 @@ ul:has(> li > .plate-card) > li {
   font-family: var(--font-sans);
   font-style: normal;
   font-weight: 500;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -400,7 +400,7 @@ ul:has(> li > .plate-card) > li {
   justify-self: end;
   align-self: end;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 400;
   letter-spacing: 0;
   text-transform: none;
@@ -464,7 +464,7 @@ img, svg { max-width: 100%; }
   align-items: center;
   gap: 0;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 400;
   letter-spacing: 0;
   text-transform: none;
@@ -472,7 +472,7 @@ img, svg { max-width: 100%; }
 }
 .plate-stats svg { border-left: 1px solid var(--rule-hair); margin-left: 8px; padding-left: 8px; color: var(--ink); }
 .plate-stats svg:first-child { border-left: 0; margin-left: 0; padding-left: 0; }
-.plate-choice { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; }
+.plate-choice { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; }
 .plate-card:has(+ label input:checked) { border: 2px solid var(--ink); margin: -1px; box-shadow: none; }
 
 [data-atlas] [data-role="controls"] {
@@ -482,7 +482,7 @@ img, svg { max-width: 100%; }
   padding: 0;
   box-shadow: none;
 }
-.atlas-filters span { background: transparent; border-radius: 0; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; }
+.atlas-filters span { background: transparent; border-radius: 0; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; }
 #q { background: var(--surface); border-radius: 0; border-color: var(--rule-struct); }
 
 .residue {
@@ -501,7 +501,7 @@ article[data-folio]::after {
   margin-top: 16px;
   text-align: right;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 400;
   letter-spacing: 0;
   text-transform: none;
@@ -539,12 +539,12 @@ article[data-folio]::after {
 }
 
 /* Clamp leftovers onto the six-size ladder. */
-.search-launch kbd, kbd { font-size: 11px; }
+.search-launch kbd, kbd { font-size: 12px; }
 .panel-title h2, .work-panel h2, #inspector h2, #global-search h2 { font-family: var(--font-serif); font-size: 22px; font-weight: 400; letter-spacing: 0; text-transform: none; }
 .text-lg, .font-display { font-size: 16px; line-height: 1.2; }
 .family-links small, .msa small, .model-sequence small, .mod-chip, .residue-note, .model-note,
 .atlas-count p, .atlas-filters legend, .text-\[10px\] {
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1;
   font-style: normal;
 }
@@ -562,18 +562,19 @@ article[data-folio]::after {
   color: var(--muted);
 }
 .formula sub { font-size: 11px; }
-.plot-preview dt, .plot-preview dl div { font-size: 11px; }
+.plot-preview dt, .plot-preview dl div { font-size: 12px; }
 .plot-preview dd { font-family: var(--font-mono); font-size: 13px; font-style: normal; letter-spacing: 0; text-transform: none; }
 p.font-mono, .font-mono.text-sm { font-family: var(--font-mono); font-style: normal; font-size: 13px; letter-spacing: 0; text-transform: none; color: var(--ink); }
 .plate svg text, figure svg.w-full text, .plot-area text, .lineage text {
   font-size: 11px;
   font-family: "JetBrains Mono", "Plate symbols", "JetBrains Mono Fallback", ui-monospace, monospace;
 }
-sub, .sequence-detail p, .model-sequence button { font-size: 11px; }
+sub { font-size: 11px; }
+.sequence-detail p, .model-sequence button { font-size: 12px; }
 .model-sequence button { font-size: 13px; font-family: var(--font-mono); }
 .sequence-detail p { font-family: var(--font-mono); font-style: normal; letter-spacing: 0; text-transform: none; color: var(--ink); }
 .hero-tags > *, .alignment-controls, .alignment-controls label, .alignment-controls select, .family-metrics small {
-  font-size: 11px;
+  font-size: 12px;
   font-family: var(--font-sans);
   font-weight: 500;
   letter-spacing: 0.14em;
@@ -582,10 +583,10 @@ sub, .sequence-detail p, .model-sequence button { font-size: 11px; }
 .family-metrics dd { font-family: var(--font-mono); font-size: 13px; font-weight: 400; letter-spacing: 0; text-transform: none; line-height: 1.2; }
 .family-metrics div:last-child dd { font-size: 13px; font-family: var(--font-mono); text-transform: none; }
 sup, .residue sup { font-size: 11px; line-height: 1; }
-summary, .methods, .edit-summary, .edit-label { font-size: 11px; }
-.edit-label, #charts output { font-family: var(--font-mono); font-size: 11px; font-weight: 400; letter-spacing: 0; text-transform: none; }
-#charts li { font-size: 11px; }
-.plate .key { font-family: "JetBrains Mono", "Plate symbols", "JetBrains Mono Fallback", ui-monospace, monospace; font-size: 11px; }
+summary, .methods, .edit-summary, .edit-label { font-size: 12px; }
+.edit-label, #charts output { font-family: var(--font-mono); font-size: 12px; font-weight: 400; letter-spacing: 0; text-transform: none; }
+#charts li { font-size: 12px; }
+.plate .key { font-family: "JetBrains Mono", "Plate symbols", "JetBrains Mono Fallback", ui-monospace, monospace; font-size: 12px; }
 .plate .glossary { font-family: "Source Serif 4", "Plate symbols", "Source Serif 4 Fallback", ui-serif, Georgia, serif; font-style: italic; font-weight: 400; }
 input[type="radio"], input[type="checkbox"] {
   appearance: none;
@@ -603,5 +604,5 @@ main p.type-h1 { font-family: var(--font-serif); font-weight: 400; font-size: va
 main p.type-h2 { font-family: var(--font-serif); font-weight: 400; font-size: 22px; line-height: 1.2; letter-spacing: 0; font-style: normal; color: var(--ink); max-width: none; }
 main p.type-caption { font-family: var(--font-serif); font-style: italic; font-weight: 400; font-size: 13px; line-height: 1.5; letter-spacing: 0; text-transform: none; color: var(--muted); }
 main p.type-body { font-family: var(--font-sans); font-style: normal; font-weight: 400; font-size: 16px; line-height: 1.6; letter-spacing: 0; text-transform: none; color: var(--ink); }
-main p.type-label { font-family: var(--font-sans); font-style: normal; font-weight: 500; font-size: 11px; line-height: 1; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+main p.type-label { font-family: var(--font-sans); font-style: normal; font-weight: 500; font-size: 12px; line-height: 1; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
 main p.type-data { font-family: var(--font-mono); font-style: normal; font-weight: 400; font-size: 13px; line-height: 1.4; letter-spacing: 0; text-transform: none; font-variant-numeric: tabular-nums; color: var(--ink); }
