@@ -20,6 +20,8 @@ questions:
   - question: Two records both list a change at position 8. What do you check before comparing them?
     key: The parent and the numbering. Position 8 in GLP-1 numbering is the second residue of the chain, not the eighth.
 sources:
+  - citation: Novo Nordisk. Semaglutide prescribing information (Ozempic, Rybelsus). FDA label, on DailyMed.
+    dailymed: 27f15fac-7d98-4114-a2ec-92494a91da98
   - citation: Lau J, et al. J Med Chem 2015;58:7370–7380. The paper describing semaglutide.
     doi: 10.1021/acs.jmedchem.5b00726
   - citation: Mentlein R, Gallwitz B, Schmidt WE. Dipeptidyl-peptidase IV hydrolyses gastric inhibitory polypeptide, glucagon-like peptide-1(7-36)amide, peptide histidine methionine and is responsible for their degradation in human serum. Eur J Biochem 1993;214:829–835.
@@ -77,7 +79,7 @@ A free lysine side chain can carry a positive charge. In semaglutide the amine o
 
 This site's computed net charge at pH 7.4 goes from −1.41 for GLP-1 (7-37) to −2.40 for semaglutide. That is one positive charge lost.
 
-The real molecule should be more negative still. The attached chain carries acid groups of its own, and this site's charge model leaves them out. The note under each property table says so. When a modified peptide has a computed charge, check what the model counted.
+The real molecule should be more negative still. The attached chain carries acid groups of its own, and this site's charge model leaves them out. The note under semaglutide's property table says so. When a modified peptide has a computed charge, check what the model counted.
 
 ## Why someone made it
 
@@ -85,7 +87,7 @@ The letters can't tell you why a change was made. A source can, and the three ch
 
 1. **Position 8.** The enzyme DPP-4 removes two residues at a time from chains whose second residue is alanine or proline. GLP-1 has alanine there, and [DPP-4 cuts it](https://pubmed.ncbi.nlm.nih.gov/8100523/). The [FDA label](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=27f15fac-7d98-4114-a2ec-92494a91da98) says position 8 is modified to stabilise the peptide against that enzyme.
 2. **Position 26.** The same label says the spacer and fatty diacid on Lys26 make binding to albumin, a blood protein, easier.
-3. **Position 34.** This one is about manufacture. The label says the change ensures that only one fatty diacid attaches. With lysine gone from 34, Lys26 is the only lysine left.
+3. **Position 34.** This one is about manufacture. The label says the change ensures that only one fatty diacid attaches. With lysine gone from 34, Lys26 is the only lysine left. [A review by two Novo Nordisk scientists](https://doi.org/10.3389/fendo.2019.00155) says the swap gave an analog whose chain could be made recombinantly, with the fatty acid attached afterwards.
 
 The third is the useful surprise. A change can be there to make the chemistry work, and say nothing about how the finished molecule behaves.
 
@@ -105,6 +107,6 @@ Take the letters of parent and analog, one above the other.
 
 Count first. Both have 31 residues, so nothing was added or removed. Now compare. The second residue changed from `A` to `[Aib]`. That is position 8, because this numbering starts at 7. The 28th changed from `K` to `R`, which is position 34.
 
-The letters give you two changes. The mass says there is more: those two swaps reach 3397.71, and the label says 4113.58. About 716 is still unexplained. The Modifications table supplies the rest, a fatty diacid on a lysine that still reads `K`.
+The letters give you two changes. The mass says there is more: those two swaps reach 3397.71, and the label says 4113.58. About 716 is still unexplained. The Modifications table supplies the rest, a fatty diacid on a lysine that still reads `K`. [The paper describing semaglutide](https://doi.org/10.1021/acs.jmedchem.5b00726) lists the same three changes: Aib8, Arg34 and a group on Lys26.
 
 That is the method for any modified peptide: name the parent, compare the letters, check the mass, then look up whatever is left over.

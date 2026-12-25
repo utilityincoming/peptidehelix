@@ -7,10 +7,11 @@ if (!sources.length) throw new Error('SourceList requires at least one citation'
 <section class="sources" id="sources">
   <h2>Sources</h2>
   <ol>
-    {sources.map(({ citation, doi, pmid }) => (
+    {sources.map(({ citation, doi, pmid, dailymed }) => (
       <li>{citation}
         {doi && <a href={`https://doi.org/${doi}`}>DOI {doi}</a>}
         {pmid && <a href={`https://pubmed.ncbi.nlm.nih.gov/${pmid}/`}>PMID {pmid}</a>}
+        {dailymed && <a href={`https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=${dailymed}`}>FDA label</a>}
       </li>
     ))}
   </ol>
