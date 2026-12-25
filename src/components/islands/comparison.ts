@@ -178,3 +178,6 @@ copy.addEventListener('click', async () => {
 });
 root.hidden = false;
 render();
+// With fewer than two peptides the cited list lands on the first screen. Placing it again draws it there directly,
+// so it does not jump up from the position it held while the page loaded.
+if (results.hidden) root.after(document.querySelector('#cited')!);
