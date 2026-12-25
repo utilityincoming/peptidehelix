@@ -1,0 +1,17 @@
+---
+import HelicalWheel from '../HelicalWheel.astro';
+import { derive } from '../../lib/compound';
+import { plateDigits } from '../../lib/plate';
+import type { Compound } from '../../lib/schema';
+
+/** A record's own helical wheel, framed as a lesson plate. */
+interface Props { compound: Compound }
+const { compound } = Astro.props;
+const { name, plate, helix } = compound;
+if (!plate || !helix.relevant) throw new Error('The wheel plate needs a record with a recorded helix');
+const { tokens, numbers } = derive(compound);
+---
+<figure class="sequence-plate wheel-plate" data-register="specimen">
+  <figcaption><span>Plate {plateDigits(plate)} / {name}</span><span>{tokens.length} residues / 100° steps</span></figcaption>
+  <HelicalWheel {tokens} {numbers} id="lesson-wheel" />
+</figure>
