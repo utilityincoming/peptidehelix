@@ -8,7 +8,7 @@ const groups: Record<ResidueClass, string[]> = {
   acidic: [...'DE'],
   basic: [...'KRH'],
   structural: [...'GPC'],
-  nonstandard: ['Aib', 'aMeL', ...'BZJXUO'],
+  nonstandard: ['Aib', 'aMeL', 'Nle', ...'BZJXUO'],
 };
 
 const extraNames = new Map([

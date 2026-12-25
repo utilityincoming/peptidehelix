@@ -1,0 +1,32 @@
+---
+import ResidueLetter from './ResidueLetter.astro';
+import { tokenize } from '../../lib/chem/parse';
+import { plateDigits } from '../../lib/plate';
+import type { Compound } from '../../lib/schema';
+
+/** A record's residues in its own numbering, with every modified position marked. */
+interface Props { compound: Compound; parent: Compound }
+const { compound, parent } = Astro.props;
+const { name, sequence, numbering, modifications, plate } = compound;
+const tokens = tokenize(sequence);
+const before = tokenize(parent.sequence);
+if (!plate || tokens.length !== before.length || numbering.start !== parent.numbering.start) {
+  throw new Error('The modification plate needs a parent of the same length and numbering');
+}
+const bare = (token: string) => token.replace(/[[\]]/g, '');
+const cells = tokens.map((token, i) => ({
+  number: numbering.start + i, letter: bare(token), was: bare(before[i]),
+  changed: modifications.some(m => m.position === numbering.start + i),
+}));
+---
+<figure class="sequence-plate modification-plate" data-register="specimen">
+  <figcaption><span>Plate {plateDigits(plate)} / {name}</span><span>Parent / {parent.name}</span></figcaption>
+  <ol aria-label={`${name}, with its modified positions marked`}>
+    {cells.map(({ number, letter, was, changed }) => (
+      <li class:list={{ changed }}>
+        <span>{number}</span><ResidueLetter letter={letter} position={number} />
+        {changed && <small>{was === letter ? '+ group' : `was ${was}`}</small>}
+      </li>
+    ))}
+  </ol>
+</figure>

@@ -15,7 +15,7 @@ export type Segment =
 
 const MARK = /<!--\s*gap:\s*([\s\S]*?)\s*-->|\[(\d+)\]|\[([^\]]+)\]\(([a-z0-9#-]+)\)/g;
 
-const RESIDUE = '(?:Ala|Arg|Asn|Asp|Cys|Gln|Glu|Gly|His|Ile|Leu|Lys|Met|Phe|Pro|Ser|Thr|Trp|Tyr|Val|Aib|αMeLeu)';
+const RESIDUE = '(?:Ala|Arg|Asn|Asp|Cys|Gln|Glu|Gly|His|Ile|Leu|Lys|Met|Phe|Pro|Ser|Thr|Trp|Tyr|Val|Aib|αMeLeu|Nle)';
 /** Numbers, positions and identifiers. A number inside a name ("GLP-1(7-37)", "2-aminoisobutyric acid") is part of it. */
 const MONO = new RegExp([
   'NCT\\d{8}',
@@ -175,11 +175,14 @@ export function modelDifferences(c: Compound, pdb: string): string[] {
   if (backbone.length < length) out.push(`${length - backbone.length} of ${length} residues have no coordinates`);
   if (extra.some((r) => r !== 'NH2')) out.push(`extra residue ${extra.filter((r) => r !== 'NH2').join(', ')}`);
   if (c.modifications.some((m) => m.type === 'amidation') && !atoms.some((a) => a.residue === 'NH2')) out.push('no C-terminal amide in the model');
-  for (const m of c.modifications.filter((x) => x.type === 'lipidation')) {
+  // Any cited group that caps a nitrogen (a fatty acid, an acetyl) should be bonded in the model.
+  const capping = (m: Compound['modifications'][number]) =>
+    m.type === 'lipidation' || (m.type === 'other' && !!m.formulaDelta && (m.blocksNTerm || m.blocksSideChain));
+  for (const m of c.modifications.filter(capping)) {
     const amine = atoms.find((a) => a.number === (m.position ?? start) + offset && a.atom === (m.blocksSideChain ? 'NZ' : 'N'));
     const bonded = amine && atoms.some((a) => a.residue !== amine.residue && a.number !== amine.number
       && !backbone.includes(a.number) && Math.hypot(...a.xyz.map((v, i) => v - amine.xyz[i])) < 1.6);
-    if (!bonded) out.push(`no lipid group bonded at position ${m.position}`);
+    if (!bonded) out.push(`no group bonded at position ${m.position}`);
   }
   return out;
 }

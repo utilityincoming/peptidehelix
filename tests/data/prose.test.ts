@@ -82,9 +82,12 @@ describe('structure caveats', () => {
     return modelDifferences(c, readFileSync(`public${structureFile(c.structure)}`, 'utf8'));
   };
   it('finds missing residues, amides and side chains in the model file', () => {
-    expect(differences('semaglutide')).toEqual(['3 of 31 residues have no coordinates', 'no lipid group bonded at position 26']);
+    expect(differences('semaglutide')).toEqual(['3 of 31 residues have no coordinates', 'no group bonded at position 26']);
     expect(differences('exenatide')).toEqual(['no C-terminal amide in the model']);
     expect(differences('substance-p')).toEqual([]);
+    // An acetyl cap is checked like a fatty acid: present in the entry's sequence, absent from the map.
+    expect(differences('alpha-msh')).toEqual(['no C-terminal amide in the model', 'no group bonded at position 1']);
+    expect(differences('bremelanotide')).toEqual(['no group bonded at position 4']);
   });
   it('has a caveat exactly where the model differs', () => {
     for (const [slug, c] of records) {

@@ -19,12 +19,13 @@ const COMPOUNDS = join(process.cwd(), 'src/content/compounds');
 
 const THREE_TO_ONE: Record<string, string> = {
   ALA: 'A', ARG: 'R', ASN: 'N', ASP: 'D', CYS: 'C', GLN: 'Q', GLU: 'E', GLY: 'G', HIS: 'H',
+  DPN: 'F', // D-phenylalanine: phenylalanine mirrored, so it keeps phenylalanine's class.
   ILE: 'I', LEU: 'L', LYS: 'K', MET: 'M', PHE: 'F', PRO: 'P', SER: 'S', THR: 'T', TRP: 'W', TYR: 'Y', VAL: 'V',
 };
 // The viewer uses the same offset to translate deposited residue IDs to plate numbers.
 function verifyPositions(file: string, sequence: string, start: number, offset: number) {
   const tokens = tokenize(sequence);
-  const codes: Record<string, string> = { ...THREE_TO_ONE, AIB: '[Aib]', '2ML': '[aMeL]' };
+  const codes: Record<string, string> = { ...THREE_TO_ONE, AIB: '[Aib]', '2ML': '[aMeL]', NLE: '[Nle]' };
   for (const line of readFileSync(file, 'utf8').split('\n')) {
     if (!/^(ATOM {2}|HETATM)/.test(line) || line.slice(12, 16).trim() !== 'CA') continue;
     const number = Number(line.slice(22, 26)) - offset;

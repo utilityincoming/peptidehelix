@@ -1,0 +1,14 @@
+title: Melanocortin
+metaDescription: "Native alpha-MSH with melanotan II and bremelanotide aligned in shared numbering. Each cited substitution, deletion, lactam and terminal group is marked."
+description: >-
+  Alpha-melanocyte-stimulating hormone, cut from the pro-opiomelanocortin precursor, and the two
+  cyclic heptapeptide analogs built on its residues 4 to 10.
+numbering:
+  label: Alpha-MSH 1-13 numbering
+  reference: alpha-msh
+  citation:
+    source: uniprot
+    id: P01189
+    url: https://www.uniprot.org/uniprotkb/P01189/entry
+    note: Alpha-MSH is residues 138-150 of the human POMC precursor, numbered 1-13 here.
+excluded: []

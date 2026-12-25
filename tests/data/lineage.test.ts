@@ -36,6 +36,23 @@ it('substitution after an internal deletion reads the child residue at the share
   ]);
   expect(checkDerivation(mk('HGSDP'), child)).toEqual([]);
 });
+it('N-terminal truncation renumbered onto the parent (melanotan-II style)', () => {
+  // The child keeps the parent's numbers 2-4, so a substitution at 2 must read the child's first residue.
+  const child = mk('KSD', [
+    { position: 1, type: 'deletion', from: 'H', description: 'x', citation: cite },
+    { position: 2, type: 'substitution', from: 'G', description: 'x', citation: cite },
+    { position: 5, type: 'deletion', from: 'P', description: 'x', citation: cite },
+  ], 2);
+  expect(checkDerivation(mk('HGSDP'), child)).toEqual([]);
+});
+it('rejects a substitution whose parent residue does not match after an N-terminal truncation', () => {
+  const child = mk('KSD', [
+    { position: 1, type: 'deletion', from: 'H', description: 'x', citation: cite },
+    { position: 2, type: 'substitution', from: 'S', description: 'x', citation: cite },
+    { position: 5, type: 'deletion', from: 'P', description: 'x', citation: cite },
+  ], 2);
+  expect(applyDerivation(mk('HGSDP'), child).ok).toBe(false);
+});
 it('rejects a deletion whose residue does not match', () => {
   const r = applyDerivation(mk('HGSDP'), mk('HGDP', [{ position: 3, type: 'deletion', from: 'G', description: 'x', citation: cite }]));
   expect(r.ok).toBe(false);

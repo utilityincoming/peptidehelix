@@ -1,0 +1,192 @@
+name: Melanotan II
+title: "Melanotan II — sequence, cited data | PeptideHelix"
+description: "A cyclic lactam heptapeptide built on alpha-MSH residues 4 to 10, with Nle4, Asp5, D-Phe7 and Lys10 and a C-terminal amide. No experimental structure available."
+aliases: ["MT-II", "MT2", "Melanotan-II"]
+class: Alpha-MSH analog (cyclic lactam of residues 4-10)
+sequence: "[Nle]DHFRWK"
+lastUpdated: "2026-12-25"
+changes:
+  - date: "2026-12-25"
+    note: "Added the record with its cited derivation from alpha-MSH, lactam and terminal groups."
+sequenceCitation: &mt2
+  source: pmid
+  id: '2555512'
+  url: https://pubmed.ncbi.nlm.nih.gov/2555512/
+  note: >-
+    Abstract gives the analog as Ac-[Nle4,Asp5,D-Phe7,Lys10]-alpha-MSH4-10-NH2, a lactam between the
+    side chains of Asp5 and Lys10, and alpha-MSH itself as
+    Ac-Ser-Tyr-Ser-Met-Glu-His-Phe-Arg-Trp-Gly-Lys-Pro-Val-NH2.
+numbering:
+  start: 4
+  citation: *mt2
+modifications:
+  - { position: 1, type: deletion, from: S, description: Alpha-MSH residues 1-3 removed, citation: *mt2 }
+  - { position: 2, type: deletion, from: 'Y', description: Alpha-MSH residue 2 removed, citation: *mt2 }
+  - { position: 3, type: deletion, from: S, description: Alpha-MSH residue 3 removed, citation: *mt2 }
+  - { position: 4, type: substitution, from: M, description: "Met -> Nle (norleucine)", citation: *mt2 }
+  - { position: 5, type: substitution, from: E, description: "Glu -> Asp", citation: *mt2 }
+  - position: 7
+    type: other
+    residueLabel: D-Phe
+    description: L-Phe -> D-Phe (stereochemistry only; no change in composition)
+    citation: *mt2
+  - { position: 10, type: substitution, from: G, description: "Gly -> Lys", citation: *mt2 }
+  - { position: 11, type: deletion, from: K, description: Alpha-MSH residues 11-13 removed, citation: *mt2 }
+  - { position: 12, type: deletion, from: P, description: Alpha-MSH residue 12 removed, citation: *mt2 }
+  - { position: 13, type: deletion, from: V, description: Alpha-MSH residue 13 removed, citation: *mt2 }
+  - position: 4
+    type: other
+    description: N-terminal acetyl on Nle4
+    formulaDelta: C2H2O
+    blocksNTerm: true
+    citation: *mt2
+  - position: 5
+    type: cyclization
+    description: >-
+      Lactam between the Asp5 side-chain carboxyl and the Lys10 side-chain amine, closing a ring of
+      six residues
+    formulaDelta: H-2O-1
+    blocksSideChain: true
+    citation: *mt2
+  - position: 10
+    type: other
+    description: Lys10 side-chain amine taken up by the lactam (no further change in composition)
+    blocksSideChain: true
+    citation: *mt2
+  - position: 10
+    type: amidation
+    description: C-terminal Lys amide
+    citation: *mt2
+derivedFrom:
+  slug: alpha-msh
+  citation: *mt2
+comparedTo: []
+plate: 71
+family: melanocortin
+structure:
+  source: none
+  note: No PDB entry found by RCSB full-text search for "melanotan II" (2026-12-25).
+helix:
+  relevant: false
+  note: No experimental structure of melanotan II; its six-residue lactam ring is too short for a helix.
+formula:
+  value: C50H69N15O9
+  citation: &mt2chembl
+    source: other
+    id: ChEMBL CHEMBL3735690
+    url: https://www.ebi.ac.uk/chembl/web_components/explore/compound/CHEMBL3735690
+    note: >-
+      The SMILES in the entry gives the acetylated norleucine, the Asp-to-Lys side-chain lactam, D-Phe and the
+      C-terminal amide of melanotan II; full molecular formula C50H69N15O9, molecular weight 1024.20.
+      The entry carries no preferred name.
+citedMasses:
+  - kind: average
+    value: 1024.20
+    citation: *mt2chembl
+references:
+  - source: pmid
+    id: '23121206'
+    url: https://pubmed.ncbi.nlm.nih.gov/23121206/
+    note: >-
+      Abstract: "Melanotan products ... have three main formulations (Melanotan I, Melanotan II, and
+      bremelanotide)" and "Bremelanotide is a variation of Melanotan II".
+  - source: pmid
+    id: '35188390'
+    url: https://pubmed.ncbi.nlm.nih.gov/35188390/
+    note: >-
+      Abstract describes "the lactam cyclization of melanotan II (MT-II), a potent and unselective
+      agonist of human MCRs (hMCRs)", replaced in that work by xylene-derived thioethers.
+  - source: pubchem
+    id: CID 91971817
+    url: https://pubchem.ncbi.nlm.nih.gov/compound/91971817
+    note: >-
+      "Melanotan II acetate" (CAS 1036322-26-5), read from the NCBI E-utilities summary: molecular
+      formula C52H73N15O11, molecular weight 1084.2. That is the acetate salt, not the free base.
+  - source: pmid
+    id: '12415547'
+    url: https://pubmed.ncbi.nlm.nih.gov/12415547/
+    note: >-
+      Abstract reports an LC/MS/MS assay for melanotan II in rat plasma and states that
+      pharmacokinetic parameters were determined in rat, without giving a value.
+summary: >-
+  Melanotan II is a cyclic heptapeptide built on residues 4 to 10 of alpha-MSH, with norleucine at 4,
+  aspartic acid at 5, D-phenylalanine at 7 and lysine at 10, whose side chains close a lactam ring.
+  Its molecular formula is C50H69N15O9.
+todos:
+  - >-
+    The ChEMBL entry whose structure matches melanotan II carries no name; the identification rests on
+    the SMILES in that entry. The PubChem record found under the name is the acetate salt.
+  - >-
+    No reported half-life for melanotan II was found: the cited rat assay paper states that
+    pharmacokinetic parameters were determined but gives no value in its abstract.
+  - >-
+    No experimental structure of the peptide was found, so the shape of its lactam ring is not
+    recorded here.
+receptorProfile:
+  targets: ["Melanocortin"]
+  summary: "Non-selective agonist of the human melanocortin receptors."
+  citation:
+    source: pmid
+    id: '35188390'
+    url: https://pubmed.ncbi.nlm.nih.gov/35188390/
+    note: '"melanotan II (MT-II), a potent and unselective agonist of human MCRs (hMCRs)".'
+prose:
+  references: 6
+  why: >-
+    Melanotan II takes the seven middle residues of alpha-MSH and ties them into a ring [1]. A 1989
+    study of melanotropin analogs defines it as Ac-[Nle4,Asp5,D-Phe7,Lys10]-alpha-MSH4-10-NH2, a
+    lactam joining the side chains of Asp5 and Lys10 [1]. Four of the seven positions therefore differ
+    from the hormone, and the six residues before and after the fragment are gone [1]. Later work
+    describes the result as a potent and unselective agonist of the human melanocortin receptors, and
+    replaced its lactam with other linkers [3]. No experimental structure of the peptide was found
+    [2].
+  modifications:
+    - position: 1
+      heading: Residues 1-3 and 11-13 removed
+      text: >-
+        Ser1, Tyr2 and Ser3 of alpha-MSH are gone, and so are Lys11, Pro12 and Val13 [1]. What is left
+        is the fragment numbered 4 to 10, which the 1989 paper writes as alpha-MSH4-10 [1]. The
+        thirteen-residue hormone is reduced to seven residues [1].
+    - position: 4
+      heading: Nle4 and its acetyl group
+      text: >-
+        Methionine at position 4 is replaced by norleucine, its straight-chain isomer, so the sulfur
+        is gone and the composition is otherwise unchanged [1]. The amino group of that residue
+        carries an acetyl group, adding C2H2O and leaving no free N-terminus [1]. <!-- gap: no source
+        read states why norleucine was chosen -->
+    - position: 5
+      heading: Asp5
+      text: >-
+        Glutamic acid at position 5 is replaced by aspartic acid, one CH2 shorter [1]. That shorter
+        side chain is one half of the lactam: its carboxyl forms an amide bond with the side chain of
+        Lys10 [1]. Both acidic and basic side chains are consumed by the ring [1].
+    - position: 7
+      heading: D-Phe7
+      text: >-
+        The phenylalanine at position 7 is the mirror form, D-phenylalanine, with no change in
+        composition [1]. It sits inside the lactam ring, in the His-Phe-Arg-Trp stretch that the
+        hormone shares [1]. The mass model here does not distinguish D- from L-phenylalanine, so the change
+        is recorded for the reader rather than counted in the formula [5].
+    - position: 10
+      heading: Lys10 and the lactam
+      text: >-
+        Glycine at position 10 is replaced by lysine, whose side-chain amine closes the ring on Asp5
+        and so is no longer free [1]. The bond removes H2O, and the chain still ends in an amide,
+        written NH2 in the 1989 analog [1]. Later work calls this the lactam cyclization of melanotan
+        II [3].
+    - position: 11
+      heading: Second deletion run
+      text: >-
+        The three residues after the ring, Lys11, Pro12 and Val13, are absent from the analog [1]. The
+        peptide therefore carries two terminal groups of its own: the acetyl on Nle4 and the amide on
+        Lys10 [1]. Its molecular formula is C50H69N15O9, and the record found under the name in
+        PubChem is the acetate salt instead [2][5].
+  receptor: >-
+    Melanotan II is described as a potent and unselective agonist of the human melanocortin receptors
+    [3]. A 2012 report notes three melanotan formulations and places bremelanotide among them as a
+    variation of melanotan II [4]. <!-- gap: no reported half-life for melanotan II in the sources
+    read, and no receptor-by-receptor potency figures -->
+  status: >-
+    Research-only. No approved product was found in the sources read [2][4]. A 2012 clinical
+    toxicology report describes material bought over the internet and confirmed by mass spectrometry
+    against an industry standard [4].
