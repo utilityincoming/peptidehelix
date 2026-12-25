@@ -12,6 +12,7 @@ import ModificationPlate from '../../components/lesson/ModificationPlate.astro';
 import ReadNext from '../../components/lesson/ReadNext.astro';
 import SelfCheck from '../../components/lesson/SelfCheck.astro';
 import SequencePlate from '../../components/lesson/SequencePlate.astro';
+import StructurePlate from '../../components/lesson/StructurePlate.astro';
 import WheelPlate from '../../components/lesson/WheelPlate.astro';
 import SourceList from '../../components/lesson/SourceList.astro';
 import '../../styles/lesson.css';
@@ -41,6 +42,7 @@ const headings = body.flatMap((n, i) => n.type === 'element' && n.tagName === 'h
       {lesson.lesson === '01' && <SequencePlate compound={next.data} />}
       {parent && <ModificationPlate compound={next.data} parent={parent.data} />}
       {lesson.lesson === '03' && <WheelPlate compound={next.data} />}
+      {lesson.lesson === '04' && <StructurePlate compound={next.data} />}
     </div>
     <div class="lesson-columns">
       <nav aria-label="In this lesson">

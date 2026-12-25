@@ -11,6 +11,8 @@ import { residueClass } from '../src/lib/ui/residue-class';
 import { helicalWheelLayout, hydrophobicMoment } from '../src/lib/chem/wheel';
 import { RESIDUES } from '../src/lib/chem/residues';
 import { readdirSync } from 'node:fs';
+import { projectCa } from '../src/lib/plate/trace';
+import { structureProps } from '../src/lib/structure';
 import { scanFile, scopeOf } from '../scripts/check-prose';
 
 describe('residue notation', () => {
@@ -189,5 +191,74 @@ describe('lesson 03 figures', () => {
     expect(cases).toHaveLength(4);
     expect(lesson).toContain('Name four cases');
     expect(lesson).toContain('Here are four cases');
+  });
+});
+
+describe('lesson 04 figures', () => {
+  const lesson = readFileSync('src/content/lessons/04-reading-a-structure.md', 'utf8');
+  const record = (slug: string) => compoundSchema.parse(parse(readFileSync(`src/content/compounds/${slug}.yaml`, 'utf8')));
+  const records = readdirSync('src/content/compounds').filter(f => f.endsWith('.yaml')).map(f => record(f.replace('.yaml', '')));
+  /** Residue numbers with an alpha carbon in the chain this site serves, in the record's numbering. */
+  const located = (c: ReturnType<typeof record>) => {
+    if (c.structure.source !== 'pdb') throw new Error(`${c.name} has no PDB chain`);
+    const { id, chain, numberOffset = 0 } = c.structure;
+    return projectCa(readFileSync(`public/structures/${id.toLowerCase()}-${chain}.pdb`, 'utf8')).map(p => p.resi - numberOffset);
+  };
+  const range = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => from + i);
+  const experimental = records.filter(c => c.structure.source === 'pdb');
+
+  it('counts the records under each label and method', () => {
+    const count = (state: string) => records.filter(c => structureProps(c.structure).state === state).length;
+    for (const [name, state] of [['Experimental', 'experimental'], ['Predicted', 'predicted'], ['Sequence only', 'sequence'], ['No structure available', 'none']]) {
+      expect(lesson).toContain(`| ${name} | ${count(state)} |`);
+    }
+    const methods = experimental.map(c => c.structure.source === 'pdb' ? c.structure.method : '');
+    const tallies = [['Cryo-electron microscopy', /^(Cryo-EM|Electron microscopy)/], ['Solution NMR', /^Solution NMR/], ['X-ray diffraction', /^X-ray/]] as const;
+    const numbers = tallies.map(([, pattern]) => methods.filter(m => pattern.test(m)).length);
+    tallies.forEach(([name], i) => expect(lesson).toContain(`| ${name} | ${numbers[i]} |`));
+    expect(numbers.reduce((a, b) => a + b)).toBe(experimental.length);
+    expect(lesson).toContain(`The ${experimental.length} experimental structures here`);
+  });
+
+  it('counts the models shorter than their sequence', () => {
+    const short = experimental.filter(c => located(c).length < tokenize(c.sequence).length);
+    expect(lesson).toContain(`In ${short.length} of the ${experimental.length} experimental records`);
+  });
+
+  it('states the coverage of oxyntomodulin and glucagon', () => {
+    const [oxm, gcg] = [record('oxyntomodulin'), record('glucagon')];
+    expect(located(oxm)).toEqual(range(1, 27));
+    expect(located(gcg)).toEqual(range(1, 29));
+    for (const [name, c] of [['Oxyntomodulin', oxm], ['Glucagon', gcg]] as const) {
+      if (c.structure.source !== 'pdb') throw new Error('Expected a PDB chain');
+      const resolution = c.structure.method.match(/([\d.]+) Å/)![1];
+      expect(lesson).toContain(`| ${name} | ${c.structure.id} | ${resolution} Å | ${located(c).length} of ${c.sequence.length} |`);
+      expect(lesson).toContain(`\`${c.sequence}\``);
+      expect(c.structure.method).toContain('glucagon receptor');
+    }
+    expect(lesson).toContain(`\`${oxm.sequence.slice(0, 27)}\``);
+    expect(oxm.sequence.startsWith(gcg.sequence)).toBe(true);
+    expect(lesson).toContain(`\`${oxm.sequence.slice(gcg.sequence.length)}\``);
+  });
+
+  it('states what the other models cover', () => {
+    expect(located(record('liraglutide'))).toEqual(range(7, 37));
+    const tirzepatide = record('tirzepatide');
+    expect(located(tirzepatide)).toEqual(range(1, 29));
+    expect(tokenize(tirzepatide.sequence)).toHaveLength(39);
+    expect(tirzepatide.modifications.some(m => m.position === 20)).toBe(true);
+    const [sermorelin, ghrh] = [record('sermorelin'), record('ghrh')];
+    expect(located(sermorelin)).toEqual(range(1, 28));
+    expect(sermorelin.sequence).toHaveLength(29);
+    expect(sermorelin.sequence.slice(0, 28)).toBe(ghrh.sequence.slice(0, 28));
+    expect(sermorelin.structure).toMatchObject({ id: ghrh.structure.source === 'pdb' && ghrh.structure.id });
+    expect(record('exenatide').structure).toMatchObject({ method: 'Solution NMR in 30% trifluoroethanol' });
+  });
+
+  it('links every listed source in the text', () => {
+    const [, front, body] = lesson.split(/^---$/m);
+    for (const { citation, doi } of (parse(front) as { sources: { citation: string; doi: string }[] }).sources) {
+      expect(body.includes(`https://doi.org/${doi}`), citation).toBe(true);
+    }
   });
 });

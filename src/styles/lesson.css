@@ -57,6 +57,12 @@ body:has(.learning) > a[href="#main"]:focus {
 .learning .modification-plate li.changed, .modification-plate li.changed :is(span, small) { color: var(--ground); }
 .modification-plate li.changed { background: var(--lime); }
 .modification-plate small { font: .75rem/1.2 var(--font-sans); }
+.coordinate-plate ol { grid-template-columns: repeat(9, 1fr); margin-top: .4rem; }
+.learning .coordinate-plate p { font: .8125rem/1.5 var(--font-sans); margin-top: 1rem; }
+.coordinate-plate li { padding-block: .25rem; font-size: .75rem; }
+.coordinate-plate li > span:first-child { display: block; color: var(--secondary); }
+.learning .coordinate-plate .residue-letter { margin: 0; padding: 0; font-size: 1.15rem; color: inherit; background: none; }
+.coordinate-plate .absent li { border: 1px dashed var(--secondary); }
 .learning [data-class="hydrophobic"] { --tint: var(--link-text); --atom: var(--cyan); }
 .learning [data-class="structural"] { --tint: var(--emphasis); --atom: var(--magenta); }
 .learning [data-class="polar"] { --tint: #00674f; }
