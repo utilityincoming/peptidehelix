@@ -129,6 +129,34 @@ it('shows the structure on the first screen and loads the 3D viewer only on requ
   }
 });
 
+it('keeps the compare page still while its tool loads, and leaves it out without scripting', async () => {
+  for (const width of [390, 1280]) {
+    const page = await browser.newPage({ viewport: { width, height: 850 } });
+    try {
+      // Delay scripts so the page is painted before the tool draws.
+      await page.route('**/*.js', async (route: { continue: () => Promise<void> }) => { await new Promise(r => setTimeout(r, 400)); await route.continue(); });
+      await page.goto(base + '/compare', { waitUntil: 'networkidle' });
+      expect(await page.locator('#comparison').isVisible()).toBe(true);
+      const shift = await page.evaluate(() => new Promise<number>(resolve => {
+        new PerformanceObserver(list => resolve(list.getEntries().reduce((sum, e) => sum + (e as unknown as { value: number }).value, 0))).observe({ type: 'layout-shift', buffered: true });
+        setTimeout(() => resolve(0), 500);
+      }));
+      expect(shift).toBeLessThan(0.05);
+    } finally {
+      await page.close();
+    }
+  }
+  const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 850 } });
+  try {
+    const page = await context.newPage();
+    await page.goto(base + '/compare');
+    expect(await page.locator('#comparison').isVisible()).toBe(false);
+    expect((await page.getByRole('heading', { name: 'Cited comparisons' }).boundingBox())!.y).toBeLessThan(500);
+  } finally {
+    await context.close();
+  }
+});
+
 it('groups parent deletions and jumps using published reference numbers', async () => {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   try {
