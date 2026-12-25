@@ -21,7 +21,7 @@ const { tokens, numbers, modifications = [], caption = 'Sequence', id } = Astro.
       const mark = mods.map(m => m.description).join(' · ');
       return (
         <li data-position={numbers[i]} class="sequence-token flex flex-col items-center w-10" title={`${numbers[i]}: ${displayCode(t)} (${CLASS_INFO[cls].label})${mark ? ' — ' + mark : ''}`}>
-          <span class="text-[10px] text-muted leading-none mb-1">{numbers[i]}</span>
+          <span class="text-xs text-muted leading-none mb-1">{numbers[i]}</span>
           {(mark || cls === 'nonstandard') ?
             <details class="sequence-detail"><summary class="mod-chip" aria-label={`Residue ${numbers[i]}, ${label}. Show notes`}>{label}</summary>
               <p>{numbers[i]} · {label} · {CLASS_INFO[cls].label}{mark && ` · ${mark}`}</p>
@@ -29,8 +29,8 @@ const { tokens, numbers, modifications = [], caption = 'Sequence', id } = Astro.
           <span
             class:list={['w-9 h-9 flex items-center justify-center rounded text-sm font-semibold border-2 bg-surface', CLASS_INFO[cls].border, CLASS_INFO[cls].text]}
           >{label}</span>}
-          <span class:list={['text-[10px] leading-none mt-1', CLASS_INFO[cls].text]}>{CLASS_INFO[cls].short}</span>
-          {mark && <span class="text-[10px] leading-none text-signal">◆</span>}
+          <span class:list={['text-xs leading-none mt-1', CLASS_INFO[cls].text]}>{CLASS_INFO[cls].short}</span>
+          {mark && <span class="text-xs leading-none text-signal">◆</span>}
         </li>
       );
     })}

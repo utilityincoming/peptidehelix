@@ -69,7 +69,7 @@
     margin: 1.75rem 0 0.75rem;
     padding-top: 0.7rem;
     border-top: 1px solid var(--rule);
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 600;
     letter-spacing: 0.14em;
     line-height: 1.4;
@@ -89,7 +89,7 @@
     max-width: 100%;
     margin: 0.4rem 0 0;
     color: var(--muted);
-    font-size: 11px;
+    font-size: 12px;
     line-height: 1.35;
     letter-spacing: 0.12em;
     text-align: center;
@@ -126,11 +126,11 @@
   [data-sheet] .cell.basic { background: var(--tint-basic); }
   [data-sheet] .cell.structural { background: var(--tint-structural); }
   [data-sheet] .cell.nonstandard { background: var(--tint-nonstandard); }
-  [data-sheet] .idx { color: var(--muted); font-family: "JetBrains Mono", "Plate symbols", "JetBrains Mono Fallback", ui-monospace, monospace; font-size: 11px; line-height: 1; }
+  [data-sheet] .idx { color: var(--muted); font-family: "JetBrains Mono", "Plate symbols", "JetBrains Mono Fallback", ui-monospace, monospace; font-size: 12px; line-height: 1; }
   [data-sheet] .glyph { font-family: "JetBrains Mono", "Plate symbols", "JetBrains Mono Fallback", ui-monospace, monospace; font-size: 13px; line-height: 1; }
   [data-sheet] .glyph.long { font-size: 11px; letter-spacing: -0.04em; }
-  [data-sheet] .mark { color: var(--oxide); font-size: 11px; line-height: 1; }
-  [data-sheet] .legend { font-size: 11px; line-height: 1.7; }
+  [data-sheet] .mark { color: var(--oxide); font-size: 12px; line-height: 1; }
+  [data-sheet] .legend { font-size: 12px; line-height: 1.7; }
   [data-sheet] .key {
     display: inline-block;
     min-width: 1.15em;
@@ -194,7 +194,7 @@
   [data-sheet] .unmodeled { text-decoration-line: underline; text-decoration-style: dashed; text-underline-offset: 2px; }
   [data-sheet] .legend { display: flex; flex-wrap: wrap; gap: 0.15rem 0.8rem; margin: 0.6rem 0; padding: 0; list-style: none; }
   [data-sheet] .align { border-collapse: separate; border-spacing: 2px 0; width: max-content; }
-  [data-sheet] .align th { position: sticky; left: 0; background: var(--paper); font-size: 11px; min-width: 9rem; }
+  [data-sheet] .align th { position: sticky; left: 0; background: var(--paper); font-size: 12px; min-width: 9rem; }
   [data-sheet] .align td { padding: 0; border: 0; }
   [data-sheet] .align .cell { width: 28px; min-height: 32px; margin: 0; cursor: default; }
   [data-sheet] .align .cell.mark-none { border-color: transparent; }
@@ -203,7 +203,7 @@
   [data-sheet] .align .cell.mark-dash { border-color: transparent; color: var(--muted); background: transparent; }
   [data-sheet] .sample { display: inline-block; width: 0.7em; height: 0.7em; border: 1px solid var(--oxide); vertical-align: -0.05em; }
   [data-sheet] .sample.dashed { border-style: dashed; }
-  [data-sheet] .row-note { display: block; font-weight: 400; color: var(--muted); font-size: 11px; }
+  [data-sheet] .row-note { display: block; font-weight: 400; color: var(--muted); font-size: 12px; }
   [data-sheet] .cite-line { width: 100%; max-width: 68ch; min-height: 4.5rem; padding: 0.5rem 0.6rem; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); font-family: "JetBrains Mono", "Plate symbols", "JetBrains Mono Fallback", ui-monospace, monospace; font-size: 13px; }
   [data-sheet] .linker { max-width: 640px; }
   [data-sheet] .linker text { font-family: "JetBrains Mono", "Plate symbols", "JetBrains Mono Fallback", ui-monospace, monospace; font-size: 11px; fill: var(--ink); }
@@ -261,7 +261,7 @@
   padding: 4px 12px 4px 4px;
   color: var(--ink);
   font-family: "JetBrains Mono", "Plate symbols", "JetBrains Mono Fallback", ui-monospace, monospace;
-  font-size: 11px;
+  font-size: 12px;
   text-decoration: none;
 }
 [data-sheet] article.plate > section {
@@ -273,7 +273,7 @@
   margin-top: 12px;
   text-align: right;
   font-family: "JetBrains Mono", "Plate symbols", "JetBrains Mono Fallback", ui-monospace, monospace;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 400;
   letter-spacing: 0;
   text-transform: none;
@@ -319,7 +319,7 @@ html[data-folio="20"] { --ft: "20"; }
 }
 [data-sheet] main > section > h2[data-count] {
   font-family: Inter, "Plate symbols", "Inter Fallback", ui-sans-serif, system-ui, sans-serif;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -333,7 +333,7 @@ html[data-folio="20"] { --ft: "20"; }
   border: 0;
   transform: none;
   font-family: "JetBrains Mono", "Plate symbols", "JetBrains Mono Fallback", ui-monospace, monospace;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 400;
   letter-spacing: 0;
   text-transform: none;

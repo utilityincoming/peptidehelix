@@ -264,7 +264,7 @@
 [data-sheet] ul[aria-label="Residue class legend"] li { font-size: 13px; }
 .seq-blocks { display: flex; flex-wrap: wrap; gap: 12px 24px; padding: 16px; }
 [data-sheet] .seq-blocks:focus-visible { outline-offset: -2px; }
-.seq-number { display: block; color: var(--muted); font-size: 11px; line-height: 1.4; }
+.seq-number { display: block; color: var(--muted); font-size: 12px; line-height: 1.4; }
 .seq-residues { display: flex; font: 400 18px/1.5 var(--font-mono); }
 .seq-residue { min-width: 1.35rem; padding-inline: 1px; text-align: center; cursor: default; border-bottom: 2px solid transparent; }
 .seq-residue.wide { padding-inline: 4px; font-size: 13px; line-height: 27px; }
@@ -361,3 +361,9 @@
 @media (scripting: enabled) {
   #comparison[hidden] ~ .work-panel { margin-top: 100vh; }
 }
+
+/* Text is 12px at least, sentences 13px. Only subscripts, superscripts, chart text and long residue codes are smaller. */
+[data-sheet] :is(.methods, .residue-note, p.text-xs) { font-size: 13px; letter-spacing: 0; line-height: 1.5; text-transform: none; }
+/* Capitals would misprint residue codes (Aib, αMeL) and wrap the row labels. */
+[data-sheet] .msa :is(small, .residue) { letter-spacing: 0; text-transform: none; }
+[data-sheet] .msa small { line-height: 1.4; }

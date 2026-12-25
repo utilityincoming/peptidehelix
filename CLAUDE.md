@@ -79,6 +79,8 @@ ask only if the amendment would relax the out-of-scope tier.
 - Monospace only for sequences, masses, formulas, identifiers (CAS, PubChem, DOI), code and commit hashes.
   In record notes, also for every number and residue position. The notes are set in the serif face.
 - State is always a word as well as a colour.
+- Text is 12px at least, sentences 13px and never in capitals. Only subscripts, superscripts, chart text and long
+  residue codes in sequence cells are smaller.
 
 ## Security and performance
 - No `innerHTML`, `outerHTML`, `insertAdjacentHTML`, `eval` or `new Function` (ESLint enforces).

@@ -157,6 +157,21 @@ it('keeps the compare page still while its tool loads, and leaves it out without
   }
 });
 
+it('sets text at 12px or more', async () => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 850 } });
+  try {
+    for (const path of ['/', '/atlas', '/compare', '/mass-check', '/compounds/semaglutide', '/analogs/glp-1', '/classes/amidated', '/about', '/learn', '/embed/semaglutide']) {
+      await page.goto(base + path, { waitUntil: 'networkidle' });
+      const small = await page.evaluate(() => [...document.querySelectorAll('body *')]
+        .filter(e => !e.closest('svg, sub, sup, .glyph.long') && e.checkVisibility() && [...e.childNodes].some(n => n.nodeType === 3 && n.textContent!.trim()))
+        .filter(e => parseFloat(getComputedStyle(e).fontSize) < 12).map(e => `${e.tagName}.${e.className}: ${e.textContent!.trim().slice(0, 40)}`));
+      expect(small, path).toEqual([]);
+    }
+  } finally {
+    await page.close();
+  }
+});
+
 it('groups parent deletions and jumps using published reference numbers', async () => {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   try {
