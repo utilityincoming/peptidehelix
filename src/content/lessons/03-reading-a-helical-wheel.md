@@ -10,7 +10,7 @@ objectives:
   - Say what the wheel draws and why each step is 100 degrees.
   - Find a hydrophobic face, or decide there isn't one.
   - Read the hydrophobic moment printed under the wheel.
-  - Name three cases where the wheel means nothing.
+  - Name four cases where the wheel can't be taken at face value.
 readNext: "read its wheel, then check the helix note above it: the drawing covers all 28 residues, but the structure records a helix only from position 2 to 26."
 questions:
   - question: On a wheel, residue 19 sits on the same spoke as residue 1. Why?
@@ -63,24 +63,24 @@ One more thing to watch on these drawings. Hydropathy values here come from the 
 
 Under each wheel is a mean hydrophobic moment. Eisenberg, Weiss and Terwilliger defined it in 1982 as the vector sum of the hydrophobicities of a helix's side chains, each vector pointing the way its side chain does, divided by the number of residues. A large value means the helix is amphipathic perpendicular to its axis.
 
-The arithmetic matters when you compare records. Because it is a mean per residue, a short sequence has fewer vectors available to cancel one another out. Across the 23 records here with a recorded helix, the moments run from 0.08 for GLP-1 and GIP to 0.62 for neuromedin-B, which is ten residues long. VIP, at 28 residues, sits at 0.52. Neuromedin-B is not six times as amphipathic as GLP-1; it is shorter.
+The arithmetic matters when you compare records. Because it is a mean per residue, a short sequence has fewer vectors available to cancel one another out. Across the 23 records here with a recorded helix, the moments run from 0.08 for GLP-1 and GIP to 0.62 for neuromedin-B, which is ten residues long. VIP, at 28 residues, sits at 0.52. Neuromedin-B is not seven times as amphipathic as GLP-1; it is shorter.
 
 Eisenberg's own use of the number was comparative: plotting mean moment against mean hydrophobicity separated transmembrane helices, helices from globular proteins, and helices thought to sit at the boundary between water and lipid. One number on its own classified nothing.
 
 ## When the wheel means nothing
 
-The drawing assumes a helix. Four cases where that assumption fails, all visible on this site:
+The drawing assumes a helix, and the number under it assumes a value for every residue. Here are four cases where one of those fails, all visible on this site:
 
-**No structure.** A wheel appears wherever a record says a helix is relevant, including records with no experimental structure. It is then a hypothesis about a sequence, not a picture of a molecule.
+**No structure.** A wheel appears wherever a record says a helix is relevant and the chain has no more than 36 residues. That includes records with no experimental structure. It is then a hypothesis about a sequence, not a picture of a molecule.
 
-**A different helix.** [Kisspeptin-10](/compounds/kisspeptin-10) has the highest moment of any record here, 0.59 over ten residues. But its structure holds a 3-10 helix, not an α-helix, and those turn about 3.1 residues per turn against 3.6. At 100° per residue the drawing is describing geometry the structure does not have.
+**A different helix.** [Kisspeptin-10](/compounds/kisspeptin-10) has the second-highest moment of those 23 records, 0.59 over ten residues, behind neuromedin-B. But its structure holds a 3-10 helix, not an α-helix, and those turn about 3.1 residues per turn against 3.6. At 100° per residue the drawing is describing geometry the structure does not have.
 
 **Part of a chain.** VIP's wheel covers all 28 residues; the structure records a helix from position 2 to 26 only. The ends are drawn on the same wheel as the middle, with no mark to say they are outside it.
 
 **Residues with no value.** Kyte and Doolittle assigned values to the twenty standard residues. A bracketed residue has none here, so it is drawn on the wheel but left out of the moment:
 
-> `[Nle]DHFRWK`
+> `H[Aib]EGTFTSDVSSYLEGQAAKEFIAWLVRGRG`
 >
-> That is [melanotan II](/compounds/melanotan-ii). Norleucine has no Kyte-Doolittle value in this dataset, so one residue in seven contributes nothing to the number, and the moment is a mean over the six that remain. The peptide is a lactam ring in any case, which is the fifth reason not to trust a wheel.
+> That is [semaglutide](/compounds/semaglutide). Aib has no Kyte-Doolittle value in this dataset, so one residue in 31 contributes nothing to the number, and the moment is a mean over the 30 that remain. The gap is small here. It grows with every bracket in a sequence.
 
 And even where a helix is real, it is rarely ideal. Barlow and Thornton surveyed 57 protein structures and found 291 α-helices, 71 3-10 helices and no π-helices; of 48 α-helices examined closely, only 15% were linear, while 58% were curved and 17% kinked. The wheel draws a straight, regular helix because it has to draw something.
