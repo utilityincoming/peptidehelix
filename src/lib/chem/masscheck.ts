@@ -31,6 +31,12 @@ export function neutralMassFromMz(mz: number, z: number, adduct: Adduct): number
   return z * mz - z * carrier;
 }
 
+/** The m/z of a neutral mass at a given charge: the inverse of neutralMassFromMz. */
+export function mzFromNeutralMass(mass: number, z: number, adduct: Adduct): number {
+  if (!(z > 0)) return NaN;
+  return mass / z + (adduct === 'Na' ? NA_CATION : PROTON);
+}
+
 export interface ChargeState {
   z: number;
   adduct: Adduct;
