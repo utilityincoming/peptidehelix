@@ -1,0 +1,49 @@
+---
+import { readFileSync } from 'node:fs';
+import ResidueLetter from './ResidueLetter.astro';
+import { tokenize } from '../../lib/chem/parse';
+import { plateDigits } from '../../lib/plate';
+import { projectCa } from '../../lib/plate/trace';
+import type { Compound } from '../../lib/schema';
+
+/** A record's PDB chain, with the residues that have coordinates listed apart from those that don't. */
+interface Props { compound: Compound }
+const { compound } = Astro.props;
+const { name, plate, sequence, structure, numbering } = compound;
+if (!plate || structure.source !== 'pdb') throw new Error('The structure plate needs a record with a PDB chain');
+const file = `${structure.id.toLowerCase()}-${structure.chain}`;
+const trace = projectCa(readFileSync(`public/structures/${file}.pdb`, 'utf8'));
+const offset = structure.numberOffset ?? 0;
+const located = new Set(trace.map(p => p.resi - offset));
+const cells = tokenize(sequence).map((token, i) => ({
+  letter: token.replace(/[[\]]/g, ''), number: numbering.start + i,
+}));
+const groups = [
+  { id: 'located', title: 'In the model', cells: cells.filter(c => located.has(c.number)) },
+  { id: 'absent', title: 'Not located', cells: cells.filter(c => !located.has(c.number)) },
+];
+if (groups.some(g => !g.cells.length)) throw new Error('The structure plate needs a partly located chain');
+const ends = [trace[0], trace[trace.length - 1]];
+// Crop to the trace, with room for the end numbers.
+const ys = trace.map(p => p.y);
+const top = Math.min(...ys) - 18;
+const height = Math.max(...ys) + 18 - top;
+---
+<figure class="sequence-plate coordinate-plate" data-register="specimen">
+  <figcaption><span>Plate {plateDigits(plate)} / {name}</span><span>PDB {structure.id} / chain {structure.chain}</span></figcaption>
+  <svg viewBox={`0 ${top.toFixed(1)} 300 ${height.toFixed(1)}`} role="img" aria-label={`Path of the chain through residues ${ends[0].resi - offset} to ${ends[1].resi - offset}, one dot per residue`}>
+    <polyline points={trace.map(p => `${p.x},${p.y}`).join(' ')} fill="none" stroke="currentColor" stroke-width="1" />
+    {trace.map(p => <circle cx={p.x} cy={p.y} r="3.5" fill="var(--cyan)" />)}
+    {ends.map(p => (
+      <text x={p.x} y={p.y + 15} text-anchor="middle" font-size="11" fill="currentColor">{p.resi - offset}</text>
+    ))}
+  </svg>
+  {groups.map(group => (
+    <div class={group.id}>
+      <p id={`plate-${group.id}`}>{group.title}: {group.cells.length} of {cells.length} residues</p>
+      <ol aria-labelledby={`plate-${group.id}`}>
+        {group.cells.map(({ letter, number }) => <li><span>{number}</span><ResidueLetter letter={letter} position={number} /></li>)}
+      </ol>
+    </div>
+  ))}
+</figure>
