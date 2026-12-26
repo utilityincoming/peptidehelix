@@ -1,9 +1,9 @@
 ---
 import { netChargeAtPH, PKA_SET_NAME, type ChargeOptions } from '../lib/chem';
-interface Props { tokens: string[]; charge: ChargeOptions; pI: number; id: string }
-const { tokens, charge, pI, id } = Astro.props;
+interface Props { tokens: string[]; charge: ChargeOptions; pI: number; id: string; /** Drawing width; a narrower one keeps the text larger in a small frame. */ width?: number }
+const { tokens, charge, pI, id, width: W = 520 } = Astro.props;
 
-const W = 520, H = 260, L = 44, R = 12, T = 12, B = 36;
+const H = 260, L = 44, R = 12, T = 12, B = 36;
 const pHs = Array.from({ length: 141 }, (_, i) => i / 10);
 const qs = pHs.map((pH) => netChargeAtPH(tokens, pH, charge));
 const qMax = Math.ceil(Math.max(...qs, 1));

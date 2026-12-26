@@ -1,0 +1,18 @@
+---
+import ChargeChart from '../ChargeChart.astro';
+import { isoelectricPoint, netChargeAtPH } from '../../lib/chem';
+import { derive } from '../../lib/compound';
+import { plateDigits } from '../../lib/plate';
+import type { Compound } from '../../lib/schema';
+
+/** A record's own charge curve, framed as a lesson plate. */
+interface Props { compound: Compound }
+const { compound } = Astro.props;
+const { name, plate } = compound;
+if (!plate) throw new Error('The charge plate needs a numbered record');
+const { tokens, charge } = derive(compound);
+---
+<figure class="sequence-plate charge-plate" data-register="specimen">
+  <figcaption><span>Plate {plateDigits(plate)} / {name}</span><span class="as-typed">Charge at pH 7.4: {netChargeAtPH(tokens, 7.4, charge).toFixed(2)}</span></figcaption>
+  <ChargeChart {tokens} {charge} pI={isoelectricPoint(tokens, charge)} id="lesson-charge" width={320} />
+</figure>

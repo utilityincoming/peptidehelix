@@ -6,7 +6,8 @@
  */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { Server } from 'node:http';
-import { serveDist, loadChromium, PAGES, WIDTHS } from '../scripts/visual-util';
+import { readdirSync } from 'node:fs';
+import { serveDist, loadChromium, LESSONS, PAGES, WIDTHS } from '../scripts/visual-util';
 
 let server: Server;
 let base: string;
@@ -157,10 +158,36 @@ it('keeps the compare page still while its tool loads, and leaves it out without
   }
 });
 
+it('lists every published lesson, and keeps each figure caption clear of its figure', async () => {
+  const built = readdirSync('dist/learn').filter(f => f.endsWith('.html')).map(f => `/learn/${f.replace('.html', '')}`);
+  expect([...LESSONS].sort()).toEqual(built.sort());
+  for (const width of [320, 1280]) {
+    const page = await browser.newPage({ viewport: { width, height: 900 } });
+    try {
+      for (const path of LESSONS) {
+        await page.goto(base + path, { waitUntil: 'networkidle' });
+        const { captions, covered } = await page.evaluate(() => {
+          const pairs = [...document.querySelectorAll('.lesson-hero figure > figcaption')]
+            .flatMap(c => [...c.parentElement!.children].filter(e => e !== c).map(e => [c, e]));
+          const hit = pairs.filter(([c, e]) => {
+            const [a, b] = [c.getBoundingClientRect(), e.getBoundingClientRect()];
+            return Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1;
+          });
+          return { captions: pairs.length, covered: hit.map(([c, e]) => `${c.textContent!.trim().slice(0, 30)} over ${e.tagName}`) };
+        });
+        expect(captions, `${path} has no captioned figure`).toBeGreaterThan(0);
+        expect(covered, `${path} @ ${width}px`).toEqual([]);
+      }
+    } finally {
+      await page.close();
+    }
+  }
+}, 60_000);
+
 it('sets text at 12px or more', async () => {
   const page = await browser.newPage({ viewport: { width: 390, height: 850 } });
   try {
-    for (const path of ['/', '/atlas', '/compare', '/mass-check', '/compounds/semaglutide', '/analogs/glp-1', '/classes/amidated', '/about', '/learn', '/embed/semaglutide']) {
+    for (const path of ['/', '/atlas', '/compare', '/mass-check', '/compounds/semaglutide', '/analogs/glp-1', '/classes/amidated', '/about', '/learn', ...LESSONS, '/embed/semaglutide']) {
       await page.goto(base + path, { waitUntil: 'networkidle' });
       const small = await page.evaluate(() => [...document.querySelectorAll('body *')]
         .filter(e => !e.closest('svg, sub, sup, .glyph.long') && e.checkVisibility() && [...e.childNodes].some(n => n.nodeType === 3 && n.textContent!.trim()))

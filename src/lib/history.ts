@@ -8,6 +8,7 @@ const day = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', y
 export const displayDate = (iso: string) => day.format(new Date(iso));
 
 export const siteChanges = newestFirst(changeList.parse([
+  { date: '2026-12-26', note: 'Published the fifth lesson, on reading a charge.' },
   { date: '2026-12-25', note: 'Published the fourth lesson, on reading a structure.' },
   { date: '2026-12-25', note: 'Published the third lesson, on reading a helical wheel.' },
   { date: '2026-12-25', note: 'Added kisspeptin-10, with its receptor structure and cited half-life.' },

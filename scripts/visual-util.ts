@@ -33,7 +33,16 @@ export const PAGES = [
   '/about',
   '/brand',
   '/embed/semaglutide',
+  '/learn',
+  '/learn/01-reading-a-sequence',
+  '/learn/02-reading-a-modification',
+  '/learn/03-reading-a-helical-wheel',
+  '/learn/04-reading-a-structure',
+  '/learn/05-reading-a-charge',
 ];
+
+/** The published lessons among PAGES. */
+export const LESSONS = PAGES.filter(p => p.startsWith('/learn/'));
 
 /** Viewport widths to test, in CSS px. */
 export const WIDTHS = [320, 390, 768, 1280];
