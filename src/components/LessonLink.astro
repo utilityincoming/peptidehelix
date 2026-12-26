@@ -1,0 +1,10 @@
+---
+import { getCollection } from 'astro:content';
+import { published } from '../lib/lessons';
+
+/** One line that sends a reader to the lesson explaining the section it closes. */
+interface Props { lesson: string }
+const entry = published(await getCollection('lessons')).find((e) => e.data.lesson === Astro.props.lesson);
+if (!entry) throw new Error(`No published lesson ${Astro.props.lesson}`);
+---
+<p class="note" data-lesson-link>New to this? <a href={`/learn/${entry.id}`}>Lesson {entry.data.lesson}: {entry.data.title}</a></p>

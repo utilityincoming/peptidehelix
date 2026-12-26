@@ -16,6 +16,7 @@ import CommercePanel from '../../components/CommercePanel.astro';
 import ChargeChart from '../../components/ChargeChart.astro';
 import ModificationTable from '../../components/ModificationTable.astro';
 import RecordNotes from '../../components/RecordNotes.astro';
+import LessonLink from '../../components/LessonLink.astro';
 import References from '../../components/References.astro';
 import PlateBadge from '../../components/PlateBadge.astro';
 import { allCompounds, allFamilies, type CompoundEntry } from '../../lib/compounds';
@@ -118,6 +119,7 @@ const embedCode = `<iframe src="${embedUrl}" title="${c.name.replace(/"/g, '&quo
           {s.source === 'pdb' && <p>{s.method}.</p>}
           {s.note && <p>{s.note}</p>}
         </div>
+        <LessonLink lesson="04" />
       </section>
     )}
     </div>
@@ -148,6 +150,7 @@ const embedCode = `<iframe src="${embedUrl}" title="${c.name.replace(/"/g, '&quo
       <SequenceViewer name={c.name} sequence={c.sequence} tokens={d.tokens} numbers={d.numbers} modifications={c.modifications} />
       <ResidueLegend />
       {c.numbering.citation && <p class="note">Numbering starts at {c.numbering.start} <Cite n={numberOf(c.numbering.citation)} />.</p>}
+      <LessonLink lesson="01" />
     </section>
 
     <section aria-labelledby="props-h">
@@ -170,6 +173,7 @@ const embedCode = `<iframe src="${embedUrl}" title="${c.name.replace(/"/g, '&quo
           <>
             <HelicalWheel tokens={d.tokens} numbers={d.numbers} id="wheel" />
             <p class="note">{c.helix.note}</p>
+            <LessonLink lesson="03" />
           </>
         ) : (
           <p class="empty-note">{wheelReason}</p>
@@ -178,12 +182,14 @@ const embedCode = `<iframe src="${embedUrl}" title="${c.name.replace(/"/g, '&quo
       <section aria-labelledby="charge-h">
         <h2 id="charge-h">Net charge vs pH</h2>
         <ChargeChart tokens={d.tokens} charge={d.charge} pI={pI} id="charge" />
+        <LessonLink lesson="05" />
       </section>
     </div>
 
     <section aria-labelledby="mods-h">
       <h2 id="mods-h">Modifications</h2>
       <ModificationTable data={c} numberOf={numberOf} />
+      {c.modifications.length > 0 && <LessonLink lesson="02" />}
     </section>
 
     <section aria-labelledby="related-h">
@@ -207,6 +213,7 @@ const embedCode = `<iframe src="${embedUrl}" title="${c.name.replace(/"/g, '&quo
           {c.todos.map((gap) => <li>{gap}</li>)}
         </ul>
       )}
+      <LessonLink lesson="08" />
     </section>
 
     <section aria-labelledby="refs-h">

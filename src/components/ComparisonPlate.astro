@@ -1,4 +1,5 @@
 ---
+import LessonLink from './LessonLink.astro';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import CitationLink from './CitationLink.astro';
@@ -204,6 +205,7 @@ const modLabel = (m: Compound['modifications'][number]) => MOD_TYPE[m.type] ?? m
         </tbody>
       </table>
     </div>
+    <LessonLink lesson="07" />
   </section>
 
   <section aria-labelledby="linker-h">

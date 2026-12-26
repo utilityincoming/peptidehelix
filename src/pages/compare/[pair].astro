@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import LessonLink from '../../components/LessonLink.astro';
 import ComparisonPlate from '../../components/ComparisonPlate.astro';
 import AlignmentTable from '../../components/AlignmentTable.astro';
 import CitationLink from '../../components/CitationLink.astro';
@@ -155,6 +156,7 @@ const rows: { label: string; a: string; b: string; mono?: boolean }[] = [
           : ` ${b.data.name} was aligned to the reference by ${NW_LABEL}; treat its column placement as computed, not curated.`}
       </p>
       <AlignmentTable alignment={alignment} refSlug={a.id} byId={byId} />
+      <LessonLink lesson="07" />
     </section>
 
     <section aria-labelledby="mods-h" class="mb-8">

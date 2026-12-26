@@ -34,7 +34,8 @@ jobs:
 
   lighthouse:
     # Lighthouse budget (every category >= 95, median of 3 runs) on home, the atlas,
-    # a compound page, an analog page, the compare tool, a comparison page and mass check, served with the vercel.json headers.
+    # a compound page, an analog page, the compare tool, a comparison page, mass check and
+    # the lessons (index and one lesson), served with the vercel.json headers.
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
