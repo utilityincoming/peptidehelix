@@ -39,6 +39,7 @@ export const PAGES = [
   '/learn/03-reading-a-helical-wheel',
   '/learn/04-reading-a-structure',
   '/learn/05-reading-a-charge',
+  '/learn/06-checking-a-mass',
 ];
 
 /** The published lessons among PAGES. */

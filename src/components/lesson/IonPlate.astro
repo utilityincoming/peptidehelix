@@ -1,0 +1,41 @@
+---
+import { mzFromNeutralMass } from '../../lib/chem';
+import { derive } from '../../lib/compound';
+import { plateDigits } from '../../lib/plate';
+import type { Compound } from '../../lib/schema';
+
+/** Where one record's average mass falls on an m/z axis with one to five added protons. */
+interface Props { compound: Compound }
+const { compound } = Astro.props;
+const { name, plate } = compound;
+if (!plate) throw new Error('The ion plate needs a numbered record');
+const { average } = derive(compound);
+const ions = [1, 2, 3, 4, 5].map(z => ({ z, mz: mzFromNeutralMass(average, z, 'H') }));
+
+const W = 320, L = 34, R = 18, ROW = 36, AXIS = ions.length * ROW + 6;
+const max = Math.ceil(ions[0].mz / 1000) * 1000;
+const x = (mz: number) => L + (mz / max) * (W - L - R);
+const ticks = Array.from({ length: max / 1000 + 1 }, (_, i) => i * 1000);
+---
+<figure class="sequence-plate ion-plate" data-register="specimen">
+  <figcaption><span>Plate {plateDigits(plate)} / {name}</span><span class="as-typed">Average mass: {average.toFixed(2)} Da</span></figcaption>
+  <svg viewBox={`0 0 ${W} ${AXIS + 42}`} role="img" aria-labelledby="ion-t ion-d">
+    <title id="ion-t">{name} at five charges</title>
+    <desc id="ion-d">Computed m/z of the whole molecule: {ions.map(({ z, mz }) => `${mz.toFixed(2)} at ${z}+`).join(', ')}.</desc>
+    {ticks.map(t => <>
+      <line x1={x(t)} x2={x(t)} y1="0" y2={AXIS} stroke="var(--color-rule)" />
+      <text x={x(t)} y={AXIS + 16} text-anchor="middle" font-size="11" fill="var(--color-muted)">{t}</text>
+    </>)}
+    {ions.map(({ z, mz }, i) => {
+      const y = i * ROW + ROW / 2 + 3;
+      const left = x(mz) > W / 2;
+      return <>
+        <text x="0" y={y + 4} font-size="12" fill="var(--color-ink)">{z}+</text>
+        <circle cx={x(mz)} cy={y} r="5" fill="var(--color-accent)" />
+        <text x={x(mz) + (left ? -10 : 10)} y={y + 4} text-anchor={left ? 'end' : 'start'} font-size="12" fill="var(--color-ink)" stroke="var(--ground)" stroke-width="5" paint-order="stroke">{mz.toFixed(2)}</text>
+      </>;
+    })}
+    <text x={(L + W - R) / 2} y={AXIS + 36} text-anchor="middle" font-size="11" fill="var(--color-ink)">m/z</text>
+  </svg>
+  <p>The whole molecule with one to five added protons. These positions are computed from the record, not measured, and a real spectrum may not show all of them.</p>
+</figure>

@@ -4,9 +4,10 @@ import { describe, expect, it } from 'vitest';
 import { classify, fullName } from '../src/lib/residues';
 import { lessonSchema, resolveLessons } from '../src/lib/lessons';
 import { scan } from '../scripts/scope-scan';
-import { averageMass, MOD_DELTAS, formulaMass, isoelectricPoint, netChargeAtPH, pIText, tokenize, type ChargeOptions } from '../src/lib/chem';
+import { averageMass, massCheck, MOD_DELTAS, formulaMass, isoelectricPoint, mzFromNeutralMass, netChargeAtPH, pIText, residueMass, tokenize, type ChargeOptions } from '../src/lib/chem';
 import { C_TERM_DEFAULT, N_TERM_DEFAULT, NEGATIVE_SIDE, POSITIVE_SIDE } from '../src/lib/chem/pka';
 import { derive } from '../src/lib/compound';
+import { readMassCheckState } from '../src/lib/urlstate';
 import { compoundSchema } from '../src/lib/schema';
 import { residueClass } from '../src/lib/ui/residue-class';
 import { helicalWheelLayout, hydrophobicMoment } from '../src/lib/chem/wheel';
@@ -331,6 +332,87 @@ describe('lesson 05 figures', () => {
     expect(lesson).toContain(`| Sum | ${at74('alpha-msh').toFixed(2)} |`);
     const free = { cTermAmidated: false, nTermBlocked: false };
     expect(lesson).toContain(`give ${at74('alpha-msh', free).toFixed(2)}, and the pI falls from ${pI('alpha-msh')} to ${pI('alpha-msh', free)}`);
+  });
+
+  it('links every listed source in the text', () => {
+    const [, front, body] = lesson.split(/^---$/m);
+    for (const { citation, doi } of (parse(front) as { sources: { citation: string; doi: string }[] }).sources) {
+      expect(body.includes(`https://doi.org/${doi}`), citation).toBe(true);
+    }
+  });
+});
+
+describe('lesson 06 figures', () => {
+  const lesson = readFileSync('src/content/lessons/06-checking-a-mass.md', 'utf8');
+  const record = (slug: string) => compoundSchema.parse(parse(readFileSync(`src/content/compounds/${slug}.yaml`, 'utf8')));
+  const mass = (slug: string) => derive(record(slug));
+  const two = (n: number) => n.toFixed(2);
+  const signed = (n: number) => `${n > 0 ? '+' : '−'}${two(Math.abs(n))}`;
+  const exenatide = mass('exenatide');
+
+  it('compares the two masses of each peptide in the table', () => {
+    for (const slug of ['leu-enkephalin', 'exenatide', 'tesamorelin']) {
+      const { average, monoisotopic } = mass(slug);
+      expect(lesson).toContain(`(/compounds/${slug}) | ${two(average)} | ${two(monoisotopic)} | ${two(average - monoisotopic)} |`);
+    }
+    expect(record('exenatide').citedMasses.map(m => two(m.value))).toContain('4184.03');
+  });
+
+  it('places exenatide at the m/z values it states, and recovers the mass', () => {
+    const mz = (z: number) => mzFromNeutralMass(exenatide.average, z, 'H');
+    expect(lesson).toContain(`${two(mz(1))} with one, ${two(mz(2))} with two, ${two(mz(3))} with three`);
+    expect(two(3 * 1396.53 - 3 * 1.007)).toBe(two(exenatide.average));
+    expect([two(mz(4)), two(mz(5))]).toEqual(['1047.65', '838.32']);
+    expect(two(838.32 - 1.007)).toBe('837.31');
+    expect(two(1047.65 - 838.32)).toBe('209.33');
+    expect(two(837.31 / 209.33)).toBe('4.00');
+  });
+
+  it('gives each change the size the site computes', () => {
+    const avg = (f: Parameters<typeof formulaMass>[0]) => formulaMass(f, 'avg');
+    expect(lesson).toContain(`| A free acid where an amide was expected | ${signed(-avg(MOD_DELTAS.amidation))} |`);
+    expect(lesson).toContain(`| One Asn or Gln whose amide has become an acid (deamidation) | ${signed(avg({ N: -1, H: -1, O: 1 }))} |`);
+    expect(lesson).toContain(`| One oxygen gained (oxidation) | ${signed(avg({ O: 1 }))} |`);
+    expect(lesson).toContain(`| Sodium in place of a hydrogen | ${signed(avg({ Na: 1, H: -1 }))} |`);
+    expect(lesson).toContain(`| One water lost | ${signed(avg({ H: -2, O: -1 }))} |`);
+    expect(lesson).toContain(`| One glycine missing | ${signed(-residueMass('G', 'avg'))} |`);
+    expect(residueMass('L', 'avg')).toBe(residueMass('I', 'avg'));
+    expect(2 * residueMass('G', 'avg')).toBeCloseTo(residueMass('N', 'avg'), 9);
+    expect(lesson).toContain(`| \`K\` for \`Q\` | ${two(residueMass('K', 'avg') - residueMass('Q', 'avg'))} |`);
+  });
+
+  it('links the mass check to exenatide, where two explanations tie', () => {
+    const state = readMassCheckState(lesson.match(/\/mass-check(\?[^)]+)\)/)![1]);
+    expect(state).toMatchObject({ seq: record('exenatide').sequence, mass: '4187.55', amidated: true });
+    const check = (reported: number, tolerance: number) => massCheck({ tokens: exenatide.tokens, mods: [MOD_DELTAS.amidation], reported, kind: 'avg', tolerance, amidated: true });
+    const [first, second, third] = check(4187.55, Number(state.tol)).explanations;
+    expect([first.label, second.label].sort()).toEqual(['Deamidation (N/Q → D/E)', 'Missing C-terminal amidation (free acid)']);
+    expect(first.residual).toBeCloseTo(second.residual, 6);
+    expect([first.withinTolerance, second.withinTolerance, third.withinTolerance]).toEqual([true, true, false]);
+    expect(lesson).toContain(`about ${Math.round(Number(state.tol) / exenatide.average * 1e6)} parts per million`);
+  });
+
+  it('finds liraglutide and teduglutide within one dalton', () => {
+    const [a, b] = [mass('liraglutide'), mass('teduglutide')];
+    expect(a.formulaString).not.toBe(b.formulaString);
+    expect(lesson).toContain(`are ${two(a.average)} and ${two(b.average)}. They are ${two(b.average - a.average)} apart`);
+  });
+
+  it('works the melanotan II example through to bremelanotide', () => {
+    const [mt2, bremelanotide] = [mass('melanotan-ii'), mass('bremelanotide')];
+    expect(lesson).toContain(`average mass ${two(mt2.average)}.`);
+    expect(lesson).toContain(`its average mass is ${two(bremelanotide.average)}`);
+    expect([1, 2].map(z => two(mzFromNeutralMass(bremelanotide.average, z, 'H')))).toEqual(['1026.17', '513.59']);
+    expect(two(513.59 - 1.007)).toBe('512.58');
+    expect(two(1026.17 - 513.59)).toBe('512.58');
+    expect(two(1026.17 - 1.007)).toBe('1025.16');
+    expect(two(1025.16 - 1024.18)).toBe('0.98');
+    expect(mt2.tokens).toEqual(bremelanotide.tokens);
+    expect(mt2.tokens.join('')).not.toMatch(/[NQ](?!le)/);
+    expect([mt2.amidated, bremelanotide.amidated]).toEqual([true, false]);
+    for (const slug of ['melanotan-ii', 'bremelanotide']) {
+      expect(record(slug).modifications.some(m => m.residueLabel?.startsWith('D-'))).toBe(true);
+    }
   });
 
   it('links every listed source in the text', () => {
