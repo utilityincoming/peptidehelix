@@ -236,7 +236,7 @@ describe('lesson 04 figures', () => {
     for (const [name, c] of [['Oxyntomodulin', oxm], ['Glucagon', gcg]] as const) {
       if (c.structure.source !== 'pdb') throw new Error('Expected a PDB chain');
       const resolution = c.structure.method.match(/([\d.]+) Å/)![1];
-      expect(lesson).toContain(`| ${name} | ${c.structure.id} | ${resolution} Å | ${located(c).length} of ${c.sequence.length} |`);
+      expect(lesson).toContain(`| ${name}, ${c.structure.id} | ${resolution} Å | ${located(c).length} of ${c.sequence.length} |`);
       expect(lesson).toContain(`\`${c.sequence}\``);
       expect(c.structure.method).toContain('glucagon receptor');
     }

@@ -47,6 +47,43 @@ describe('no horizontal overflow', () => {
   }
 });
 
+it('keeps lesson tables whole and readable on phones', async () => {
+  const page = await browser.newPage();
+  try {
+    for (const width of [320, 390]) {
+      await page.setViewportSize({ width, height: 900 });
+      for (const path of LESSONS) {
+        await page.goto(base + path);
+        const found = await page.evaluate(async () => {
+          await document.fonts.ready;
+          document.querySelectorAll('details').forEach(d => { d.open = true; });
+          const split: string[] = [];
+          for (const cell of document.querySelectorAll('.learning :is(th, td)')) {
+            const walker = document.createTreeWalker(cell, NodeFilter.SHOW_TEXT);
+            for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+              // A residue run is one long string and may wrap.
+              if (node.parentElement!.closest('.residue-run')) continue;
+              for (const word of node.textContent!.matchAll(/[A-Za-z0-9.]+/g)) {
+                const range = document.createRange();
+                range.setStart(node, word.index);
+                range.setEnd(node, word.index + word[0].length);
+                if (new Set([...range.getClientRects()].map(r => Math.round(r.top))).size > 1) split.push(word[0]);
+              }
+            }
+          }
+          // Tables folded inside a dark plate take the plate's own text colour, not the page's.
+          const faint = [...document.querySelectorAll('.sequence-plate details :is(th, td)')]
+            .filter(cell => getComputedStyle(cell).color !== getComputedStyle(cell.closest('.sequence-plate')!).color).length;
+          return { split, faint, spill: document.documentElement.scrollWidth - window.innerWidth };
+        });
+        expect(found, `${path} @ ${width}px`).toEqual({ split: [], faint: 0, spill: 0 });
+      }
+    }
+  } finally {
+    await page.close();
+  }
+}, 60_000);
+
 it('keeps family selection, the inspector and keyboard focus synchronized', async () => {
   const page = await browser.newPage();
   try {
