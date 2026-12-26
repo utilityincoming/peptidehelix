@@ -41,6 +41,7 @@ export const PAGES = [
   '/learn/05-reading-a-charge',
   '/learn/06-checking-a-mass',
   '/learn/07-comparing-two-peptides',
+  '/learn/08-reading-a-citation',
 ];
 
 /** The published lessons among PAGES. */
