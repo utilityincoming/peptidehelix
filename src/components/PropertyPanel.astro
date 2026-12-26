@@ -7,7 +7,7 @@ import Formula from './Formula.astro';
 import { structureProps } from '../lib/structure';
 import StructureBadge from './StructureBadge.astro';
 import CitationLink from './CitationLink.astro';
-import { extinction280, gravy, isoelectricPoint, netChargeAtPH, PKA_SET_NAME } from '../lib/chem';
+import { extinction280, gravy, isoelectricPoint, netChargeAtPH, pIText, PKA_SET_NAME } from '../lib/chem';
 import type { Derived } from '../lib/compound';
 import type { CompoundEntry } from '../lib/compounds';
 interface Props { headingId?: string; d: Derived; data: CompoundEntry['data'] }
@@ -21,7 +21,7 @@ const rows: [string, string][] = [
   ['Average mass', `${d.average.toFixed(2)} Da`],
   ['Monoisotopic', `${d.monoisotopic.toFixed(4)} Da`],
   ['Residues', String(d.tokens.length)],
-  ['pI', pI.toFixed(2)],
+  ['pI', pI === null ? 'None (never crosses zero)' : pIText(pI)],
   ['Charge at pH 7.4', netChargeAtPH(d.tokens, 7.4, d.charge).toFixed(2)],
   ['GRAVY', gravy(d.tokens).toFixed(3)],
   ['ε280 (M⁻¹ cm⁻¹)', ext === 0 ? '0 (no Trp or Tyr)' : extCys ? `${ext} reduced; ${extCys} as cystines` : String(ext)],

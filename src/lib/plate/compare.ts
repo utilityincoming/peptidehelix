@@ -1,7 +1,7 @@
 import type { CompoundEntry } from '../compounds';
 import type { Derived } from '../compound';
 import { alignFamily, type CellKind } from '../align';
-import { isoelectricPoint, netChargeAtPH } from '../chem';
+import { isoelectricPoint, netChargeAtPH, pIText } from '../chem';
 import { structureLabel } from '../compound';
 import { plateDigits } from '../plate';
 import { displayCode } from '../ui/residue-class';
@@ -72,7 +72,7 @@ export interface ComparedSide {
 export function sideProperties(a: ComparedSide, b: ComparedSide) {
   const count = (s: ComparedSide) => String(s.entry.data.modifications.length);
   const z = (s: ComparedSide) => signed(netChargeAtPH(s.derived.tokens, 7.4, s.derived.charge), 2);
-  const pI = (s: ComparedSide) => isoelectricPoint(s.derived.tokens, s.derived.charge).toFixed(2);
+  const pI = (s: ComparedSide) => pIText(isoelectricPoint(s.derived.tokens, s.derived.charge));
   const structure = (s: ComparedSide) => structureLabel(s.entry.data.structure);
   const rows: { label: string; a: string; b: string; mono?: boolean; formula?: boolean }[] = [
     { label: 'Class', a: a.entry.data.class, b: b.entry.data.class },

@@ -1,5 +1,5 @@
 import type { Derived } from '../compound';
-import { isoelectricPoint, netChargeAtPH, type ChargeOptions } from '../chem';
+import { isoelectricPoint, netChargeAtPH, pIText, type ChargeOptions } from '../chem';
 import { helicalWheelLayout } from '../chem/wheel';
 import { RESIDUES } from '../chem/residues';
 import { displayCode, residueClass } from '../ui/residue-class';
@@ -75,7 +75,8 @@ export interface ChargeChart {
   bottom: number;
   path: string;
   zeroY: number;
-  pI: { x: number; y: number; label: string };
+  /** Null when the curve never crosses zero. */
+  pI: { x: number; y: number; label: string } | null;
   xTicks: { x: number; label: string }[];
   yTicks: ChargeTick[];
   caption: string;
@@ -181,10 +182,10 @@ export function buildChargeChart(tokens: string[], charge: ChargeOptions): Charg
     bottom: H - bottom,
     path,
     zeroY: +y(0).toFixed(1),
-    pI: { x: +x(pI).toFixed(1), y: top + 12, label: `pI ${pI.toFixed(2)}` },
+    pI: pI === null ? null : { x: +x(pI).toFixed(1), y: top + 12, label: `pI ${pIText(pI)}` },
     xTicks: [0, 2, 4, 6, 8, 10, 12, 14].map((pH) => ({ x: +x(pH).toFixed(1), label: String(pH) })),
     yTicks,
-    caption: `Net charge falls from ${signed(z0, 1)} at pH 0 to ${signed(z14, 1)} at pH 14, crossing zero at pH ${pI.toFixed(2)}. Henderson–Hasselbalch estimate using the Bjellqvist (Expasy) pKa set.`,
+    caption: `Net charge falls from ${signed(z0, 1)} at pH 0 to ${signed(z14, 1)} at pH 14, ${pI === null ? 'without crossing zero' : `crossing zero at pH ${pIText(pI)}`}. Henderson–Hasselbalch estimate using the Bjellqvist (Expasy) pKa set.`,
     rows: CHARGE_PH.map((pH) => ({
       pH: String(pH),
       charge: signed(netChargeAtPH(tokens, pH, charge), 2),

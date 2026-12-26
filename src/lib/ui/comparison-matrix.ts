@@ -15,13 +15,14 @@ export function matrixRows(plates: Plate[]): MatrixRow[] {
     };
   };
   const number = (label: string, index: number, places: number, unit: string, mono = false, source?: (p: Plate) => SourceLink | null): MatrixRow => {
-    const shown = (p: Plate) => p.values[index].toFixed(places);
+    const shown = (p: Plate) => p.values[index]?.toFixed(places) ?? 'None';
+    const has = (p: Plate) => p.values[index] !== null;
     return {
       label, mono,
       cells: plates.map((p, i) => {
         // Compare what is printed, so rounding noise is never marked and each delta agrees with its row.
         const differs = shown(p) !== shown(plates[0]);
-        return { text: shown(p) + unit, source: source?.(p), differs, ...(i > 0 && differs ? { delta: signed(Number(shown(p)) - Number(shown(plates[0])), places) } : {}) };
+        return { text: has(p) ? shown(p) + unit : shown(p), source: source?.(p), differs, ...(i > 0 && differs && has(p) && has(plates[0]) ? { delta: signed(Number(shown(p)) - Number(shown(plates[0])), places) } : {}) };
       }),
     };
   };

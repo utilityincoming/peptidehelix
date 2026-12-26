@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { classify, fullName } from '../src/lib/residues';
 import { lessonSchema, resolveLessons } from '../src/lib/lessons';
 import { scan } from '../scripts/scope-scan';
-import { averageMass, MOD_DELTAS, formulaMass, isoelectricPoint, netChargeAtPH, tokenize, type ChargeOptions } from '../src/lib/chem';
+import { averageMass, MOD_DELTAS, formulaMass, isoelectricPoint, netChargeAtPH, pIText, tokenize, type ChargeOptions } from '../src/lib/chem';
 import { C_TERM_DEFAULT, N_TERM_DEFAULT, NEGATIVE_SIDE, POSITIVE_SIDE } from '../src/lib/chem/pka';
 import { derive } from '../src/lib/compound';
 import { compoundSchema } from '../src/lib/schema';
@@ -275,7 +275,7 @@ describe('lesson 05 figures', () => {
   };
   const pI = (slug: string, ends: ChargeOptions = {}) => {
     const { tokens, charge } = derive(record(slug));
-    return isoelectricPoint(tokens, { ...charge, ...ends }).toFixed(2);
+    return pIText(isoelectricPoint(tokens, { ...charge, ...ends }));
   };
 
   it('lists the pKa values the site uses', () => {
@@ -298,7 +298,7 @@ describe('lesson 05 figures', () => {
 
   it('counts the records whose curve never crosses zero', () => {
     const never = records.filter(c => { const { tokens, charge } = derive(c); return netChargeAtPH(tokens, 14, charge) > 0; });
-    const printed = records.filter(c => { const { tokens, charge } = derive(c); return isoelectricPoint(tokens, charge).toFixed(2) === '14.00'; });
+    const printed = records.filter(c => { const { tokens, charge } = derive(c); return isoelectricPoint(tokens, charge) === null; });
     expect(printed).toEqual(never);
     for (const c of never) {
       expect(derive(c).amidated, c.name).toBe(true);

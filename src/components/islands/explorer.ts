@@ -10,7 +10,8 @@ interface Plate {
   compared: string[];
   source: string;
   image: string;
-  values: number[];
+  /** Null where a property does not exist: some peptides have no isoelectric point. */
+  values: (number | null)[];
 }
 interface Point { x: number; y: number }
 const explorer = document.querySelector<HTMLElement>('#explorer')!;
@@ -52,7 +53,7 @@ function inspect(plate: Plate) {
   link.querySelector('img')!.src = plate.image;
   link.querySelector('span')!.textContent = plate.name;
   preview.querySelector('.preview-source')!.textContent = plate.group + ' · ' + plate.source;
-  preview.querySelectorAll('dd').forEach((el, i) => el.textContent = plate.values[i].toFixed(i === 3 ? 3 : 2));
+  preview.querySelectorAll('dd').forEach((el, i) => el.textContent = plate.values[i]?.toFixed(i === 3 ? 3 : 2) ?? 'None');
   const related = preview.querySelector('.relations')!;
   related.replaceChildren();
   for (const edge of relations) {
@@ -69,8 +70,9 @@ function inspect(plate: Plate) {
     dot.setAttribute('aria-pressed', String(current));
     dot.setAttribute('r', current ? '9' : '6');
   });
-  const dot = plot.querySelector<SVGCircleElement>('circle[aria-pressed=true]')!;
+  const dot = plot.querySelector<SVGCircleElement>('circle[aria-pressed=true]');
   plot.querySelector('.point-caption')?.remove();
+  if (!dot) return; // Not on this map: it has no value for one of the axes
   const x = dot.cx.baseVal.value;
   const y = dot.cy.baseVal.value;
   const margin = Math.min(plate.name.length * 3.7 + 6, plot.viewBox.baseVal.width / 2);
@@ -85,7 +87,7 @@ function scatter(visible: Plate[], width: number) {
   plot.setAttribute('viewBox', `0 0 ${width} ${height}`);
   const scales = axes.map((axis, index) => {
     const metric = Number(axis.value);
-    const values = visible.map(p => p.values[metric]);
+    const values = visible.map(p => p.values[metric]!);
     const low = Math.min(...values);
     const high = Math.max(...values);
     const padding = (high - low || 1) * .08;
@@ -105,7 +107,7 @@ function scatter(visible: Plate[], width: number) {
         draw('text', { x: pos, y: height - 10 }, label);
       }
     }
-    return (p: Plate) => coordinate((p.values[metric] - min) / range);
+    return (p: Plate) => coordinate((p.values[metric]! - min) / range);
   });
   return new Map(visible.map(p => [p.id, { x: scales[0](p), y: scales[1](p) }]));
 }
@@ -162,8 +164,13 @@ function render() {
   picker.replaceChildren(...visible.map(p => new Option(p.name, p.id)));
   plot.replaceChildren();
   const width = Math.max(218, plot.parentElement!.clientWidth);
-  const positions = graph ? network(visible, width) : scatter(visible, width);
-  for (const plate of visible) {
+  const plotted = graph ? visible : visible.filter(p => axes.every(axis => p.values[Number(axis.value)] !== null));
+  const missing = panel.querySelector<HTMLElement>('[data-unplotted]')!;
+  missing.hidden = plotted.length === visible.length;
+  missing.textContent = 'Not on this map, because they have no isoelectric point: '
+    + visible.filter(p => !plotted.includes(p)).map(p => p.name).join(', ') + '.';
+  const positions = graph ? network(visible, width) : plotted.length ? scatter(plotted, width) : new Map<string, Point>();
+  for (const plate of plotted) {
     const { x, y } = positions.get(plate.id)!;
     const dot = draw('circle', { cx: x, cy: y, fill: color(plate), tabindex: 0, role: 'button',
       'aria-label': plate.name + ' · ' + plate.group, 'data-id': plate.id });

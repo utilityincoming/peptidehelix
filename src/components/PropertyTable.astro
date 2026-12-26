@@ -2,7 +2,7 @@
 /** Computed properties and cited pharmacology, with the basis of every value. */
 import Cite from './Cite.astro';
 import Formula from './Formula.astro';
-import { extinction280, gravy, isoelectricPoint, netChargeAtPH } from '../lib/chem';
+import { extinction280, gravy, isoelectricPoint, netChargeAtPH, pIText } from '../lib/chem';
 import type { Derived } from '../lib/compound';
 import type { Citation, Compound } from '../lib/schema';
 interface Props { c: Compound; d: Derived; numberOf: (citation: Citation) => number }
@@ -10,8 +10,9 @@ const { c, d, numberOf } = Astro.props;
 const cys = d.tokens.filter((t) => t === 'C').length;
 const e280 = extinction280(d.tokens);
 const mass = (kind: 'average' | 'monoisotopic') => c.citedMasses.filter((m) => m.kind === kind);
+const pI = isoelectricPoint(d.tokens, d.charge);
 const computed: { label: string; value: string }[] = [
-  { label: 'Isoelectric point (pI)', value: isoelectricPoint(d.tokens, d.charge).toFixed(2) },
+  { label: 'Isoelectric point (pI)', value: pI === null ? 'None (charge never crosses zero)' : pIText(pI) },
   { label: 'Net charge at pH 7.4', value: netChargeAtPH(d.tokens, 7.4, d.charge).toFixed(2) },
   { label: 'Hydropathy (GRAVY)', value: gravy(d.tokens).toFixed(3) },
   { label: 'ε280 (M⁻¹ cm⁻¹)', value: e280 === 0 ? '0 (no Trp or Tyr)' : cys >= 2 ? `${e280} reduced, ${extinction280(d.tokens, { cystines: true })} as cystines` : String(e280) },

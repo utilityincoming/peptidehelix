@@ -13,7 +13,8 @@ export interface PlateFacts {
 }
 
 export interface Plate extends Omit<Member, 'sharesNumbering'> {
-  values: number[];
+  /** Null where a property does not exist, as for the pI of a peptide that is never neutral. */
+  values: (number | null)[];
   source: string;
   facts: PlateFacts;
   parent?: string;
@@ -31,10 +32,11 @@ function svg(tag: string, attributes: Record<string, string | number>) {
 // Include zero on each axis so opposite signs remain distinguishable without colour.
 function bars(plates: Plate[], index: number) {
   const values = plates.map(p => p.values[index]);
-  const min = Math.min(0, ...values);
-  const range = Math.max(0, ...values) - min || 1;
-  return values.map(value => ({
-    label: value.toFixed(precision[index]),
+  const numbers = values.map(value => value ?? 0);
+  const min = Math.min(0, ...numbers);
+  const range = Math.max(0, ...numbers) - min || 1;
+  return numbers.map((value, i) => ({
+    label: values[i]?.toFixed(precision[index]) ?? 'None',
     zero: -min / range,
     start: (Math.min(0, value) - min) / range,
     width: Math.abs(value) / range,

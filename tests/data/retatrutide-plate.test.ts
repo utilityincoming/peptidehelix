@@ -30,7 +30,7 @@ describe('retatrutide plate', () => {
     expect(derived.average.toFixed(2)).toBe('4731.35');
     expect(derived.monoisotopic.toFixed(4)).toBe('4728.4718');
     expect(derived.formulaString).toBe('C221H342N46O68');
-    expect(isoelectricPoint(derived.tokens, derived.charge).toFixed(2)).toBe('4.25');
+    expect(isoelectricPoint(derived.tokens, derived.charge)?.toFixed(2)).toBe('4.25');
     expect(signed(netChargeAtPH(derived.tokens, 7.4, derived.charge), 2)).toBe('−2.45');
   });
 

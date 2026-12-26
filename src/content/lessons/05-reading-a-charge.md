@@ -10,13 +10,13 @@ objectives:
   - Name the groups on a peptide that carry charge.
   - Read a net charge at any pH off the curve.
   - Say what pI tells you, and what it doesn't.
-  - Spot a pI of 14.00 for what it is.
+  - Say why some peptides have no pI.
 readNext: "find pH 7.4 on its charge curve, then follow the line down to where it crosses zero."
 questions:
   - question: Two peptides both have a pI near 10. Do they carry the same charge at pH 7.4?
     key: "Not necessarily. Alpha-MSH and PACAP-27 both sit at about 10, and their computed charges at pH 7.4 are 1.03 and 3.58. pI says where the curve crosses zero, not how high it is anywhere else."
   - question: A peptide has no Asp, Glu, Cys or Tyr, and its C-terminus is an amide. What will its pI look like here?
-    key: "14.00, the end of the scale. With no group that can turn negative, the curve never crosses zero, so there is no pI to find."
+    key: "None. With no group that can turn negative, the curve never crosses zero, so there is no pI to find."
   - question: One tool gives a peptide's pI as 8.4 and another gives 8.9. Has one of them made a mistake?
     key: "Not on that evidence. Tools use different pKa tables, and half a pH unit is within what that alone can do. Check which table each one names."
 sources:
@@ -87,15 +87,15 @@ An acetyl group on the N-terminus removes a positive one. The size of that chang
 
 [Bjellqvist and colleagues](https://doi.org/10.1002/elps.1150150171) ran into this with whole proteins. They warned that a sequence alone can't be assumed to be enough to calculate a pI, because of later modifications, and named blocked N-termini in particular.
 
-## When pI is 14.00
+## When there is no pI
 
-[Neuromedin-B](/compounds/neuromedin-b) has a printed pI of 14.00. So do five other records here. That isn't a measurement of a very basic peptide. It is the end of the scale.
+[Neuromedin-B](/compounds/neuromedin-b) has "None" where the pI should be. So do five other records here. Nothing is missing from them. They have no pI to give.
 
 Look at its letters:
 
 `GNLWATGHFM`
 
-There is no `D`, `E`, `C` or `Y`, and the C-terminus is an amide. Nothing in it can turn negative. The curve sinks towards zero and never crosses, so the calculation searches up to 14 and stops there. Read "14.00" as "no pI". The computed charge at pH 7.4, 0.59, is still worth reading.
+There is no `D`, `E`, `C` or `Y`, and the C-terminus is an amide. Nothing in it can turn negative. The curve sinks towards zero and never crosses. This site used to search up to pH 14 and print the place where it stopped, so treat a pI of exactly 14.00 with suspicion wherever you see one. The computed charge at pH 7.4, 0.59, is still worth reading.
 
 ## Three things the number leaves out
 

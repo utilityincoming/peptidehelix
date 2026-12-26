@@ -276,6 +276,35 @@ it('keeps both explorer views and the plate grid in sync with family and text fi
   }
 });
 
+it('says a peptide has no pI instead of printing the end of the scale', async () => {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  const errors: string[] = [];
+  page.on('pageerror', (e: Error) => errors.push(e.message));
+  try {
+    await page.goto(base + '/compounds/neuromedin-b', { waitUntil: 'networkidle' });
+    const text = await page.locator('main').innerText();
+    expect(text).toContain('None (charge never crosses zero)');
+    expect(text).toContain('so there is no pI');
+    expect(text).not.toContain('14.00');
+
+    await page.goto(base + '/atlas', { waitUntil: 'networkidle' });
+    await page.getByRole('button', { name: 'Property map', exact: true }).click();
+    const dots = page.locator('.plot-area circle');
+    const all = await dots.count();
+    const note = page.locator('[data-unplotted]');
+    expect(await note.isVisible()).toBe(false);
+    await page.getByLabel('Y axis').selectOption({ label: 'Isoelectric point' });
+    expect(await dots.count()).toBe(all - 6);
+    expect(await note.innerText()).toContain('no isoelectric point');
+    // A peptide that is not on the map can still be inspected.
+    await page.getByLabel('Inspect plate').selectOption('neuromedin-b');
+    expect(await page.locator('.plot-preview dd').nth(2).innerText()).toBe('None');
+    expect(errors).toEqual([]);
+  } finally {
+    await page.close();
+  }
+}, 60_000);
+
 it('contains the full model residue strip on a narrow compound page', async () => {
   const page = await browser.newPage({ viewport: { width: 320, height: 844 } });
   try {

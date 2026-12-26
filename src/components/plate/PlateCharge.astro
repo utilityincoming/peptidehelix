@@ -19,8 +19,10 @@ const { chart, titleId, noteId } = Astro.props;
     <text x={(chart.left + chart.right) / 2} y={chart.height - 6} text-anchor="middle" font-size="11" fill="var(--ink)">pH</text>
     <text x="14" y={(chart.top + chart.bottom) / 2} text-anchor="middle" font-size="11" fill="var(--ink)" transform={`rotate(-90 14 ${(chart.top + chart.bottom) / 2})`}>Net charge</text>
     <path d={chart.path} fill="none" stroke="var(--ink)" stroke-width="1.5" />
+    {chart.pI && <>
     <line x1={chart.pI.x} x2={chart.pI.x} y1={chart.top} y2={chart.bottom} stroke="var(--ink)" stroke-dasharray="3 3" />
     <text x={chart.pI.x + 4} y={chart.pI.y} font-size="11" font-family="ui-monospace, monospace" fill="var(--ink)">{chart.pI.label}</text>
+    </>}
   </svg>
   <figcaption id={noteId}>{chart.caption}</figcaption>
   <div class="table-scroll">

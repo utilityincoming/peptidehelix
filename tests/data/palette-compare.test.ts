@@ -91,6 +91,13 @@ describe('comparison matrix', () => {
   const row = (label: string) => rows.find((r) => r.label === label)!.cells;
   it('marks a length difference against the reference', () => expect(row('Sequence length')[1]).toMatchObject({ differs: true, delta: '+8' }));
   it('does not mark a difference that rounds away', () => expect(row('Average mass')[1].differs).toBe(false));
+  it('says None, with no delta, where a peptide has no pI', () => {
+    const noPI = { ...plate('c', 10, 100, []), values: [10, 100, 100, 0.59, null, 0] };
+    const pI = (...plates: Plate[]) => matrixRows(plates).find((r) => r.label === 'Isoelectric point (pI)')!.cells;
+    expect(pI(plate('a', 31, 100, []), noPI)[1]).toMatchObject({ text: 'None', differs: true });
+    expect(pI(plate('a', 31, 100, []), noPI)[1].delta).toBeUndefined();
+    expect(pI(noPI, noPI)[1].differs).toBe(false);
+  });
   it('takes a delta from the printed values', () => {
     const cells = matrixRows([plate('a', 31, 1.006, []), plate('b', 31, 2.004, [])]).find((r) => r.label === 'Average mass')!.cells;
     expect(cells.map((c) => c.text)).toEqual(['1.01 Da', '2.00 Da']);
