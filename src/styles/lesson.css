@@ -57,13 +57,15 @@ body:has(.learning) > a[href="#main"]:focus {
 .learning .modification-plate li.changed, .modification-plate li.changed :is(span, small) { color: var(--ground); }
 .modification-plate li.changed { background: var(--lime); }
 .modification-plate small { font: .75rem/1.2 var(--font-sans); }
+.wheel-plate { --color-muted: var(--secondary); }
 .charge-plate, .ion-plate {
   --color-ink: var(--foreground); --color-muted: var(--secondary); --color-rule: var(--hairline);
   --color-accent: var(--cyan); --color-signal: var(--emphasis);
 }
-.learning .charge-plate figure figcaption { display: block; font: .8125rem/1.5 var(--font-sans); text-transform: none; letter-spacing: 0; }
+.learning .sequence-plate figure figcaption { display: block; font: .8125rem/1.5 var(--font-sans); text-transform: none; letter-spacing: 0; }
 :is(.charge-plate, .ion-plate) .as-typed { text-transform: none; }
-.charge-plate summary { color: var(--link-text); }
+.learning .sequence-plate details { color: var(--foreground); font: .8125rem/1.5 var(--font-sans); }
+.sequence-plate summary { color: var(--link-text); }
 .alignment-plate ol { grid-template-columns: repeat(8, 1fr); margin-top: 1rem; }
 .alignment-plate li { padding-block: .3rem .5rem; margin-bottom: .5rem; font-size: .75rem; }
 .alignment-plate li > :is(.number, .mark) { display: block; line-height: 1.3; }
@@ -117,7 +119,8 @@ body:has(.learning) > a[href="#main"]:focus {
 .objectives li::before { content: '→'; color: var(--link-text); }
 .objectives ul { border-bottom: 1px solid var(--hairline); }
 .learning table { margin-block: 1.5rem; font-size: .9375rem; }
-.learning :is(th,td) { padding: .7rem .5rem .7rem 0; border-bottom: 1px solid var(--hairline); }
+/* break-word, not the page's `anywhere`: columns stay at least as wide as their longest word. */
+.learning :is(th,td) { padding: .7rem .5rem .7rem 0; border-bottom: 1px solid var(--hairline); overflow-wrap: break-word; }
 .learning th[scope="row"] { white-space: nowrap; }
 .learning th[scope="col"] { border-color: var(--foreground); font: .8rem/1.5 var(--font-mono); }
 .learning td:nth-child(2) { width: 30%; }

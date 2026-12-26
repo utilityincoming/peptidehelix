@@ -45,6 +45,7 @@ const descId = `${id}-desc`;
   </figcaption>
   <details class="mt-2 text-sm">
     <summary class="cursor-pointer">Helical wheel as a table</summary>
+    <div class="overflow-x-auto [overflow-wrap:normal]" tabindex="0" role="region" aria-label="Scrollable helical wheel table">
     <table class="mt-2 border-collapse">
       <thead><tr class="text-left"><th class="pr-4">Position</th><th class="pr-4">Residue</th><th class="pr-4">Angle</th><th class="pr-4">Ring</th><th class="pr-4">Class</th><th>Hydropathy</th></tr></thead>
       <tbody>
@@ -53,5 +54,6 @@ const descId = `${id}-desc`;
         ))}
       </tbody>
     </table>
+    </div>
   </details>
 </figure>
