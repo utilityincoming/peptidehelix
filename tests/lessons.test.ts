@@ -8,6 +8,7 @@ import { averageMass, massCheck, MOD_DELTAS, formulaMass, isoelectricPoint, mzFr
 import { C_TERM_DEFAULT, N_TERM_DEFAULT, NEGATIVE_SIDE, POSITIVE_SIDE } from '../src/lib/chem/pka';
 import { derive } from '../src/lib/compound';
 import { alignFamily } from '../src/lib/align';
+import { numberReferences } from '../src/lib/references';
 import { readMassCheckState } from '../src/lib/urlstate';
 import { compoundSchema } from '../src/lib/schema';
 import { residueClass } from '../src/lib/ui/residue-class';
@@ -500,6 +501,49 @@ describe('lesson 07 figures', () => {
     const [, front, body] = lesson.split(/^---$/m);
     for (const { citation, doi, dailymed } of (parse(front) as { sources: { citation: string; doi?: string; dailymed?: string }[] }).sources) {
       expect(body.includes(doi ? `https://doi.org/${doi}` : `setid=${dailymed}`), citation).toBe(true);
+    }
+  });
+});
+
+describe('lesson 08 figures', () => {
+  const lesson = readFileSync('src/content/lessons/08-reading-a-citation.md', 'utf8');
+  const record = (slug: string) => compoundSchema.parse(parse(readFileSync(`src/content/compounds/${slug}.yaml`, 'utf8')));
+  const glp2 = record('glp-2');
+
+  it('counts GLP-2 the same way in both numberings', () => {
+    expect(glp2.sequenceCitation).toMatchObject({ source: 'uniprot', id: 'P01275' });
+    expect(numberReferences(glp2).numberOf(glp2.sequenceCitation)).toBe(1);
+    expect(glp2.sequenceCitation.note).toContain('residues 146-178');
+    expect(glp2.formula!.citation.note).toContain('Proglucagon (126-158)');
+    expect([178 - 146 + 1, 158 - 126 + 1, 146 - 126]).toEqual([glp2.sequence.length, 33, 20]);
+    expect(lesson).toContain(`\`${glp2.sequence}\``);
+  });
+
+  it('shows that the cited formula and mass fit 33 residues, not 34', () => {
+    expect(lesson).toContain(`the formula ${glp2.formula!.value} and a mass of ${glp2.citedMasses[0].value}.`);
+    expect(derive(glp2).formulaString).toBe(glp2.formula!.value);
+    expect(lesson).toContain(`come to ${averageMass(glp2.sequence).toFixed(2)}. Add the extra arginine and you get ${averageMass(`${glp2.sequence}R`).toFixed(2)}.`);
+  });
+
+  it('describes gaps the records still hold', () => {
+    const gaps = (slug: string) => record(slug).todos.join(' ');
+    expect(gaps('glp-2')).toContain('...KITDR');
+    expect(gaps('glp-2')).toContain('8.0 h in plasma');
+    expect(gaps('melanotan-ii')).toContain('gives no value in its abstract');
+    expect(record('melanotan-ii').halfLife).toBeFalsy();
+    expect(gaps('lixisenatide')).toMatch(/equal affinity.*4-fold more tightly.*direct comparison/);
+  });
+
+  it('is right that pharmacology references carry no note', () => {
+    const { list } = numberReferences(glp2);
+    expect(glp2.halfLife!.citation.note).toBeTruthy();
+    expect(list.find(r => r.citation.id === glp2.halfLife!.citation.id)!.notes).toEqual([]);
+  });
+
+  it('links every listed source in the text', () => {
+    const [, front, body] = lesson.split(/^---$/m);
+    for (const { citation, doi } of (parse(front) as { sources: { citation: string; doi: string }[] }).sources) {
+      expect(body.includes(`https://doi.org/${doi}`), citation).toBe(true);
     }
   });
 });

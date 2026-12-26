@@ -8,6 +8,7 @@ const day = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', y
 export const displayDate = (iso: string) => day.format(new Date(iso));
 
 export const siteChanges = newestFirst(changeList.parse([
+  { date: '2026-12-26', note: 'Published the eighth lesson, on reading a citation.' },
   { date: '2026-12-26', note: 'Published the seventh lesson, on comparing two peptides.' },
   { date: '2026-12-26', note: 'Published the sixth lesson, on checking a mass.' },
   { date: '2026-12-26', note: 'Corrected six records that printed a pI of 14.00: their charge never crosses zero, so they have none.' },

@@ -1,0 +1,26 @@
+---
+import { plateDigits } from '../../lib/plate';
+import { numberReferences } from '../../lib/references';
+import type { Compound } from '../../lib/schema';
+
+/** The first entry of a record's reference list, taken apart. */
+interface Props { compound: Compound }
+const { compound } = Astro.props;
+const { name, plate, todos } = compound;
+const [first] = numberReferences(compound).list;
+if (!plate || first.citation.source !== 'uniprot' || !first.notes.length || !todos.length) {
+  throw new Error('The citation plate needs a UniProt reference with a note, and a known gap');
+}
+const { citation, usedFor, notes } = first;
+const uses = usedFor.map((use, i) => i ? use.toLowerCase() : use).join(', ');
+---
+<figure class="sequence-plate citation-plate" data-register="specimen">
+  <figcaption><span>Plate {plateDigits(plate)} / {name}</span><span>Reference {first.n}</span></figcaption>
+  <dl>
+    <div><dt>Cited for</dt><dd>{uses}</dd></div>
+    <div><dt>Where it is kept</dt><dd>UniProt, a protein database</dd></div>
+    <div><dt>Identifier</dt><dd><a class="font-mono" href={citation.url} rel="noopener">{citation.id}</a></dd></div>
+    <div><dt>What was read there</dt><dd>{notes.map(note => <p>{note}</p>)}</dd></div>
+    <div><dt>What the build checks</dt><dd>That the identifier is well formed and the link opens it. Not what the page says.</dd></div>
+  </dl>
+</figure>
