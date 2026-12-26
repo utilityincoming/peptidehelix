@@ -305,6 +305,24 @@ it('says a peptide has no pI instead of printing the end of the scale', async ()
   }
 }, 60_000);
 
+it('sends each record section and tool to the lesson that explains it', async () => {
+  const page = await browser.newPage();
+  const lesson = (n: string) => LESSONS.find(p => p.startsWith(`/learn/${n}-`));
+  const target = (scope: string) => page.locator(`${scope} [data-lesson-link] a`).evaluateAll((links: Element[]) => links.map(a => a.getAttribute('href')));
+  try {
+    await page.goto(base + '/compounds/semaglutide');
+    for (const [heading, n] of [['seq-h', '01'], ['mods-h', '02'], ['wheel-h', '03'], ['struct-h', '04'], ['charge-h', '05'], ['gaps-h', '08']]) {
+      expect(await target(`section[aria-labelledby="${heading}"]`), heading).toEqual([lesson(n)]);
+    }
+    for (const [path, n] of [['/mass-check', '06'], ['/compare', '07'], ['/compare/semaglutide-vs-glp-1', '07'], ['/compare/retatrutide-vs-tirzepatide', '07']]) {
+      await page.goto(base + path);
+      expect(await target('main'), path).toEqual([lesson(n)]);
+    }
+  } finally {
+    await page.close();
+  }
+});
+
 it('contains the full model residue strip on a narrow compound page', async () => {
   const page = await browser.newPage({ viewport: { width: 320, height: 844 } });
   try {

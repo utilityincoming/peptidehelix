@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import LessonLink from '../components/LessonLink.astro';
 import { MAX_MASS_DA, MAX_SEQUENCE_LENGTH, RESIDUES, addFormulas, formatFormula, parseFormula } from '../lib/chem';
 import { derive } from '../lib/compound';
 import { allCompounds } from '../lib/compounds';
@@ -31,6 +32,8 @@ const nonStandardTokens = Object.values(RESIDUES).filter((r) => !r.standard).map
   <div role="note" class="mb-6 rounded-r border-l-4 border-signal bg-signal-soft p-3 text-sm text-ink max-w-3xl">
     <p><strong>Screening aid, not a verification.</strong> This compares one number with another. A matching mass does not confirm identity, sequence or purity, and a mismatch has many possible causes beyond those listed. Confirmatory analysis needs orthogonal methods (for example MS/MS sequencing and HPLC).</p>
   </div>
+
+  <div class="mb-6"><LessonLink lesson="06" /></div>
 
   <ph-mass-check class="grid gap-6 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)]">
     <form data-role="form" class="space-y-4" novalidate>
