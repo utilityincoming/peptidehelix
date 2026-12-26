@@ -5,6 +5,7 @@ import type { InferGetStaticPropsType } from 'astro';
 import { markdownToHast } from 'satteri';
 import Base from '../../layouts/Base.astro';
 import { resolveLessons } from '../../lib/lessons';
+import AlignmentPlate from '../../components/lesson/AlignmentPlate.astro';
 import ChargePlate from '../../components/lesson/ChargePlate.astro';
 import IonPlate from '../../components/lesson/IonPlate.astro';
 import LessonHeader from '../../components/lesson/LessonHeader.astro';
@@ -28,6 +29,8 @@ const { entry, prereq, next } = Astro.props;
 const lesson = entry.data;
 const parent = lesson.lesson === '02' ? await getEntry('compounds', next.data.derivedFrom?.slug ?? '') : undefined;
 if (lesson.lesson === '02' && !parent) throw new Error('Lesson 02 needs a compound with a recorded parent');
+const reference = lesson.lesson === '07' ? await getEntry('compounds', next.data.comparedTo[0]?.slug ?? '') : undefined;
+if (lesson.lesson === '07' && !reference) throw new Error('Lesson 07 needs a compound with a cited comparison');
 const root = markdownToHast(entry.body ?? '', { features: { smartPunctuation: false } });
 if (root.type !== 'root' || !root.children.length) throw new Error(`Empty lesson: ${entry.id}`);
 const [intro, ...body] = root.children;
@@ -47,6 +50,7 @@ const headings = body.flatMap((n, i) => n.type === 'element' && n.tagName === 'h
       {lesson.lesson === '04' && <StructurePlate compound={next.data} />}
       {lesson.lesson === '05' && <ChargePlate compound={next.data} />}
       {lesson.lesson === '06' && <IonPlate compound={next.data} />}
+      {reference && <AlignmentPlate reference={reference.data} compound={next.data} />}
     </div>
     <div class="lesson-columns">
       <nav aria-label="In this lesson">

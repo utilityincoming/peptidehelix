@@ -1,0 +1,35 @@
+---
+import ResidueLetter from './ResidueLetter.astro';
+import { alignFamily } from '../../lib/align';
+import { plateDigits } from '../../lib/plate';
+import type { Compound } from '../../lib/schema';
+
+/** Two records aligned as the compare tool does it, each residue under its own record's number. */
+interface Props { reference: Compound; compound: Compound }
+const { reference, compound } = Astro.props;
+const { plate } = compound;
+if (!plate) throw new Error('The alignment plate needs a numbered record');
+const { rows: [top, bottom] } = alignFamily(
+  { slug: 'reference', data: reference, sharesNumbering: true },
+  [{ slug: 'reference', data: reference, sharesNumbering: true }, { slug: 'compound', data: compound, sharesNumbering: false }],
+);
+const pairs = top.cells.map((a, i) => ({ a, b: bottom.cells[i], same: bottom.cells[i].kind === 'same' }));
+const matching = pairs.filter(p => p.same).length;
+const bare = (token: string) => token.replace(/[[\]]/g, '');
+---
+<figure class="sequence-plate alignment-plate" data-register="specimen">
+  <figcaption><span>{reference.name} / top</span><span>Plate {plateDigits(plate)} / {compound.name} / bottom</span></figcaption>
+  <ol aria-label={`${reference.name} aligned with ${compound.name}`}>
+    {pairs.map(({ a, b, same }) => (
+      <li class:list={{ same }}>
+        {[a, b].map((cell, row) => <>
+          {row === 1 && <span class="mark">{same ? <span role="img" aria-label="matches">=</span> : '\u00a0'}</span>}
+          {row === 1 && (cell.residue ? <ResidueLetter letter={bare(cell.residue)} /> : <span class="residue-letter" role="img" aria-label="gap">–</span>)}
+          <span class="number">{cell.number ?? '\u00a0'}</span>
+          {row === 0 && (cell.residue ? <ResidueLetter letter={bare(cell.residue)} /> : <span class="residue-letter" role="img" aria-label="gap">–</span>)}
+        </>)}
+      </li>
+    ))}
+  </ol>
+  <p>{matching} positions match, each marked =. A dash is a gap. The small numbers are each record's own.</p>
+</figure>

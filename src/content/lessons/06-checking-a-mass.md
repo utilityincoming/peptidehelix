@@ -76,7 +76,7 @@ Settle the charge this way before you look at the expected mass. The [mass check
 
 When the kinds match and the charge is settled, whatever is left over is a clue. Common changes have known sizes. These are average masses, given as reported minus expected, and [Unimod](https://doi.org/10.1002/pmic.200300744) is a public database of many more.
 
-| Change that fits | Difference (Da) |
+| Change that fits | Shift (Da) |
 | --- | --- |
 | A free acid where an amide was expected | +0.98 |
 | One Asn or Gln whose amide has become an acid (deamidation) | +0.98 |
