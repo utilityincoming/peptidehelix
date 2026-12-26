@@ -7,6 +7,7 @@ import { scan } from '../scripts/scope-scan';
 import { averageMass, massCheck, MOD_DELTAS, formulaMass, isoelectricPoint, mzFromNeutralMass, netChargeAtPH, pIText, residueMass, tokenize, type ChargeOptions } from '../src/lib/chem';
 import { C_TERM_DEFAULT, N_TERM_DEFAULT, NEGATIVE_SIDE, POSITIVE_SIDE } from '../src/lib/chem/pka';
 import { derive } from '../src/lib/compound';
+import { alignFamily } from '../src/lib/align';
 import { readMassCheckState } from '../src/lib/urlstate';
 import { compoundSchema } from '../src/lib/schema';
 import { residueClass } from '../src/lib/ui/residue-class';
@@ -419,6 +420,86 @@ describe('lesson 06 figures', () => {
     const [, front, body] = lesson.split(/^---$/m);
     for (const { citation, doi } of (parse(front) as { sources: { citation: string; doi: string }[] }).sources) {
       expect(body.includes(`https://doi.org/${doi}`), citation).toBe(true);
+    }
+  });
+});
+
+describe('lesson 07 figures', () => {
+  const lesson = readFileSync('src/content/lessons/07-comparing-two-peptides.md', 'utf8');
+  const record = (slug: string) => compoundSchema.parse(parse(readFileSync(`src/content/compounds/${slug}.yaml`, 'utf8')));
+  const align = (a: string, b: string, sharesNumbering = false) => {
+    const reference = { slug: a, data: record(a), sharesNumbering: true };
+    const { rows: [top, bottom] } = alignFamily(reference, [reference, { slug: b, data: record(b), sharesNumbering }]);
+    return { top, bottom, same: bottom.cells.filter(c => c.kind === 'same').length, percent: `${Math.round(bottom.identity * 100)}%` };
+  };
+  const length = (slug: string) => derive(record(slug)).tokens.length;
+
+  it('gives each pair the identity the compare tool prints', () => {
+    const names: Record<string, string> = { 'glp-1': 'GLP-1', glucagon: 'Glucagon', 'pacap-27': 'PACAP-27', 'pacap-38': 'PACAP-38' };
+    for (const [reference, other] of [['glp-1', 'glucagon'], ['glucagon', 'glp-1'], ['pacap-27', 'pacap-38'], ['pacap-38', 'pacap-27']]) {
+      const { same, percent } = align(reference, other);
+      expect(lesson).toContain(`| ${names[reference]} | ${names[other]} | ${same} of ${length(reference)}, ${percent} |`);
+    }
+    expect(align('met-enkephalin', 'leu-enkephalin').percent).toBe('80%');
+    expect(align('glp-1', 'liraglutide', true).percent).toBe('97%');
+  });
+
+  it('sets position 8 of GLP-1 opposite position 2 of glucagon', () => {
+    const { top, bottom } = align('glp-1', 'glucagon');
+    const at = top.cells.findIndex(c => c.number === 8);
+    expect(bottom.cells[at].number).toBe(2);
+    expect(record('glucagon').comparedTo[0]).toMatchObject({ slug: 'glp-1', citation: { id: 'P01275' } });
+  });
+
+  it('finds the chance match of substance P and BPC-157', () => {
+    const { same, percent } = align('substance-p', 'bpc-157');
+    expect([same, length('substance-p'), percent]).toEqual([5, 11, '45%']);
+    expect(percent).toBe(align('glp-1', 'glucagon').percent);
+    for (const [a, b] of [['substance-p', 'bpc-157'], ['bpc-157', 'substance-p']]) {
+      expect(record(a).derivedFrom?.slug).not.toBe(b);
+      expect(record(a).comparedTo.map(c => c.slug)).not.toContain(b);
+    }
+  });
+
+  it('names pairs whose letters hide a difference', () => {
+    expect(align('melanotan-ii', 'bremelanotide', true).percent).toBe('100%');
+    expect([derive(record('melanotan-ii')).amidated, derive(record('bremelanotide')).amidated]).toEqual([true, false]);
+    expect(align('ghrh', 'cjc-1295', true).bottom.cells[1]).toMatchObject({ number: 2, residue: 'A', kind: 'same' });
+    expect(record('cjc-1295').modifications.find(m => m.position === 2)?.residueLabel).toBe('D-Ala');
+  });
+
+  it('quotes half-lives as the records hold them', () => {
+    expect(record('taspoglutide').halfLife!.summary).toMatch(/^9\.8 hours in an in vitro plasma assay/);
+    expect(record('taspoglutide').halfLife!.citation.note).toContain('9.8 h vs. 50 min');
+    expect(record('glp-1').halfLife!.summary).toMatch(/^1\.5–2 minutes/);
+    expect(9.8 * 60 / 2).toBeCloseTo(294, 6);
+    expect(Math.round(9.8 * 60 / 50)).toBe(12);
+    expect(record('met-enkephalin').halfLife!.summary).toBe('12.8 minutes in human plasma, in vitro.');
+    expect(record('exenatide').halfLife!.summary).toContain('2.4 hours in humans');
+    expect(record('bremelanotide').halfLife).toBeTruthy();
+    expect(record('melanotan-ii').halfLife).toBeFalsy();
+  });
+
+  it('works liraglutide against semaglutide', () => {
+    const [lira, sema] = ['liraglutide', 'semaglutide'].map(s => ({ c: record(s), d: derive(record(s)) }));
+    expect([lira, sema].map(x => [x.c.derivedFrom?.slug, x.c.numbering.start])).toEqual([['glp-1', 7], ['glp-1', 7]]);
+    for (const { c } of [lira, sema]) expect(lesson).toContain(`\`${c.sequence}\``);
+    const { same, percent, bottom } = align('liraglutide', 'semaglutide');
+    expect([same, percent]).toEqual([30, '97%']);
+    expect(bottom.cells.find(c => c.kind !== 'same')?.number).toBe(8);
+    const gap = sema.d.average - lira.d.average;
+    const aib = averageMass('[Aib]') - averageMass('A');
+    expect(lesson).toContain(`are ${lira.d.average.toFixed(2)} and ${sema.d.average.toFixed(2)}, a difference of ${gap.toFixed(2)}`);
+    expect(lesson).toContain(`adds only ${aib.toFixed(2)}`);
+    expect(lesson).toContain(`the missing ${(gap - aib).toFixed(2)}`);
+    for (const { d } of [lira, sema]) expect(netChargeAtPH(d.tokens, 7.4, d.charge).toFixed(2)).toBe('-2.40');
+    expect(lesson).toContain('/compare?ids=liraglutide,semaglutide');
+  });
+
+  it('links every listed source in the text', () => {
+    const [, front, body] = lesson.split(/^---$/m);
+    for (const { citation, doi, dailymed } of (parse(front) as { sources: { citation: string; doi?: string; dailymed?: string }[] }).sources) {
+      expect(body.includes(doi ? `https://doi.org/${doi}` : `setid=${dailymed}`), citation).toBe(true);
     }
   });
 });
