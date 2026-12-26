@@ -11,7 +11,7 @@ import { allCompounds, type CompoundEntry } from '../../lib/compounds';
 import { comparisonPath, comparisons, type Comparison } from '../../lib/compare';
 import { alignFamily, NW_LABEL } from '../../lib/align';
 import { derive } from '../../lib/compound';
-import { isoelectricPoint, netChargeAtPH } from '../../lib/chem';
+import { isoelectricPoint, netChargeAtPH, pIText } from '../../lib/chem';
 import { plateLabel } from '../../lib/plate';
 import { moleculeId } from '../../lib/seo/jsonld';
 import { fitDescription, pageTitle } from '../../lib/seo/meta';
@@ -63,7 +63,7 @@ const jsonLd = plate
     }))
   : [];
 
-const pI = (d: typeof da) => isoelectricPoint(d.tokens, d.charge).toFixed(2);
+const pI = (d: typeof da) => pIText(isoelectricPoint(d.tokens, d.charge));
 const z = (d: typeof da) => netChargeAtPH(d.tokens, 7.4, d.charge).toFixed(2);
 const rows: { label: string; a: string; b: string; mono?: boolean }[] = [
   { label: 'Class', a: a.data.class, b: b.data.class },

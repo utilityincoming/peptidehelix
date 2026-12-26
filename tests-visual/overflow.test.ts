@@ -6,7 +6,8 @@
  */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { Server } from 'node:http';
-import { serveDist, loadChromium, PAGES, WIDTHS } from '../scripts/visual-util';
+import { readdirSync } from 'node:fs';
+import { serveDist, loadChromium, LESSONS, PAGES, WIDTHS } from '../scripts/visual-util';
 
 let server: Server;
 let base: string;
@@ -157,10 +158,36 @@ it('keeps the compare page still while its tool loads, and leaves it out without
   }
 });
 
+it('lists every published lesson, and keeps each figure caption clear of its figure', async () => {
+  const built = readdirSync('dist/learn').filter(f => f.endsWith('.html')).map(f => `/learn/${f.replace('.html', '')}`);
+  expect([...LESSONS].sort()).toEqual(built.sort());
+  for (const width of [320, 1280]) {
+    const page = await browser.newPage({ viewport: { width, height: 900 } });
+    try {
+      for (const path of LESSONS) {
+        await page.goto(base + path, { waitUntil: 'networkidle' });
+        const { captions, covered } = await page.evaluate(() => {
+          const pairs = [...document.querySelectorAll('.lesson-hero figure > figcaption')]
+            .flatMap(c => [...c.parentElement!.children].filter(e => e !== c).map(e => [c, e]));
+          const hit = pairs.filter(([c, e]) => {
+            const [a, b] = [c.getBoundingClientRect(), e.getBoundingClientRect()];
+            return Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1;
+          });
+          return { captions: pairs.length, covered: hit.map(([c, e]) => `${c.textContent!.trim().slice(0, 30)} over ${e.tagName}`) };
+        });
+        expect(captions, `${path} has no captioned figure`).toBeGreaterThan(0);
+        expect(covered, `${path} @ ${width}px`).toEqual([]);
+      }
+    } finally {
+      await page.close();
+    }
+  }
+}, 60_000);
+
 it('sets text at 12px or more', async () => {
   const page = await browser.newPage({ viewport: { width: 390, height: 850 } });
   try {
-    for (const path of ['/', '/atlas', '/compare', '/mass-check', '/compounds/semaglutide', '/analogs/glp-1', '/classes/amidated', '/about', '/learn', '/embed/semaglutide']) {
+    for (const path of ['/', '/atlas', '/compare', '/mass-check', '/compounds/semaglutide', '/analogs/glp-1', '/classes/amidated', '/about', '/learn', ...LESSONS, '/embed/semaglutide']) {
       await page.goto(base + path, { waitUntil: 'networkidle' });
       const small = await page.evaluate(() => [...document.querySelectorAll('body *')]
         .filter(e => !e.closest('svg, sub, sup, .glyph.long') && e.checkVisibility() && [...e.childNodes].some(n => n.nodeType === 3 && n.textContent!.trim()))
@@ -248,6 +275,35 @@ it('keeps both explorer views and the plate grid in sync with family and text fi
     await page.close();
   }
 });
+
+it('says a peptide has no pI instead of printing the end of the scale', async () => {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  const errors: string[] = [];
+  page.on('pageerror', (e: Error) => errors.push(e.message));
+  try {
+    await page.goto(base + '/compounds/neuromedin-b', { waitUntil: 'networkidle' });
+    const text = await page.locator('main').innerText();
+    expect(text).toContain('None (charge never crosses zero)');
+    expect(text).toContain('so there is no pI');
+    expect(text).not.toContain('14.00');
+
+    await page.goto(base + '/atlas', { waitUntil: 'networkidle' });
+    await page.getByRole('button', { name: 'Property map', exact: true }).click();
+    const dots = page.locator('.plot-area circle');
+    const all = await dots.count();
+    const note = page.locator('[data-unplotted]');
+    expect(await note.isVisible()).toBe(false);
+    await page.getByLabel('Y axis').selectOption({ label: 'Isoelectric point' });
+    expect(await dots.count()).toBe(all - 6);
+    expect(await note.innerText()).toContain('no isoelectric point');
+    // A peptide that is not on the map can still be inspected.
+    await page.getByLabel('Inspect plate').selectOption('neuromedin-b');
+    expect(await page.locator('.plot-preview dd').nth(2).innerText()).toBe('None');
+    expect(errors).toEqual([]);
+  } finally {
+    await page.close();
+  }
+}, 60_000);
 
 it('contains the full model residue strip on a narrow compound page', async () => {
   const page = await browser.newPage({ viewport: { width: 320, height: 844 } });

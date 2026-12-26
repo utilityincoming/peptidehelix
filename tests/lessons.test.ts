@@ -4,7 +4,8 @@ import { describe, expect, it } from 'vitest';
 import { classify, fullName } from '../src/lib/residues';
 import { lessonSchema, resolveLessons } from '../src/lib/lessons';
 import { scan } from '../scripts/scope-scan';
-import { averageMass, MOD_DELTAS, formulaMass, netChargeAtPH, tokenize } from '../src/lib/chem';
+import { averageMass, MOD_DELTAS, formulaMass, isoelectricPoint, netChargeAtPH, pIText, tokenize, type ChargeOptions } from '../src/lib/chem';
+import { C_TERM_DEFAULT, N_TERM_DEFAULT, NEGATIVE_SIDE, POSITIVE_SIDE } from '../src/lib/chem/pka';
 import { derive } from '../src/lib/compound';
 import { compoundSchema } from '../src/lib/schema';
 import { residueClass } from '../src/lib/ui/residue-class';
@@ -253,6 +254,83 @@ describe('lesson 04 figures', () => {
     expect(sermorelin.sequence.slice(0, 28)).toBe(ghrh.sequence.slice(0, 28));
     expect(sermorelin.structure).toMatchObject({ id: ghrh.structure.source === 'pdb' && ghrh.structure.id });
     expect(record('exenatide').structure).toMatchObject({ method: 'Solution NMR in 30% trifluoroethanol' });
+  });
+
+  it('links every listed source in the text', () => {
+    const [, front, body] = lesson.split(/^---$/m);
+    for (const { citation, doi } of (parse(front) as { sources: { citation: string; doi: string }[] }).sources) {
+      expect(body.includes(`https://doi.org/${doi}`), citation).toBe(true);
+    }
+  });
+});
+
+describe('lesson 05 figures', () => {
+  const lesson = readFileSync('src/content/lessons/05-reading-a-charge.md', 'utf8');
+  const record = (slug: string) => compoundSchema.parse(parse(readFileSync(`src/content/compounds/${slug}.yaml`, 'utf8')));
+  const records = readdirSync('src/content/compounds').filter(f => f.endsWith('.yaml')).map(f => record(f.replace('.yaml', '')));
+  const minus = (q: number) => q.toFixed(2).replace('-', '−');
+  const at74 = (slug: string, ends: ChargeOptions = {}) => {
+    const { tokens, charge } = derive(record(slug));
+    return netChargeAtPH(tokens, 7.4, { ...charge, ...ends });
+  };
+  const pI = (slug: string, ends: ChargeOptions = {}) => {
+    const { tokens, charge } = derive(record(slug));
+    return pIText(isoelectricPoint(tokens, { ...charge, ...ends }));
+  };
+
+  it('lists the pKa values the site uses', () => {
+    const row = (pKa: number, sign: string) => `| ${pKa.toFixed(2).replace(/0$/, '')} | ${sign} |`;
+    for (const [code, pKa] of Object.entries(POSITIVE_SIDE)) expect(lesson).toContain(`${RESIDUES[code].three}, \`${code}\` ${row(pKa, 'Positive')}`);
+    for (const [code, pKa] of Object.entries(NEGATIVE_SIDE)) expect(lesson).toContain(`${RESIDUES[code].three}, \`${code}\` ${row(pKa, 'Negative')}`);
+    expect(lesson).toContain(`| N-terminus ${row(N_TERM_DEFAULT, 'Positive')}`);
+    expect(lesson).toContain(`| C-terminus ${row(C_TERM_DEFAULT, 'Negative')}`);
+  });
+
+  it('states the pI and charge of each peptide compared', () => {
+    for (const slug of ['bremelanotide', 'alpha-msh', 'oxyntomodulin', 'pacap-27']) {
+      expect(lesson).toContain(`(/compounds/${slug}) | ${pI(slug)} | ${minus(at74(slug))} |`);
+    }
+    const { tokens, charge } = derive(record('bremelanotide'));
+    for (const pH of [7, 7.4, 8, 9]) expect(Math.abs(netChargeAtPH(tokens, pH, charge))).toBeLessThan(0.1);
+    expect(lesson).toContain(`is ${minus(at74('exenatide'))}. With a free acid there instead it would be ${minus(at74('exenatide', { cTermAmidated: false }))}`);
+    expect(lesson).toContain(`is given ${minus(at74('semaglutide'))}`);
+  });
+
+  it('counts the records whose curve never crosses zero', () => {
+    const never = records.filter(c => { const { tokens, charge } = derive(c); return netChargeAtPH(tokens, 14, charge) > 0; });
+    const printed = records.filter(c => { const { tokens, charge } = derive(c); return isoelectricPoint(tokens, charge) === null; });
+    expect(printed).toEqual(never);
+    for (const c of never) {
+      expect(derive(c).amidated, c.name).toBe(true);
+    }
+    expect(never.map(c => c.name)).toContain(record('neuromedin-b').name);
+    expect(never).toHaveLength(6);
+    expect(lesson).toContain('So do five other records here');
+    const nmb = record('neuromedin-b').sequence;
+    expect(lesson).toContain(`\`${nmb}\``);
+    expect(nmb).not.toMatch(/[DECY]/);
+  });
+
+  it('recomputes neuromedin-B with the model-peptide pKa values', () => {
+    const plus = (pKa: number) => 1 / (1 + 10 ** (7.4 - pKa));
+    expect(record('neuromedin-b').sequence.match(/[KRH]/g)).toEqual(['H']);
+    expect(lesson).toContain(`goes from ${at74('neuromedin-b').toFixed(2)} to ${(plus(8.00) + plus(6.54)).toFixed(2)}`);
+  });
+
+  it('adds up alpha-MSH', () => {
+    const msh = record('alpha-msh');
+    const { tokens, charge } = derive(msh);
+    expect(charge).toMatchObject({ cTermAmidated: true, nTermBlocked: true, blockedSideChains: [] });
+    const charged = tokens.flatMap((code, i) => code in POSITIVE_SIDE || code in NEGATIVE_SIDE ? [{ code, i }] : []);
+    for (const { code, i } of charged) {
+      const q = netChargeAtPH([code], 7.4, { cTermAmidated: true, nTermBlocked: true });
+      const shown = Math.abs(q) < 0.005 ? '0.00' : `${q > 0 ? '+' : '−'}${Math.abs(q).toFixed(2)}`;
+      expect(lesson).toContain(`| ${RESIDUES[code].three}${i + 1} | ${shown} |`);
+    }
+    expect(charged).toHaveLength(5);
+    expect(lesson).toContain(`| Sum | ${at74('alpha-msh').toFixed(2)} |`);
+    const free = { cTermAmidated: false, nTermBlocked: false };
+    expect(lesson).toContain(`give ${at74('alpha-msh', free).toFixed(2)}, and the pI falls from ${pI('alpha-msh')} to ${pI('alpha-msh', free)}`);
   });
 
   it('links every listed source in the text', () => {

@@ -57,6 +57,13 @@ body:has(.learning) > a[href="#main"]:focus {
 .learning .modification-plate li.changed, .modification-plate li.changed :is(span, small) { color: var(--ground); }
 .modification-plate li.changed { background: var(--lime); }
 .modification-plate small { font: .75rem/1.2 var(--font-sans); }
+.charge-plate {
+  --color-ink: var(--foreground); --color-muted: var(--secondary); --color-rule: var(--hairline);
+  --color-accent: var(--cyan); --color-signal: var(--emphasis);
+}
+.learning .charge-plate figure figcaption { display: block; font: .8125rem/1.5 var(--font-sans); text-transform: none; letter-spacing: 0; }
+.charge-plate .as-typed { text-transform: none; }
+.charge-plate summary { color: var(--link-text); }
 .coordinate-plate ol { grid-template-columns: repeat(9, 1fr); margin-top: .4rem; }
 .learning .coordinate-plate p { font: .8125rem/1.5 var(--font-sans); margin-top: 1rem; }
 .coordinate-plate li { padding-block: .25rem; font-size: .75rem; }

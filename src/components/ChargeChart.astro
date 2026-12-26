@@ -1,9 +1,9 @@
 ---
-import { netChargeAtPH, PKA_SET_NAME, type ChargeOptions } from '../lib/chem';
-interface Props { tokens: string[]; charge: ChargeOptions; pI: number; id: string }
-const { tokens, charge, pI, id } = Astro.props;
+import { netChargeAtPH, pIText, PKA_SET_NAME, type ChargeOptions } from '../lib/chem';
+interface Props { tokens: string[]; charge: ChargeOptions; pI: number | null; id: string; /** Drawing width; a narrower one keeps the text larger in a small frame. */ width?: number }
+const { tokens, charge, pI, id, width: W = 520 } = Astro.props;
 
-const W = 520, H = 260, L = 44, R = 12, T = 12, B = 36;
+const H = 260, L = 44, R = 12, T = 12, B = 36;
 const pHs = Array.from({ length: 141 }, (_, i) => i / 10);
 const qs = pHs.map((pH) => netChargeAtPH(tokens, pH, charge));
 const qMax = Math.ceil(Math.max(...qs, 1));
@@ -19,7 +19,7 @@ const tableRows = [1, 2, 3, 4, 5, 6, 7, 7.4, 8, 9, 10, 11, 12, 13].map((pH) => [
 <figure>
   <svg viewBox={`0 0 ${W} ${H}`} class="w-full max-w-xl" role="img" aria-labelledby={`${id}-t ${id}-d`}>
     <title id={`${id}-t`}>Net charge versus pH</title>
-    <desc id={`${id}-d`}>Net charge falls from {qs[0].toFixed(1)} at pH 0 to {qs[qs.length - 1].toFixed(1)} at pH 14, crossing zero at pH {pI.toFixed(2)}. A table follows.</desc>
+    <desc id={`${id}-d`}>Net charge falls from {qs[0].toFixed(1)} at pH 0 to {qs[qs.length - 1].toFixed(1)} at pH 14, {pI === null ? 'without crossing zero' : `crossing zero at pH ${pIText(pI)}`}. A table follows.</desc>
     {yTicks.map((q) => (
       <g>
         <line x1={L} x2={W - R} y1={y(q)} y2={y(q)} stroke={q === 0 ? 'var(--color-ink)' : 'var(--color-rule)'} stroke-width={q === 0 ? 1.2 : 1} />
@@ -32,10 +32,12 @@ const tableRows = [1, 2, 3, 4, 5, 6, 7, 7.4, 8, 9, 10, 11, 12, 13].map((pH) => [
     <text x={(L + W - R) / 2} y={H - 4} text-anchor="middle" font-size="11" fill="var(--color-ink)">pH</text>
     <text x="12" y={(T + H - B) / 2} text-anchor="middle" font-size="11" fill="var(--color-ink)" transform={`rotate(-90 12 ${(T + H - B) / 2})`}>Net charge</text>
     <path d={path} fill="none" stroke="var(--color-accent)" stroke-width="2.5" />
-    <line x1={x(pI)} x2={x(pI)} y1={T} y2={H - B} stroke="var(--color-signal)" stroke-dasharray="4 3" />
-    <text x={x(pI) + 4} y={T + 12} font-size="11" fill="var(--color-signal)">pI {pI.toFixed(2)}</text>
+    {pI !== null && <>
+      <line x1={x(pI)} x2={x(pI)} y1={T} y2={H - B} stroke="var(--color-signal)" stroke-dasharray="4 3" />
+      <text x={x(pI) + 4} y={T + 12} font-size="11" fill="var(--color-signal)">pI {pIText(pI)}</text>
+    </>}
   </svg>
-  <figcaption class="text-sm text-muted">Henderson–Hasselbalch estimate using the {PKA_SET_NAME} pKa set.</figcaption>
+  <figcaption class="text-sm text-muted">Henderson–Hasselbalch estimate using the {PKA_SET_NAME} pKa set.{pI === null && ' The curve never crosses zero, so there is no pI.'}</figcaption>
   <details class="mt-2 text-sm">
     <summary class="cursor-pointer">Net charge as a table</summary>
     <table class="mt-2"><thead><tr><th class="pr-6 text-left">pH</th><th class="text-left">Net charge</th></tr></thead>

@@ -29,7 +29,7 @@ const cases = [
 
 describe.each(cases)('$name', (c) => {
   it('average mass matches ProtParam', () => expect(Math.abs(averageMass(c.seq) - c.avg)).toBeLessThan(0.1));
-  it('pI matches ProtParam', () => expect(Math.abs(isoelectricPoint(c.seq) - c.pI)).toBeLessThan(0.02));
+  it('pI matches ProtParam', () => expect(Math.abs(isoelectricPoint(c.seq)! - c.pI)).toBeLessThan(0.02));
   it('GRAVY matches ProtParam', () => expect(gravy(c.seq)).toBeCloseTo(c.gravy, 3));
   it('extinction coefficient matches ProtParam', () => {
     expect(extinction280(c.seq)).toBe(c.ext);
@@ -38,5 +38,5 @@ describe.each(cases)('$name', (c) => {
   it.runIf(c.mono !== undefined)('monoisotopic mass matches PubChem', () => {
     expect(Math.abs(monoisotopicMass(c.seq) - c.mono!)).toBeLessThan(0.001);
   });
-  it('net charge at pI is ~0', () => expect(Math.abs(netChargeAtPH(c.seq, isoelectricPoint(c.seq)))).toBeLessThan(1e-3));
+  it('net charge at pI is ~0', () => expect(Math.abs(netChargeAtPH(c.seq, isoelectricPoint(c.seq)!))).toBeLessThan(1e-3));
 });

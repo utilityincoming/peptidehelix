@@ -75,7 +75,7 @@ const stages = [
     <h2 id="methods-h">How properties are computed</h2>
     <ul class="list-disc pl-6 space-y-1">
       <li>Masses come from elemental composition, using NIST monoisotopic masses and IUPAC/CIAAW standard atomic weights. Residue compositions follow Expasy FindMod.</li>
-      <li>pI and net charge use the Henderson–Hasselbalch equation with the {PKA_SET_NAME} pKa set (Bjellqvist et al., Electrophoresis 1993). pI is found by bisection.</li>
+      <li>pI and net charge use the Henderson–Hasselbalch equation with the {PKA_SET_NAME} pKa set (Bjellqvist et al., Electrophoresis 1993). pI is found by bisection. A peptide whose charge never crosses zero between pH 0 and 14 has none, and its page says so.</li>
       <li>GRAVY uses the Kyte–Doolittle scale (J Mol Biol 1982). Extinction coefficients at 280 nm use Pace et al. (Protein Sci 1995).</li>
       <li>The calculations are tested against Expasy ProtParam and PubChem values for several reference sequences.</li>
       <li>The helical wheel places residues at 100° steps (3.6 residues per turn). It is shown only for compounds with cited helical structure and at most 36 residues.</li>

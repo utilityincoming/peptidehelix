@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { monoisotopicMass, netChargeAtPH } from '../../src/lib/chem';
+import { isoelectricPoint, monoisotopicMass, netChargeAtPH, pIText } from '../../src/lib/chem';
 
 /**
  * Regression values produced by this module on 2026-12-08, after its pI was
@@ -22,4 +22,13 @@ describe.each(rows)('%s', (seq, charges, mono) => {
 
 it('semaglutide backbone with acylated Lys26 (index 19) at pH 7.4', () => {
   expect(netChargeAtPH('H[Aib]EGTFTSDVSSYLEGQAAKEFIAWLVRGRG', 7.4, { blockedSideChains: [19] })).toBeCloseTo(-2.4047, 3);
+});
+
+describe('peptides that are never neutral', () => {
+  it('gives no pI when nothing can turn negative, or nothing positive', () => {
+    expect(isoelectricPoint('GNLWATGHFM', { cTermAmidated: true })).toBeNull();
+    expect(isoelectricPoint('GAGA', { nTermBlocked: true })).toBeNull();
+    expect(pIText(null)).toBe('None');
+    expect(isoelectricPoint('GNLWATGHFM')).toBeCloseTo(6.74, 2);
+  });
 });

@@ -29,8 +29,12 @@ export function netChargeAtPH(seq: string | string[], pH: number, opts: ChargeOp
   return q;
 }
 
-/** Isoelectric point by bisection on [0, 14] to within `tol` pH units. */
-export function isoelectricPoint(seq: string | string[], opts: ChargeOptions = {}, tol = 1e-4): number {
+/**
+ * Isoelectric point by bisection on [0, 14] to within `tol` pH units. Null when the charge never
+ * crosses zero, as in a peptide with no group that can turn negative.
+ */
+export function isoelectricPoint(seq: string | string[], opts: ChargeOptions = {}, tol = 1e-4): number | null {
+  if (netChargeAtPH(seq, 0, opts) <= 0 || netChargeAtPH(seq, 14, opts) >= 0) return null;
   let lo = 0, hi = 14;
   while (hi - lo > tol) {
     const mid = (lo + hi) / 2;
@@ -38,3 +42,6 @@ export function isoelectricPoint(seq: string | string[], opts: ChargeOptions = {
   }
   return (lo + hi) / 2;
 }
+
+/** A pI as every page prints it. */
+export const pIText = (pI: number | null): string => pI === null ? 'None' : pI.toFixed(2);
