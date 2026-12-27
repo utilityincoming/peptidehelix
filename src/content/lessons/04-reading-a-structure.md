@@ -75,10 +75,10 @@ This is common. In 12 of the 30 experimental records, the model has fewer residu
 
 [Glucagon](/compounds/glucagon) makes the point, because its structure was measured on the same receptor.
 
-| Peptide | PDB entry | Resolution | Residues with coordinates |
-| --- | --- | --- | --- |
-| Oxyntomodulin | 9N0E | 2.3 Å | 27 of 37 |
-| Glucagon | 6LMK | 3.7 Å | 29 of 29 |
+| Peptide and PDB entry | Resolution | Residues with coordinates |
+| --- | --- | --- |
+| Oxyntomodulin, 9N0E | 2.3 Å | 27 of 37 |
+| Glucagon, 6LMK | 3.7 Å | 29 of 29 |
 
 The finer map has the gap. [The glucagon structure](https://doi.org/10.1126/science.aaz5346) is less detailed and covers the whole peptide. Resolution is one number for a whole map. It doesn't tell you which residues were located.
 
