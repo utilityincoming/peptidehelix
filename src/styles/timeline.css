@@ -1,0 +1,34 @@
+.timeline { color: var(--ink); margin-bottom: 48px; font: 14px/1.5 var(--font-sans); }
+.timeline-tools:not([hidden]), .timeline-key { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 24px; }
+.timeline-tools { border-block: 1px solid var(--rule-hair); padding-block: 16px; }
+.timeline-tools label { display: grid; gap: 6px; min-width: 0; }
+.timeline-tools .control { min-height: 40px; max-width: 100%; }
+.timeline-tools [role=status] { margin: auto 0 8px auto; }
+.timeline-key { margin: 18px 0 10px; }
+.timeline [data-technique=nmr] { color: var(--accent); }
+.timeline [data-technique=xray] { color: var(--signal); }
+.timeline [data-technique=em] { color: var(--ink); }
+.year-index:not([hidden]) { display: grid; grid-template-columns: repeat(auto-fit,minmax(68px,1fr)); gap: 4px; }
+[data-sheet] .year-index a { display: grid; align-content: end; padding: 8px 0; text-align: center; font-size: 14px; background: var(--surface); border: 1px solid var(--rule-hair); }
+.year-index span { display: grid; justify-content: center; line-height: 1.1; margin-bottom: 6px; }
+.year-index a:hover { outline: 1px solid var(--accent); }
+[data-sheet] .timeline p { margin: 3px 0; max-width: none; font: 14px/1.5 var(--font-sans); overflow-wrap: anywhere; }
+[data-sheet] .timeline .timeline-note { margin-block: 16px 28px; color: var(--muted); }
+.timeline-year { display: grid; grid-template-columns: 16% minmax(0,1fr); border-top: 1px solid var(--ink); scroll-margin-top: 6rem; }
+[data-sheet] .timeline-year h2 { margin: 0; padding: 18px 0; border: 0; font: 28px/1.2 var(--font-serif); letter-spacing: normal; text-transform: none; }
+[data-sheet] .timeline-year h2::before, [data-sheet] .timeline-year h2::after { content: none; }
+.timeline [data-entry] { display: grid; grid-template-columns: minmax(180px, 1fr) minmax(0, 2fr); gap: 16px; padding: 18px 8px; break-inside: avoid; scroll-margin-top: 6rem; }
+.timeline article + article { border-top: 1px solid var(--rule-hair); }
+.timeline [data-entry]:target, .timeline-year:target h2 { background: var(--color-accent-soft); }
+[data-sheet] .timeline-year h3 { margin: 0; font: 16px/1.5 var(--font-mono); letter-spacing: normal; text-transform: none; }
+.chain-entry { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; }
+.chain-entry a { font: 21px/1.3 var(--font-serif); overflow-wrap: anywhere; }
+.chain-entry span { color: var(--muted); }
+@media (max-width: 760px) {
+  .timeline-year, .timeline [data-entry] { grid-template-columns: minmax(0,1fr); gap: 6px; }
+  [data-sheet] .timeline-year h2 { padding: 12px 0 0; font-size: 22px; }
+  .timeline-tools label { width: 100%; }
+  .timeline [data-entry] { padding: 10px 0 18px; }
+  .year-index:not([hidden]) { grid-template-columns: repeat(auto-fit,minmax(54px,1fr)); }
+}
+@media print { .timeline-tools, .timeline nav { display: none !important; } }
