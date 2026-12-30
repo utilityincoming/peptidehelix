@@ -436,6 +436,33 @@ it('carries the compare selection from compound pages into the matrix', async ()
   }
 });
 
+it('downloads record citations and emits action names without sequence or URL fields', async () => {
+  const page = await browser.newPage();
+  try {
+    await page.goto(base + '/compounds/semaglutide');
+    await page.evaluate(() => {
+      const events: unknown[] = [];
+      Object.assign(window, { va: (type: string, data: unknown) => {
+        if (type === 'event') events.push(data);
+        document.body.dataset.events = JSON.stringify(events);
+      } });
+      document.querySelector('.record-key a[href^="https://doi.org/"]')!.addEventListener('click', e => e.preventDefault());
+    });
+    await page.locator('.record-key a[href^="https://doi.org/"]').first().click();
+    await page.locator('[data-wheel] summary').first().click();
+    await page.waitForFunction(() => document.body.dataset.events?.includes('wheel_table_open'));
+    for (const ext of ['bib', 'ris', 'csv']) {
+      const download = page.waitForEvent('download');
+      await page.locator(`[data-export="${ext}"]`).click();
+      expect((await download).suggestedFilename()).toBe(`peptidehelix-semaglutide.${ext}`);
+    }
+    const events = JSON.parse(await page.locator('body').getAttribute('data-events'));
+    expect(events).toEqual(['doi_click', 'wheel_table_open', 'export_bibtex', 'export_ris', 'export_csv'].map(name => ({ name })));
+  } finally {
+    await page.close();
+  }
+});
+
 it('links inline citations to the reference list and reads out residues', async () => {
   const page = await browser.newPage();
   try {
