@@ -1,5 +1,5 @@
 /** Fixed event names only. Never forward query text, sequences or identifiers. */
-type Action = 'sequence_copy' | 'wheel_table_open' | 'pdb_load' | 'pdb_representation'
+type Action = 'sequence_copy' | 'wheel_select' | 'wheel_table_open' | 'pdb_load' | 'pdb_representation'
   | 'compare_add' | 'compare_remove' | 'compare_clear' | 'compare_selection'
   | 'doi_click' | 'export_bibtex' | 'export_ris' | 'export_csv';
 

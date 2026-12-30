@@ -314,7 +314,17 @@
 .seq-residue { min-width: 1.35rem; padding-inline: 1px; text-align: center; cursor: default; border-bottom: 2px solid transparent; }
 .seq-residue.wide { padding-inline: 4px; font-size: 13px; line-height: 27px; }
 .seq-residue.modified { border-bottom-color: var(--signal); background: var(--color-signal-soft); }
-.seq-residue.active { background: var(--ink); color: var(--paper); }
+.seq-residue.active { background: var(--ink); color: var(--paper); outline: 1px solid var(--ink); }
+[data-residue-explorer]:has(ph-sequence:defined) :is(.seq-residue, g[data-position], .sequence-token) { cursor: pointer; }
+[data-track]:not([aria-activedescendant]) .seq-residue:hover { outline: 1px solid var(--ink); }
+.residue-links:not([hidden]) { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding: 0 16px 12px; font-size: 13px; }
+.residue-links button { margin-left: auto; }
+[data-sheet] tr [data-pick] { min-width: 30px; min-height: 30px; padding: 2px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+tr.residue-selected { background: var(--color-signal-soft); box-shadow: inset 3px 0 var(--ink); }
+[data-sheet] tr [data-pick][aria-pressed="true"] { background: var(--ink); color: var(--paper); text-decoration: none; }
+g.residue-selected circle { stroke: var(--ink); stroke-width: 4; stroke-dasharray: 6 2; }
+g.residue-selected text:last-child { fill: var(--ink); font-weight: 700; }
+.sequence-token.residue-selected { outline: 2px solid var(--ink); }
 [data-sheet] .seq-readout { max-width: none; min-height: 41px; padding: 10px 16px; border-top: 1px solid var(--rule-hair); font-size: 13px; line-height: 1.5; }
 
 /* Citations and references. */
@@ -392,7 +402,7 @@
 @media (max-width: 640px) { .history li { grid-template-columns: minmax(0, 1fr); } .history li > * { grid-column: 1 !important; grid-row: auto !important; } }
 
 @media print { .atlas-bar { display: none !important; } }
-@media print { .record-key .compare-toggle, .seq-bar button, .seq-readout, .page-nav { display: none !important; } }
+@media print { .record-key .compare-toggle, .seq-bar button, .seq-readout, .residue-links, [data-wheel-note], .page-nav { display: none !important; } }
 
 /* StructureBadge. Kept here, not in the component: a scoped style becomes a second render-blocking file on most pages. */
 .structure-badge[data-size] { display: inline-flex; align-items: baseline; gap: .4em; width: fit-content; max-width: 100%; border: 1px solid currentColor; padding: .2rem .45rem; font: 500 14px/1.4 var(--font-sans); letter-spacing: normal; text-transform: none; overflow-wrap: anywhere; }
