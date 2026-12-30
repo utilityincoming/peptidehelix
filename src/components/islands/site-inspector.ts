@@ -1,6 +1,6 @@
 import type { Alignment, Cell } from '../../lib/align';
 import { RESIDUES } from '../../lib/chem/residues';
-import { parseSite } from '../../lib/query';
+import { parseResidue, parseSite } from '../../lib/query';
 import type { Plate, SourceLink } from '../../lib/ui/comparison-figure';
 import { CLASS_INFO, displayCode, residueClass } from '../../lib/ui/residue-class';
 
@@ -16,7 +16,12 @@ function line(text: string, source?: SourceLink | null) {
   return p;
 }
 
-function describe(plate: Plate, cell: Cell, reference: boolean) {
+function compoundPath(slug: string, ids: string, position: number) {
+  const params = new URLSearchParams({ ids, residue: String(position) });
+  return '/compounds/' + slug + '?' + params;
+}
+
+function describe(plate: Plate, cell: Cell, reference: boolean, ids: string, parentPosition: number | null) {
   const card = document.createElement('div');
   const heading = document.createElement('h4');
   heading.textContent = plate.data.name;
@@ -24,6 +29,12 @@ function describe(plate: Plate, cell: Cell, reference: boolean) {
   const sources = plate.facts.sources;
   if (cell.number === null || !cell.residue) {
     card.append(line('Alignment gap · no corresponding residue', sources.sequence));
+    // Only a recorded deletion against the direct parent can explain a gap.
+    if (parentPosition !== null) {
+      plate.data.modifications.forEach((m, i) => {
+        if (m.type === 'deletion' && m.position === parentPosition) card.append(line(m.description, plate.modSources?.[i]));
+      });
+    }
     return card;
   }
 
@@ -47,17 +58,45 @@ function describe(plate: Plate, cell: Cell, reference: boolean) {
   } else {
     card.append(line(plate.facts.structure, sources.structure));
   }
+  const path = compoundPath(plate.slug, ids, cell.number);
+  const actions = document.createElement('div');
+  actions.className = 'site-actions';
+  function action(label: string, section: string) {
+    const link = document.createElement('a');
+    link.href = path + '#' + section;
+    link.textContent = label;
+    actions.append(link);
+  }
+  action('Sequence', 'seq-h');
+  if (pdb && pdb.positions.includes(cell.number + pdb.offset)) action('View in 3D', 'struct-h');
+  if (plate.hasWheel) action('Helical wheel', 'wheel-h');
+  if (notes.length) action('Examine modification', 'mods-h');
+  card.append(actions);
   return card;
 }
 
 /** One selection for all rows. Table cell zero is the peptide name. */
-export function bindInspector(host: HTMLElement, alignment: Alignment, plates: Plate[], site: string | null) {
+export function bindInspector(host: HTMLElement, alignment: Alignment, plates: Plate[], site: string | null, differences: number[]) {
   const table = host.querySelector('table')!;
   const panel = host.querySelector<HTMLElement>('#site-inspector')!;
   const grid = panel.querySelector('.comparison-grid')!;
   const track = host.querySelector<HTMLElement>('.track')!;
   const note = host.querySelector('.residue-note')!;
   const prompt = note.textContent;
+  const models = document.querySelectorAll<HTMLAnchorElement>('#models article h3 a');
+  const ids = plates.map(plate => plate.slug).join(',');
+  const guide = host.querySelector<HTMLElement>('.difference-guide')!;
+  const count = guide.querySelector('span')!;
+  guide.hidden = !differences.length;
+  const total = differences.length + (differences.length === 1 ? ' difference' : ' differences');
+  count.textContent = total;
+  const reverse = [...differences].reverse();
+  function step(order: number[], direction: number) {
+    const current = Number(table.dataset.column);
+    choose(order.find(value => (value - current) * direction > 0) ?? order[0]);
+  }
+  guide.querySelector('[data-previous]')!.addEventListener('click', () => step(reverse, -1));
+  guide.querySelector('[data-next]')!.addEventListener('click', () => step(differences, 1));
 
   function choose(column: number) {
     if (column === Number(table.dataset.column ?? 0)) return;
@@ -73,6 +112,14 @@ export function bindInspector(host: HTMLElement, alignment: Alignment, plates: P
     else url.searchParams.delete('site');
     history.replaceState(null, '', url);
     for (const button of table.querySelectorAll('[aria-pressed="true"]')) button.setAttribute('aria-pressed', 'false');
+    const index = differences.indexOf(column);
+    count.textContent = index < 0 ? total : `Difference ${index + 1} of ${differences.length}`;
+    alignment.rows.forEach((row, i) => {
+      const position = row.cells[column - 1]?.number;
+      const link = table.tBodies[0].rows[i].querySelector('a')!;
+      link.href = position == null ? '/compounds/' + row.slug : compoundPath(row.slug, ids, position) + '#seq-h';
+      if (models[i]) models[i].href = link.href;
+    });
     panel.hidden = !selected;
     if (!selected) {
       grid.replaceChildren();
@@ -84,7 +131,11 @@ export function bindInspector(host: HTMLElement, alignment: Alignment, plates: P
     }
     panel.querySelector('h3')!.textContent = selected.refNumber === null
       ? 'Insertion · column ' + column : 'Reference residue ' + selected.refNumber;
-    grid.replaceChildren(...alignment.rows.map((row, i) => describe(plates[i], row.cells[column - 1], i === 0)));
+    note.textContent = table.tBodies[0].rows[0].cells[column].querySelector('button')!.title;
+    grid.replaceChildren(...alignment.rows.map((row, i) => describe(
+      plates[i], row.cells[column - 1], i === 0, ids,
+      plates[i].parent === plates[0].slug && row.method === 'numbering' ? selected.refNumber : null,
+    )));
 
     // Reveal a restored or model-selected column without moving the page or stealing focus.
     const headers = table.tHead!.rows[0].cells;
@@ -108,5 +159,13 @@ export function bindInspector(host: HTMLElement, alignment: Alignment, plates: P
     track.focus({ preventScroll: true });
     choose(0);
   });
-  choose(parseSite(site, alignment.columns) + 1);
+  // Resolve the local position on return, even if the user moved to an insertion.
+  const parts = site?.split(':');
+  if (parts?.length === 2) {
+    const row = alignment.rows.find(r => r.slug === parts[0]);
+    const number = parseResidue(parts[1]);
+    if (row && number !== undefined) choose(row.cells.findIndex(cell => cell.number === number) + 1);
+  } else {
+    choose(parseSite(site, alignment.columns) + 1);
+  }
 }

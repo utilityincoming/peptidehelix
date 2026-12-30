@@ -19,7 +19,7 @@ const range = (from: number, to: number) => (from === to ? String(from) : `${fro
  * and added residues, and residues with an annotated modification on one side only. Terminal
  * modifications have no residue position; the matrix lists them under Termini.
  */
-export function alignmentChanges(reference: AlignedRow, row: AlignedRow, referenceMods: Modification[], rowMods: Modification[]): Change[] {
+export function alignmentChanges(reference: AlignedRow, row: AlignedRow, referenceMods: Modification[], rowMods: Modification[], onDifference?: (index: number) => void): Change[] {
   const changes: Change[] = [];
   let run: { kind: 'missing' | 'added'; from: number; to: number; residues: string[] } | null = null;
   const flush = () => {
@@ -38,6 +38,8 @@ export function alignmentChanges(reference: AlignedRow, row: AlignedRow, referen
   reference.cells.forEach((a, i) => {
     const b = row.cells[i];
     if (a.residue === null && b.residue === null) return;
+    // Report each aligned position before folding adjacent gaps into summary ranges.
+    if (a.residue === null || b.residue === null) onDifference?.(i);
     if (b.residue === null) return extend('missing', a);
     if (a.residue === null) return extend('added', b);
     flush();
@@ -47,6 +49,7 @@ export function alignmentChanges(reference: AlignedRow, row: AlignedRow, referen
     const [had, has] = [notes(a, referenceMods), notes(b, rowMods)];
     const annotated = had.join() !== has.join();
     if (before === after && a.residue === b.residue && !annotated) return;
+    onDifference?.(i);
     const detail = annotated ? has.join('; ') || `Without: ${had.join('; ')}` : 'Different residue';
     changes.push({
       label: before === after ? `${after}${b.number}` : `${before}${a.number} → ${after}${b.number}`,

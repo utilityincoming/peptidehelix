@@ -1,7 +1,7 @@
 ---
 import { readFileSync } from 'node:fs';
 import StructureBadge from '../../components/StructureBadge.astro';
-import { structureProps } from '../../lib/structure';
+import { hasWheel, structureProps } from '../../lib/structure';
 import Base from '../../layouts/Base.astro';
 import LessonLink from '../../components/LessonLink.astro';
 import Viewer3D from '../../components/Viewer3D.astro';
@@ -45,6 +45,7 @@ const records = all.map(({id, data}): Plate => {
   const d = derive(data);
   return {
     slug: id,
+    hasWheel: hasWheel(data, d.tokens.length),
     pdb: coordinateIndex(data.structure),
     modSources: modifications.map(m => link(m.citation)),
     data: {
@@ -152,6 +153,11 @@ const records = all.map(({id, data}): Plate => {
       </div>
       <p class="residue-note" aria-live="polite">Select a residue or use the arrow keys. Copy link includes the selected column.</p>
     </ph-alignment>
+    <div class="difference-guide" role="group" aria-label="Explore differences" hidden>
+      <button type="button" class="control" data-previous>Previous difference</button>
+      <span aria-live="polite"></span>
+      <button type="button" class="control" data-next>Next difference</button>
+    </div>
     <section id="site-inspector" aria-labelledby="site-heading" hidden>
       <div class="flex flex-wrap items-center gap-3">
         <h3 id="site-heading" aria-live="polite"></h3>

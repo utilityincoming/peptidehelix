@@ -18,6 +18,7 @@ export interface Plate extends Omit<Member, 'sharesNumbering'> {
   source: string;
   facts: PlateFacts;
   parent?: string;
+  hasWheel?: boolean;
   modSources?: SourceLink[];
   pdb?: { id: string; chain?: string; offset: number; positions: number[] };
 }

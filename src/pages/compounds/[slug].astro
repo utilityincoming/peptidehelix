@@ -92,7 +92,7 @@ const embedCode = `<iframe src="${embedUrl}" title="${c.name.replace(/"/g, '&quo
   dateModified={c.lastUpdated}
   breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Atlas', path: '/atlas' }, { name: c.name, path: `/compounds/${slug}` }]}
 >
-  <article data-residue-explorer>
+  <article data-residue-explorer data-compound={slug}>
     <div class:list={['record-top', { 'with-figure': hasModel }]}>
     <header class="record-head">
       <p class="record-meta">
@@ -108,6 +108,7 @@ const embedCode = `<iframe src="${embedUrl}" title="${c.name.replace(/"/g, '&quo
     {structureSrc && s.source !== 'none' && (
       <section class="record-figure" aria-labelledby="struct-h">
         <h2 id="struct-h">Structure <Cite n={numberOf(s.citation)} /></h2>
+        <a class="return-comparison" href="/compare" hidden>Return to comparison</a>
             <Viewer3D manual compound={c} slug={slug} src={structureSrc} label={structureLabel(s)} residues={d.tokens.length} poster={platePath(slug)} posterAlt={thumbnailAlt(c)}>
               <div slot="fallback">
                 <SequenceStrip tokens={d.tokens} numbers={d.numbers} modifications={c.modifications} caption={`${c.name} sequence`} />
@@ -146,6 +147,7 @@ const embedCode = `<iframe src="${embedUrl}" title="${c.name.replace(/"/g, '&quo
     <div class="record-main">
     <section aria-labelledby="seq-h">
       <h2 id="seq-h">Sequence <Cite n={numberOf(c.sequenceCitation)} /></h2>
+        <a class="return-comparison" href="/compare" hidden>Return to comparison</a>
       <SequenceViewer name={c.name} sequence={c.sequence} tokens={d.tokens} numbers={d.numbers} modifications={c.modifications} />
       <ResidueLegend />
       {c.numbering.citation && <p class="note">Numbering starts at {c.numbering.start} <Cite n={numberOf(c.numbering.citation)} />.</p>}
@@ -162,12 +164,14 @@ const embedCode = `<iframe src="${embedUrl}" title="${c.name.replace(/"/g, '&quo
       {!hasModel && (
         <section aria-labelledby="struct-h">
           <h2 id="struct-h">Structure</h2>
+        <a class="return-comparison" href="/compare" hidden>Return to comparison</a>
           <StructureBadge {...structureProps(s)} size="sm" />
           {s.note && <p class="note">{s.note}</p>}
         </section>
       )}
       <section aria-labelledby="wheel-h">
         <h2 id="wheel-h">Helical wheel{c.helix.citation && <>{' '}<Cite n={numberOf(c.helix.citation)} /></>}</h2>
+        <a class="return-comparison" href="/compare" hidden>Return to comparison</a>
         {showWheel ? (
           <>
             <HelicalWheel tokens={d.tokens} numbers={d.numbers} id="wheel" />
@@ -189,6 +193,7 @@ const embedCode = `<iframe src="${embedUrl}" title="${c.name.replace(/"/g, '&quo
 
     <section aria-labelledby="mods-h">
       <h2 id="mods-h">Modifications</h2>
+        <a class="return-comparison" href="/compare" hidden>Return to comparison</a>
       <ModificationTable data={c} numberOf={numberOf} />
       {c.modifications.length > 0 && <LessonLink lesson="02" />}
     </section>
