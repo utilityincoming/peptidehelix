@@ -36,3 +36,23 @@ export function numberReferences(c: Compound): { list: NumberedReference[]; numb
     },
   };
 }
+/** Cite the record itself. CSV lists the numbered sources, without invented paper metadata. */
+export function citationDownloads(slug: string, name: string, url: string, refs: NumberedReference[]) {
+  const title = name.replace(/[\r\n]+/g, ' ');
+  const bibTitle = title.replace(/[{}%&#_$]/g, ch => '\\' + ch);
+  const bib = `@misc{peptidehelix-${slug},
+  title = {{${bibTitle}}},
+  howpublished = {PeptideHelix},
+  url = {${url}}
+}\n`;
+  const ris = `TY  - ELEC\r\nTI  - ${title}\r\nT2  - PeptideHelix\r\nUR  - ${url}\r\nER  - \r\n`;
+  const cell = (s: string) => '"' + (/^\s*[=+@-]/.test(s) ? "'" : '') + s.replace(/"/g, '""') + '"';
+  const rows = refs.map(({ n, citation, usedFor }) =>
+    [slug, String(n), citation.source, citation.id, citation.url, usedFor.join(', ')].map(cell).join(','));
+  const csv = ['record,reference,source,identifier,url,used_for', ...rows, ''].join('\r\n');
+  return [
+    { ext: 'bib', label: 'BibTeX', value: bib, mime: 'application/x-bibtex' },
+    { ext: 'ris', label: 'RIS', value: ris, mime: 'application/x-research-info-systems' },
+    { ext: 'csv', label: 'Sources CSV', value: csv, mime: 'text/csv' },
+  ];
+}

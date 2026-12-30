@@ -16,7 +16,7 @@ import { helicalWheelLayout, hydrophobicMoment } from '../src/lib/chem/wheel';
 import { RESIDUES } from '../src/lib/chem/residues';
 import { readdirSync } from 'node:fs';
 import { projectCa } from '../src/lib/plate/trace';
-import { structureProps } from '../src/lib/structure';
+import { hasWheel, structureProps, WHEEL_MAX } from '../src/lib/structure';
 import { scanFile, scopeOf } from '../scripts/check-prose';
 
 describe('residue notation', () => {
@@ -181,10 +181,8 @@ describe('lesson 03 figures', () => {
     expect(lesson).toContain('−1.3 and −0.9');
     const sema = record('semaglutide');
     const tokens = tokenize(sema.sequence);
-    const page = readFileSync('src/pages/compounds/[slug].astro', 'utf8');
-    const wheelMax = Number(page.match(/WHEEL_MAX = (\d+)/)?.[1]);
-    expect(lesson).toContain(`no more than ${wheelMax} residues`);
-    expect(sema.helix.relevant && tokens.length <= wheelMax).toBe(true); // Its page shows the wheel
+    expect(lesson).toContain(`no more than ${WHEEL_MAX} residues`);
+    expect(hasWheel(sema, tokens.length)).toBe(true); // Its page shows the wheel
     expect(tokens.filter(t => RESIDUES[t].hydropathy === null)).toEqual(['[Aib]']);
     expect(lesson).toContain(`\`${sema.sequence}\``);
     expect(lesson).toContain(`one residue in ${tokens.length} contributes nothing`);

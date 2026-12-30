@@ -2,6 +2,10 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { basename } from 'node:path';
 import { parse } from 'yaml';
 import { describe, expect, it } from 'vitest';
+import { derive } from '../../src/lib/compound';
+import { numberReferences, citationDownloads } from '../../src/lib/references';
+import { compoundJsonLd } from '../../src/lib/seo/jsonld';
+import { abs } from '../../src/lib/seo/site';
 import { citationErrors } from '../../src/lib/citations';
 import { claimsOf, coverageOf } from '../../src/lib/coverage';
 import { checkDataset } from '../../src/lib/integrity';
@@ -34,6 +38,12 @@ describe('citation format', () => {
     ];
     for (const c of ok) expect(citationErrors(c), c.id).toEqual([]);
   });
+  it('binds ChEMBL accessions and DOI types to their registry URLs', () => {
+    const source = records.find(r => r.slug === 'retatrutide')!.data.sequenceCitation;
+    expect(citationErrors(source)).toEqual([]);
+    expect(citationErrors({ ...source, url: source.url.replace('CHEMBL5095485', 'CHEMBL3735690') })).toHaveLength(1);
+    expect(citationErrors({ ...doi('10.1021/acs.jmedchem.5b00726'), source: 'other' })).toHaveLength(1);
+  });
   it('rejects broken DOIs', () => {
     for (const id of ['10.1021', '10.1021/', '11.1021/abc', 'doi:10.1021/abc', 'https://doi.org/10.1021/abc', '10.1021/abc.', '10.1021/a b']) {
       expect(citationErrors(doi(id, 'https://doi.org/x')).join(), id).toMatch(/malformed DOI/);
@@ -43,6 +53,28 @@ describe('citation format', () => {
     expect(citationErrors(doi('10.1021/abc', 'https://doi.org/10.1021/abcd')).join()).toMatch(/does not open/);
     expect(citationErrors({ source: 'pdb', id: '4ZGM', url: 'https://www.rcsb.org/structure/6X18' }).join()).toMatch(/does not open/);
     expect(citationErrors({ source: 'fda-label', id: 'Label', url: 'https://dailymed.nlm.nih.gov/dailymed/' }).join()).toMatch(/no DailyMed set ID/);
+  });
+});
+
+describe('record provenance', () => {
+  const slug = 'semaglutide';
+  const c = compoundSchema.parse(records.find(r => r.slug === slug)!.data);
+  const url = abs('/compounds/' + slug);
+  const refs = numberReferences(c).list;
+  it('marks up only visible sources and identifies journal citations conservatively', () => {
+    const node = compoundJsonLd(c, derive(c), url, c.summary);
+    const works = node.subjectOf as { url: string; '@type': string }[];
+    expect(works.map(w => w.url)).toEqual(refs.map(r => r.citation.url));
+    if (c.structure.source !== 'pdb') throw new Error('Expected a PDB record');
+    const paper = c.structure.citation.url;
+    expect(works.find(w => w.url === paper)?.['@type']).toBe('ScholarlyArticle');
+    expect(works.find(w => w.url === c.sequenceCitation.url)?.['@type']).toBe('CreativeWork');
+  });
+  it('keeps the record URL and source numbering in downloads', () => {
+    const [bib, ris, csv] = citationDownloads(slug, c.name, url, refs);
+    expect(bib.value).toContain(url);
+    expect(ris.value).toContain('UR  - ' + url);
+    for (const ref of refs) expect(csv.value.split('\r\n')[ref.n]).toContain(ref.citation.url);
   });
 });
 

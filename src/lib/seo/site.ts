@@ -3,7 +3,7 @@ export const SITE_URL = 'https://peptidehelix.com';
 export const SITE_NAME = 'PeptideHelix';
 /** Shown in the footer, so the Organization description matches visible text. */
 export const SITE_DESCRIPTION =
-  'Peptide sequences, structures and reported masses, each linked to its source. Where a value could not be cited, we leave it out and list the gap.';
+  'A non-commercial atlas of peptide sequences, PDB structures, helical wheels and computed properties. Each record links to its sources and lists known gaps.';
 export const DISCLAIMER = 'For research and education, not medical advice.';
 export const MAINTAINER = 'PeptideHelix maintainer';
 export const CONTACT_EMAIL = 'maintainer@peptidehelix.com';

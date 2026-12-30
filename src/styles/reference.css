@@ -64,11 +64,16 @@
 [data-sheet] .nav-routes a[aria-current] { border-bottom-color: var(--accent); }
 .theme-switch::after { content: none; }
 [data-sheet] .theme-switch { display: inline-grid; place-items: center; width: 40px; padding: 0; }
-@media (max-width: 760px) {
-  :root { --header-height: 6.5rem; }
+#structures { scroll-margin-top: calc(var(--header-height) + 24px); }
+@media (max-width: 940px) {
+  :root { --header-height: 7rem; }
   [data-sheet] .nav-inner { min-height: 0; padding-inline: 16px; }
   .nav-routes { order: 5; flex-basis: 100%; justify-content: space-between; gap: 0; }
   [data-sheet] .nav-routes a { padding: 10px 6px; }
+}
+@media (max-width: 420px) {
+  [data-sheet] .nav-routes a { font-size: 12px; padding-inline: 2px; }
+  .nav-routes { flex-wrap: wrap; }
 }
 
 /* Footer: identity, three link columns, a copyright line. */
@@ -235,7 +240,27 @@
   .with-figure { display: grid; grid-template-columns: minmax(0, 1fr) 25rem; gap: 40px; align-items: start; }
   [data-sheet] .with-figure .record-head { margin-bottom: 0; }
 }
-.record-key { margin-bottom: 24px; }
+.record-key { min-width: 0; margin-bottom: 24px; }
+.specs .spec-source { grid-column: 1 / -1; }
+.record-key .specs dd { overflow-wrap: anywhere; }
+.record-main h2[id], #struct-h { scroll-margin-top: calc(var(--header-height) + 56px); }
+@media screen and (min-width: 1024px) {
+  .record-layout { display: grid; grid-template-columns: minmax(0, 1fr) 20rem; column-gap: 32px; }
+  .record-layout .page-nav { grid-area: 1 / 1; min-width: 0; }
+  .record-main { grid-area: 2 / 1; }
+  .record-key {
+    grid-area: 1 / 2 / 3 / 3;
+    position: sticky;
+    top: calc(var(--header-height) + 16px);
+    align-self: start;
+    max-height: calc(100dvh - var(--header-height) - 6rem);
+    overflow: auto;
+  }
+  .record-key .specs-actions { order: -1; flex-basis: 100%; }
+  .record-key .specs dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .record-key .specs dl > div { border-top: 1px solid var(--rule-hair); padding: 8px 12px; }
+  .record-key .specs dl > div:nth-child(2) { grid-column: 1 / -1; }
+}
 [data-sheet] .specs { display: flex; flex-wrap: wrap; border: 1px solid var(--ink); background: var(--surface); }
 .specs dl { display: grid; flex: 1 1 42rem; min-width: 0; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); }
 .specs dl > div { min-width: 0; padding: 12px 16px; border-right: 1px solid var(--rule-hair); }

@@ -49,7 +49,10 @@ class PhSearch extends HTMLElement {
       let shown = 0;
       for (const el of items) {
         const matchesText = !q || q.split(' ').every(w => norm(el.dataset.search ?? '').includes(w));
-        const hit = matchesText && filters.every(f => el.dataset[f.name]?.split(' ').includes(f.value));
+        const hit = matchesText && filters.every(f =>
+          f.name === 'structure' && f.value === 'no-pdb'
+            ? el.dataset.structure !== 'experimental'
+            : el.dataset[f.name]?.split(' ').includes(f.value));
         el.hidden = !hit;
         if (hit) shown++;
       }

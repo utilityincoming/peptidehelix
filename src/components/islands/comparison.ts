@@ -1,4 +1,5 @@
 import './alignment';
+import { track } from './events';
 import { alignFamily, type Alignment, type Member } from '../../lib/align';
 import { CLASS_INFO, displayCode, residueClass } from '../../lib/ui/residue-class';
 import { readSelection, writeSelection } from '../../lib/compare-store';
@@ -158,12 +159,14 @@ function render() {
   drawAlignment(alignment, plates);
   drawChanges(alignment, plates);
   drawValues(plates);
+  root.querySelector('#source-coverage')!.replaceChildren(...selected.map(id => template('coverage-' + id)));
   drawProperties(root.querySelector('#charts')!, plates);
   models.append(...selected.map(id => template('model-' + id)));
   root.querySelector<HTMLElement>('#rotation')!.hidden = models.querySelectorAll('ph-viewer').length < 2;
   save.onclick = () => exportFigure(plates, alignment);
 }
 for (const slot of slots) slot.addEventListener('change', () => {
+  track('compare_selection');
   selected = slots.map(s => s.value).filter(Boolean);
   writeSelection(selected);
   render();

@@ -1,6 +1,6 @@
 import type { Compound } from '../schema';
 import type { Derived } from '../compound';
-import { collectCitations } from '../citations';
+import { numberReferences } from '../references';
 import type { Coverage } from '../coverage';
 import { DATA_LICENSE, ORG_ID, ORG_SAME_AS, SITE_DESCRIPTION, SITE_NAME, SITE_URL, WEBSITE_ID, abs } from './site';
 
@@ -96,11 +96,16 @@ export function compoundJsonLd(c: Compound, d: Derived, url: string, description
     ...(c.aliases.length ? { alternateName: c.aliases } : {}),
     description,
     hasRepresentation: { '@type': 'PropertyValue', name: 'Amino acid sequence', value: c.sequence },
-    subjectOf: [...new Set([
-      c.sequenceCitation.url,
-      ...collectCitations(c).map((x) => x.citation.url),
-      ...(c.structure.source === 'pdb' ? [`https://www.rcsb.org/structure/${c.structure.id}`] : []),
-    ])].map(source => ({ '@type': 'CreativeWork', url: source })),
+    // A DOI can also identify a dataset. Only mark up papers with article
+    // evidence in the visible bibliography, without guessing titles or authors.
+    subjectOf: numberReferences(c).list.map(({ citation, notes }) => {
+      const paper = citation.source === 'doi' && notes.some(note => /\bPMID\s*:?\s*[1-9]\d{0,7}\b/i.test(note));
+      return {
+        '@type': paper ? 'ScholarlyArticle' : 'CreativeWork',
+        identifier: citation.id,
+        url: citation.url,
+      };
+    }),
     molecularFormula: d.formulaString,
     molecularWeight: { '@type': 'QuantitativeValue', value: Number(d.average.toFixed(2)), unitCode: 'D43', unitText: 'Da' },
     monoisotopicMolecularWeight: { '@type': 'QuantitativeValue', value: Number(d.monoisotopic.toFixed(4)), unitCode: 'D43', unitText: 'Da' },

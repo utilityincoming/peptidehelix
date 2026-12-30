@@ -48,7 +48,10 @@ const jsonLd = [{
   mainEntityOfPage: { '@id': abs(`/analogs/${family.id}`) },
   creator: { '@id': ORG_ID }, mainEntity: { '@id': listId },
   variableMeasured: ['Amino acid sequence', 'Reference residue number', 'Sequence identity', 'Chemical modification'],
-  about: members.map(m => ({ '@id': `${abs(`/compounds/${m.id}`)}#molecule` })),
+  about: [
+    { '@type': 'DefinedTerm', name: f.title, description: f.description, url: abs(`/analogs/${family.id}`) },
+    ...members.map(m => ({ '@id': `${abs(`/compounds/${m.id}`)}#molecule` })),
+  ],
   citation: [...new Set(members.map(m => m.data.sequenceCitation.url))],
 }, compoundListNode(listId, members.map((m) => ({ name: m.data.name, path: `/compounds/${m.id}` })))];
 const lengths = members.map(m => tokenize(m.data.sequence).length);

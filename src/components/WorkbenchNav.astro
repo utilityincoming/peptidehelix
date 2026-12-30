@@ -11,8 +11,8 @@ const under = (...roots: string[]) => roots.some((r) => path === r || path.start
 const routes = [
   { href: '/atlas', label: 'Atlas', active: under('/atlas', '/compounds', '/analogs', '/classes') },
   { href: '/compare', label: 'Compare', active: under('/compare') },
+  { href: '/atlas#structures', label: 'Structures / Wheels', active: false },
   { href: '/methodology', label: 'Methodology', active: under('/methodology') },
-  { href: '/changelog', label: 'Changelog', active: under('/changelog') },
 ];
 const REF = { uniprot: '', pubchem: '', drugbank: '', 'fda-label': '', pdb: 'PDB ', doi: 'DOI ', pmid: 'PMID ', other: '' } as const;
 const familyTitle = new Map(families.map((f) => [f.id, f.data.title]));

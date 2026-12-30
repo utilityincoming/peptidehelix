@@ -1,7 +1,7 @@
 {
   "name": "PeptideHelix",
   "short_name": "PeptideHelix",
-  "description": "An atlas of peptide structure.",
+  "description": "A cited peptide atlas with sequences, PDB structures, helical wheels and computed properties.",
   "start_url": "/",
   "display": "standalone",
   "theme_color": "#14213d",

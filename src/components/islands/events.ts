@@ -1,0 +1,13 @@
+/** Fixed event names only. Never forward query text, sequences or identifiers. */
+type Action = 'sequence_copy' | 'wheel_table_open' | 'pdb_load' | 'pdb_representation'
+  | 'compare_add' | 'compare_remove' | 'compare_clear' | 'compare_selection'
+  | 'doi_click' | 'export_bibtex' | 'export_ris' | 'export_csv';
+
+export function track(name: Action) {
+  const client = window as Window & { va?: (event: 'event', payload: { name: Action }) => void };
+  try {
+    client.va?.('event', { name });
+  } catch {
+    // Analytics must never interrupt copying, navigation or a download.
+  }
+}

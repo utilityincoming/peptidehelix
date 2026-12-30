@@ -9,6 +9,8 @@ import ResidueLegend from '../../components/ResidueLegend.astro';
 import CitationLink from '../../components/CitationLink.astro';
 import { allCompounds, allFamilies } from '../../lib/compounds';
 import type { Citation } from '../../lib/schema';
+import { claimsOf, tally } from '../../lib/coverage';
+import { numberReferences } from '../../lib/references';
 import { comparisons } from '../../lib/compare';
 import { structureFile, structureLabel, derive } from '../../lib/compound';
 import { NW_LABEL } from '../../lib/align';
@@ -89,6 +91,11 @@ const records = all.map(({id, data}) => {
           Computed similarities do not establish ancestry. Identity counts matching sequence tokens divided by reference length.
         </details>
       </section>
+      <section class="work-panel" aria-labelledby="coverage-h">
+        <h2 id="coverage-h">Citation coverage</h2>
+        <div id="source-coverage" class="comparison-grid"></div>
+        <p class="note">Counts cover stated values. Computed properties use the cited inputs. A format check cannot confirm what a paper says.</p>
+      </section>
       <section class="work-panel" aria-labelledby="matrix-h">
         <h2 id="matrix-h">Properties</h2>
         <div id="matrix" class="matrix-frame" tabindex="0" role="region" aria-labelledby="matrix-h"></div>
@@ -126,7 +133,19 @@ const records = all.map(({id, data}) => {
   </template>
   {all.map(({id, data}) => {
     const src = structureFile(data.structure);
-    return <template id={'model-' + id}>
+    const total = tally(claimsOf(data));
+    const refs = numberReferences(data).list;
+    const dois = refs.filter(r => r.citation.source === 'doi').length;
+    return <>
+    <template id={'coverage-' + id}>
+      <div class="border-t border-rule py-3 text-sm">
+        <h3 class="font-semibold">{data.name}</h3>
+        <p>{total.cited} of {total.claims} stated values cited</p>
+        <a href={`/compounds/${id}#refs-h`}>{refs.length} sources · {dois} {dois === 1 ? 'DOI' : 'DOIs'}</a>
+        <p><a href={`/compounds/${id}#gaps-h`}>Known gaps ({data.todos.length})</a></p>
+      </div>
+    </template>
+    <template id={'model-' + id}>
       <article>
         <h3 class="font-semibold"><a href={'/compounds/' + id}>{data.name}</a></h3>
         <p class="my-2 text-sm text-muted"><StructureBadge {...structureProps(data.structure)} size="sm" /></p>
@@ -137,7 +156,8 @@ const records = all.map(({id, data}) => {
         <p class="text-sm">Sequence · <CitationLink c={data.sequenceCitation} compact /></p>
         {data.modifications.length ? <ModificationSummary modifications={data.modifications} sources /> : <p class="mt-2 text-sm">No annotated modifications.</p>}
       </article>
-    </template>;
+    </template>
+    </>;
   })}
   <section id="cited" class="work-panel mt-6">
     <h2>Cited comparisons</h2>

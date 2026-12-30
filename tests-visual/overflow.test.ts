@@ -110,6 +110,12 @@ it('combines atlas filters with search and resets the full catalog', async () =>
     const atlas = page.locator('ph-search[data-atlas]');
     const results = atlas.locator('[data-search]:visible');
     const total = await results.count();
+    await atlas.getByText('31+ residues', { exact: true }).click();
+    await atlas.getByText('With PDB', { exact: true }).click();
+    expect(await results.count()).toBeGreaterThan(0);
+    expect(await results.evaluateAll((cards: HTMLElement[]) => cards.every(c =>
+      c.dataset.length === 'over30' && c.dataset.structure === 'experimental'))).toBe(true);
+    await atlas.getByRole('button', { name: 'Reset filters' }).click();
     await atlas.getByText('GHRH', { exact: true }).first().click();
     await atlas.getByText('No structure available', { exact: true }).first().click();
     await atlas.getByText('Non-canonical (D-AA / Aib)', { exact: true }).click();
@@ -413,7 +419,9 @@ it('carries the compare selection from compound pages into the matrix', async ()
     expect(await page.locator('#matrix tbody tr:has(td[data-differs])').count()).toBe(differing);
     expect(await page.locator('#matrix-h').textContent()).toBe(`${differing} values differ`);
     const matching = page.locator('#matrix-same tbody tr');
-    expect(differing + await matching.count()).toBe(12);
+    expect(differing + await matching.count()).toBe(13);
+    expect(await page.locator('#source-coverage h3').allTextContents()).toEqual(['GLP-1 (7-37)', 'Exenatide']);
+    expect(await page.locator('#source-coverage a[href$="#refs-h"]').count()).toBe(2);
     expect(await matching.first().isVisible()).toBe(false);
     await page.locator('#matrix-same summary').click();
     expect(await matching.first().isVisible()).toBe(true);
@@ -423,6 +431,33 @@ it('carries the compare selection from compound pages into the matrix', async ()
       return Math.abs(frame.querySelector('thead th')!.getBoundingClientRect().top - frame.getBoundingClientRect().top);
     });
     expect(gap).toBeLessThan(3);
+  } finally {
+    await page.close();
+  }
+});
+
+it('downloads record citations and emits action names without sequence or URL fields', async () => {
+  const page = await browser.newPage();
+  try {
+    await page.goto(base + '/compounds/semaglutide');
+    await page.evaluate(() => {
+      const events: unknown[] = [];
+      Object.assign(window, { va: (type: string, data: unknown) => {
+        if (type === 'event') events.push(data);
+        document.body.dataset.events = JSON.stringify(events);
+      } });
+      document.querySelector('.record-key a[href^="https://doi.org/"]')!.addEventListener('click', e => e.preventDefault());
+    });
+    await page.locator('.record-key a[href^="https://doi.org/"]').first().click();
+    await page.locator('[data-wheel] summary').first().click();
+    await page.waitForFunction(() => document.body.dataset.events?.includes('wheel_table_open'));
+    for (const ext of ['bib', 'ris', 'csv']) {
+      const download = page.waitForEvent('download');
+      await page.locator(`[data-export="${ext}"]`).click();
+      expect((await download).suggestedFilename()).toBe(`peptidehelix-semaglutide.${ext}`);
+    }
+    const events = JSON.parse(await page.locator('body').getAttribute('data-events'));
+    expect(events).toEqual(['doi_click', 'wheel_table_open', 'export_bibtex', 'export_ris', 'export_csv'].map(name => ({ name })));
   } finally {
     await page.close();
   }

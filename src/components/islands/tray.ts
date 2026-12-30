@@ -1,4 +1,5 @@
 /** Compare selection: card checkboxes, the compound-page toggle and the tray, kept in one per-tab list. */
+import { track } from './events';
 import { readSelection, writeSelection } from '../../lib/compare-store';
 import { MAX_COMPARE } from '../../lib/query';
 
@@ -28,7 +29,8 @@ function render() {
   }
 }
 
-function set(ids: string[]) {
+function set(ids: string[], clear = false) {
+  track(clear ? 'compare_clear' : ids.length > selected.length ? 'compare_add' : 'compare_remove');
   selected = ids;
   writeSelection(ids);
   render();
@@ -43,6 +45,6 @@ for (const button of toggles) {
   button.hidden = false;
   button.addEventListener('click', () => flip(button.value));
 }
-tray.querySelector('button')!.addEventListener('click', () => set([]));
+tray.querySelector('button')!.addEventListener('click', () => set([], true));
 // Runs on load and when the back button restores the page.
 window.addEventListener('pageshow', () => { selected = readSelection(names); render(); });

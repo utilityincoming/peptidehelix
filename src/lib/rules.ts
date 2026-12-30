@@ -29,6 +29,12 @@ export const RULES: Rule[] = [
     breakRecord: (r) => { delete r.sequenceCitation; },
   },
   {
+    id: 'sequence-provenance', title: 'Sequence sources include provenance',
+    detail: 'The sequence needs a recognized identifier, a matching link and a note explaining what was read.',
+    edit: 'Sequence source note deleted',
+    breakRecord: (r) => { delete r.sequenceCitation.note; },
+  },
+  {
     id: 'uncited-claim', title: 'Every stated value has a citation',
     detail: 'Modifications, structures, formulas, reported masses, residue numbering, lineage, receptor targets and half-lives each need their own source.',
     edit: 'Residue-numbering citation deleted',
