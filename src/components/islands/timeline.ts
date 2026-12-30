@@ -1,4 +1,5 @@
-export {};
+import { parseCompareIds } from '../../lib/query';
+import { track } from './events';
 
 const root = document.querySelector<HTMLElement>('[data-timeline]')!;
 const axis = root.querySelector<HTMLSelectElement>('[data-axis]')!;
@@ -8,9 +9,38 @@ const entries = [...list.querySelectorAll<HTMLElement>('[data-entry]')];
 const index = root.querySelector('nav')!;
 const yearLabel = (year: string) => year === 'unlisted' ? 'Unlisted' : year;
 
+const share = root.querySelector<HTMLElement>('[data-share-panel]')!;
+const message = share.querySelector('span')!;
+const url = new URL(location.href);
+const known = new Set(Array.from(root.querySelectorAll<HTMLElement>('[data-bookmark]'), b => b.dataset.bookmark!));
+let ids = parseCompareIds(url.searchParams.get('ids'), known);
+for (const control of [axis, filter]) {
+  const value = url.searchParams.get(control === axis ? 'axis' : 'method');
+  if (value && Array.from(control.options).some(o => o.value === value)) control.value = value;
+}
+function viewUrl() {
+  const link = new URL(location.pathname, location.origin);
+  if (ids.length) link.searchParams.set('ids', ids.join(','));
+  if (axis.value !== 'release') link.searchParams.set('axis', axis.value);
+  if (filter.value !== 'all') link.searchParams.set('method', filter.value);
+  return link;
+}
+share.hidden = false;
+share.querySelector('button')!.addEventListener('click', async () => {
+  const link = viewUrl();
+  link.hash = location.hash;
+  try {
+    await navigator.clipboard.writeText(link.href);
+    message.textContent = 'Link copied.';
+    track('timeline_share');
+  } catch { message.textContent = 'Copy the address from your browser.'; }
+});
+
 function render() {
   const groups = new Map<string, HTMLElement[]>();
-  const visible = entries.filter(entry => filter.value === 'all' || filter.value === entry.dataset.method);
+  const visible = entries.filter(entry =>
+    (filter.value === 'all' || filter.value === entry.dataset.method) &&
+    (!ids.length || Array.from(entry.querySelectorAll<HTMLElement>('[data-bookmark]')).some(b => ids.includes(b.dataset.bookmark!))));
   for (const entry of visible) {
     const year = entry.dataset[axis.value]!;
     if (!groups.has(year)) groups.set(year, []);
@@ -47,17 +77,20 @@ function render() {
     index.append(link);
   }
   list.replaceChildren(sections);
-  root.querySelector('[role="status"]')!.textContent = visible.length + ' of ' + entries.length + ' PDB entries';
+  root.querySelector('[role="status"]')!.textContent = visible.length + ' of ' + entries.length + ' PDB entries' +
+    (ids.length ? ' · Workspace selection. Reset to see all.' : '');
 }
 
 root.querySelector<HTMLElement>('.timeline-tools')!.hidden = index.hidden = false;
 function regroup() {
-  if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+  message.textContent = '';
+  history.replaceState(history.state, '', viewUrl());
   render();
 }
 axis.addEventListener('change', regroup);
 filter.addEventListener('change', regroup);
 root.querySelector('[data-reset]')!.addEventListener('click', () => {
+  ids = [];
   axis.value = 'release';
   filter.value = 'all';
   regroup();

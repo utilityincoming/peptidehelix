@@ -107,6 +107,12 @@ const embedCode = `<iframe src="${embedUrl}" title="${c.name.replace(/"/g, '&quo
       <p class="record-class">{c.class}{c.aliases.length > 0 && <>. Also known as {c.aliases.join(', ')}</>}</p>
       <p>{c.summary}</p>
       <UpdatedLine lastUpdated={c.lastUpdated} historyHref="#record-history" />
+      <div class="mt-3 min-h-12">
+        <div class="flex flex-wrap items-center gap-3 text-sm" hidden data-bookmark-links>
+          <button class="control" type="button" data-bookmark={slug} aria-label={'Save ' + c.name} hidden>Save</button>
+          <a href="/compare#workspace">Research workspace</a>
+        </div>
+      </div>
     </header>
     {structureSrc && s.source !== 'none' && (
       <section class="record-figure" aria-labelledby="struct-h">
@@ -249,3 +255,4 @@ const embedCode = `<iframe src="${embedUrl}" title="${c.name.replace(/"/g, '&quo
   </article>
   <CompareTray />
 </Base>
+<script>import '../../components/islands/bookmarks';</script>

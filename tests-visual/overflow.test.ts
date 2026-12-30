@@ -4,6 +4,7 @@
  * Playwright, so it is kept out of the default `npm test` glob; run it with
  * `npm run test:visual` (which builds first). CI runs it in the `visual` job.
  */
+import { unzipSync, strFromU8 } from 'fflate';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { Server } from 'node:http';
 import { readdirSync, readFileSync } from 'node:fs';
@@ -749,6 +750,17 @@ it('exports a selected site to actual figure, table and bibliography files', asy
     expect(svg).toContain('No coordinates');
     expect(svg).toContain('https://peptidehelix.com/compare?ids=');
     expect(svg).not.toContain('private-value');
+    const archive = unzipSync(await download('zip', 'research.zip'));
+    const manifest = JSON.parse(strFromU8(archive['manifest.json']));
+    expect(manifest.comparison).toContain('site=r0008');
+    expect(manifest.comparison).not.toContain('private-value');
+    expect(manifest.records[1].file).toBe('structures/4zgm-B.pdb');
+    expect(strFromU8(archive[manifest.records[1].file])).toMatch(/^ATOM {2}/m);
+    expect(strFromU8(archive['comparison.svg'])).toContain('data-selected="r0008"');
+    expect(strFromU8(archive['references.bib'])).toContain('10.1021/acs.jmedchem.5b00726');
+    expect(strFromU8(archive['references.ris'])).toContain('4ZGM');
+    expect(strFromU8(archive['alignment.csv'])).toContain('semaglutide');
+    expect(strFromU8(archive['properties.csv'])).toContain('Average mass');
     const png = await download('png', 'comparison.png');
     expect(png.subarray(1, 4).toString()).toBe('PNG');
     expect(png.readUInt32BE(16)).toBe(2880);
@@ -917,3 +929,43 @@ it('renders the release chronology and every compound link without JavaScript', 
     await page.close();
   }
 });
+
+it('round trips local bookmarks, a named selection, focused residue and filtered timeline on mobile', async () => {
+  const page = await browser.newPage({ viewport: { width: 375, height: 820 } });
+  try {
+    await page.goto(base + '/compounds/semaglutide');
+    await page.locator('[data-bookmark="semaglutide"]').click();
+    await page.goto(base + '/atlas/timeline');
+    await page.waitForSelector('[data-bookmark="semaglutide"][aria-pressed="true"]');
+    await page.locator('a[href="/compare#workspace"]').click();
+    await page.waitForSelector('#workspace[open]');
+    expect(await page.locator('.comparison-grid select').first().inputValue()).toBe('');
+    await page.locator('.comparison-grid select').first().selectOption('glp-1');
+    await page.locator('[data-saved] button').first().click();
+    await page.locator('#alignment [data-jump] select').selectOption('26');
+    await page.locator('#workspace input').fill('Private study');
+    await page.locator('#workspace button[type=submit]').click();
+    await page.goto(base + '/compare?ids=semaglutide#workspace');
+    await page.locator('[data-collections] a').click();
+    await page.waitForSelector('#site-inspector');
+    expect(await page.locator('#site-inspector').innerText()).toContain('Reference residue 26');
+    expect(page.url()).not.toContain('Private');
+    await page.locator('#workspace summary').click();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375);
+    await page.locator('[data-timeline-link]').click();
+    await page.locator('[data-axis]').selectOption('publication');
+    await page.locator('[data-filter]').selectOption('xray');
+    const link = new URL(page.url());
+    expect(link.searchParams.get('ids')).toContain('semaglutide');
+    expect(link.searchParams.get('method')).toBe('xray');
+    const guest = await browser.newPage();
+    try {
+      await guest.goto(link.href);
+      await guest.waitForSelector('.timeline-tools:visible');
+      expect(await guest.locator('[data-axis]').inputValue()).toBe('publication');
+      expect(await guest.locator('#pdb-4ZGM').count()).toBe(1);
+      expect(await guest.locator('[data-entry]:not([data-method="xray"])').count()).toBe(0);
+      expect(await guest.locator('[data-bookmark="semaglutide"]').getAttribute('aria-pressed')).toBe('false');
+    } finally { await guest.close(); }
+  } finally { await page.close(); }
+}, 30_000);
