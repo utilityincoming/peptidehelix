@@ -870,3 +870,50 @@ it('links coverage to the sequence, wheel and model using compound numbering', a
     await page.close();
   }
 }, 45_000);
+
+it('regroups PDB entries by publication year and links back to the same structure', async () => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  try {
+    await page.goto(base + '/atlas');
+    await page.locator('a[href="/atlas/timeline"]').first().click();
+    await page.waitForSelector('.timeline-tools:visible');
+    const count = await page.locator('[data-entry]').count();
+    expect(await page.locator('#year-2023 #pdb-7XWO').count()).toBe(1);
+    expect(await page.locator('#year-2022 #pdb-8F7W').count()).toBe(1);
+    await page.locator('[data-axis]').selectOption('publication');
+    expect(await page.locator('#year-2022 #pdb-7XWO').count()).toBe(1);
+    expect(await page.locator('#year-2023 #pdb-8F7W').count()).toBe(1);
+    expect(await page.locator('#year-unlisted #pdb-4APD').count()).toBe(1);
+    expect(await page.locator('#year-unlisted a[href^="https://doi.org/"]').count()).toBe(0);
+    await page.locator('[data-filter]').selectOption('xray');
+    expect(await page.locator('[data-entry]:not([data-method="xray"])').count()).toBe(0);
+    expect(await page.locator('.year-index b').count()).toBe(await page.locator('[data-entry]').count());
+    await page.locator('.timeline-tools button').click();
+    expect(await page.locator('[data-entry]').count()).toBe(count);
+    await page.locator('.year-index a[href="#year-2015"]').click();
+    expect(new URL(page.url()).hash).toBe('#year-2015');
+    await page.locator('#pdb-4ZGM a[href="/compounds/semaglutide#struct-h"]').click();
+    await page.locator('.coordinate-card a[href="/atlas/timeline#pdb-4ZGM"]').click();
+    await page.waitForSelector('#pdb-4ZGM:target');
+    expect(await page.locator('#pdb-4ZGM a[href^="https://doi.org/"]').getAttribute('href')).toBe('https://doi.org/10.1021/acs.jmedchem.5b00726');
+  } finally {
+    await page.close();
+  }
+}, 30_000);
+
+it('renders the release chronology and every compound link without JavaScript', async () => {
+  const page = await browser.newPage({ javaScriptEnabled: false });
+  try {
+    await page.goto(base + '/atlas/timeline');
+    const dates = await page.locator('[data-entry] time[datetime*="-"]').evaluateAll((nodes: HTMLTimeElement[]) => nodes.map(n => n.dateTime));
+    expect(dates.length).toBeGreaterThan(0);
+    expect(dates).toEqual([...dates].sort());
+    expect(await page.locator('.timeline-tools').isVisible()).toBe(false);
+    expect(await page.locator('[data-entry] h3 a').count()).toBe(dates.length);
+    const links = await page.locator('.chain-entry a').count();
+    await page.goto(base + '/atlas');
+    expect(links).toBe(await page.locator('[data-plate][data-structure="experimental"]').count());
+  } finally {
+    await page.close();
+  }
+});
