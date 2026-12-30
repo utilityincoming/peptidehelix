@@ -70,6 +70,15 @@ export function checkDataset(raw: { slug: string; data: unknown }[], rawFamilies
   for (const { slug, data: c } of compounds) {
     const err = (message: string) => errors.push({ slug, message });
     checkCitations(slug, c);
+    const sequence = c.sequenceCitation;
+    if (!sequence.note?.trim()) err('sequenceCitation.note: describe the sequence read from the source');
+    if (sequence.source === 'other' && !/^ChEMBL CHEMBL\d+$/.test(sequence.id)) {
+      err('sequenceCitation: unrecognized source, use a supported identifier or a ChEMBL accession');
+    }
+    if (c.structure.source === 'pdb' && c.structure.citation.source === 'pdb' &&
+        c.structure.citation.id.toUpperCase() !== c.structure.id.toUpperCase()) {
+      err('structure.citation: PDB accession differs from the model');
+    }
     for (const claim of claimsOf(c)) if (!claim.citation) err(`uncited claim: ${CLAIM_LABELS[claim.kind].toLowerCase()} has no citation`);
     let d;
     try { d = derive(c); } catch (e) { err(`sequence: ${(e as Error).message}`); continue; }

@@ -27,6 +27,7 @@ export function citationErrors(c: Citation): string[] {
   if (id.trim() === '' || id !== id.trim()) return [`${source} citation has a blank or padded id "${id}"`];
   let url: URL;
   try { url = new URL(c.url); } catch { return [`${source} ${id}: "${c.url}" is not a URL`]; }
+  if (!url.href.startsWith('https://') || url.username || url.password || url.port) return [`${source} ${id}: expected a plain HTTPS source URL`];
   const path = safeDecode(url.pathname);
   const host = url.hostname.replace(/^www\./, '');
   const link = (ok: boolean) => (ok ? [] : [`${source} ${id}: link ${c.url} does not open this identifier`]);
@@ -43,7 +44,7 @@ export function citationErrors(c: Citation): string[] {
       return link(host === 'rcsb.org' && path.toUpperCase() === `/STRUCTURE/${id.toUpperCase()}`);
     case 'uniprot':
       if (!UNIPROT.test(id)) return [`malformed UniProt accession "${id}"`];
-      return link(host === 'uniprot.org' && path.split('/')[2] === id);
+      return link(host === 'uniprot.org' && (path === `/uniprotkb/${id}` || path === `/uniprotkb/${id}/entry`));
     case 'pubchem': {
       const cid = id.match(PUBCHEM)?.[1];
       if (!cid) return [`malformed PubChem id "${id}" (expected "CID 12345")`];
@@ -51,15 +52,21 @@ export function citationErrors(c: Citation): string[] {
     }
     case 'drugbank':
       if (!DRUGBANK.test(id)) return [`malformed DrugBank id "${id}"`];
-      return link(host.endsWith('drugbank.com') && path.endsWith(`/${id}`));
+      return link((host === 'drugbank.com' || host.endsWith('.drugbank.com')) && path.endsWith(`/${id}`));
     case 'fda-label': {
       const linked = url.searchParams.get('setid')?.toLowerCase().match(SET_ID)?.[0];
       if (host !== 'dailymed.nlm.nih.gov' || !linked) return [`fda-label ${id}: link has no DailyMed set ID`];
       const named = id.toLowerCase().match(SET_ID)?.[0];
       return link(!named || named === linked);
     }
-    case 'other':
+    case 'other': {
+      const accession = id.match(/^ChEMBL (CHEMBL\d+)$/)?.[1];
+      if (accession) return link(url.hostname === 'www.ebi.ac.uk' && [
+        `/chembl/compound_report_card/${accession}/`, `/chembl/web_components/explore/compound/${accession}`,
+      ].includes(path));
+      if (host === 'doi.org') return [`${id}: use the DOI source type for a DOI link`];
       return [];
+    }
   }
 }
 

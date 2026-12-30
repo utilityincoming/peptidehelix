@@ -34,6 +34,12 @@ describe('citation format', () => {
     ];
     for (const c of ok) expect(citationErrors(c), c.id).toEqual([]);
   });
+  it('binds ChEMBL accessions and DOI types to their registry URLs', () => {
+    const source = records.find(r => r.slug === 'retatrutide')!.data.sequenceCitation;
+    expect(citationErrors(source)).toEqual([]);
+    expect(citationErrors({ ...source, url: source.url.replace('CHEMBL5095485', 'CHEMBL3735690') })).toHaveLength(1);
+    expect(citationErrors({ ...doi('10.1021/acs.jmedchem.5b00726'), source: 'other' })).toHaveLength(1);
+  });
   it('rejects broken DOIs', () => {
     for (const id of ['10.1021', '10.1021/', '11.1021/abc', 'doi:10.1021/abc', 'https://doi.org/10.1021/abc', '10.1021/abc.', '10.1021/a b']) {
       expect(citationErrors(doi(id, 'https://doi.org/x')).join(), id).toMatch(/malformed DOI/);
