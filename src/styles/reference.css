@@ -243,6 +243,23 @@
 .record-key { min-width: 0; margin-bottom: 24px; }
 .specs .spec-source { grid-column: 1 / -1; }
 .record-key .specs dd { overflow-wrap: anywhere; }
+
+/* Give adjacent source links separate hit areas, including short reference numbers. */
+.specs dl a, #source-coverage a {
+  display: inline-flex;
+  align-items: center;
+  min-width: 32px;
+  min-height: 32px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  vertical-align: middle;
+}
+.spec-source dd > p { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 8px; }
+.spec-source a[href^="#ref-"] { justify-content: center; }
+@media (pointer: coarse), (max-width: 600px) {
+  .specs dl a, #source-coverage a { min-width: 44px; min-height: 44px; }
+}
+
 .record-main h2[id], #struct-h { scroll-margin-top: calc(var(--header-height) + 56px); }
 @media screen and (min-width: 1024px) {
   .record-layout { display: grid; grid-template-columns: minmax(0, 1fr) 20rem; column-gap: 32px; }

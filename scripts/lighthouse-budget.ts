@@ -79,8 +79,6 @@ async function main() {
       }).join(' · ');
       console.log(`${path.padEnd(24)} ${line}`);
       for (const issue of issues) console.log(`${path} ${issue}`);
-      // Report both interactive surfaces before stopping on a regression.
-      if (path === WORKBENCHES.at(-1) && failures.length) break;
     }
   } finally {
     server.kill();

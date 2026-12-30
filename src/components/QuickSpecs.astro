@@ -32,7 +32,7 @@ const kinds = (Object.keys(CLAIM_LABELS) as ClaimKind[])
     <div class="spec-source">
       <dt><a href="#refs-h">References ({refs.length})</a></dt>
       <dd>{papers.length ? papers.map(({ citation, n }) => (
-        <p><a class="font-mono" href={citation.url}>DOI {citation.id}</a> <a href={`#ref-${n}`}>[{n}]</a></p>
+        <p><a class="font-mono" href={citation.url}>DOI {citation.id}</a> <a href={`#ref-${n}`} aria-label={`Reference ${n} for DOI ${citation.id}`}>[{n}]</a></p>
       )) : 'No DOI recorded'}</dd>
     </div>
   </dl>
