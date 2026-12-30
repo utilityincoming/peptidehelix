@@ -1,3 +1,5 @@
+import { selectedPosition, selectPosition } from './residue-selection';
+
 type Atom = { resi: number; resn: string };
 export interface InteractiveViewer {
   selectedAtoms(selection: object): Atom[];
@@ -44,7 +46,7 @@ export function setupModel(root: HTMLElement, viewer: InteractiveViewer, colorfu
   const chain = new Map(viewer.selectedAtoms({ atom: 'CA' }).map(atom => [atom.resi - offset, atom]));
   const buttons = Array.from(inspector.querySelectorAll('button'));
   const row = document.querySelector<HTMLElement>(`#alignment [data-row="${CSS.escape(slug)}"]`);
-  const sequence = row ?? root.closest('article')?.querySelector('#seq-h')?.parentElement;
+  const record = root.closest<HTMLElement>('[data-residue-explorer]');
   const events = new AbortController();
   const options = { signal: events.signal };
   const full = tools.querySelector<HTMLButtonElement>('[data-full]')!;
@@ -57,7 +59,7 @@ export function setupModel(root: HTMLElement, viewer: InteractiveViewer, colorfu
   for (const button of buttons) {
     if (!chain.has(Number(button.dataset.position))) {
       button.classList.add('unresolved');
-      button.title += ' · no coordinates';
+      if (!button.title.endsWith(' · no coordinates')) button.title += ' · no coordinates';
     }
   }
 
@@ -87,7 +89,7 @@ export function setupModel(root: HTMLElement, viewer: InteractiveViewer, colorfu
       button.setAttribute('aria-pressed', String(active));
       if (active) inspector.querySelector('.model-sequence')!.scrollLeft = button.offsetLeft - inspector.clientWidth / 2;
     }
-    sequence?.querySelectorAll<HTMLElement>('[data-position]').forEach(token => {
+    row?.querySelectorAll<HTMLElement>('[data-position]').forEach(token => {
       token.classList.toggle('model-active', Number(token.dataset.position) === next);
     });
     paint();
@@ -95,6 +97,7 @@ export function setupModel(root: HTMLElement, viewer: InteractiveViewer, colorfu
 
   // Alignment gaps have no residue on that model, so clear its previous highlight.
   function linkColumn(next: number) {
+    if (record) return selectPosition(record, next);
     inspect(next);
     const cell = row?.querySelector(`[data-position="${next}"]`)?.closest('td');
     if (cell) row?.closest('table')?.dispatchEvent(new CustomEvent('inspect-column', { detail: cell.cellIndex }));
@@ -110,8 +113,10 @@ export function setupModel(root: HTMLElement, viewer: InteractiveViewer, colorfu
     const token = event.target.closest<HTMLElement>('[data-position]');
     if (token && Number(token.dataset.position) !== position) linkColumn(Number(token.dataset.position));
   }
-  for (const target of [inspector, sequence]) {
+  record?.addEventListener('residue-change', () => inspect(selectedPosition(record)), options);
+  for (const target of [inspector, row]) {
     target?.addEventListener('click', select, options);
+    if (record) continue;
     target?.addEventListener('focusin', select, options);
     target?.addEventListener('pointerover', select, options);
   }
@@ -140,7 +145,8 @@ export function setupModel(root: HTMLElement, viewer: InteractiveViewer, colorfu
   tools.querySelector('[data-fit]')!.addEventListener('click', () => {
     viewer.setView(initial, true);
     viewer.zoomTo();
-    inspect();
+    if (record && position !== undefined) selectPosition(record);
+    else inspect();
   }, options);
   tools.querySelector('[data-png]')!.addEventListener('click', () => {
     try { downloadModel(viewer, stage, slug); }
@@ -167,11 +173,11 @@ export function setupModel(root: HTMLElement, viewer: InteractiveViewer, colorfu
   }, options);
   const resize = new ResizeObserver(() => viewer.resize());
   resize.observe(stage);
-  inspect();
+  inspect(record ? selectedPosition(record) : undefined);
   return () => {
     events.abort();
     resize.disconnect();
     tools.hidden = inspector.hidden = true;
-    sequence?.querySelector('.model-active')?.classList.remove('model-active');
+    row?.querySelector('.model-active')?.classList.remove('model-active');
   };
 }

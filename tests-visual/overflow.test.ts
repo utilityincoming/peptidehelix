@@ -483,13 +483,14 @@ it('downloads record citations and emits action names without sequence or URL fi
     await page.locator('.record-key a[href^="https://doi.org/"]').first().click();
     await page.locator('[data-wheel] summary').first().click();
     await page.waitForFunction(() => document.body.dataset.events?.includes('wheel_table_open'));
+    await page.locator('g[data-position="8"] text').first().click();
     for (const ext of ['bib', 'ris', 'csv']) {
       const download = page.waitForEvent('download');
       await page.locator(`[data-export="${ext}"]`).click();
       expect((await download).suggestedFilename()).toBe(`peptidehelix-semaglutide.${ext}`);
     }
     const events = JSON.parse(await page.locator('body').getAttribute('data-events'));
-    expect(events).toEqual(['doi_click', 'wheel_table_open', 'export_bibtex', 'export_ris', 'export_csv'].map(name => ({ name })));
+    expect(events).toEqual(['doi_click', 'wheel_table_open', 'wheel_select', 'export_bibtex', 'export_ris', 'export_csv'].map(name => ({ name })));
   } finally {
     await page.close();
   }
@@ -504,6 +505,93 @@ it('links inline citations to the reference list and reads out residues', async 
     await page.locator('[data-track]').focus();
     await page.keyboard.press('ArrowRight');
     expect(await page.locator('[data-readout]').textContent()).toContain('Residue 8 · Aib');
+  } finally {
+    await page.close();
+  }
+});
+
+it('links the wheel, sequence and actual modification positions without fetching a model', async () => {
+  const page = await browser.newPage({ viewport: { width: 320, height: 840 } });
+  const structures: string[] = [];
+  page.on('request', (r: { url: () => string }) => {
+    if (r.url().includes('/structures/')) structures.push(r.url());
+  });
+  try {
+    await page.goto(base + '/compounds/semaglutide');
+    await page.locator('#residue-8').click();
+    expect(await page.locator('g.residue-selected').getAttribute('data-position')).toBe('8');
+    expect(await page.locator('tr.residue-selected').count()).toBe(2);
+    await page.locator('g[data-position="26"] text').first().click();
+    expect(await page.locator('[data-track]').getAttribute('aria-activedescendant')).toBe('residue-26');
+    expect(await page.locator('[aria-labelledby="mods-h"] [aria-pressed="true"]').textContent()).toBe('26');
+    await page.locator('[aria-labelledby="mods-h"] tr[data-position="34"] button').click();
+    expect(await page.locator('[data-wheel-note]').innerText()).toContain('Selected residue 34');
+    await page.locator('[data-wheel] summary').click();
+    await page.locator('[data-wheel] tr[data-position="9"] button').press('Enter');
+    expect(await page.locator('[data-readout]').innerText()).toContain('Residue 9');
+    expect(await page.locator('[data-residue-links] a[href="#mods-h"]').isVisible()).toBe(false);
+    await page.keyboard.press('Escape');
+    expect(await page.locator('.residue-selected, [aria-selected="true"]').count()).toBe(0);
+    expect(structures).toEqual([]);
+
+    await page.goto(base + '/compounds/cjc-1295');
+    await page.locator('#residue-30').click();
+    const rows = page.locator('[aria-labelledby="mods-h"] tr.residue-selected');
+    expect(await rows.count()).toBe(3);
+    expect(await rows.allTextContents()).not.toContainEqual(expect.stringContaining('Deletion'));
+    await page.locator('[data-clear-residue]').click();
+    expect(await rows.count()).toBe(0);
+
+    await page.goto(base + '/compounds/bpc-157');
+    await page.locator('[data-track]').focus();
+    await page.keyboard.press('End');
+    expect(await page.locator('[data-readout]').innerText()).toContain('Residue 15');
+    expect(await page.locator('[data-residue-links] a[href="#struct-h"]').isVisible()).toBe(false);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  } finally {
+    await page.close();
+  }
+}, 30_000);
+
+it('replays selections in the loaded model and clears missing or reset highlights', async () => {
+  const page = await browser.newPage();
+  try {
+    await page.goto(base + '/compounds/semaglutide');
+    await page.locator('#residue-26').click();
+    await page.locator('[data-role="load"]').click();
+    await page.waitForSelector('.viewer-host', { timeout: 12_000 });
+    expect(await page.locator('.model-note').innerText()).toBe('LYS 26 · PDB 26');
+    await page.locator('#residue-8').click();
+    expect(await page.locator('.model-note').innerText()).toBe('Residue 8 · no coordinates');
+    expect(await page.locator('.model-sequence [aria-pressed="true"]').getAttribute('data-position')).toBe('8');
+    await page.locator('.model-sequence [data-position="34"]').click();
+    expect(await page.locator('g.residue-selected').getAttribute('data-position')).toBe('34');
+    expect(await page.locator('#residue-34').getAttribute('aria-selected')).toBe('true');
+    await page.locator('[data-fit]').click();
+    expect(await page.locator('[data-selected-position], .residue-selected').count()).toBe(0);
+
+    await page.goto(base + '/compounds/bremelanotide');
+    await page.locator('#residue-4').click();
+    await page.locator('[data-role="load"]').click();
+    await page.waitForSelector('.viewer-host', { timeout: 12_000 });
+    expect(await page.locator('.model-note').innerText()).toContain('4 · PDB 1');
+  } finally {
+    await page.close();
+  }
+}, 45_000);
+
+it('carries a selection into the 2D fallback when WebGL is unavailable', async () => {
+  const page = await browser.newPage();
+  try {
+    await page.addInitScript(() => Object.defineProperty(window, 'WebGLRenderingContext', { value: undefined }));
+    await page.goto(base + '/compounds/semaglutide');
+    await page.locator('#residue-8').click();
+    await page.locator('[data-role="load"]').click();
+    expect(await page.locator('ph-viewer .sequence-token.residue-selected').getAttribute('data-position')).toBe('8');
+    expect(await page.locator('g.residue-selected').count()).toBe(2);
+    await page.locator('ph-viewer g[data-position="26"] text').first().click();
+    expect(await page.locator('#residue-26').getAttribute('aria-selected')).toBe('true');
+    expect(await page.locator('[data-residue-links] a[href="#struct-h"]').isVisible()).toBe(false);
   } finally {
     await page.close();
   }

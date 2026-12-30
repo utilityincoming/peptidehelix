@@ -92,7 +92,7 @@ const embedCode = `<iframe src="${embedUrl}" title="${c.name.replace(/"/g, '&quo
   dateModified={c.lastUpdated}
   breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Atlas', path: '/atlas' }, { name: c.name, path: `/compounds/${slug}` }]}
 >
-  <article>
+  <article data-residue-explorer>
     <div class:list={['record-top', { 'with-figure': hasModel }]}>
     <header class="record-head">
       <p class="record-meta">

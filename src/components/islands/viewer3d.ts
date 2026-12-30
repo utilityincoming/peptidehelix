@@ -145,6 +145,7 @@ class PhViewer extends HTMLElement {
     box.append(note);
     if (tpl) box.append(tpl.content.cloneNode(true));
     stage.replaceWith(box);
+    this.closest('[data-residue-explorer]')?.dispatchEvent(new Event('residue-fallback'));
     this.querySelector('[data-role="hint"]')?.remove();
   }
 

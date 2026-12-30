@@ -19,10 +19,16 @@ const blocks = sequenceBlocks(tokens, numbers, modifications);
     {blocks.map((block) => (
       <div class="seq-block">
         <span class="seq-number">{block[0].number}</span>
-        <span class="seq-residues">{block.map((r) => <span class:list={['seq-residue', CLASS_INFO[r.cls].text, { modified: r.modified, wide: r.label.length > 1 }]} data-note={r.note}>{r.label}</span>)}</span>
+        <span class="seq-residues">{block.map((r) => <span class:list={['seq-residue', CLASS_INFO[r.cls].text, { modified: r.modified, wide: r.label.length > 1 }]} data-position={r.number} data-note={r.note}>{r.label}</span>)}</span>
       </div>
     ))}
   </div>
-  <p class="seq-readout" data-readout aria-live="polite" hidden>Point at a residue, or focus the sequence and use the arrow keys.</p>
+  <p class="seq-readout" data-readout aria-live="polite" hidden>Select a residue or use the arrow keys. Press Escape to clear.</p>
+  <div class="residue-links" data-residue-links hidden>
+    <a href="#struct-h" hidden>3D structure</a>
+    <a href="#wheel-h" hidden>Helical wheel</a>
+    <a href="#mods-h" hidden>Modification</a>
+    <button type="button" class="control" data-clear-residue>Clear selection</button>
+  </div>
 </ph-sequence>
 <script>import './islands/sequence';</script>

@@ -31,7 +31,7 @@ const descId = `${id}-desc`;
       const filled = cls === 'hydrophobic';
       const label = displayCode(p.residue);
       return (
-        <g>
+        <g data-position={numbers[p.index]}>
           <circle cx={p.cx} cy={p.cy} r="15" fill={filled ? color : 'var(--color-surface)'} stroke={color} stroke-width="2.5" />
           <text x={p.cx} y={p.cy + 4.5} text-anchor="middle" font-size={label.length > 1 ? 8 : 13} font-weight="700" font-family="ui-monospace, monospace" fill={filled ? 'var(--color-surface)' : color}>{label}</text>
           <text x={p.cx} y={p.cy - 18} text-anchor="middle" font-size="8" fill="var(--color-muted)">{numbers[p.index]}</text>
@@ -43,6 +43,7 @@ const descId = `${id}-desc`;
     Filled circles: hydrophobic residues. Open circles: all others, coloured by class (letter codes in the legend).
     Mean hydrophobic moment (Kyte-Doolittle, 100°): <span class="font-mono">{moment.toFixed(2)}</span>.
   </figcaption>
+  <p class="text-sm mt-2" data-wheel-note hidden></p>
   <details data-wheel class="mt-2 text-sm">
     <summary class="cursor-pointer">Helical wheel as a table</summary>
     <div class="overflow-x-auto [overflow-wrap:normal]" tabindex="0" role="region" aria-label="Scrollable helical wheel table">
@@ -50,7 +51,7 @@ const descId = `${id}-desc`;
       <thead><tr class="text-left"><th class="pr-4">Position</th><th class="pr-4">Residue</th><th class="pr-4">Angle</th><th class="pr-4">Ring</th><th class="pr-4">Class</th><th>Hydropathy</th></tr></thead>
       <tbody>
         {pts.map((p) => (
-          <tr><td class="pr-4">{numbers[p.index]}</td><td class="pr-4 font-mono">{displayCode(p.residue)}</td><td class="pr-4">{p.angleDeg}°</td><td class="pr-4">{p.ring === 0 ? 'outer' : 'inner'}</td><td class="pr-4">{CLASS_INFO[residueClass(p.residue)].label}</td><td>{p.hydropathy ?? 'n/a'}</td></tr>
+          <tr data-position={numbers[p.index]}><td class="pr-4">{numbers[p.index]}</td><td class="pr-4 font-mono">{displayCode(p.residue)}</td><td class="pr-4">{p.angleDeg}°</td><td class="pr-4">{p.ring === 0 ? 'outer' : 'inner'}</td><td class="pr-4">{CLASS_INFO[residueClass(p.residue)].label}</td><td>{p.hydropathy ?? 'n/a'}</td></tr>
         ))}
       </tbody>
     </table>
