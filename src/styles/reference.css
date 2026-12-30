@@ -442,3 +442,23 @@ g.residue-selected text:last-child { fill: var(--ink); font-weight: 700; }
 /* Capitals would misprint residue codes (Aib, αMeL) and wrap the row labels. */
 [data-sheet] .msa :is(small, .residue) { letter-spacing: 0; text-transform: none; }
 [data-sheet] .msa small { line-height: 1.4; }
+
+#comparison-report { display: none; }
+@media print {
+  body:has(> #comparison-report) > :not(#comparison-report) { display: none !important; }
+  body > #comparison-report {
+    display: block; color: #111; background: white; font: 10pt/1.45 Arial, sans-serif;
+    overflow-wrap: anywhere; max-width: none; margin: 0;
+  }
+  #comparison-report :is(h1,h2,h3) { break-after: avoid; line-height: 1.2; margin: 1em 0 .5em; }
+  #comparison-report h1 { font-size: 20pt; }
+  #comparison-report h2 { font-size: 15pt; border-bottom: 1pt solid; }
+  #comparison-report h3 { font-size: 12pt; }
+  #comparison-report :is(p,tr) { break-inside: avoid; margin: .4em 0; }
+  #comparison-report table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 9pt; }
+  #comparison-report :is(td,th) { padding: 4pt; border: .5pt solid #888; text-align: left; vertical-align: top; white-space: normal; }
+  #comparison-report .report-sequence { font: 10pt/1.8 monospace; }
+  #comparison-report strong { border: 1pt solid; padding: 1pt; }
+  #comparison-report a { color: inherit; }
+  #comparison-report a::after { content: none; }
+}
