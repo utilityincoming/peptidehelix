@@ -45,6 +45,7 @@ class PhViewer extends HTMLElement {
   private viewer: Viewer | null = null;
   private io: IntersectionObserver | null = null;
   private started = false;
+  private request?: AbortController;
   private cleanup?: () => void;
   private syncing = false;
 
@@ -161,14 +162,16 @@ class PhViewer extends HTMLElement {
     const src = this.dataset.src ?? '';
     this.setMessage('Loading structure…');
 
+    const request = this.request = new AbortController();
     let text: string;
     try {
-      const res = await fetch(src, { credentials: 'same-origin' });
+      const res = await fetch(src, { credentials: 'same-origin', signal: request.signal });
       if (!res.ok) throw new Error(`the structure file returned HTTP ${res.status}`);
       text = await res.text();
       if (text.length > MAX_BYTES) throw new Error('the structure file is too large');
       if (!looksLikePdb(text)) throw new Error('the structure file is not a valid PDB file');
     } catch (e) {
+      if (request.signal.aborted) return;
       this.started = false;
       this.setMessage(`Could not load the 3D model: ${(e as Error).message}.`, { showButton: true, error: true });
       return;
@@ -178,7 +181,7 @@ class PhViewer extends HTMLElement {
     try {
       // Load the upstream browser distribution on demand as a same-origin module.
       const renderer: { setSyncSurface: (sync: boolean) => void; createViewer: (el: HTMLElement, cfg: object) => Viewer } = await import(/* @vite-ignore */ rendererUrl);
-      if (!this.isConnected) return;
+      if (request.signal.aborted || !this.isConnected) return;
       // Avoid blob workers under the site's same-origin content security policy.
       renderer.setSyncSurface(true);
       const stage = this.querySelector<HTMLElement>('[data-role="stage"]')!;
@@ -210,6 +213,9 @@ class PhViewer extends HTMLElement {
   }
 
   dispose() {
+    this.request?.abort();
+    this.request = undefined;
+    this.started = false;
     this.io?.disconnect();
     const v = this.viewer;
     this.cleanup?.();

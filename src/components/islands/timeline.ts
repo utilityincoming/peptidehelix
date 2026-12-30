@@ -42,6 +42,10 @@ function render() {
     (filter.value === 'all' || filter.value === entry.dataset.method) &&
     (!ids.length || Array.from(entry.querySelectorAll<HTMLElement>('[data-bookmark]')).some(b => ids.includes(b.dataset.bookmark!))));
   for (const entry of visible) {
+    // A shared structure can represent more than one compound.
+    for (const row of entry.querySelectorAll<HTMLElement>('.chain-entry')) {
+      row.hidden = !!ids.length && !ids.includes(row.querySelector<HTMLElement>('[data-bookmark]')!.dataset.bookmark!);
+    }
     const year = entry.dataset[axis.value]!;
     if (!groups.has(year)) groups.set(year, []);
     groups.get(year)!.push(entry);
@@ -77,7 +81,9 @@ function render() {
     index.append(link);
   }
   list.replaceChildren(sections);
-  root.querySelector('[role="status"]')!.textContent = visible.length + ' of ' + entries.length + ' PDB entries' +
+  root.querySelector('[role="status"]')!.textContent = !visible.length
+    ? 'No matching structures. Choose another method or reset the filters.'
+    : visible.length + ' of ' + entries.length + ' PDB entries' +
     (ids.length ? ' · Workspace selection. Reset to see all.' : '');
 }
 

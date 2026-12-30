@@ -21,7 +21,7 @@
 .timeline article + article { border-top: 1px solid var(--rule-hair); }
 .timeline [data-entry]:target, .timeline-year:target h2 { background: var(--color-accent-soft); }
 [data-sheet] .timeline-year h3 { margin: 0; font: 16px/1.5 var(--font-mono); letter-spacing: normal; text-transform: none; }
-.chain-entry { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; }
+.chain-entry:not([hidden]) { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; }
 .chain-entry a { font: 21px/1.3 var(--font-serif); overflow-wrap: anywhere; }
 .chain-entry span { color: var(--muted); }
 @media (max-width: 760px) {

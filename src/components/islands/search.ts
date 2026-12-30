@@ -72,3 +72,6 @@ class PhSearch extends HTMLElement {
   }
 }
 if (!customElements.get('ph-search')) customElements.define('ph-search', PhSearch);
+
+const workspaceLink = document.querySelector<HTMLElement>('[data-workspace-link]');
+if (workspaceLink) workspaceLink.hidden = false;

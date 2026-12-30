@@ -981,3 +981,15 @@ it('rejects stale coordinate files even when they still contain atom records', a
     await page.waitForSelector('#comparison [role=status]:has-text("Export unavailable")', { timeout: 8000 });
   } finally { await page.close(); }
 }, 15_000);
+
+it('keeps shared structures scoped to the selected record until reset', async () => {
+  const page = await browser.newPage({ viewport: { width: 375, height: 820 } });
+  try {
+    await page.goto(base + '/atlas/timeline?ids=sermorelin');
+    await page.waitForSelector('.timeline-tools:visible');
+    expect(await page.locator('#pdb-7CZ5 .chain-entry:visible a').count()).toBe(1);
+    expect(await page.locator('#pdb-7CZ5 .chain-entry:visible a').getAttribute('href')).toContain('/sermorelin');
+    await page.locator('[data-reset]').click();
+    expect(await page.locator('#pdb-7CZ5 .chain-entry:visible a').count()).toBe(2);
+  } finally { await page.close(); }
+});

@@ -1,5 +1,5 @@
 /**
- * Every category must score ≥ 95. The two interactive workbenches also need 100 for accessibility.
+ * Every category must score ≥ 95. The interactive workbenches also need 100 for accessibility.
  *
  * Serves dist/ with scripts/serve-dist.mjs (vercel.json headers, gzip as on Vercel),
  * runs Lighthouse (mobile defaults) RUNS times per page and takes the median score per
@@ -18,7 +18,7 @@ const LIGHTHOUSE = 'lighthouse@12.8.2';
 const BUDGET = 95;
 const RUNS = 3;
 const PORT = 4398;
-const WORKBENCHES = ['/compounds/semaglutide', '/compare'];
+const WORKBENCHES = ['/compounds/semaglutide', '/compare', '/compare#workspace', '/atlas/timeline'];
 const PAGES = [...WORKBENCHES, '/', '/atlas', '/analogs/glp-1', '/compare/semaglutide-vs-glp-1', '/mass-check', '/learn', '/learn/05-reading-a-charge'];
 const OUT = join(process.cwd(), 'lighthouse-reports');
 
@@ -60,7 +60,7 @@ async function main() {
       const scores: Record<string, number[]> = {};
       const issues = new Set<string>();
       for (let run = 1; run <= RUNS; run++) {
-        const name = `${path === '/' ? 'home' : path.slice(1).replace(/\//g, '-')}-${run}.json`;
+        const name = `${path === '/' ? 'home' : path.slice(1).replace(/[/#]/g, '-')}-${run}.json`;
         execFileSync('npx', ['-y', LIGHTHOUSE, `http://localhost:${PORT}${path}`, '--quiet',
           '--chrome-flags=--headless=new --no-sandbox', '--output=json', `--output-path=${join(OUT, name)}`], {
           stdio: 'inherit',
