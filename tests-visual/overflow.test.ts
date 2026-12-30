@@ -755,7 +755,7 @@ it('exports a selected site to actual figure, table and bibliography files', asy
     expect(manifest.comparison).toContain('site=r0008');
     expect(manifest.comparison).not.toContain('private-value');
     expect(manifest.records[1].file).toBe('structures/4zgm-B.pdb');
-    expect(strFromU8(archive[manifest.records[1].file])).toMatch(/^ATOM  /m);
+    expect(strFromU8(archive[manifest.records[1].file])).toMatch(/^ATOM {2}/m);
     expect(strFromU8(archive['comparison.svg'])).toContain('data-selected="r0008"');
     expect(strFromU8(archive['references.bib'])).toContain('10.1021/acs.jmedchem.5b00726');
     expect(strFromU8(archive['references.ris'])).toContain('4ZGM');
@@ -937,12 +937,15 @@ it('round trips local bookmarks, a named selection, focused residue and filtered
     await page.locator('[data-bookmark="semaglutide"]').click();
     await page.goto(base + '/atlas/timeline');
     await page.waitForSelector('[data-bookmark="semaglutide"][aria-pressed="true"]');
-    await page.goto(base + '/compare?ids=glp-1#workspace');
+    await page.locator('a[href="/compare#workspace"]').click();
+    await page.waitForSelector('#workspace[open]');
+    expect(await page.locator('.comparison-grid select').first().inputValue()).toBe('');
+    await page.locator('.comparison-grid select').first().selectOption('glp-1');
     await page.locator('[data-saved] button').first().click();
     await page.locator('#alignment [data-jump] select').selectOption('26');
     await page.locator('#workspace input').fill('Private study');
     await page.locator('#workspace button[type=submit]').click();
-    await page.reload();
+    await page.goto(base + '/compare?ids=semaglutide#workspace');
     await page.locator('[data-collections] a').click();
     await page.waitForSelector('#site-inspector');
     expect(await page.locator('#site-inspector').innerText()).toContain('Reference residue 26');

@@ -25,7 +25,7 @@ export async function researchBundle(data: Research) {
         const response = await fetch(url);
         if (!response.ok) throw new Error('Missing structure file');
         const content = await response.text();
-        if (!/^(ATOM  |HETATM)/m.test(content)) throw new Error('Missing coordinates');
+        if (!/^(ATOM {2}|HETATM)/m.test(content)) throw new Error('Missing coordinates');
         files[file] = strToU8(content);
       }
     }

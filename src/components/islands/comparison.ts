@@ -20,8 +20,9 @@ const copy = root.querySelector<HTMLButtonElement>('#copy-url')!;
 const models = root.querySelector<HTMLElement>('#models')!;
 const initial = new URLSearchParams(location.search).get('ids');
 const stored = readSelection(catalog);
-// A link decides the selection; otherwise the peptides picked in the atlas; otherwise an example.
-let selected = initial !== null ? parseCompareIds(initial, catalog) : stored.length ? stored : ['glp-1', 'semaglutide'];
+// Keep the example on Compare, but start an empty workspace when there is no tab selection.
+const example = location.hash === '#workspace' ? [] : ['glp-1', 'semaglutide'];
+let selected = initial !== null ? parseCompareIds(initial, catalog) : stored.length ? stored : example;
 if (initial !== null) writeSelection(selected);
 
 function template(id: string) {
