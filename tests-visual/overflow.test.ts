@@ -6,7 +6,7 @@
  */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { Server } from 'node:http';
-import { readdirSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { serveDist, loadChromium, LESSONS, PAGES, WIDTHS } from '../scripts/visual-util';
 
 let server: Server;
@@ -728,3 +728,78 @@ it('round trips an insertion without assigning a residue to a gap', async () => 
     await page.close();
   }
 }, 35_000);
+
+it('exports a selected site to actual figure, table and bibliography files', async () => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 850 } });
+  const download = async (format: string, filename: string) => {
+    const pending = page.waitForEvent('download', { timeout: 12_000 });
+    await page.locator('[data-research="' + format + '"]').click();
+    const file = await pending;
+    expect(file.suggestedFilename()).toBe('peptidehelix-' + filename);
+    return readFileSync(await file.path());
+  };
+  try {
+    await page.goto(base + '/compare?ids=glp-1,semaglutide&site=r0008&unrelated=private-value');
+    await page.waitForSelector('#site-inspector');
+    const svg = (await download('svg', 'comparison.svg')).toString();
+    expect(svg).toContain('data-selected="r0008"');
+    expect(svg).toContain('Figure 2.');
+    expect(svg).toContain('Reference residue 8');
+    expect(svg).toContain('No coordinates');
+    expect(svg).toContain('https://peptidehelix.com/compare?ids=');
+    expect(svg).not.toContain('private-value');
+    const png = await download('png', 'comparison.png');
+    expect(png.subarray(1, 4).toString()).toBe('PNG');
+    expect(png.readUInt32BE(16)).toBe(2880);
+    expect(png.readUInt32BE(20)).toBeGreaterThan(1000);
+    await page.getByText('Research data and citations', { exact: true }).click();
+    const alignment = (await download('alignment', 'alignment.csv')).toString();
+    expect(alignment).toContain('"semaglutide","2","r0008","1","8","8","Aib"');
+    expect(alignment).toContain('"4ZGM","B","","No coordinates"');
+    expect(alignment).not.toContain('private-value');
+    const properties = (await download('properties', 'properties.csv')).toString();
+    expect(properties).toContain('"Average mass"');
+    expect(properties).toContain('"Computed"');
+    expect(properties).toContain('"Cited"');
+    const bib = (await download('bib', 'comparison.bib')).toString();
+    const ris = (await download('ris', 'comparison.ris')).toString();
+    const urls = [...ris.matchAll(/^UR  - (.+)$/gm)].map(m => m[1]);
+    expect(urls.length).toBeGreaterThan(2);
+    expect(new Set(urls).size).toBe(urls.length);
+    expect(bib.match(/@misc\{/g)?.length).toBe(urls.length);
+    expect(ris.match(/^ER  -/gm)?.length).toBe(urls.length);
+    for (const url of urls) expect(bib).toContain('url = {' + url + '}');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+  } finally {
+    await page.close();
+  }
+}, 60_000);
+
+it('prints four records with local positions, coverage, methods and numbered sources', async () => {
+  const page = await browser.newPage();
+  try {
+    await page.goto(base + '/compare?ids=glp-1,semaglutide,bpc-157,exenatide&site=r0026');
+    await page.evaluate(() => { window.print = () => { document.body.dataset.printed = 'yes'; }; });
+    await page.locator('[data-research="print"]').click();
+    await page.waitForSelector('body[data-printed="yes"]');
+    await page.emulateMedia({ media: 'print' });
+    const report = page.locator('#comparison-report');
+    expect(await report.isVisible()).toBe(true);
+    expect(await page.locator('#comparison').isVisible()).toBe(false);
+    expect(await report.locator('h3').count()).toBe(4);
+    expect(await report.locator('.report-sequence strong').count()).toBe(4);
+    expect(await report.locator('tbody tr').count()).toBe(13);
+    const content = await report.innerText();
+    expect(content).toContain('Reference residue 26');
+    expect(content).toContain('PDB residue 26');
+    expect(content).toContain('Methods and limitations');
+    expect(content).toContain('[1]');
+    expect(content).not.toContain('undefined');
+    const pdf = await page.pdf({ format: 'A4' });
+    expect(pdf.subarray(0, 4).toString()).toBe('%PDF');
+    await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
+    expect(await report.count()).toBe(0);
+  } finally {
+    await page.close();
+  }
+}, 30_000);
