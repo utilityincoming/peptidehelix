@@ -745,6 +745,9 @@ it('exports a selected site to actual figure, table and bibliography files', asy
     const svg = (await download('svg', 'comparison.svg')).toString();
     expect(svg).toContain('data-selected="r0008"');
     expect(svg).toContain('Figure 2.');
+    expect(svg).toContain('Cα underlines');
+    expect(svg).toContain('stroke-dasharray="4 3"');
+    expect(svg).toContain('10.1021/acs.jmedchem.5b00726');
     expect(svg).toContain('28/31 Cα · X-ray, 1.8 Å');
     expect(svg).toContain('Reference residue 8');
     expect(svg).toContain('No coordinates');
@@ -754,6 +757,7 @@ it('exports a selected site to actual figure, table and bibliography files', asy
     const manifest = JSON.parse(strFromU8(archive['manifest.json']));
     expect(manifest.comparison).toContain('site=r0008');
     expect(manifest.comparison).not.toContain('private-value');
+    expect(manifest.records[1].referenceCoverage).toContain('missing');
     expect(manifest.records[1].pdb.sha256).toMatch(/^[a-f0-9]{64}$/);
     expect(manifest.records[1].file).toBe('structures/4zgm-B.pdb');
     expect(strFromU8(archive[manifest.records[1].file])).toMatch(/^ATOM {2}/m);
@@ -771,6 +775,8 @@ it('exports a selected site to actual figure, table and bibliography files', asy
     expect(alignment).toContain('"semaglutide","2","r0008","1","8","8","Aib"');
     expect(alignment).toContain('"4ZGM","B","","No coordinates"');
     expect(alignment).not.toContain('private-value');
+    expect(alignment).toContain('primary_publication_year');
+    expect(alignment).toContain('https://doi.org/10.1021/acs.jmedchem.5b00726');
     expect(alignment).toContain('"0","28","31","partial","https://www.rcsb.org/structure/4ZGM"');
     const properties = (await download('properties', 'properties.csv')).toString();
     expect(properties).toContain('"Average mass"');
@@ -1015,3 +1021,43 @@ it('reserves the mobile timeline toolbar before its script arrives', async () =>
     expect(Math.abs(await height() - before)).toBeLessThan(2);
   } finally { resume(); await page.close(); }
 }, 20_000);
+
+it('filters the evidence map and follows record numbering to the correct PDB position', async () => {
+  const page = await browser.newPage({ viewport: { width: 375, height: 812 } });
+  try {
+    await page.goto(base + '/atlas/evidence');
+    await page.locator('[data-extent]').selectOption('partial');
+    await page.locator('[data-method-filter]').selectOption('xray');
+    expect(await page.locator('#semaglutide').isVisible()).toBe(true);
+    expect(await page.locator('#records article[data-coverage="complete"]:visible').count()).toBe(0);
+    expect(await page.locator('#semaglutide [data-ca=missing]').count()).toBe(3);
+    await page.locator('.evidence-tools button').click();
+    await page.locator('#bremelanotide summary').click();
+    const cells = page.locator('#bremelanotide .evidence-strip a');
+    await cells.first().focus();
+    await page.keyboard.press('ArrowRight');
+    expect(await page.locator('#bremelanotide a:focus').innerText()).toBe('5');
+    await cells.first().click();
+    await page.waitForSelector('#residue-4[aria-selected="true"]');
+    expect(await page.locator('[data-coordinate-note]').innerText()).toContain('PDB residue 1');
+  } finally { await page.close(); }
+}, 25_000);
+
+it('aligns evidence marks with selected residues and keeps records without PDB data separate', async () => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  try {
+    await page.goto(base + '/compare?ids=glp-1,semaglutide,bpc-157&site=r0008');
+    await page.waitForSelector('#site-inspector');
+    const row = page.locator('#alignment tr[data-row="semaglutide"]');
+    expect(await row.locator('[aria-pressed="true"] + [data-ca=missing]').count()).toBe(1);
+    expect(await page.locator('#alignment tr[data-row="bpc-157"] [data-ca]').count()).toBe(0);
+    await page.locator('#alignment [data-jump] select').selectOption('26');
+    expect(await row.locator('[aria-pressed="true"] + [data-ca=present]').count()).toBe(1);
+    await page.locator('#experimental-context summary').click();
+    const card = page.locator('[data-evidence-cards] article').nth(1);
+    expect(await card.innerText()).toContain('Published 2015');
+    expect(await card.innerText()).toContain('Lys26');
+    expect(await card.locator('a[href="https://www.rcsb.org/structure/4ZGM"]').count()).toBe(1);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+  } finally { await page.close(); }
+}, 25_000);

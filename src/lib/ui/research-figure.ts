@@ -36,6 +36,10 @@ export function researchFigure(data: Research) {
         const x = 284 + i * 46;
         if (cell.kind !== 'same' || cell.notes.length) draw('rect', { x: x - 5, y: top - 22, width: 44, height: 30, fill: '#dbf2ed' });
         text(x, top, cell.code, cell.code.length > 3 ? 12 : 16);
+        if (plate.pdb && cell.number !== null) {
+          draw('line', { x1: x - 2, x2: x + 35, y1: top + 6, y2: top + 6, stroke: teal,
+            'stroke-width': 2, 'stroke-dasharray': cell.pdbNumber === null ? '4 3' : 'none' });
+        }
         if (cell.notes.length) text(x + 28, top - 10, '◆', 9, teal);
       });
     });
@@ -56,13 +60,18 @@ export function researchFigure(data: Research) {
       y += size + 7;
     }
   }
-  for (const { plate, focus, facts } of data.rows) {
+  if (plates.some(p => p.pdb)) paragraph('Cα underlines · solid for present, dashed for missing. Gaps and records without PDB coordinates have no line.', 14);
+  for (const { plate, focus, facts, context } of data.rows) {
     const terminal = plate.data.modifications.filter(m => m.blocksNTerm || m.type === 'amidation');
     if (terminal.length) paragraph(plate.data.name + ' · ' + plate.facts.termini);
     if (plate.pdb) {
       const { id, chain, positions, length, method } = plate.pdb;
       paragraph(plate.data.name + ' · PDB ' + id + (chain ? ' chain ' + chain : '') + ' · ' +
         positions.length + '/' + length + ' Cα · ' + method + ' ' + data.cite(facts.structure));
+      if (context) {
+        paragraph(context.dates + ' ' + data.cite(context.record) + ' ' + data.cite(context.article) + ' · ' + context.ranges, 14);
+        if (plate.structureNote) paragraph(plate.structureNote, 14);
+      }
     } else paragraph(plate.data.name + ' · ' + plate.facts.structure);
     if (!focus) continue;
     const position = focus.number === null ? '' : focus.code + focus.number + ' · ';

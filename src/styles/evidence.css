@@ -1,0 +1,27 @@
+.evidence-tools:not([hidden]) { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 24px; padding-block: 16px; }
+.evidence-tools label { display: grid; gap: 6px; min-width: 0; }
+.evidence-tools select { max-width: 100%; }
+.evidence-tools, .evidence-list { font: 14px/1.5 var(--font-sans); }
+.evidence-list { margin-bottom: 6rem; }
+.evidence-list article:not([hidden]) { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,3fr); gap: 24px; border-top: 1px solid var(--rule-hair); padding: 20px 0; overflow-wrap: anywhere; }
+[data-sheet] .evidence-list h2 { margin: 0; padding: 0; border: 0; font: 22px/1.25 var(--font-serif); text-transform: none; letter-spacing: normal; }
+[data-sheet] .evidence-list h2::before, [data-sheet] .evidence-list h2::after { content: none; }
+[data-sheet] .evidence-list p { margin: 5px 0; max-width: none; font: inherit; }
+.evidence-list summary { cursor: pointer; padding-block: 6px; }
+.evidence-overview { display: block; width: 100%; height: 24px; color: var(--accent); }
+.evidence-strip { display: flex; gap: 2px; padding: 4px; overflow-x: auto; }
+.evidence-list .evidence-strip a { display: grid; place-items: center; flex: 1 0 36px; height: 36px; font: 13px var(--font-mono); border: 2px solid var(--ink); }
+.evidence-list .evidence-strip a[data-ca=missing] { background: transparent; border-style: dashed; }
+.evidence-strip a:is(:hover,:focus-visible) { outline: 2px solid var(--ink); outline-offset: 1px; }
+@media (max-width: 760px) {
+  .evidence-list article:not([hidden]) { grid-template-columns: minmax(0,1fr); gap: 8px; }
+}
+@media print {
+  .evidence-strip a { min-width: 0; flex-basis: 0; print-color-adjust: exact; }
+  .evidence-tools, .evidence-list label { display: none !important; }
+}
+
+#alignment [data-ca] { display: block; margin: 3px 2px; border-top: 3px solid var(--accent); }
+#alignment [data-ca=missing] { border-top: 3px dashed var(--muted); }
+#experimental-context article { min-width: 0; overflow-wrap: anywhere; padding: 12px 0; }
+#experimental-context article p { margin: 6px 0; font-size: 14px; }

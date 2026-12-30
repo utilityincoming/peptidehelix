@@ -1,4 +1,5 @@
 ---
+import '../../styles/evidence.css';
 import { pdbEvidence } from '../../lib/pdb-evidence';
 import StructureBadge from '../../components/StructureBadge.astro';
 import { hasWheel, structureProps } from '../../lib/structure';
@@ -131,7 +132,13 @@ const records = all.map(({id, data}): Plate => {
       <section class="work-panel lead-panel" aria-labelledby="align-h">
         <h2 id="align-h">Aligned sequences</h2>
         <p id="align-summary" class="note"></p>
+        <p class="note" id="ca-key">Cα coverage under each residue · solid line for present, dashed line for missing. Gaps and records without PDB coordinates have no line.</p>
         <div id="alignment"></div>
+        <details class="methods" id="experimental-context">
+          <summary>Experimental context and publication dates</summary>
+          <p class="note">Positions use each compound’s numbering. A recorded Cα does not confirm a side chain or modification. <a href="/atlas/evidence">Explore all structures</a></p>
+          <div class="comparison-grid" data-evidence-cards></div>
+        </details>
         <div id="changes"></div>
         <ResidueLegend />
         <details class="methods"><summary>How to read this alignment</summary>

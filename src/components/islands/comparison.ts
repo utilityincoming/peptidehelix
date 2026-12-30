@@ -1,4 +1,5 @@
 import './alignment';
+import { evidence } from '../../lib/ui/evidence';
 import { bindWorkspace } from './workspace';
 import { bindInspector } from './site-inspector';
 import { track } from './events';
@@ -27,6 +28,44 @@ if (initial !== null) writeSelection(selected);
 
 function template(id: string) {
   return (document.getElementById(id) as HTMLTemplateElement).content.cloneNode(true) as DocumentFragment;
+}
+
+function drawEvidence(plates: Plate[]) {
+  const anyPdb = plates.some(plate => plate.pdb);
+  root.querySelector<HTMLElement>('#ca-key')!.hidden = !anyPdb;
+  root.querySelector<HTMLElement>('#experimental-context')!.hidden = !anyPdb;
+  const cards = root.querySelector('[data-evidence-cards]')!;
+  cards.replaceChildren();
+  for (const plate of plates) {
+    const card = document.createElement('article');
+    const title = document.createElement('strong');
+    title.textContent = plate.data.name;
+    card.append(title);
+    cards.append(card);
+    const paragraph = (value: string) => {
+      const p = document.createElement('p');
+      p.textContent = value;
+      card.append(p);
+      return p;
+    };
+    const pdb = plate.pdb;
+    if (!pdb) {
+      paragraph(plate.facts.structure);
+      continue;
+    }
+    const info = evidence(pdb, plate.data.numbering.start);
+    paragraph(pdb.method);
+    paragraph(pdb.positions.length + '/' + pdb.length + ' Cα · ' + info.ranges);
+    if (plate.structureNote) paragraph(plate.structureNote);
+    const sources = paragraph(info.dates);
+    for (const ref of [info.record, info.article]) {
+      if (!ref) continue;
+      const link = document.createElement('a');
+      link.href = ref.url;
+      link.textContent = ref.label + (ref === info.record && pdb.chain ? ' chain ' + pdb.chain : '');
+      sources.append(' · ', link);
+    }
+  }
 }
 
 function drawAlignment(alignment: Alignment, plates: Plate[], site: string | null) {
@@ -85,9 +124,20 @@ function drawAlignment(alignment: Alignment, plates: Plate[], site: string | nul
       const ref = alignment.columns[i].label;
       const note = [row.name, ref ? 'Ref. ' + ref : 'Insertion', cell.residue ? label + cell.number : 'Gap',
         cell.kind, ...notes.map(m => m.description)].join(' · ');
-      button.title = note;
-      button.setAttribute('aria-label', note);
-      tr.insertCell().append(button);
+      const td = tr.insertCell();
+      td.append(button);
+      const pdb = plates[index].pdb;
+      let description = note;
+      if (pdb && cell.number !== null) {
+        const present = pdb.positions.includes(cell.number + pdb.offset);
+        const mark = document.createElement('span');
+        mark.dataset.ca = present ? 'present' : 'missing';
+        mark.setAttribute('aria-hidden', 'true');
+        td.append(mark);
+        description += present ? ' · Cα present' : ' · Cα missing';
+      }
+      button.title = description;
+      button.setAttribute('aria-label', description);
     });
   });
   const host = root.querySelector<HTMLElement>('#alignment')!;
@@ -178,6 +228,7 @@ function render(restore = false) {
   const members = plates.map(member);
   const alignment = alignFamily(members[0], members);
   models.append(...selected.map(id => template('model-' + id)));
+  drawEvidence(plates);
   drawAlignment(alignment, plates, site);
   drawValues(plates);
   root.querySelector('#source-coverage')!.replaceChildren(...selected.map(id => template('coverage-' + id)));
