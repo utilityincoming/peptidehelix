@@ -763,11 +763,11 @@ it('exports a selected site to actual figure, table and bibliography files', asy
     expect(properties).toContain('"Cited"');
     const bib = (await download('bib', 'comparison.bib')).toString();
     const ris = (await download('ris', 'comparison.ris')).toString();
-    const urls = [...ris.matchAll(/^UR  - (.+)$/gm)].map(m => m[1]);
+    const urls = [...ris.matchAll(/^UR {2}- (.+)$/gm)].map(m => m[1]);
     expect(urls.length).toBeGreaterThan(2);
     expect(new Set(urls).size).toBe(urls.length);
     expect(bib.match(/@misc\{/g)?.length).toBe(urls.length);
-    expect(ris.match(/^ER  -/gm)?.length).toBe(urls.length);
+    expect(ris.match(/^ER {2}-/gm)?.length).toBe(urls.length);
     for (const url of urls) expect(bib).toContain('url = {' + url + '}');
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
   } finally {

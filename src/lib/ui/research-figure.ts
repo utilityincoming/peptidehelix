@@ -67,7 +67,7 @@ export function researchFigure(data: Research) {
     paragraph(plate.data.name + ' · ' + position + ' · ' + focus.coverage + pdb);
     for (const m of focus.notes) paragraph(m.description + ' ' + data.cite(m.source));
   }
-  if (data.index >= 0) paragraph('Cα coverage describes the backbone only. A modification may be absent from the deposited structure.', 14);
+  if (data.index >= 0) paragraph('Cα coverage describes the backbone only. A modification may be absent from the PDB model.', 14);
   y += 22;
   text(36, y, 'Figure 2. Computed properties · Δ from the first row · independent scale for each property', 18, teal);
   y += 40;
