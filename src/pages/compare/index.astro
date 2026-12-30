@@ -13,6 +13,7 @@ import { claimsOf, tally } from '../../lib/coverage';
 import { numberReferences } from '../../lib/references';
 import { comparisons } from '../../lib/compare';
 import { structureFile, structureLabel, derive } from '../../lib/compound';
+import type { Plate } from '../../lib/ui/comparison-figure';
 import { NW_LABEL } from '../../lib/align';
 import { platePath, thumbnailAlt } from '../../lib/ui/thumbnail';
 import { gravy, isoelectricPoint, netChargeAtPH } from '../../lib/chem';
@@ -25,11 +26,17 @@ const list = abs('/compare') + '#pairs';
 const SOURCE = { uniprot: 'UniProt', pubchem: 'PubChem', drugbank: 'DrugBank', 'fda-label': 'FDA label', pdb: 'PDB', doi: 'DOI', pmid: 'PMID', other: 'Source' } as const;
 const link = (c: Citation) => ({ label: c.source === 'fda-label' ? 'FDA label' : `${SOURCE[c.source]} ${c.id}`, url: c.url });
 const families = new Map((await allFamilies()).map((f) => [f.id, f.data.title]));
-const records = all.map(({id, data}) => {
+const records = all.map(({id, data}): Plate => {
   const { name, sequence, numbering, modifications } = data;
   const d = derive(data);
   return {
-    slug: id, data: { name, sequence, numbering, modifications },
+    slug: id,
+    // The cited summaries below already carry the sources. Only send alignment inputs here.
+    data: {
+      name, sequence, numbering: { start: numbering.start },
+      modifications: modifications.map(({ position, type, description, residueLabel, blocksNTerm }) =>
+        ({ position, type, description, residueLabel, blocksNTerm })),
+    },
     parent: data.derivedFrom?.slug,
     values: [d.tokens.length, d.average, d.monoisotopic, netChargeAtPH(d.tokens, 7.4, d.charge), isoelectricPoint(d.tokens, d.charge), gravy(d.tokens)],
     source: data.sequenceCitation.url,
@@ -141,8 +148,8 @@ const records = all.map(({id, data}) => {
       <div class="border-t border-rule py-3 text-sm">
         <h3 class="font-semibold">{data.name}</h3>
         <p>{total.cited} of {total.claims} stated values cited</p>
-        <a href={`/compounds/${id}#refs-h`}>{refs.length} sources · {dois} {dois === 1 ? 'DOI' : 'DOIs'}</a>
-        <p><a href={`/compounds/${id}#gaps-h`}>Known gaps ({data.todos.length})</a></p>
+        <a href={`/compounds/${id}#refs-h`}>{refs.length} sources · {dois} {dois === 1 ? 'DOI' : 'DOIs'}<span class="sr-only"> for {data.name}</span></a>
+        <p><a href={`/compounds/${id}#gaps-h`}>Known gaps ({data.todos.length})<span class="sr-only"> for {data.name}</span></a></p>
       </div>
     </template>
     <template id={'model-' + id}>

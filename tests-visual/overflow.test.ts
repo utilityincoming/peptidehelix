@@ -422,6 +422,10 @@ it('carries the compare selection from compound pages into the matrix', async ()
     expect(differing + await matching.count()).toBe(13);
     expect(await page.locator('#source-coverage h3').allTextContents()).toEqual(['GLP-1 (7-37)', 'Exenatide']);
     expect(await page.locator('#source-coverage a[href$="#refs-h"]').count()).toBe(2);
+    const residues = page.locator('#models .model-sequence button');
+    expect(await residues.count()).toBe(70);
+    expect(await residues.first().getAttribute('data-position')).toBe('7');
+    expect(await residues.last().getAttribute('data-position')).toBe('39');
     expect(await matching.first().isVisible()).toBe(false);
     await page.locator('#matrix-same summary').click();
     expect(await matching.first().isVisible()).toBe(true);
@@ -435,6 +439,34 @@ it('carries the compare selection from compound pages into the matrix', async ()
     await page.close();
   }
 });
+
+it('keeps record sources and comparison links large enough for touch and keyboard access', async () => {
+  for (const width of [320, 390, 1280]) {
+    const page = await browser.newPage({ viewport: { width, height: 850 } });
+    try {
+      for (const [path, selector] of [
+        ['/compounds/semaglutide', '.specs dl a'],
+        ['/compare?ids=glp-1,semaglutide', '#source-coverage a'],
+      ]) {
+        await page.goto(base + path);
+        const links = page.locator(selector);
+        await links.first().waitFor();
+        const sizes = await links.evaluateAll((nodes: HTMLAnchorElement[]) => nodes.map(link => {
+          const { width, height } = link.getBoundingClientRect();
+          return Math.min(width, height);
+        }));
+        expect(sizes.length).toBeGreaterThanOrEqual(4);
+        expect(Math.min(...sizes), path + ' @ ' + width).toBeGreaterThanOrEqual(width <= 600 ? 44 : 32);
+        await links.first().focus();
+        await page.keyboard.press('Tab');
+        expect(await links.nth(1).evaluate((a: Element) => document.activeElement === a)).toBe(true);
+      }
+      expect(await page.getByRole('link', { name: /Known gaps .* for Semaglutide/ }).count()).toBe(1);
+    } finally {
+      await page.close();
+    }
+  }
+}, 60_000);
 
 it('downloads record citations and emits action names without sequence or URL fields', async () => {
   const page = await browser.newPage();

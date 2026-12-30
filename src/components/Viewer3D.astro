@@ -11,7 +11,9 @@ import { displayCode } from '../lib/ui/residue-class';
 interface Props { compound: Compound; slug: string; src: string; label: string; residues: number; compact?: boolean; manual?: boolean; poster?: string; posterAlt?: string }
 const { compound, slug, src, label, residues, compact = false, manual = false, poster, posterAlt = '' } = Astro.props;
 const offset = compound.structure.source === 'pdb' ? compound.structure.numberOffset ?? 0 : 0;
-const tokens = tokenize(compound.sequence);
+const start = compound.numbering.start;
+const codes = tokenize(compound.sequence).map((token, i) =>
+  compound.modifications.find(m => m.position === start + i && m.residueLabel)?.residueLabel ?? displayCode(token));
 ---
 <ph-viewer data-slug={slug} data-offset={offset} data-src={src} data-label={label} data-manual={manual || undefined} class="block">
   <div class="model-tools" hidden>
@@ -36,13 +38,8 @@ const tokens = tokenize(compound.sequence);
     </div>
   </div>
   <div class="model-inspect" hidden>
-    <div class="model-sequence" role="group" aria-label={`${compound.name} residue selector`}>
-      {tokens.map((token, i) => {
-        const n = i + compound.numbering.start;
-        const code = compound.modifications.find(m => m.position === n && m.residueLabel)?.residueLabel ?? displayCode(token);
-        return <button type="button" data-position={n} aria-pressed="false" title={`${code}${n}`}>{code}<small>{n}</small></button>;
-      })}
-    </div>
+    <div class="model-sequence" role="group" aria-label={`${compound.name} residue selector`}
+      data-start={start} data-codes={JSON.stringify(codes)}></div>
     <output class="model-note"></output>
   </div>
   <p data-role="hint" class="mt-2 text-xs text-muted">Drag to rotate, scroll or pinch to zoom. Select a residue or atom to inspect it.</p>

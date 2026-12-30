@@ -90,6 +90,23 @@ class PhViewer extends HTMLElement {
   };
 
   connectedCallback() {
+    // Compare holds a template per model. Build buttons only for viewers in the document.
+    const strip = this.querySelector<HTMLElement>('.model-sequence');
+    if (strip?.dataset.codes && !strip.childElementCount) {
+      const codes: string[] = JSON.parse(strip.dataset.codes);
+      const start = Number(strip.dataset.start);
+      strip.replaceChildren(...codes.map((code, i) => {
+        const button = document.createElement('button');
+        const number = document.createElement('small');
+        number.textContent = String(start + i);
+        button.type = 'button';
+        button.dataset.position = String(start + i);
+        button.setAttribute('aria-pressed', 'false');
+        button.title = code + (start + i);
+        button.append(code, number);
+        return button;
+      }));
+    }
     const btn = this.querySelector<HTMLButtonElement>('[data-role="load"]');
     btn?.addEventListener('click', () => this.start());
     for (const ev of ARM_EVENTS) window.addEventListener(ev, this.arm, { once: true, passive: true });
