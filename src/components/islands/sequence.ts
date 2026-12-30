@@ -1,4 +1,5 @@
 import { track as recordEvent } from './events';
+import { parseCompareIds, parseResidue } from '../../lib/query';
 import { selectedPosition, selectPosition } from './residue-selection';
 
 /** <ph-sequence>: copy button and residue readout for the sequence viewer. */
@@ -21,9 +22,31 @@ class PhSequence extends HTMLElement {
     const prompt = readout.dataset.prompt ??= readout.textContent ?? '';
     const byNumber = new Map(residues.map((el, i) => [Number(el.dataset.position), i]));
     let active = -1;
+    const params = new URLSearchParams(location.search);
+    const ids = parseCompareIds(params.get('ids'));
+    const slug = record.dataset.residueExplorer;
+    const returning = slug && ids.length >= 2 && ids.includes(slug) && ids.join(',') === params.get('ids');
+    const initial = parseResidue(params.get('residue'));
+    if (initial !== undefined && byNumber.has(initial)) selectPosition(record, initial);
+
+    function updateLinks(position?: number) {
+      if (!slug) return;
+      const url = new URL(location.href);
+      if (position === undefined) url.searchParams.delete('residue');
+      else url.searchParams.set('residue', String(position));
+      if (url.href !== location.href) history.replaceState(history.state, '', url);
+      if (!returning) return;
+      const back = new URLSearchParams({ ids: ids.join(',') });
+      if (position !== undefined) back.set('site', slug + ':' + position);
+      for (const link of record.querySelectorAll<HTMLAnchorElement>('.return-comparison')) {
+        link.hidden = false;
+        link.href = '/compare?' + back + '#align-h';
+      }
+    }
 
     const render = () => {
       const position = selectedPosition(record);
+      updateLinks(position);
       active = position === undefined ? -1 : byNumber.get(position) ?? -1;
       const current = residues[active];
       readout.textContent = current?.dataset.note ?? prompt;

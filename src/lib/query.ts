@@ -9,6 +9,11 @@ export function parseSite(input: string | null, columns: readonly { key: string 
   return input ? columns.findIndex(column => column.key === input) : -1;
 }
 
+/** Compound links use the row's own residue number, never the alignment index. */
+export function parseResidue(value: string | null): number | undefined {
+  return value && /^[1-9]\d{0,5}$/.test(value) ? Number(value) : undefined;
+}
+
 /** Search text: a single line, no control characters, at most MAX_QUERY characters. */
 export function parseQuery(input: unknown): string {
   if (typeof input !== 'string') return '';

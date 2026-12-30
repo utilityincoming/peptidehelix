@@ -90,7 +90,8 @@ function drawAlignment(alignment: Alignment, plates: Plate[], site: string | nul
   });
   const host = root.querySelector<HTMLElement>('#alignment')!;
   host.replaceChildren(fragment);
-  bindInspector(host, alignment, plates, site);
+  const differences = drawChanges(alignment, plates);
+  bindInspector(host, alignment, plates, site, differences);
 }
 
 // Long lists stay folded; the alignment above already marks every position.
@@ -98,7 +99,9 @@ const OPEN_CHANGES = 6;
 
 function drawChanges(alignment: Alignment, plates: Plate[]) {
   const [reference, ...others] = alignment.rows;
-  const changes = others.map((row, i) => alignmentChanges(reference, row, plates[0].data.modifications, plates[i + 1].data.modifications));
+  const columns = new Set<number>();
+  const changes = others.map((row, i) => alignmentChanges(reference, row, plates[0].data.modifications, plates[i + 1].data.modifications,
+    index => columns.add(index + 1)));
   const pair = others.length === 1;
   root.querySelector('#align-h')!.textContent = pair ? positionsText(changes[0]) : 'Aligned sequences';
   root.querySelector('#align-summary')!.textContent = others.map((row, i) =>
@@ -123,6 +126,7 @@ function drawChanges(alignment: Alignment, plates: Plate[]) {
     details.append(summary, list);
     return [details];
   }));
+  return [...columns].sort((a, b) => a - b);
 }
 
 function drawValues(plates: Plate[]) {
@@ -162,12 +166,11 @@ function render(restore = false) {
   if (results.hidden) return;
   const members = plates.map(member);
   const alignment = alignFamily(members[0], members);
+  models.append(...selected.map(id => template('model-' + id)));
   drawAlignment(alignment, plates, site);
-  drawChanges(alignment, plates);
   drawValues(plates);
   root.querySelector('#source-coverage')!.replaceChildren(...selected.map(id => template('coverage-' + id)));
   drawProperties(root.querySelector('#charts')!, plates);
-  models.append(...selected.map(id => template('model-' + id)));
   root.querySelector<HTMLElement>('#rotation')!.hidden = models.querySelectorAll('ph-viewer').length < 2;
   save.onclick = () => exportFigure(plates, alignment);
 }

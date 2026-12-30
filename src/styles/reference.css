@@ -367,6 +367,16 @@ g.residue-selected text:last-child { fill: var(--ink); font-weight: 700; }
 [data-sheet] #site-inspector :is(p, h4) { margin: 4px 0; font-size: 14px; line-height: 1.5; }
 [data-sheet] #site-inspector :is(h3, h4) { font-weight: 600; letter-spacing: normal; text-transform: none; }
 #site-inspector button { margin-left: auto; }
+.difference-guide:not([hidden]), .site-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; margin-top: 12px; font-size: 14px; }
+.difference-guide:not([hidden]) { justify-content: space-between; padding-block: 10px; border-block: 1px solid var(--rule-hair); }
+.difference-guide span { font-variant-numeric: tabular-nums; }
+.site-actions a, .return-comparison:not([hidden]) { display: inline-flex; align-items: center; min-height: 32px; font-size: 14px; }
+.return-comparison:not([hidden]) { margin-bottom: 8px; }
+@media (max-width: 560px) {
+  .difference-guide span { order: -1; width: 100%; }
+  .difference-guide button { flex: 1; min-height: 44px; white-space: normal; }
+}
+@media print { .difference-guide, .site-actions, .return-comparison { display: none !important; } }
 [data-sheet] #alignment .residue { min-width: 1.6rem; padding-inline: 1px; letter-spacing: 0; text-transform: none; }
 .change-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1px; margin-block: 16px; border: 1px solid var(--rule-hair); background: var(--rule-hair); }
 [data-sheet] .change-list li { padding: 10px 14px; background: var(--surface); font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
