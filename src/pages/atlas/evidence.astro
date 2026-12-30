@@ -31,7 +31,7 @@ const list = {
     <h1>Structural evidence explorer</h1>
     <p>{rows.length} compound records · {new Set(rows.map(r => r.pdb.id)).size} PDB entries · {rows.length - partial} complete · {partial} partial</p>
     <p>Each strip spans one reference sequence from left to right. Solid cells mark recorded Cα coordinates. Dashed cells mark missing coordinates. Full backbone coverage can still omit side chains or modifications.</p>
-    <p>Open a position to inspect it on the compound page. Select two to four records to compare aligned positions.</p>
+    <p>Expand experimental context to inspect individual positions. Select two to four records to compare aligned positions.</p>
   </header>
   <div class="evidence-tools" hidden>
     <label>Backbone coverage
@@ -55,15 +55,21 @@ const list = {
           <label hidden><input type="checkbox" value={id} data-compare={name} aria-label={'Compare ' + name} /> Compare</label>
         </div>
         <div>
-          <div class="evidence-strip" role="group" aria-label={name + ' reference positions'}>
-            {cells.map(({ position, present }) => {
-              const label = name + ' ' + position + (present ? ' · PDB position ' + (position + pdb.offset) : ' · Cα missing');
-              return <a href={'/compounds/' + id + '?residue=' + position + '#struct-h'} data-ca={present ? 'present' : 'missing'} aria-label={label} title={label}></a>;
-            })}
-          </div>
+          <svg class="evidence-overview" role="img" aria-label={name + ' · ' + ranges}
+            viewBox={'0 0 ' + cells.length * 10 + ' 12'} preserveAspectRatio="none">
+            {cells.map(({ present }, i) => <rect x={i * 10 + 1} y="1" width="8" height="10"
+              fill={present ? 'currentColor' : 'none'} stroke="currentColor" stroke-dasharray={present ? 'none' : '2 2'} />)}
+          </svg>
           <p>Reference positions · {ranges}</p>
           <details>
             <summary>Experimental context · {methods[pdb.group]}</summary>
+            <p>Inspect a reference position</p>
+            <div class="evidence-strip" role="group" aria-label={name + ' reference positions'}>
+            {cells.map(({ position, present }) => {
+              const label = name + ' ' + position + (present ? ' · PDB position ' + (position + pdb.offset) : ' · Cα missing');
+              return <a href={'/compounds/' + id + '?residue=' + position + '#struct-h'} data-ca={present ? 'present' : 'missing'} aria-label={label} title={label}>{position}</a>;
+            })}
+            </div>
             <p>{pdb.method}</p>
             {note && <p>{note}</p>}
             <p><a href={'/atlas/timeline#pdb-' + pdb.id}>{dates}</a>
