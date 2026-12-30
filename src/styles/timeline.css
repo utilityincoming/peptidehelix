@@ -1,5 +1,15 @@
 .timeline { color: var(--ink); margin-bottom: 48px; font: 14px/1.5 var(--font-sans); }
-.timeline-tools:not([hidden]), .timeline-key { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 24px; }
+/* Preserve the initial geometry while the controls become interactive. */
+/* Tailwind's important hidden reset is in base. Unlayered rules cannot override it. */
+@layer base {
+  @media screen and (scripting: enabled) {
+    .timeline .timeline-tools[hidden] { display: flex !important; visibility: hidden; }
+    .timeline [data-share-panel][hidden] { display: block !important; visibility: hidden; }
+    .timeline [data-bookmark][hidden] { display: inline-flex !important; visibility: hidden; }
+  }
+}
+.timeline-tools:not([hidden]), .timeline-key { display: flex; }
+.timeline-tools, .timeline-key { flex-wrap: wrap; align-items: end; gap: 12px 24px; }
 .timeline-tools { border-block: 1px solid var(--rule-hair); padding-block: 16px; }
 .timeline-tools label { display: grid; gap: 6px; min-width: 0; }
 .timeline-tools .control { min-height: 40px; max-width: 100%; }
@@ -21,7 +31,7 @@
 .timeline article + article { border-top: 1px solid var(--rule-hair); }
 .timeline [data-entry]:target, .timeline-year:target h2 { background: var(--color-accent-soft); }
 [data-sheet] .timeline-year h3 { margin: 0; font: 16px/1.5 var(--font-mono); letter-spacing: normal; text-transform: none; }
-.chain-entry { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; }
+.chain-entry:not([hidden]) { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; }
 .chain-entry a { font: 21px/1.3 var(--font-serif); overflow-wrap: anywhere; }
 .chain-entry span { color: var(--muted); }
 @media (max-width: 760px) {
@@ -31,4 +41,4 @@
   .timeline [data-entry] { padding: 10px 0 18px; }
   .year-index:not([hidden]) { grid-template-columns: repeat(auto-fit,minmax(54px,1fr)); }
 }
-@media print { .timeline-tools, .timeline nav { display: none !important; } }
+@media print { .timeline-tools, .timeline [data-share-panel], .timeline [data-bookmark], .timeline nav { display: none !important; } }

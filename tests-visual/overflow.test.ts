@@ -754,6 +754,7 @@ it('exports a selected site to actual figure, table and bibliography files', asy
     const manifest = JSON.parse(strFromU8(archive['manifest.json']));
     expect(manifest.comparison).toContain('site=r0008');
     expect(manifest.comparison).not.toContain('private-value');
+    expect(manifest.records[1].pdb.sha256).toMatch(/^[a-f0-9]{64}$/);
     expect(manifest.records[1].file).toBe('structures/4zgm-B.pdb');
     expect(strFromU8(archive[manifest.records[1].file])).toMatch(/^ATOM {2}/m);
     expect(strFromU8(archive['comparison.svg'])).toContain('data-selected="r0008"');
@@ -921,6 +922,7 @@ it('renders the release chronology and every compound link without JavaScript', 
     expect(dates.length).toBeGreaterThan(0);
     expect(dates).toEqual([...dates].sort());
     expect(await page.locator('.timeline-tools').isVisible()).toBe(false);
+    expect(await page.locator('.year-index b').count()).toBe(dates.length);
     expect(await page.locator('[data-entry] h3 a').count()).toBe(dates.length);
     const links = await page.locator('.chain-entry a').count();
     await page.goto(base + '/atlas');
@@ -969,3 +971,47 @@ it('round trips local bookmarks, a named selection, focused residue and filtered
     } finally { await guest.close(); }
   } finally { await page.close(); }
 }, 30_000);
+
+it('rejects stale coordinate files even when they still contain atom records', async () => {
+  const page = await browser.newPage();
+  try {
+    await page.route('**/structures/4zgm-B.pdb', (route: import('playwright-core').Route) =>
+      route.fulfill({ body: 'ATOM  ' }));
+    await page.goto(base + '/compare?ids=glp-1,semaglutide');
+    await page.locator('[data-research="zip"]').click();
+    await page.waitForSelector('#comparison [role=status]:has-text("Export unavailable")', { timeout: 8000 });
+  } finally { await page.close(); }
+}, 15_000);
+
+it('keeps shared structures scoped to the selected record until reset', async () => {
+  const page = await browser.newPage({ viewport: { width: 375, height: 820 } });
+  try {
+    await page.goto(base + '/atlas/timeline?ids=sermorelin');
+    await page.waitForSelector('.timeline-tools:visible');
+    expect(await page.locator('#pdb-7CZ5 .chain-entry:visible a').count()).toBe(1);
+    expect(await page.locator('#pdb-7CZ5 .chain-entry:visible a').getAttribute('href')).toContain('/sermorelin');
+    await page.locator('[data-reset]').click();
+    expect(await page.locator('#pdb-7CZ5 .chain-entry:visible a').count()).toBe(2);
+  } finally { await page.close(); }
+});
+
+it('reserves the mobile timeline toolbar before its script arrives', async () => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  let resume!: () => void;
+  const gate = new Promise<void>(resolve => { resume = resolve; });
+  try {
+    await page.route('**/*.js', async (route: import('playwright-core').Route) => {
+      await gate;
+      await route.continue();
+    });
+    await page.goto(base + '/atlas/timeline', { waitUntil: 'commit' });
+    await page.waitForSelector('.year-index a');
+    const height = () => page.evaluate(() => document.querySelector('.timeline-tools')!.getBoundingClientRect().height);
+    await page.evaluate(async () => { await document.fonts.ready; });
+    const before = await height();
+    resume();
+    await page.waitForSelector('.timeline-tools:visible');
+    expect(before).toBeGreaterThan(0);
+    expect(Math.abs(await height() - before)).toBeLessThan(2);
+  } finally { resume(); await page.close(); }
+}, 20_000);

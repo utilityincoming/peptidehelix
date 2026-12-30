@@ -13,7 +13,7 @@ const release = z.strictObject({
   }).nullable(),
 });
 
-export type TimelineMember = { slug: string; name: string; pdb: PdbEvidence };
+export type TimelineMember = { slug: string; name: string; pdb: PdbEvidence; doi?: string };
 
 export function timelineEntries(members: TimelineMember[], source: unknown = releases) {
   const rows = z.array(release).parse(source);
@@ -23,6 +23,11 @@ export function timelineEntries(members: TimelineMember[], source: unknown = rel
     seen.add(row.id);
     const matches = members.filter(m => m.pdb.id === row.id);
     if (!matches.length) throw new Error('No atlas record for PDB release: ' + row.id);
+    for (const { doi, slug } of matches) {
+      if (doi && doi.toLowerCase() !== row.publication?.doi.toLowerCase()) {
+        throw new Error(slug + ' · PDB ' + row.id + ' · check structure DOI ' + doi + ' against the primary paper');
+      }
+    }
     const pdb = matches[0].pdb;
     if (matches.some(m => m.pdb.group !== pdb.group)) throw new Error('Conflicting methods for ' + row.id);
     return { ...row, pdb, members: matches };

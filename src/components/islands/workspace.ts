@@ -52,6 +52,7 @@ export function bindWorkspace(catalog: Map<string, Plate>, selection: () => stri
     form.querySelector('button')!.disabled = !ids.length;
     const structures = ids.filter(id => catalog.get(id)?.pdb);
     timeline.hidden = !structures.length;
+    timeline.textContent = 'View selected PDB records on timeline (' + structures.length + ' of ' + ids.length + ')';
     timeline.href = '/atlas/timeline?ids=' + structures.join(',');
     saved.replaceChildren();
     groups.replaceChildren();
@@ -60,7 +61,9 @@ export function bindWorkspace(catalog: Map<string, Plate>, selection: () => stri
       const item = row(name, '/compounds/' + id);
       const active = ids.includes(id);
       const toggle = action(active ? 'Remove from comparison' : 'Add', name, () => {
+        const index = state.saved.indexOf(id);
         change(active ? ids.filter(s => s !== id) : [...ids, id]);
+        saved.children[index]?.querySelector('button')?.focus({ preventScroll: true });
         notice.textContent = name + (active ? ' removed from comparison.' : ' added to comparison.');
       });
       toggle.disabled = !active && ids.length >= MAX_COMPARE;

@@ -17,3 +17,8 @@ it('rejects malformed citation metadata while preserving an unlisted primary pap
   expect(() => timelineEntries([member], [{ ...entry, publication: { year: 2015, doi: '' } }])).toThrow();
   expect(timelineEntries([member], [{ ...entry, publication: null }])[0].publication).toBeNull();
 });
+
+it('identifies a conflicting structure citation by record and entry', () => {
+  expect(() => timelineEntries([{ ...member, doi: entry.publication!.doi }], [{ ...entry, publication: null }]))
+    .toThrow('semaglutide · PDB 4ZGM');
+});
