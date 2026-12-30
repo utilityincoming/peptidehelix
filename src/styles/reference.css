@@ -450,7 +450,7 @@ g.residue-selected text:last-child { fill: var(--ink); font-weight: 700; }
     display: block; color: #111; background: white; font: 10pt/1.45 Arial, sans-serif;
     overflow-wrap: anywhere; max-width: none; margin: 0;
   }
-  #comparison-report :is(h1,h2,h3) { break-after: avoid; line-height: 1.2; margin: 1em 0 .5em; }
+  #comparison-report :is(h1,h2,h3) { text-transform: none !important; letter-spacing: normal; break-after: avoid; line-height: 1.2; margin: 1em 0 .5em; }
   #comparison-report h1 { font-size: 20pt; }
   #comparison-report h2 { font-size: 15pt; border-bottom: 1pt solid; }
   #comparison-report h3 { font-size: 12pt; }

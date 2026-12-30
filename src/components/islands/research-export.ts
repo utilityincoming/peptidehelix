@@ -40,7 +40,7 @@ function printReport(data: Research) {
     add('p', plate.facts.structure + (pdb ? ' · chain ' + (pdb.chain ?? 'unspecified') + ' · ' + resolved + '/' +
       plate.values[0] + ' residues with Cα coordinates' : '') + ' ' + data.cite(facts.structure));
     if (plate.structureNote) add('p', plate.structureNote);
-    if (focus) add('p', (focus.number === null ? 'Gap' : focus.code + focus.number) + ' · ' + focus.coverage +
+    if (focus) add('p', (focus.number === null ? '' : focus.code + focus.number + ' · ') + focus.coverage +
       (focus.pdbNumber === null ? '' : ' · PDB residue ' + focus.pdbNumber));
     for (const [i, m] of plate.data.modifications.entries()) {
       const label = m.position === null ? 'Whole molecule' : (m.type === 'deletion' ? 'Parent ' : 'Position ') + m.position;

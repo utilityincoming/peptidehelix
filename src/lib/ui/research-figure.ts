@@ -60,11 +60,11 @@ export function researchFigure(data: Research) {
     const terminal = plate.data.modifications.filter(m => m.blocksNTerm || m.type === 'amidation');
     if (terminal.length) paragraph(plate.data.name + ' · ' + plate.facts.termini);
     if (!focus) continue;
-    const position = focus.number === null ? 'Gap' : focus.code + focus.number;
+    const position = focus.number === null ? '' : focus.code + focus.number + ' · ';
     const pdb = plate.pdb && focus.number !== null ? ' · PDB ' + plate.pdb.id +
       (plate.pdb.chain ? ' chain ' + plate.pdb.chain : '') +
       (focus.pdbNumber === null ? '' : ' residue ' + focus.pdbNumber) + ' ' + data.cite(facts.structure) : '';
-    paragraph(plate.data.name + ' · ' + position + ' · ' + focus.coverage + pdb);
+    paragraph(plate.data.name + ' · ' + position + focus.coverage + pdb);
     for (const m of focus.notes) paragraph(m.description + ' ' + data.cite(m.source));
   }
   if (data.index >= 0) paragraph('Cα coverage describes the backbone only. A modification may be absent from the PDB model.', 14);
