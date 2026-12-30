@@ -59,6 +59,11 @@ export function researchFigure(data: Research) {
   for (const { plate, focus, facts } of data.rows) {
     const terminal = plate.data.modifications.filter(m => m.blocksNTerm || m.type === 'amidation');
     if (terminal.length) paragraph(plate.data.name + ' · ' + plate.facts.termini);
+    if (plate.pdb) {
+      const { id, chain, positions, length, method } = plate.pdb;
+      paragraph(plate.data.name + ' · PDB ' + id + (chain ? ' chain ' + chain : '') + ' · ' +
+        positions.length + '/' + length + ' Cα · ' + method + ' ' + data.cite(facts.structure));
+    } else paragraph(plate.data.name + ' · ' + plate.facts.structure);
     if (!focus) continue;
     const position = focus.number === null ? '' : focus.code + focus.number + ' · ';
     const pdb = plate.pdb && focus.number !== null ? ' · PDB ' + plate.pdb.id +
@@ -67,7 +72,7 @@ export function researchFigure(data: Research) {
     paragraph(plate.data.name + ' · ' + position + focus.coverage + pdb);
     for (const m of focus.notes) paragraph(m.description + ' ' + data.cite(m.source));
   }
-  if (data.index >= 0) paragraph('Cα coverage describes the backbone only. A modification may be absent from the PDB model.', 14);
+  if (plates.some(p => p.pdb)) paragraph('Cα coverage describes the backbone only. A modification may be absent from the PDB model.', 14);
   y += 22;
   text(36, y, 'Figure 2. Computed properties · Δ from the first row · independent scale for each property', 18, teal);
   y += 40;

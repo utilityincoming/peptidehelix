@@ -11,6 +11,7 @@ import { allCompounds, allFamilies, familyMembers } from '../lib/compounds';
 import { datasetCoverage } from '../lib/dataset';
 import { tokenize } from '../lib/chem/parse';
 import { hasWheel } from '../lib/structure';
+import { pdbEvidence } from '../lib/pdb-evidence';
 import { facetsOf } from '../lib/facets';
 import { compoundListNode, datasetNode, DATASET_ID } from '../lib/seo/jsonld';
 import { abs } from '../lib/seo/site';
@@ -60,14 +61,15 @@ const listId = `${abs('/atlas')}#compounds`;
     <ul class="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {plates.map((c) => {
         const f = facetsOf(c);
+        const pdb = pdbEvidence(c.data, tokenize(c.data.sequence).length);
         return (
-          <li data-plate={c.id} data-family={f.family} data-length={f.length} data-receptor={f.receptor} data-structure={f.structure} data-chemistry={f.chemistry} data-search={f.search} class="list-none">
+          <li data-plate={c.id} data-family={f.family} data-length={f.length} data-receptor={f.receptor} data-method={pdb?.group} data-coverage={pdb?.coverage ?? 'unavailable'} data-structure={f.structure} data-chemistry={f.chemistry} data-search={f.search} class="list-none">
             <PlateCard c={c} familyTitle={title.get(c.data.family ?? '') ?? 'No family'} />
           </li>
         );
       })}
     </ul>
-    <p class="note">Backbone drawings share one scale.</p>
+    <p class="note">Backbone drawings share one scale. Complete Cα coverage means every listed residue has an alpha carbon in the selected PDB chain. Side chains and modifications may still be missing.</p>
   </ph-search>
 
   <section aria-labelledby="structures">

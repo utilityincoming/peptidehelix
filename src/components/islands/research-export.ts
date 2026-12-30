@@ -36,9 +36,10 @@ function printReport(data: Research) {
       sequence.append(token, ' ');
     }
     const pdb = plate.pdb;
-    const resolved = cells.filter(c => c.pdbNumber !== null).length;
+    const resolved = pdb?.positions.length;
     add('p', plate.facts.structure + (pdb ? ' · chain ' + (pdb.chain ?? 'unspecified') + ' · ' + resolved + '/' +
       plate.values[0] + ' residues with Cα coordinates' : '') + ' ' + data.cite(facts.structure));
+    if (pdb) add('p', pdb.method + ' · PDB numbering offset ' + pdb.offset + ' · ').append(link(pdb.url, pdb.url));
     if (plate.structureNote) add('p', plate.structureNote);
     if (focus) add('p', (focus.number === null ? '' : focus.code + focus.number + ' · ') + focus.coverage +
       (focus.pdbNumber === null ? '' : ' · PDB residue ' + focus.pdbNumber));

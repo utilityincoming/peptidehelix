@@ -1,5 +1,5 @@
 ---
-import { readFileSync } from 'node:fs';
+import { pdbEvidence } from '../../lib/pdb-evidence';
 import StructureBadge from '../../components/StructureBadge.astro';
 import { hasWheel, structureProps } from '../../lib/structure';
 import Base from '../../layouts/Base.astro';
@@ -27,19 +27,6 @@ const list = abs('/compare') + '#pairs';
 const SOURCE = { uniprot: 'UniProt', pubchem: 'PubChem', drugbank: 'DrugBank', 'fda-label': 'FDA label', pdb: 'PDB', doi: 'DOI', pmid: 'PMID', other: 'Source' } as const;
 const link = (c: Citation) => ({ label: c.source === 'fda-label' ? 'FDA label' : `${SOURCE[c.source]} ${c.id}`, url: c.url });
 const families = new Map((await allFamilies()).map((f) => [f.id, f.data.title]));
-// Use the single-chain files and numbering offsets used by the 3D viewer.
-function coordinateIndex(structure: (typeof all)[number]['data']['structure']): Plate['pdb'] {
-  if (structure.source !== 'pdb') return;
-  const positions = new Set<number>();
-  const file = readFileSync('public' + structureFile(structure), 'utf8');
-  for (const line of file.split('\n')) {
-    if (!/^(ATOM {2}|HETATM)/.test(line) || line.slice(12, 16).trim() !== 'CA') continue;
-    if (line[16] !== ' ' && line[16] !== 'A') continue;
-    positions.add(Number(line.slice(22, 26)));
-  }
-  return { id: structure.id, chain: structure.chain, offset: structure.numberOffset ?? 0, positions: [...positions] };
-}
-
 const records = all.map(({id, data}): Plate => {
   const { name, sequence, numbering, modifications } = data;
   const d = derive(data);
@@ -48,7 +35,7 @@ const records = all.map(({id, data}): Plate => {
     updated: data.lastUpdated,
     structureNote: data.structure.note,
     hasWheel: hasWheel(data, d.tokens.length),
-    pdb: coordinateIndex(data.structure),
+    pdb: pdbEvidence(data, d.tokens.length),
     modSources: modifications.map(m => link(m.citation)),
     data: {
       name, sequence, numbering: { start: numbering.start },

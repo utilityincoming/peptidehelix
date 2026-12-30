@@ -1,0 +1,32 @@
+---
+import type { PdbEvidence } from '../lib/pdb-evidence';
+import type { Citation } from '../lib/schema';
+interface Props { pdb: PdbEvidence; numbers: number[]; citation: Citation; note?: string }
+const { pdb, numbers, citation, note } = Astro.props;
+const offset = pdb.offset > 0 ? '+' + pdb.offset : String(pdb.offset);
+const publication = citation.source === 'doi' || citation.source === 'pmid';
+---
+<div class="coordinate-card" data-coordinates>
+  <div class="coordinate-head">
+    <h3>Backbone coverage</h3>
+    <span>{pdb.positions.length}/{pdb.length} Cα · {pdb.coverage}</span>
+  </div>
+  <p><a href={pdb.url}>PDB {pdb.id}</a>{pdb.chain && ' · chain ' + pdb.chain}
+    {' · '}{pdb.offset ? 'PDB numbering offset ' + offset : 'Same numbering'}
+    {publication && <>{' · '}<a href={citation.url}>{citation.source === 'doi' ? 'DOI' : 'PubMed'} {citation.id}</a></>}
+  </p>
+  <p>{pdb.method}</p>
+  <div class="coordinate-map" role="group" aria-label="Alpha carbon coverage by residue">
+    {numbers.map(position => {
+      const number = position + pdb.offset;
+      const present = pdb.positions.includes(number);
+      const label = 'Residue ' + position + (present ? ' · Cα at PDB residue ' + number : ' · no Cα coordinates');
+      return <button type="button" disabled data-pick data-position={position} data-present={String(present)}
+        aria-label={label} title={label} aria-pressed="false">{position}</button>;
+    })}
+  </div>
+  <p>Solid border · Cα present. Dashed border · Cα missing.</p>
+  <p data-coordinate-note aria-live="polite"></p>
+  <p>Coverage counts alpha carbons only. Side chains and modifications may be absent.</p>
+  {note && <p>{note}</p>}
+</div>
