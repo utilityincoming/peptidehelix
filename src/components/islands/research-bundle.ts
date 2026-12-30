@@ -1,22 +1,15 @@
 import { strToU8, zipSync } from 'fflate';
-import releases from '../../lib/pdb-releases.json';
 import { SITE_URL, DISCLAIMER } from '../../lib/seo/site';
 import { alignmentCsv, propertiesCsv, bibliographyText, type Research } from '../../lib/ui/research-data';
 import { figureFile } from '../../lib/ui/research-figure';
 
 export async function researchBundle(data: Research) {
   const files: Record<string, Uint8Array> = {};
-  const bibliography = new Map(data.bibliography.map(ref => [ref.url, ref]));
   const records = [];
-  for (const { plate } of data.rows) {
+  for (const { plate, context } of data.rows) {
     const { pdb, structurePath, slug } = plate;
-    const entry = releases.find(r => r.id === pdb?.id);
+    const entry = context?.entry;
     if (pdb && (!entry || !structurePath)) throw new Error('Missing PDB provenance for ' + slug);
-    if (pdb) bibliography.set(pdb.url, { label: 'PDB ' + pdb.id, url: pdb.url });
-    if (entry?.publication) {
-      const url = 'https://doi.org/' + entry.publication.doi;
-      bibliography.set(url, { label: 'DOI ' + entry.publication.doi, url });
-    }
     let file = null;
     if (structurePath) {
       const url = new URL(structurePath, location.origin);
@@ -39,19 +32,18 @@ export async function researchBundle(data: Research) {
     records.push({
       slug, name: plate.data.name, updated: plate.updated, url: SITE_URL + '/compounds/' + slug,
       structure: plate.facts.structure, note: plate.structureNote, file, source: plate.facts.sources.structure,
-      pdb: pdb ?? null, release: entry?.release ?? null, primaryPublication: entry?.publication ?? null,
+      referenceCoverage: context?.ranges ?? null, pdb: pdb ?? null, release: entry?.release ?? null, primaryPublication: entry?.publication ?? null,
     });
   }
-  const report = { ...data, bibliography: [...bibliography.values()] };
   files['manifest.json'] = strToU8(JSON.stringify({
     comparison: data.url, focus: data.focus, reference: records[0].slug, records,
     methodology: SITE_URL + '/methodology', scope: DISCLAIMER,
     notes: 'Coordinate files are viewer extracts. Cα coverage does not imply that modifications are resolved. Null publication fields indicate unavailable or inapplicable PDB metadata.',
   }, null, 2));
-  files['comparison.svg'] = new Uint8Array(await (await figureFile(report, false)).arrayBuffer());
+  files['comparison.svg'] = new Uint8Array(await (await figureFile(data, false)).arrayBuffer());
   files['alignment.csv'] = strToU8(alignmentCsv(data));
   files['properties.csv'] = strToU8(propertiesCsv(data));
-  files['references.bib'] = strToU8(bibliographyText(report, 'bib'));
-  files['references.ris'] = strToU8(bibliographyText(report, 'ris'));
+  files['references.bib'] = strToU8(bibliographyText(data, 'bib'));
+  files['references.ris'] = strToU8(bibliographyText(data, 'ris'));
   return new Blob([new Uint8Array(zipSync(files))], { type: 'application/zip' });
 }

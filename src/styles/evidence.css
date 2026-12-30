@@ -19,3 +19,8 @@
   .evidence-strip a { min-width: 0; flex-basis: 0; print-color-adjust: exact; }
   .evidence-tools, .evidence-list label { display: none !important; }
 }
+
+#alignment [data-ca] { display: block; margin: 3px 2px; border-top: 3px solid var(--accent); }
+#alignment [data-ca=missing] { border-top: 3px dashed var(--muted); }
+#experimental-context article { min-width: 0; overflow-wrap: anywhere; padding: 12px 0; }
+#experimental-context article p { margin: 6px 0; font-size: 14px; }

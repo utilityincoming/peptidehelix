@@ -1,3 +1,4 @@
+import { evidence } from './evidence';
 import type { Alignment } from '../align';
 import { parseSite } from '../query';
 import { SITE_URL } from '../seo/site';
@@ -18,6 +19,12 @@ export function researchData(plates: Plate[], alignment: Alignment, site: string
     const refs = [...Object.values(facts), ...(plate.modSources ?? [])];
     for (const ref of refs) if (ref && !sources.has(ref.url)) sources.set(ref.url, ref);
     const pdb = plate.pdb;
+    const context = pdb ? evidence(pdb, plate.data.numbering.start) : null;
+    if (context) {
+      for (const ref of [context.record, context.article]) {
+        if (ref && !sources.has(ref.url)) sources.set(ref.url, ref);
+      }
+    }
     const cells = row.cells.map((cell, j) => {
       const notes = plate.data.modifications.flatMap((m, k) => {
         const applies = m.type === 'deletion'
@@ -32,7 +39,7 @@ export function researchData(plates: Plate[], alignment: Alignment, site: string
         : resolved ? 'Cα present' : 'No coordinates';
       return { ...cell, code, notes, coverage, pdbNumber: resolved ? number : null, selected: index === j };
     });
-    return { plate, cells, method: row.method, focus: cells[index], facts };
+    return { plate, cells, context, method: row.method, focus: cells[index], facts };
   });
   const focus = selected ? selected.refNumber === null ? 'Insertion at column ' + (index + 1)
     : 'Reference residue ' + selected.refNumber : 'Full alignment';
@@ -55,14 +62,16 @@ export function alignmentCsv(data: Research) {
   return csv([
     ['compound','column','site','selected','reference_position','position','residue','relation','annotation',
       'structure','pdb','chain','pdb_position','coverage','sequence_source','annotation_sources','structure_source','comparison',
-      'pdb_method','pdb_offset','ca_present','sequence_length','ca_coverage','pdb_url'],
-    ...data.rows.flatMap(({ plate, cells, facts }) => cells.map((c, i) => [
+      'pdb_method','pdb_offset','ca_present','sequence_length','ca_coverage','pdb_url',
+      'pdb_release','primary_publication_year','primary_doi','structure_note'],
+    ...data.rows.flatMap(({ plate, cells, facts, context }) => cells.map((c, i) => [
       plate.slug, i + 1, data.columns[i].key, Number(c.selected), data.columns[i].refNumber, c.number,
       c.residue ? c.code : '', c.kind, c.notes.map(m => m.description).join(' | '), plate.facts.structure,
       plate.pdb?.id ?? '', plate.pdb?.chain ?? '', c.pdbNumber, c.coverage, facts.sequence.url,
       c.notes.map(m => m.source?.url).join(' | '), facts.structure?.url ?? '', data.url,
       plate.pdb?.method ?? '', plate.pdb?.offset ?? null, plate.pdb?.positions.length ?? null,
       plate.values[0], plate.pdb?.coverage ?? '', plate.pdb?.url ?? '',
+      context?.entry.release ?? '', context?.entry.publication?.year ?? '', context?.article?.url ?? '', plate.structureNote ?? '',
     ])),
   ]);
 }

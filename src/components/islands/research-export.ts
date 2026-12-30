@@ -24,7 +24,7 @@ function printReport(data: Research) {
   add('h1', 'PeptideHelix · Comparison report');
   add('p', '').append(link(data.url, data.url));
   add('h2', '1. ' + data.focus);
-  for (const { plate, focus, facts, cells, method } of data.rows) {
+  for (const { plate, focus, facts, cells, method, context } of data.rows) {
     add('h3', plate.data.name + ' · ' + plate.slug + ' · updated ' + plate.updated);
     add('p', 'Sequence ' + facts.sequence.label + ' ' + data.cite(facts.sequence) + ' · ' +
       (method === 'numbering' ? 'Record numbering' : 'Pairwise alignment'));
@@ -40,6 +40,10 @@ function printReport(data: Research) {
     add('p', plate.facts.structure + (pdb ? ' · chain ' + (pdb.chain ?? 'unspecified') + ' · ' + resolved + '/' +
       plate.values[0] + ' residues with Cα coordinates' : '') + ' ' + data.cite(facts.structure));
     if (pdb) add('p', pdb.method + ' · PDB numbering offset ' + pdb.offset + ' · ').append(link(pdb.url, pdb.url));
+    if (context) {
+      add('p', context.dates + ' ' + data.cite(context.record) + ' ' + data.cite(context.article));
+      add('p', 'Reference Cα coverage · ' + context.ranges);
+    }
     if (plate.structureNote) add('p', plate.structureNote);
     if (focus) add('p', (focus.number === null ? '' : focus.code + focus.number + ' · ') + focus.coverage +
       (focus.pdbNumber === null ? '' : ' · PDB residue ' + focus.pdbNumber));
