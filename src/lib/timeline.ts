@@ -1,0 +1,33 @@
+import { z } from 'zod';
+import releases from './pdb-releases.json';
+import type { PdbEvidence } from './pdb-evidence';
+
+// RCSB entry pages, checked 2026-12-29. Read "Released" and the primary citation's
+// journal year and DOI. Null means the entry lists "To be published".
+const release = z.strictObject({
+  id: z.string().regex(/^[0-9][A-Z0-9]{3}$/),
+  release: z.iso.date(),
+  publication: z.strictObject({
+    year: z.number().int().min(1900).max(new Date().getUTCFullYear()),
+    doi: z.string().regex(/^10\.\d{4,9}\/[^\s?#]+$/),
+  }).nullable(),
+});
+
+export type TimelineMember = { slug: string; name: string; pdb: PdbEvidence };
+
+export function timelineEntries(members: TimelineMember[], source: unknown = releases) {
+  const rows = z.array(release).parse(source);
+  const seen = new Set<string>();
+  const entries = rows.map(row => {
+    if (seen.has(row.id)) throw new Error('Duplicate PDB release: ' + row.id);
+    seen.add(row.id);
+    const matches = members.filter(m => m.pdb.id === row.id);
+    if (!matches.length) throw new Error('No atlas record for PDB release: ' + row.id);
+    const pdb = matches[0].pdb;
+    if (matches.some(m => m.pdb.group !== pdb.group)) throw new Error('Conflicting methods for ' + row.id);
+    return { ...row, pdb, members: matches };
+  });
+  const missing = members.filter(m => !seen.has(m.pdb.id));
+  if (missing.length) throw new Error('Missing PDB release: ' + missing.map(m => m.slug + '/' + m.pdb.id).join(', '));
+  return entries.sort((a, b) => a.release.localeCompare(b.release) || a.id.localeCompare(b.id));
+}

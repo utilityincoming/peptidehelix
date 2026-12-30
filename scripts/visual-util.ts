@@ -16,6 +16,7 @@ import { join, extname, normalize } from 'node:path';
 export const PAGES = [
   '/',
   '/atlas',
+  '/atlas/timeline',
   '/methodology',
   '/changelog',
   '/compare',

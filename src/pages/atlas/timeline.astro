@@ -1,0 +1,88 @@
+---
+import Base from '../../layouts/Base.astro';
+import { allCompounds } from '../../lib/compounds';
+import { tokenize } from '../../lib/chem/parse';
+import { methods, pdbEvidence } from '../../lib/pdb-evidence';
+import { timelineEntries } from '../../lib/timeline';
+import { abs } from '../../lib/seo/site';
+import '../../styles/timeline.css';
+
+const members = (await allCompounds()).flatMap(({ id, data }) => {
+  const pdb = pdbEvidence(data, tokenize(data.sequence).length);
+  return pdb ? [{ slug: id, name: data.name, pdb }] : [];
+});
+const entries = timelineEntries(members);
+const years = [...new Set(entries.map(entry => entry.release.slice(0, 4)))];
+const path = '/atlas/timeline';
+const listId = abs(path) + '#releases';
+const list = {
+  '@type': 'ItemList', '@id': listId, numberOfItems: entries.length,
+  itemListElement: entries.map(({ id, pdb }, i) => ({
+    '@type': 'ListItem', position: i + 1, name: 'PDB ' + id, url: pdb.url,
+  })),
+};
+const date = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZone: 'UTC' });
+const symbols = { nmr: '▲', xray: '◆', em: '■' };
+---
+<Base path={path} pageType="CollectionPage" mainEntityId={listId} jsonLd={[list]}
+  title="Structural evidence timeline | PeptideHelix"
+  description="Explore peptide structures by PDB release date, publication year and experimental method. Follow each entry to its chain, coordinate coverage and sources."
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Atlas', path: '/atlas' }, { name: 'Timeline', path }]}>
+  <header class="page-head">
+    <h1>Structural evidence timeline</h1>
+    <p>{entries.length} PDB entries · {members.length} atlas records · {years[0]}–{years.at(-1)}</p>
+    <p>Release dates mark when structures became public. Publication years come from the primary citations listed by RCSB PDB. A paper may precede or follow a release.</p>
+  </header>
+  <div class="timeline" data-timeline>
+    <div class="timeline-tools" hidden>
+      <label>Group by
+        <select class="control" data-axis>
+          <option value="release">PDB release year</option>
+          <option value="publication">Publication year</option>
+        </select>
+      </label>
+      <label>Experimental method
+        <select class="control" data-filter>
+          <option value="all">All methods</option>
+          {Object.entries(methods).map(([key, label]) =>
+            <option value={key}>{label} ({entries.filter(entry => entry.pdb.group === key).length})</option>)}
+        </select>
+      </label>
+      <button class="control" type="button" data-reset>Reset</button>
+      <span role="status"></span>
+    </div>
+    <div class="timeline-key">
+      {Object.entries(methods).map(([key, label]) => <span>
+        <b aria-hidden="true" data-technique={key}>{symbols[key as keyof typeof symbols]}</b> {label}
+      </span>)}
+    </div>
+    <nav class="year-index" aria-label="Jump to year" hidden></nav>
+    <p class="timeline-note">Each symbol represents one PDB entry in this atlas. A single structure can appear on several compound pages. Cα counts describe the selected chain, and do not establish that every modification is resolved.</p>
+    <div id="releases">
+      {years.map(year => <section class="timeline-year" id={'year-' + year}>
+        <h2>{year}</h2>
+        <div>
+          {entries.filter(e => e.release.startsWith(year)).map(({ id, release, publication, pdb, members: compounds }) =>
+            <article id={'pdb-' + id} data-entry data-release={year} data-publication={publication?.year ?? 'unlisted'} data-method={pdb.group} data-method-name={methods[pdb.group]}>
+              <div>
+                <h3><a href={pdb.url}>PDB {id}</a></h3>
+                <p>Released <time datetime={release}>{date.format(new Date(release))}</time></p>
+                <p><b data-technique={pdb.group} aria-hidden="true">{symbols[pdb.group]}</b> {methods[pdb.group]}</p>
+              </div>
+              <div>
+                {compounds.map(({ slug, name, pdb: chain }) => <div class="chain-entry">
+                  <a href={`/compounds/${slug}#struct-h`}>{name}</a>
+                  <span>{chain.chain && 'Chain ' + chain.chain + ' · '}{chain.positions.length}/{chain.length} Cα</span>
+                </div>)}
+                {publication ? <p>Primary paper · <time datetime={String(publication.year)}>{publication.year}</time>
+                  {' · '}<a href={'https://doi.org/' + publication.doi}>DOI {publication.doi}</a></p>
+                  : <p>Publication year and DOI unlisted in the PDB entry.</p>}
+              </div>
+            </article>)}
+        </div>
+      </section>)}
+    </div>
+    <p class="timeline-note">Release dates and primary citations were checked against the <a href="https://www.rcsb.org/">RCSB Protein Data Bank</a> on 29 December 2026. This timeline covers the structures selected for the <a href="/atlas#structures">compound atlas</a>.</p>
+  </div>
+</Base>
+<script>import '../../components/islands/timeline';</script>

@@ -15,7 +15,7 @@ const publication = citation.source === 'doi' || citation.source === 'pmid';
     {' · '}{pdb.offset ? 'PDB numbering offset ' + offset : 'Same numbering'}
     {publication && <>{' · '}<a href={citation.url}>{citation.source === 'doi' ? 'DOI' : 'PubMed'} {citation.id}</a></>}
   </p>
-  <p>{pdb.method}</p>
+  <p>{pdb.method} · <a href={`/atlas/timeline#pdb-${pdb.id}`}>View on timeline</a></p>
   <div class="coordinate-map" role="group" aria-label="Alpha carbon coverage by residue">
     {numbers.map(position => {
       const number = position + pdb.offset;

@@ -38,6 +38,8 @@ export async function indexableRoutes(): Promise<Route[]> {
     { path: '/learn', sources: ['src/pages/learn/index.astro', ...lessons.map(l => lessonFile(l.id))] },
     ...published(lessons).map(l => ({ path: `/learn/${l.id}`, sources: [lessonFile(l.id)] })),
     { path: '/atlas', sources: ['src/pages/atlas.astro', ...allData] },
+    { path: '/atlas/timeline', sources: ['src/pages/atlas/timeline.astro', 'src/lib/pdb-releases.json', 'src/lib/timeline.ts',
+      'src/lib/pdb-evidence.ts', ...allData] },
     ...all.map((c) => ({ path: `/compounds/${c.id}`, sources: compoundSources(c, all) })),
     ...families.map((f) => ({
       path: `/analogs/${f.id}`,
