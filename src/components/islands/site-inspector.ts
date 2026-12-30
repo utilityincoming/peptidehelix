@@ -55,6 +55,7 @@ function describe(plate: Plate, cell: Cell, reference: boolean, ids: string, par
     const label = 'PDB ' + pdb.id + (pdb.chain ? ' · chain ' + pdb.chain : '');
     const status = pdb.positions.includes(number) ? 'Cα at residue ' + number : 'no coordinates';
     card.append(line(label + ' · ' + status, sources.structure));
+    card.append(line(pdb.positions.length + '/' + pdb.length + ' Cα · ' + pdb.method));
   } else {
     card.append(line(plate.facts.structure, sources.structure));
   }

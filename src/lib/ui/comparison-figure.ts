@@ -1,3 +1,4 @@
+import type { PdbEvidence } from '../pdb-evidence';
 import type { Member } from '../align';
 
 export interface SourceLink { label: string; url: string }
@@ -21,7 +22,7 @@ export interface Plate extends Omit<Member, 'sharesNumbering'> {
   structureNote?: string;
   hasWheel?: boolean;
   modSources?: SourceLink[];
-  pdb?: { id: string; chain?: string; offset: number; positions: number[] };
+  pdb?: PdbEvidence;
 }
 
 export const metrics = ['Residues', 'Average mass (Da)', 'Monoisotopic mass (Da)', 'Charge at pH 7.4', 'pI', 'GRAVY'];

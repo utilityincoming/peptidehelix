@@ -44,11 +44,31 @@ class PhSequence extends HTMLElement {
       }
     }
 
+    const coverage = Array.from(record.querySelectorAll<HTMLButtonElement>('.coordinate-map button'));
+    const coverageNote = record.querySelector<HTMLElement>('[data-coordinate-note]');
+    const legend = 'Select a number to inspect a residue.';
+    coverage.forEach((button, i) => {
+      button.disabled = false;
+      button.addEventListener('keydown', event => {
+        const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: coverage.length - 1 }[event.key];
+        if (to === undefined) return;
+        event.preventDefault();
+        const next = coverage[Math.max(0, Math.min(coverage.length - 1, to))];
+        selectPosition(record, Number(next.dataset.position));
+        next.focus();
+      }, options);
+    });
+
     const render = () => {
       const position = selectedPosition(record);
       updateLinks(position);
       active = position === undefined ? -1 : byNumber.get(position) ?? -1;
       const current = residues[active];
+      coverage.forEach((button, i) => {
+        button.tabIndex = i === Math.max(0, active) ? 0 : -1;
+        button.setAttribute('aria-pressed', String(i === active));
+      });
+      if (coverageNote) coverageNote.textContent = coverage[active]?.title ?? legend;
       readout.textContent = current?.dataset.note ?? prompt;
       if (current) track.setAttribute('aria-activedescendant', current.id);
       else track.removeAttribute('aria-activedescendant');

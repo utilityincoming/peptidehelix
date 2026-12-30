@@ -54,12 +54,15 @@ function csv(rows: (string | number | null)[][]) {
 export function alignmentCsv(data: Research) {
   return csv([
     ['compound','column','site','selected','reference_position','position','residue','relation','annotation',
-      'structure','pdb','chain','pdb_position','coverage','sequence_source','annotation_sources','structure_source','comparison'],
+      'structure','pdb','chain','pdb_position','coverage','sequence_source','annotation_sources','structure_source','comparison',
+      'pdb_method','pdb_offset','ca_present','sequence_length','ca_coverage','pdb_url'],
     ...data.rows.flatMap(({ plate, cells, facts }) => cells.map((c, i) => [
       plate.slug, i + 1, data.columns[i].key, Number(c.selected), data.columns[i].refNumber, c.number,
       c.residue ? c.code : '', c.kind, c.notes.map(m => m.description).join(' | '), plate.facts.structure,
       plate.pdb?.id ?? '', plate.pdb?.chain ?? '', c.pdbNumber, c.coverage, facts.sequence.url,
       c.notes.map(m => m.source?.url).join(' | '), facts.structure?.url ?? '', data.url,
+      plate.pdb?.method ?? '', plate.pdb?.offset ?? null, plate.pdb?.positions.length ?? null,
+      plate.values[0], plate.pdb?.coverage ?? '', plate.pdb?.url ?? '',
     ])),
   ]);
 }

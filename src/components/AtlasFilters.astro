@@ -1,6 +1,7 @@
 ---
 import { allCompounds, allFamilies } from '../lib/compounds';
 import { LABEL, states, structureProps } from '../lib/structure';
+import { methods } from '../lib/pdb-evidence';
 import { targetValue } from '../lib/facets';
 const [compounds, families] = await Promise.all([allCompounds(), allFamilies()]);
 const targets = [...new Set(compounds.flatMap((c) => c.data.receptorProfile?.targets ?? []))].sort((a, b) => a.localeCompare(b));
@@ -11,6 +12,8 @@ const facets: [string, string, [string, string][]][] = [
   ['Structure', 'structure', [['all', 'All'], ['experimental', 'With PDB'], ['no-pdb', 'Without PDB'],
     ...states.filter(state => state !== 'experimental' && compounds.some(c => structureProps(c.data.structure).state === state))
       .map((state): [string, string] => [state, LABEL[state].split(' (')[0]])]],
+  ['PDB method', 'method', [['all', 'All'], ...Object.entries(methods)]],
+  ['Cα coverage', 'coverage', [['all', 'All'], ['complete', 'Complete Cα coverage'], ['partial', 'Partial Cα coverage'], ['unavailable', 'No PDB chain']]],
   ['Chemistry', 'chemistry', [['all', 'All'], ['amidated', 'C-terminal amide'], ['lipidated', 'Lipidated'], ['noncanonical', 'Non-canonical (D-AA / Aib)'], ['native', 'Native']]],
 ];
 ---
