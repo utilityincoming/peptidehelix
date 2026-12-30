@@ -20,6 +20,7 @@ export interface Plate extends Omit<Member, 'sharesNumbering'> {
   parent?: string;
   updated?: string;
   structureNote?: string;
+  structurePath?: string | null;
   hasWheel?: boolean;
   modSources?: SourceLink[];
   pdb?: PdbEvidence;

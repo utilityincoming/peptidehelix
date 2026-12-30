@@ -92,7 +92,11 @@ export async function exportResearch(format: string, plates: Plate[], alignment:
   }
   let blob: Blob;
   let filename = 'peptidehelix-comparison.';
-  if (format === 'svg' || format === 'png') {
+  if (format === 'zip') {
+    const { researchBundle } = await import('./research-bundle');
+    blob = await researchBundle(data);
+    filename = 'peptidehelix-research.zip';
+  } else if (format === 'svg' || format === 'png') {
     blob = await figureFile(data, format === 'png');
     filename += format;
   } else if (format === 'alignment' || format === 'properties') {
@@ -107,6 +111,6 @@ export async function exportResearch(format: string, plates: Plate[], alignment:
   anchor.download = filename;
   anchor.click();
   setTimeout(() => URL.revokeObjectURL(anchor.href), 10000);
-  track(format === 'svg' ? 'export_svg' : format === 'png' ? 'export_png' :
+  track(format === 'zip' ? 'export_workspace' : format === 'svg' ? 'export_svg' : format === 'png' ? 'export_png' :
     format === 'bib' ? 'export_bibtex' : format === 'ris' ? 'export_ris' : 'export_csv');
 }
