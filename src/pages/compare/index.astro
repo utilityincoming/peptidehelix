@@ -45,6 +45,8 @@ const records = all.map(({id, data}): Plate => {
   const d = derive(data);
   return {
     slug: id,
+    updated: data.lastUpdated,
+    structureNote: data.structure.note,
     hasWheel: hasWheel(data, d.tokens.length),
     pdb: coordinateIndex(data.structure),
     modSources: modifications.map(m => link(m.citation)),
@@ -95,10 +97,22 @@ const records = all.map(({id, data}): Plate => {
       </div>
       <div class="mt-4 flex flex-wrap items-center gap-3">
         <button id="copy-url" class="control">Copy link</button>
-        <button id="save-chart" class="control">Export SVG</button>
+        <button id="save-chart" class="control" data-research="svg">Export SVG</button>
+        <button class="control" data-research="png">High-resolution PNG</button>
+        <button class="control" data-research="print">Print report</button>
         <a href="/atlas" class="text-sm">Browse plates</a>
         <span role="status" class="text-sm text-muted"></span>
       </div>
+      <details class="methods mt-3">
+        <summary>Research data and citations</summary>
+        <p class="note">Exports use the current alignment and selected position. Property differences use the first peptide as reference. Sources are grouped by URL.</p>
+        <div class="mt-2 flex flex-wrap gap-2">
+          <button class="control" data-research="alignment">Alignment CSV</button>
+          <button class="control" data-research="properties">Properties CSV</button>
+          <button class="control" data-research="bib">BibTeX</button>
+          <button class="control" data-research="ris">RIS</button>
+        </div>
+      </details>
     </section>
     <div id="results" class="mt-4 space-y-4">
       <section class="work-panel lead-panel" aria-labelledby="align-h">

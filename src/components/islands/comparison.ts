@@ -7,14 +7,14 @@ import { readSelection, writeSelection } from '../../lib/compare-store';
 import { parseCompareIds } from '../../lib/query';
 import { alignmentChanges, positionsText } from '../../lib/ui/alignment-changes';
 import { drawMatrix, splitRows } from '../../lib/ui/comparison-matrix';
-import { drawProperties, exportFigure, type Plate } from '../../lib/ui/comparison-figure';
+import { drawProperties, type Plate } from '../../lib/ui/comparison-figure';
 
 const root = document.querySelector<HTMLElement>('#comparison')!;
 const catalog = new Map((JSON.parse(root.dataset.records!) as Plate[]).map(p => [p.slug, p]));
 const slots = Array.from(root.querySelectorAll('select'));
 const status = root.querySelector<HTMLElement>('[role=status]')!;
 const results = root.querySelector<HTMLElement>('#results')!;
-const save = root.querySelector<HTMLButtonElement>('#save-chart')!;
+const downloads = root.querySelectorAll<HTMLButtonElement>('[data-research]');
 const copy = root.querySelector<HTMLButtonElement>('#copy-url')!;
 const models = root.querySelector<HTMLElement>('#models')!;
 const initial = new URLSearchParams(location.search).get('ids');
@@ -160,7 +160,8 @@ function render(restore = false) {
   url.searchParams.set('ids', selected.join(','));
   history.replaceState(null, '', url);
   const plates = selected.map(id => catalog.get(id)!);
-  save.disabled = copy.disabled = results.hidden = plates.length < 2;
+  copy.disabled = results.hidden = plates.length < 2;
+  for (const button of downloads) button.disabled = results.hidden;
   status.textContent = plates.length === 1 ? 'One peptide is selected.' : results.hidden ? 'Select at least two peptides.' : '';
   models.replaceChildren();
   if (results.hidden) return;
@@ -172,7 +173,17 @@ function render(restore = false) {
   root.querySelector('#source-coverage')!.replaceChildren(...selected.map(id => template('coverage-' + id)));
   drawProperties(root.querySelector('#charts')!, plates);
   root.querySelector<HTMLElement>('#rotation')!.hidden = models.querySelectorAll('ph-viewer').length < 2;
-  save.onclick = () => exportFigure(plates, alignment);
+  for (const button of downloads) button.onclick = async () => {
+    const site = new URLSearchParams(location.search).get('site');
+    status.textContent = 'Preparing export…';
+    try {
+      const { exportResearch } = await import('./research-export');
+      await exportResearch(button.dataset.research!, plates, alignment, site);
+      status.textContent = button.dataset.research === 'print' ? '' : 'Download prepared.';
+    } catch {
+      status.textContent = 'Export unavailable. Try another format or reload the page.';
+    }
+  };
 }
 for (const slot of slots) slot.addEventListener('change', () => {
   track('compare_selection');
