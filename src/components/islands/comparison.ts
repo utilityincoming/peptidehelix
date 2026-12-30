@@ -1,4 +1,5 @@
 import './alignment';
+import { bindWorkspace } from './workspace';
 import { bindInspector } from './site-inspector';
 import { track } from './events';
 import { alignFamily, type Alignment, type Member } from '../../lib/align';
@@ -148,6 +149,12 @@ function member(plate: Plate): Member {
   return { slug: plate.slug, data: plate.data, sharesNumbering: !!current };
 }
 
+const refreshWorkspace = bindWorkspace(catalog, () => selected, ids => {
+  selected = ids;
+  writeSelection(selected);
+  render();
+});
+
 function render(restore = false) {
   slots.forEach((slot, index) => {
     slot.value = selected[index] ?? '';
@@ -160,7 +167,9 @@ function render(restore = false) {
   url.searchParams.set('ids', selected.join(','));
   history.replaceState(null, '', url);
   const plates = selected.map(id => catalog.get(id)!);
-  copy.disabled = results.hidden = plates.length < 2;
+  refreshWorkspace();
+  copy.disabled = !plates.length;
+  results.hidden = plates.length < 2;
   for (const button of downloads) button.disabled = results.hidden;
   status.textContent = plates.length === 1 ? 'One peptide is selected.' : results.hidden ? 'Select at least two peptides.' : '';
   models.replaceChildren();
@@ -193,7 +202,12 @@ for (const slot of slots) slot.addEventListener('change', () => {
 });
 copy.addEventListener('click', async () => {
   try {
-    await navigator.clipboard.writeText(location.href);
+    const link = new URL(location.pathname, location.origin);
+    link.searchParams.set('ids', selected.join(','));
+    const site = new URLSearchParams(location.search).get('site');
+    if (site) link.searchParams.set('site', site);
+    await navigator.clipboard.writeText(link.href);
+    track('workspace_share');
     status.textContent = 'Comparison link copied.';
   } catch {
     status.textContent = 'Copy the link from your address bar.';

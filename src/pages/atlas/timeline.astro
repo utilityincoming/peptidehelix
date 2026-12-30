@@ -49,7 +49,12 @@ const symbols = { nmr: '▲', xray: '◆', em: '■' };
         </select>
       </label>
       <button class="control" type="button" data-reset>Reset</button>
+      <a class="text-sm" href="/compare#workspace">Research workspace</a>
       <span role="status"></span>
+    </div>
+    <div data-share-panel hidden>
+      <button class="control" type="button" data-share>Copy timeline link</button>
+      <span class="text-sm" aria-live="polite"></span>
     </div>
     <div class="timeline-key">
       {Object.entries(methods).map(([key, label]) => <span>
@@ -72,6 +77,7 @@ const symbols = { nmr: '▲', xray: '◆', em: '■' };
               <div>
                 {compounds.map(({ slug, name, pdb: chain }) => <div class="chain-entry">
                   <a href={`/compounds/${slug}#struct-h`}>{name}</a>
+                  <button type="button" hidden class="control" data-bookmark={slug} aria-label={'Save ' + name}>Save</button>
                   <span>{chain.chain && 'Chain ' + chain.chain + ' · '}{chain.positions.length}/{chain.length} Cα</span>
                 </div>)}
                 {publication ? <p>Primary paper · <time datetime={String(publication.year)}>{publication.year}</time>
@@ -85,4 +91,7 @@ const symbols = { nmr: '▲', xray: '◆', em: '■' };
     <p class="timeline-note">Release dates and primary citations were checked against the <a href="https://www.rcsb.org/">RCSB Protein Data Bank</a> on 29 December 2026. This timeline covers the structures selected for the <a href="/atlas#structures">compound atlas</a>.</p>
   </div>
 </Base>
-<script>import '../../components/islands/timeline';</script>
+<script>
+  import '../../components/islands/bookmarks';
+  import '../../components/islands/timeline';
+</script>

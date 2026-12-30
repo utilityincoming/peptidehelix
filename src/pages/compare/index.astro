@@ -90,6 +90,28 @@ const records = all.map(({id, data}): Plate => {
         <a href="/atlas" class="text-sm">Browse plates</a>
         <span role="status" class="text-sm text-muted"></span>
       </div>
+      <details id="workspace" class="methods mt-3">
+        <summary>Research workspace <span data-count></span></summary>
+        <p class="note">Bookmarks and named collections stay in this browser. Shared links include the selection and focused position. Collection names stay private.</p>
+        <div class="mt-3 grid gap-5 sm:grid-cols-2">
+          <div class="min-w-0">
+            <h3>Saved records</h3>
+            <p class="note">Save records from a compound page or the <a href="/atlas/timeline">timeline</a>. Add up to four to the comparison above.</p>
+            <ul data-saved class="mt-2 space-y-2 text-sm"></ul>
+          </div>
+          <div class="min-w-0">
+            <h3>Collections</h3>
+            <p class="note">Save the current selection in order, including the focused position.</p>
+            <form class="mt-2 flex flex-wrap gap-2">
+              <input class="control min-w-0 max-w-full" aria-label="Collection name" maxlength="100" placeholder="Collection name" required />
+              <button class="control" type="submit">Save collection</button>
+            </form>
+            <ul data-collections class="mt-2 space-y-2 text-sm"></ul>
+          </div>
+        </div>
+        <p class="note mt-3" aria-live="polite" data-notice></p>
+        <a class="text-sm" data-timeline-link hidden>View selection on timeline</a>
+      </details>
       <details class="methods mt-3">
         <summary>Research data and citations</summary>
         <p class="note">Exports use the current alignment and selected position. Property differences use the first peptide as reference. Sources are grouped by URL.</p>
