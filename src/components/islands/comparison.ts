@@ -1,4 +1,5 @@
 import './alignment';
+import { bindInspector } from './site-inspector';
 import { track } from './events';
 import { alignFamily, type Alignment, type Member } from '../../lib/align';
 import { CLASS_INFO, displayCode, residueClass } from '../../lib/ui/residue-class';
@@ -26,7 +27,7 @@ function template(id: string) {
   return (document.getElementById(id) as HTMLTemplateElement).content.cloneNode(true) as DocumentFragment;
 }
 
-function drawAlignment(alignment: Alignment, plates: Plate[]) {
+function drawAlignment(alignment: Alignment, plates: Plate[], site: string | null) {
   const fragment = template('track-template');
   const table = fragment.querySelector('table')!;
   const jump = fragment.querySelector('select')!;
@@ -68,6 +69,7 @@ function drawAlignment(alignment: Alignment, plates: Plate[]) {
       const cls = special ? 'nonstandard' : residueClass(cell.residue ?? '');
       button.className = 'residue ' + CLASS_INFO[cls].text;
       button.tabIndex = -1;
+      button.setAttribute('aria-pressed', 'false');
       button.dataset.kind = cell.kind;
       if (cell.number !== null) button.dataset.position = String(cell.number);
       if (cls === 'nonstandard' && cell.residue) button.dataset.modified = '';
@@ -86,7 +88,9 @@ function drawAlignment(alignment: Alignment, plates: Plate[]) {
       tr.insertCell().append(button);
     });
   });
-  root.querySelector('#alignment')!.replaceChildren(fragment);
+  const host = root.querySelector<HTMLElement>('#alignment')!;
+  host.replaceChildren(fragment);
+  bindInspector(host, alignment, plates, site);
 }
 
 // Long lists stay folded; the alignment above already marks every position.
@@ -140,13 +144,15 @@ function member(plate: Plate): Member {
   return { slug: plate.slug, data: plate.data, sharesNumbering: !!current };
 }
 
-function render() {
+function render(restore = false) {
   slots.forEach((slot, index) => {
     slot.value = selected[index] ?? '';
     slot.disabled = index > selected.length;
     for (const option of slot.options) option.disabled = option.value !== slot.value && selected.includes(option.value);
   });
   const url = new URL(location.href);
+  const site = restore && initial === selected.join(',') ? url.searchParams.get('site') : null;
+  url.searchParams.delete('site');
   url.searchParams.set('ids', selected.join(','));
   history.replaceState(null, '', url);
   const plates = selected.map(id => catalog.get(id)!);
@@ -156,7 +162,7 @@ function render() {
   if (results.hidden) return;
   const members = plates.map(member);
   const alignment = alignFamily(members[0], members);
-  drawAlignment(alignment, plates);
+  drawAlignment(alignment, plates, site);
   drawChanges(alignment, plates);
   drawValues(plates);
   root.querySelector('#source-coverage')!.replaceChildren(...selected.map(id => template('coverage-' + id)));
@@ -180,7 +186,7 @@ copy.addEventListener('click', async () => {
   }
 });
 root.hidden = false;
-render();
+render(true);
 // With fewer than two peptides the cited list lands on the first screen. Placing it again draws it there directly,
 // so it does not jump up from the position it held while the page loaded.
 if (results.hidden) root.after(document.querySelector('#cited')!);

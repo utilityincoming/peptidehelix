@@ -89,23 +89,24 @@ export function setupModel(root: HTMLElement, viewer: InteractiveViewer, colorfu
       button.setAttribute('aria-pressed', String(active));
       if (active) inspector.querySelector('.model-sequence')!.scrollLeft = button.offsetLeft - inspector.clientWidth / 2;
     }
-    row?.querySelectorAll<HTMLElement>('[data-position]').forEach(token => {
-      token.classList.toggle('model-active', Number(token.dataset.position) === next);
-    });
     paint();
   }
 
   // Alignment gaps have no residue on that model, so clear its previous highlight.
   function linkColumn(next: number) {
     if (record) return selectPosition(record, next);
-    inspect(next);
     const cell = row?.querySelector(`[data-position="${next}"]`)?.closest('td');
     if (cell) row?.closest('table')?.dispatchEvent(new CustomEvent('inspect-column', { detail: cell.cellIndex }));
+    else inspect(next);
   }
-  row?.closest('table')?.addEventListener('inspect-column', event => {
-    const column = (event as CustomEvent<number>).detail;
-    const token = row.children[column]?.querySelector<HTMLElement>('[data-position]');
-    const next = token ? Number(token.dataset.position) : undefined;
+  const table = row?.closest('table');
+  function alignedPosition() {
+    const cell = row?.children[Number(table?.dataset.column)];
+    const token = cell?.querySelector<HTMLElement>('[data-position]');
+    return token ? Number(token.dataset.position) : undefined;
+  }
+  table?.addEventListener('inspect-column', () => {
+    const next = alignedPosition();
     if (next !== position) inspect(next);
   }, options);
   function select(event: Event) {
@@ -114,12 +115,7 @@ export function setupModel(root: HTMLElement, viewer: InteractiveViewer, colorfu
     if (token && Number(token.dataset.position) !== position) linkColumn(Number(token.dataset.position));
   }
   record?.addEventListener('residue-change', () => inspect(selectedPosition(record)), options);
-  for (const target of [inspector, row]) {
-    target?.addEventListener('click', select, options);
-    if (record) continue;
-    target?.addEventListener('focusin', select, options);
-    target?.addEventListener('pointerover', select, options);
-  }
+  inspector.addEventListener('click', select, options);
   viewer.setClickable({}, true, atom => {
     if (chain.has(atom.resi - offset)) linkColumn(atom.resi - offset);
   });
@@ -146,6 +142,7 @@ export function setupModel(root: HTMLElement, viewer: InteractiveViewer, colorfu
     viewer.setView(initial, true);
     viewer.zoomTo();
     if (record && position !== undefined) selectPosition(record);
+    else if (table) table.dispatchEvent(new CustomEvent('inspect-column', { detail: 0 }));
     else inspect();
   }, options);
   tools.querySelector('[data-png]')!.addEventListener('click', () => {
@@ -173,11 +170,10 @@ export function setupModel(root: HTMLElement, viewer: InteractiveViewer, colorfu
   }, options);
   const resize = new ResizeObserver(() => viewer.resize());
   resize.observe(stage);
-  inspect(record ? selectedPosition(record) : undefined);
+  inspect(record ? selectedPosition(record) : alignedPosition());
   return () => {
     events.abort();
     resize.disconnect();
     tools.hidden = inspector.hidden = true;
-    row?.querySelector('.model-active')?.classList.remove('model-active');
   };
 }

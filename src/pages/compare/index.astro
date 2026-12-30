@@ -1,4 +1,5 @@
 ---
+import { readFileSync } from 'node:fs';
 import StructureBadge from '../../components/StructureBadge.astro';
 import { structureProps } from '../../lib/structure';
 import Base from '../../layouts/Base.astro';
@@ -26,12 +27,26 @@ const list = abs('/compare') + '#pairs';
 const SOURCE = { uniprot: 'UniProt', pubchem: 'PubChem', drugbank: 'DrugBank', 'fda-label': 'FDA label', pdb: 'PDB', doi: 'DOI', pmid: 'PMID', other: 'Source' } as const;
 const link = (c: Citation) => ({ label: c.source === 'fda-label' ? 'FDA label' : `${SOURCE[c.source]} ${c.id}`, url: c.url });
 const families = new Map((await allFamilies()).map((f) => [f.id, f.data.title]));
+// Use the single-chain files and numbering offsets used by the 3D viewer.
+function coordinateIndex(structure: (typeof all)[number]['data']['structure']): Plate['pdb'] {
+  if (structure.source !== 'pdb') return;
+  const positions = new Set<number>();
+  const file = readFileSync('public' + structureFile(structure), 'utf8');
+  for (const line of file.split('\n')) {
+    if (!/^(ATOM {2}|HETATM)/.test(line) || line.slice(12, 16).trim() !== 'CA') continue;
+    if (line[16] !== ' ' && line[16] !== 'A') continue;
+    positions.add(Number(line.slice(22, 26)));
+  }
+  return { id: structure.id, chain: structure.chain, offset: structure.numberOffset ?? 0, positions: [...positions] };
+}
+
 const records = all.map(({id, data}): Plate => {
   const { name, sequence, numbering, modifications } = data;
   const d = derive(data);
   return {
     slug: id,
-    // The cited summaries below already carry the sources. Only send alignment inputs here.
+    pdb: coordinateIndex(data.structure),
+    modSources: modifications.map(m => link(m.citation)),
     data: {
       name, sequence, numbering: { start: numbering.start },
       modifications: modifications.map(({ position, type, description, residueLabel, blocksNTerm }) =>
@@ -135,8 +150,16 @@ const records = all.map(({id, data}): Plate => {
           <table class="msa"><thead><tr><th>Reference</th></tr></thead><tbody></tbody></table>
         </div>
       </div>
-      <p class="residue-note" aria-live="polite">Use arrow keys to inspect residues across rows.</p>
+      <p class="residue-note" aria-live="polite">Select a residue or use the arrow keys. Copy link includes the selected column.</p>
     </ph-alignment>
+    <section id="site-inspector" aria-labelledby="site-heading" hidden>
+      <div class="flex flex-wrap items-center gap-3">
+        <h3 id="site-heading" aria-live="polite"></h3>
+        <a href="#models">View structures</a>
+        <button type="button" class="control">Clear selection</button>
+      </div>
+      <div class="comparison-grid"></div>
+    </section>
   </template>
   {all.map(({id, data}) => {
     const src = structureFile(data.structure);

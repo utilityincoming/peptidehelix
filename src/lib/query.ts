@@ -4,6 +4,11 @@ export const MAX_QUERY = 100;
 export const MAX_COMPARE = 4;
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
+/** Accept only a key present in this exact alignment, including insertion columns. */
+export function parseSite(input: string | null, columns: readonly { key: string }[]): number {
+  return input ? columns.findIndex(column => column.key === input) : -1;
+}
+
 /** Search text: a single line, no control characters, at most MAX_QUERY characters. */
 export function parseQuery(input: unknown): string {
   if (typeof input !== 'string') return '';
