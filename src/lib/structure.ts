@@ -1,5 +1,8 @@
 import type { Compound } from './schema';
 
+export const WHEEL_MAX = 36;
+export const hasWheel = (c: Compound, length: number) => c.helix.relevant && length <= WHEEL_MAX;
+
 export type StructureState = 'experimental' | 'predicted' | 'sequence' | 'none';
 
 export const LABEL: Record<StructureState, string> = {

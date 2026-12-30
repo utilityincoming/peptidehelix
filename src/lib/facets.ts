@@ -1,3 +1,4 @@
+import { tokenize } from './chem/parse';
 import { structureProps } from './structure';
 import { classIds } from './classes';
 import { collectCitations } from './citations';
@@ -9,7 +10,9 @@ export const targetValue = (target: string) => target.toLowerCase().replace(/[^a
 
 /** The data attributes the atlas filters read from each card. */
 export function facetsOf({ data: c }: CompoundEntry) {
+  const length = tokenize(c.sequence).length;
   return {
+    length: length <= 10 ? 'short' : length <= 20 ? 'medium' : length <= 30 ? 'long' : 'over30',
     family: c.family ?? 'other',
     receptor: c.receptorProfile?.targets.map(targetValue).join(' ') ?? 'none',
     structure: structureProps(c.structure).state,

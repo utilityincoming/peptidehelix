@@ -9,6 +9,8 @@ import Base from '../layouts/Base.astro';
 import { classes } from '../lib/classes';
 import { allCompounds, allFamilies, familyMembers } from '../lib/compounds';
 import { datasetCoverage } from '../lib/dataset';
+import { tokenize } from '../lib/chem/parse';
+import { hasWheel } from '../lib/structure';
 import { facetsOf } from '../lib/facets';
 import { compoundListNode, datasetNode, DATASET_ID } from '../lib/seo/jsonld';
 import { abs } from '../lib/seo/site';
@@ -17,11 +19,13 @@ const [all, families, coverage] = await Promise.all([allCompounds(), allFamilies
 // The atlas in plate order.
 const plates = [...all].sort((a, b) => (a.data.plate ?? 999) - (b.data.plate ?? 999) || a.data.name.localeCompare(b.data.name));
 const title = new Map(families.map((f) => [f.id, f.data.title]));
+const models = all.filter(c => c.data.structure.source === 'pdb');
+const wheels = all.filter(c => hasWheel(c.data, tokenize(c.data.sequence).length));
 const listId = `${abs('/atlas')}#compounds`;
 ---
 <Base
   title="Compound atlas: sequences and structures | PeptideHelix"
-  description={`Filter ${all.length} peptides by family, receptor target, structure and chemistry. Every record cites the source of its sequence, formula and structure.`}
+  description={`Filter ${all.length} peptides by family, length, receptor or PDB model. Explore cited sequences, helical wheels and computed properties with links to primary sources.`}
   path="/atlas"
   pageType="CollectionPage"
   mainEntityId={DATASET_ID}
@@ -57,7 +61,7 @@ const listId = `${abs('/atlas')}#compounds`;
       {plates.map((c) => {
         const f = facetsOf(c);
         return (
-          <li data-plate={c.id} data-family={f.family} data-receptor={f.receptor} data-structure={f.structure} data-chemistry={f.chemistry} data-search={f.search} class="list-none">
+          <li data-plate={c.id} data-family={f.family} data-length={f.length} data-receptor={f.receptor} data-structure={f.structure} data-chemistry={f.chemistry} data-search={f.search} class="list-none">
             <PlateCard c={c} familyTitle={title.get(c.data.family ?? '') ?? 'No family'} />
           </li>
         );
@@ -65,6 +69,18 @@ const listId = `${abs('/atlas')}#compounds`;
     </ul>
     <p class="note">Backbone drawings share one scale.</p>
   </ph-search>
+
+  <section aria-labelledby="structures">
+    <h2 id="structures">Structures / Wheels</h2>
+    <p class="note">Open a PDB model to inspect the recorded chain, or a helical wheel to see a sequence projected at 100° per residue.</p>
+    <div class="index-strip">
+      <p>PDB models ({models.length})</p>
+      <ul>{models.map(({ id, data }) => data.structure.source === 'pdb' &&
+        <li><a href={`/compounds/${id}#struct-h`}>{data.name} <span class="font-mono">{data.structure.id}</span></a></li>)}</ul>
+      <p>Wheels ({wheels.length})</p>
+      <ul>{wheels.map(({ id, data }) => <li><a href={`/compounds/${id}#wheel-h`}>{data.name}</a></li>)}</ul>
+    </div>
+  </section>
 
   <nav class="index-strip" aria-label="Family pages">
     <p>Family pages</p>
