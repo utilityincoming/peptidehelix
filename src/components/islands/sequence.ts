@@ -24,7 +24,7 @@ class PhSequence extends HTMLElement {
     let active = -1;
     const params = new URLSearchParams(location.search);
     const ids = parseCompareIds(params.get('ids'));
-    const slug = record.dataset.compound;
+    const slug = record.dataset.residueExplorer;
     const returning = slug && ids.length >= 2 && ids.includes(slug) && ids.join(',') === params.get('ids');
     const initial = parseResidue(params.get('residue'));
     if (initial !== undefined && byNumber.has(initial)) selectPosition(record, initial);
