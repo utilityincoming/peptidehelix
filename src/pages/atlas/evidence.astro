@@ -1,0 +1,77 @@
+---
+import Base from '../../layouts/Base.astro';
+import CompareTray from '../../components/CompareTray.astro';
+import { allCompounds } from '../../lib/compounds';
+import { tokenize } from '../../lib/chem/parse';
+import { methods, pdbEvidence } from '../../lib/pdb-evidence';
+import { evidence } from '../../lib/ui/evidence';
+import { abs } from '../../lib/seo/site';
+import '../../styles/evidence.css';
+
+const rows = (await allCompounds()).flatMap(({ id, data }) => {
+  const pdb = pdbEvidence(data, tokenize(data.sequence).length);
+  if (!pdb) return [];
+  return [{ id, name: data.name, note: data.structure.note, pdb, ...evidence(pdb, data.numbering.start) }];
+}).sort((a, b) => a.name.localeCompare(b.name, 'en'));
+const partial = rows.filter(r => r.pdb.coverage === 'partial').length;
+const path = '/atlas/evidence';
+const listId = abs(path) + '#records';
+const list = {
+  '@type': 'ItemList', '@id': listId, numberOfItems: rows.length,
+  itemListElement: rows.map(({ id, name }, i) => ({
+    '@type': 'ListItem', position: i + 1, name, url: abs('/compounds/' + id),
+  })),
+};
+---
+<Base path={path} pageType="CollectionPage" mainEntityId={listId} jsonLd={[list]}
+  title="Structural evidence explorer | PeptideHelix"
+  description="Map peptide backbone coverage across PDB structures. Inspect missing coordinates, experimental methods and primary papers, then compare selected records."
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Atlas', path: '/atlas' }, { name: 'Evidence', path }]}>
+  <header class="page-head">
+    <h1>Structural evidence explorer</h1>
+    <p>{rows.length} compound records · {new Set(rows.map(r => r.pdb.id)).size} PDB entries · {rows.length - partial} complete · {partial} partial</p>
+    <p>Each strip spans one reference sequence from left to right. Solid cells mark recorded Cα coordinates. Dashed cells mark missing coordinates. Full backbone coverage can still omit side chains or modifications.</p>
+    <p>Open a position to inspect it on the compound page. Select two to four records to compare aligned positions.</p>
+  </header>
+  <div class="evidence-tools" hidden>
+    <label>Backbone coverage
+      <select class="control" data-extent><option value="">All records</option><option value="partial">Partial</option><option value="complete">Complete</option></select>
+    </label>
+    <label>Experimental method
+      <select class="control" data-method-filter><option value="">All methods</option>
+        {Object.entries(methods).map(([key, label]) => <option value={key}>{label}</option>)}
+      </select>
+    </label>
+    <button class="control" type="button">Reset</button>
+    <span role="status"></span>
+  </div>
+  <div id="records" class="evidence-list">
+    {rows.map(({ id, name, note, pdb, cells, ranges, dates, article }) =>
+      <article id={id} data-method={pdb.group} data-coverage={pdb.coverage}>
+        <div>
+          <h2><a href={'/compounds/' + id}>{name}</a></h2>
+          <p><a href={pdb.url}>PDB {pdb.id}</a>{pdb.chain && ' · Chain ' + pdb.chain}</p>
+          <p>{pdb.positions.length}/{pdb.length} Cα · {pdb.coverage}</p>
+          <label hidden><input type="checkbox" value={id} data-compare={name} aria-label={'Compare ' + name} /> Compare</label>
+        </div>
+        <div>
+          <div class="evidence-strip" role="group" aria-label={name + ' reference positions'}>
+            {cells.map(({ position, present }) => {
+              const label = name + ' ' + position + (present ? ' · PDB position ' + (position + pdb.offset) : ' · Cα missing');
+              return <a href={'/compounds/' + id + '?residue=' + position + '#struct-h'} data-ca={present ? 'present' : 'missing'} aria-label={label} title={label}></a>;
+            })}
+          </div>
+          <p>Reference positions · {ranges}</p>
+          <details>
+            <summary>Experimental context · {methods[pdb.group]}</summary>
+            <p>{pdb.method}</p>
+            {note && <p>{note}</p>}
+            <p><a href={'/atlas/timeline#pdb-' + pdb.id}>{dates}</a>
+              {article && <>{' · '}<a href={article.url}>{article.label}</a></>}</p>
+          </details>
+        </div>
+      </article>)}
+  </div>
+  <CompareTray />
+</Base>
+<script>import '../../components/islands/evidence';</script>
