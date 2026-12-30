@@ -52,7 +52,7 @@ const symbols = { nmr: '▲', xray: '◆', em: '■' };
       </label>
       <button class="control" type="button" data-reset>Reset</button>
       <a class="text-sm" href="/compare#workspace">Research workspace</a>
-      <span role="status"></span>
+      <span role="status">{entries.length} of {entries.length} PDB entries</span>
     </div>
     <div data-share-panel hidden>
       <button class="control" type="button" data-share>Copy timeline link</button>
@@ -63,7 +63,22 @@ const symbols = { nmr: '▲', xray: '◆', em: '■' };
         <b aria-hidden="true" data-technique={key}>{symbols[key as keyof typeof symbols]}</b> {label}
       </span>)}
     </div>
-    <nav class="year-index" aria-label="Jump to year" hidden></nav>
+    <nav class="year-index" aria-label="Jump to year">
+      {years.map(year => {
+        const records = entries.filter(e => e.release.startsWith(year));
+        const counts = new Map<string, number>();
+        for (const { pdb } of records) {
+          const label = methods[pdb.group];
+          counts.set(label, (counts.get(label) ?? 0) + 1);
+        }
+        const summary = [...counts].map(([label, n]) => n + ' ' + label).join(', ');
+        return <a href={'#year-' + year} title={summary} aria-label={year + ' · ' + summary}>
+          <span>{records.map(({ pdb }) =>
+            <b aria-hidden="true" data-technique={pdb.group}>{symbols[pdb.group]}</b>)}</span>
+          {year}
+        </a>;
+      })}
+    </nav>
     <p class="timeline-note">Each symbol represents one PDB entry in this atlas. A single structure can appear on several compound pages. Cα counts describe the selected chain, and do not establish that every modification is resolved.</p>
     <div id="releases">
       {years.map(year => <section class="timeline-year" id={'year-' + year}>

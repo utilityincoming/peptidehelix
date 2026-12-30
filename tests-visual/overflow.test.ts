@@ -922,6 +922,7 @@ it('renders the release chronology and every compound link without JavaScript', 
     expect(dates.length).toBeGreaterThan(0);
     expect(dates).toEqual([...dates].sort());
     expect(await page.locator('.timeline-tools').isVisible()).toBe(false);
+    expect(await page.locator('.year-index b').count()).toBe(dates.length);
     expect(await page.locator('[data-entry] h3 a').count()).toBe(dates.length);
     const links = await page.locator('.chain-entry a').count();
     await page.goto(base + '/atlas');

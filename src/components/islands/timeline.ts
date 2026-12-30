@@ -87,7 +87,7 @@ function render() {
     (ids.length ? ' · Workspace selection. Reset to see all.' : '');
 }
 
-root.querySelector<HTMLElement>('.timeline-tools')!.hidden = index.hidden = false;
+root.querySelector<HTMLElement>('.timeline-tools')!.hidden = false;
 function regroup() {
   message.textContent = '';
   history.replaceState(history.state, '', viewUrl());
@@ -101,4 +101,4 @@ root.querySelector('[data-reset]')!.addEventListener('click', () => {
   filter.value = 'all';
   regroup();
 });
-render();
+if (ids.length || axis.value !== 'release' || filter.value !== 'all') render();
