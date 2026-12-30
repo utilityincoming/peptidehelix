@@ -33,7 +33,7 @@ import { comparisonPath, comparisons, comparisonsFor } from '../../lib/compare';
 import HistoryBlock from '../../components/HistoryBlock.astro';
 import { trialsFor } from '../../lib/trials';
 import { DATA_LICENSE, SITE_NAME } from '../../lib/seo/site';
-import { numberReferences } from '../../lib/references';
+import { citationDownloads, numberReferences } from '../../lib/references';
 
 export async function getStaticPaths() {
   const all = await allCompounds();
@@ -219,8 +219,14 @@ const embedCode = `<iframe src="${embedUrl}" title="${c.name.replace(/"/g, '&quo
 
     <section aria-labelledby="refs-h">
       <h2 id="refs-h">References</h2>
-      <References refs={refs} />
       <p class="note">Cite this record: {c.name}{c.plate !== undefined && ` (${plateLabel(c.plate)})`}. {SITE_NAME}. {pageUrl}. <a href="/about#licence-h">{DATA_LICENSE.name}</a>.</p>
+      <div class="my-3 flex flex-wrap gap-2">
+        {citationDownloads(slug, c.name, pageUrl, refs).map(({ ext, label, value, mime }) => (
+          <a class="control" data-export={ext} download={`peptidehelix-${slug}.${ext}`}
+            href={`data:${mime};charset=utf-8,${encodeURIComponent(value)}`}>{label}</a>
+        ))}
+      </div>
+      <References refs={refs} />
     </section>
 
     <section aria-labelledby="embed-h" class="embed-section">

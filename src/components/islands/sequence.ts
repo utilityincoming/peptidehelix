@@ -1,3 +1,5 @@
+import { track as recordEvent } from './events';
+
 /** <ph-sequence>: copy button and residue readout for the sequence viewer. */
 class PhSequence extends HTMLElement {
   connectedCallback() {
@@ -18,6 +20,7 @@ class PhSequence extends HTMLElement {
       try {
         await navigator.clipboard.writeText(this.dataset.sequence!);
         copy.textContent = 'Copied';
+        recordEvent('sequence_copy');
       } catch {
         copy.textContent = 'Copy failed. Select the text';
       }
