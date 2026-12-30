@@ -744,6 +744,7 @@ it('exports a selected site to actual figure, table and bibliography files', asy
     const svg = (await download('svg', 'comparison.svg')).toString();
     expect(svg).toContain('data-selected="r0008"');
     expect(svg).toContain('Figure 2.');
+    expect(svg).toContain('28/31 Cα · X-ray, 1.8 Å');
     expect(svg).toContain('Reference residue 8');
     expect(svg).toContain('No coordinates');
     expect(svg).toContain('https://peptidehelix.com/compare?ids=');
@@ -757,6 +758,7 @@ it('exports a selected site to actual figure, table and bibliography files', asy
     expect(alignment).toContain('"semaglutide","2","r0008","1","8","8","Aib"');
     expect(alignment).toContain('"4ZGM","B","","No coordinates"');
     expect(alignment).not.toContain('private-value');
+    expect(alignment).toContain('"0","28","31","partial","https://www.rcsb.org/structure/4ZGM"');
     const properties = (await download('properties', 'properties.csv')).toString();
     expect(properties).toContain('"Average mass"');
     expect(properties).toContain('"Computed"');
@@ -792,6 +794,8 @@ it('prints four records with local positions, coverage, methods and numbered sou
     const content = await report.innerText();
     expect(content).toContain('Reference residue 26');
     expect(content).toContain('PDB residue 26');
+    expect(content).toContain('28/31 residues with Cα coordinates');
+    expect(content).toContain('https://www.rcsb.org/structure/4ZGM');
     expect(content).toContain('Methods and limitations');
     expect(content).toContain('[1]');
     expect(content).not.toContain('undefined');
@@ -803,3 +807,66 @@ it('prints four records with local positions, coverage, methods and numbered sou
     await page.close();
   }
 }, 30_000);
+
+it('filters PDB method and Cα coverage together without treating missing models as partial', async () => {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 850 } });
+  try {
+    await page.goto(base + '/atlas');
+    const atlas = page.locator('ph-search[data-atlas]');
+    const cards = atlas.locator('[data-plate][data-search]:visible');
+    const total = await cards.count();
+    const filter = (name: string) => atlas.locator('.atlas-filters').getByText(name, { exact: true }).click();
+    await filter('Partial Cα coverage');
+    const partial = await cards.count();
+    expect(partial).toBeGreaterThan(0);
+    await filter('X-ray diffraction');
+    expect(await atlas.locator('[data-plate="semaglutide"]').isVisible()).toBe(true);
+    expect(await cards.evaluateAll((items: HTMLElement[]) => items.every(item =>
+      item.dataset.method === 'xray' && item.dataset.coverage === 'partial'))).toBe(true);
+    await atlas.locator('[data-reset]').click();
+    await filter('Complete Cα coverage');
+    const complete = await cards.count();
+    expect(complete).toBeGreaterThan(0);
+    await filter('No PDB chain');
+    expect(await atlas.locator('[data-plate="bpc-157"]').isVisible()).toBe(true);
+    expect(complete + partial + await cards.count()).toBe(total);
+  } finally {
+    await page.close();
+  }
+});
+
+it('links coverage to the sequence, wheel and model using compound numbering', async () => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 850 } });
+  const requests: string[] = [];
+  page.on('request', (r: { url: () => string }) => {
+    if (r.url().includes('/structures/')) requests.push(r.url());
+  });
+  try {
+    await page.goto(base + '/compounds/semaglutide');
+    const map = page.locator('.coordinate-map');
+    const note = page.locator('[data-coordinate-note]');
+    expect(await map.locator('[data-present="true"]').count()).toBe(28);
+    expect(await map.locator('[data-present="false"]').count()).toBe(3);
+    await map.locator('[data-position="8"]').click();
+    expect(await note.innerText()).toContain('no Cα coordinates');
+    expect(await page.locator('#residue-8').getAttribute('aria-selected')).toBe('true');
+    await page.keyboard.press('ArrowRight');
+    await page.keyboard.press('ArrowRight');
+    expect(await page.locator('g.residue-selected').getAttribute('data-position')).toBe('10');
+    await page.locator('#residue-26').click();
+    expect(await map.locator('[aria-pressed="true"]').innerText()).toBe('26');
+    expect(requests).toEqual([]);
+    await page.locator('[data-role="load"]').click();
+    await page.waitForSelector('.viewer-host');
+    expect(await page.locator('.model-note').innerText()).toContain('PDB 26');
+    await page.locator('.model-sequence [data-position="34"]').click();
+    expect(await note.innerText()).toContain('PDB residue 34');
+    await page.goto(base + '/compounds/bremelanotide?residue=4');
+    await page.waitForSelector('.coordinate-map [aria-pressed="true"]');
+    expect(await note.innerText()).toBe('Residue 4 · Cα at PDB residue 1');
+    await page.goto(base + '/compounds/bpc-157');
+    expect(await map.count()).toBe(0);
+  } finally {
+    await page.close();
+  }
+}, 45_000);
