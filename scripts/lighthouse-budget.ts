@@ -26,6 +26,7 @@ interface Report {
   categories: Record<string, { score: number; auditRefs: { id: string; weight: number }[] }>;
   audits: Record<string, {
     score: number | null;
+    displayValue?: string;
     title: string;
     details?: { items?: { node?: { selector?: string; explanation?: string } }[] };
   }>;
@@ -68,6 +69,10 @@ async function main() {
           env: { ...process.env, NODE_OPTIONS: `${process.env.NODE_OPTIONS ?? ''} --disable-warning=DEP0169`.trim() },
         });
         const report = JSON.parse(readFileSync(join(OUT, name), 'utf8')) as Report;
+        if (report.categories.performance.score * 100 < BUDGET) {
+          const metrics = ['first-contentful-paint', 'largest-contentful-paint', 'total-blocking-time', 'cumulative-layout-shift', 'speed-index'];
+          console.log(path, run, metrics.map(key => key + ' ' + report.audits[key].displayValue).join(' · '));
+        }
         for (const issue of accessibilityIssues(report)) issues.add(issue);
         for (const [id, c] of Object.entries(report.categories)) (scores[id] ??= []).push(Math.round(c.score * 100));
       }

@@ -994,3 +994,24 @@ it('keeps shared structures scoped to the selected record until reset', async ()
     expect(await page.locator('#pdb-7CZ5 .chain-entry:visible a').count()).toBe(2);
   } finally { await page.close(); }
 });
+
+it('reserves the mobile timeline toolbar before its script arrives', async () => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  let resume!: () => void;
+  const gate = new Promise<void>(resolve => { resume = resolve; });
+  try {
+    await page.route('**/*.js', async (route: import('playwright-core').Route) => {
+      await gate;
+      await route.continue();
+    });
+    await page.goto(base + '/atlas/timeline', { waitUntil: 'commit' });
+    await page.waitForSelector('.year-index a');
+    const height = () => page.evaluate(() => document.querySelector('.timeline-tools')!.getBoundingClientRect().height);
+    await page.evaluate(async () => { await document.fonts.ready; });
+    const before = await height();
+    resume();
+    await page.waitForSelector('.timeline-tools:visible');
+    expect(before).toBeGreaterThan(0);
+    expect(Math.abs(await height() - before)).toBeLessThan(2);
+  } finally { resume(); await page.close(); }
+}, 20_000);

@@ -1,9 +1,12 @@
 .timeline { color: var(--ink); margin-bottom: 48px; font: 14px/1.5 var(--font-sans); }
 /* Preserve the initial geometry while the controls become interactive. */
-@media (scripting: enabled) {
-  .timeline .timeline-tools[hidden] { display: flex !important; visibility: hidden; }
-  .timeline [data-share-panel][hidden] { display: block !important; visibility: hidden; }
-  .timeline [data-bookmark][hidden] { display: inline-flex !important; visibility: hidden; }
+/* Tailwind's important hidden reset is in base. Unlayered rules cannot override it. */
+@layer base {
+  @media screen and (scripting: enabled) {
+    .timeline .timeline-tools[hidden] { display: flex !important; visibility: hidden; }
+    .timeline [data-share-panel][hidden] { display: block !important; visibility: hidden; }
+    .timeline [data-bookmark][hidden] { display: inline-flex !important; visibility: hidden; }
+  }
 }
 .timeline-tools:not([hidden]), .timeline-key { display: flex; }
 .timeline-tools, .timeline-key { flex-wrap: wrap; align-items: end; gap: 12px 24px; }
