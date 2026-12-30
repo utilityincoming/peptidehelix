@@ -1,5 +1,5 @@
 /**
- * Lighthouse budget: every category must score ≥ 95 on the key pages.
+ * Every category must score ≥ 95. The two interactive workbenches also need 100 for accessibility.
  *
  * Serves dist/ with scripts/serve-dist.mjs (vercel.json headers, gzip as on Vercel),
  * runs Lighthouse (mobile defaults) RUNS times per page and takes the median score per
@@ -18,8 +18,31 @@ const LIGHTHOUSE = 'lighthouse@12.8.2';
 const BUDGET = 95;
 const RUNS = 3;
 const PORT = 4398;
-const PAGES = ['/', '/atlas', '/compounds/semaglutide', '/analogs/glp-1', '/compare', '/compare/semaglutide-vs-glp-1', '/mass-check', '/learn', '/learn/05-reading-a-charge'];
+const WORKBENCHES = ['/compounds/semaglutide', '/compare'];
+const PAGES = [...WORKBENCHES, '/', '/atlas', '/analogs/glp-1', '/compare/semaglutide-vs-glp-1', '/mass-check', '/learn', '/learn/05-reading-a-charge'];
 const OUT = join(process.cwd(), 'lighthouse-reports');
+
+interface Report {
+  categories: Record<string, { score: number; auditRefs: { id: string; weight: number }[] }>;
+  audits: Record<string, {
+    score: number | null;
+    title: string;
+    details?: { items?: { node?: { selector?: string; explanation?: string } }[] };
+  }>;
+}
+
+function accessibilityIssues(report: Report) {
+  const issues: string[] = [];
+  for (const { id, weight } of report.categories.accessibility.auditRefs) {
+    const audit = report.audits[id];
+    if (!weight || audit.score === null || audit.score === 1) continue;
+    issues.push(`${id}: ${audit.title}`);
+    for (const { node } of audit.details?.items?.slice(0, 8) ?? []) {
+      if (node) issues.push(`  ${node.selector} — ${node.explanation ?? ''}`);
+    }
+  }
+  return issues;
+}
 
 const median = (xs: number[]) => [...xs].sort((a, b) => a - b)[Math.floor(xs.length / 2)];
 
@@ -35,6 +58,7 @@ async function main() {
     await checkPerformance(`http://localhost:${PORT}`);
     for (const path of PAGES) {
       const scores: Record<string, number[]> = {};
+      const issues = new Set<string>();
       for (let run = 1; run <= RUNS; run++) {
         const name = `${path === '/' ? 'home' : path.slice(1).replace(/\//g, '-')}-${run}.json`;
         execFileSync('npx', ['-y', LIGHTHOUSE, `http://localhost:${PORT}${path}`, '--quiet',
@@ -43,15 +67,20 @@ async function main() {
           // Lighthouse itself calls the deprecated url.parse(); silence only that warning (DEP0169).
           env: { ...process.env, NODE_OPTIONS: `${process.env.NODE_OPTIONS ?? ''} --disable-warning=DEP0169`.trim() },
         });
-        const report = JSON.parse(readFileSync(join(OUT, name), 'utf8')) as { categories: Record<string, { score: number }> };
+        const report = JSON.parse(readFileSync(join(OUT, name), 'utf8')) as Report;
+        for (const issue of accessibilityIssues(report)) issues.add(issue);
         for (const [id, c] of Object.entries(report.categories)) (scores[id] ??= []).push(Math.round(c.score * 100));
       }
       const line = Object.entries(scores).map(([id, xs]) => {
         const m = median(xs);
-        if (m < BUDGET) failures.push(`${path} ${id}: median ${m} (runs ${xs.join(', ')}) < ${BUDGET}`);
+        const minimum = id === 'accessibility' && WORKBENCHES.includes(path) ? 100 : BUDGET;
+        if (m < minimum) failures.push(`${path} ${id}: median ${m} (runs ${xs.join(', ')}) < ${minimum}`);
         return `${id} ${m} [${xs.join(' ')}]`;
       }).join(' · ');
       console.log(`${path.padEnd(24)} ${line}`);
+      for (const issue of issues) console.log(`${path} ${issue}`);
+      // Report both interactive surfaces before stopping on a regression.
+      if (path === WORKBENCHES.at(-1) && failures.length) break;
     }
   } finally {
     server.kill();
