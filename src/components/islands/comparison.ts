@@ -158,6 +158,7 @@ function render() {
   drawAlignment(alignment, plates);
   drawChanges(alignment, plates);
   drawValues(plates);
+  root.querySelector('#source-coverage')!.replaceChildren(...selected.map(id => template('coverage-' + id)));
   drawProperties(root.querySelector('#charts')!, plates);
   models.append(...selected.map(id => template('model-' + id)));
   root.querySelector<HTMLElement>('#rotation')!.hidden = models.querySelectorAll('ph-viewer').length < 2;

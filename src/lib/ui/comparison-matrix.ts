@@ -35,6 +35,7 @@ export function matrixRows(plates: Plate[]): MatrixRow[] {
     number('Monoisotopic mass', 2, 4, ' Da', true),
     number('Net charge at pH 7.4', 3, 2, ''),
     number('Isoelectric point (pI)', 4, 2, ''),
+    number('Hydropathy (GRAVY)', 5, 3, ''),
     text('Modifications', (p) => String(p.data.modifications.length)),
     text('Termini', (p) => p.facts.termini),
     text('Half-life', (p) => p.facts.halfLife ?? 'Not recorded', { source: (p) => p.facts.sources.halfLife }),

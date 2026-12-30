@@ -110,6 +110,12 @@ it('combines atlas filters with search and resets the full catalog', async () =>
     const atlas = page.locator('ph-search[data-atlas]');
     const results = atlas.locator('[data-search]:visible');
     const total = await results.count();
+    await atlas.getByText('31+ residues', { exact: true }).click();
+    await atlas.getByText('With PDB', { exact: true }).click();
+    expect(await results.count()).toBeGreaterThan(0);
+    expect(await results.evaluateAll((cards: HTMLElement[]) => cards.every(c =>
+      c.dataset.length === 'over30' && c.dataset.structure === 'experimental'))).toBe(true);
+    await atlas.getByRole('button', { name: 'Reset filters' }).click();
     await atlas.getByText('GHRH', { exact: true }).first().click();
     await atlas.getByText('No structure available', { exact: true }).first().click();
     await atlas.getByText('Non-canonical (D-AA / Aib)', { exact: true }).click();
@@ -413,7 +419,9 @@ it('carries the compare selection from compound pages into the matrix', async ()
     expect(await page.locator('#matrix tbody tr:has(td[data-differs])').count()).toBe(differing);
     expect(await page.locator('#matrix-h').textContent()).toBe(`${differing} values differ`);
     const matching = page.locator('#matrix-same tbody tr');
-    expect(differing + await matching.count()).toBe(12);
+    expect(differing + await matching.count()).toBe(13);
+    expect(await page.locator('#source-coverage h3').allTextContents()).toEqual(['GLP-1 (7-37)', 'Exenatide']);
+    expect(await page.locator('#source-coverage a[href$="#refs-h"]').count()).toBe(2);
     expect(await matching.first().isVisible()).toBe(false);
     await page.locator('#matrix-same summary').click();
     expect(await matching.first().isVisible()).toBe(true);

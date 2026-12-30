@@ -123,17 +123,19 @@ const embedCode = `<iframe src="${embedUrl}" title="${c.name.replace(/"/g, '&quo
     )}
     </div>
 
+    <div class="record-layout">
     <div class="record-key">
-      <QuickSpecs c={c} d={d} slug={slug} />
+      <QuickSpecs c={c} d={d} slug={slug} refs={refs} />
       {c.commerce && <CommercePanel k={c.commerce} />}
     </div>
 
     <nav aria-label="On this page" class="page-nav">
       <ul>
-        <li><a href="#why-h">Notes</a></li>
         <li><a href="#seq-h">Sequence</a></li>
         <li><a href="#props-h">Properties</a></li>
         <li><a href="#struct-h">Structure</a></li>
+        {showWheel && <li><a href="#wheel-h">Wheel</a></li>}
+        <li><a href="#why-h">Notes</a></li>
         <li><a href="#mods-h">Modifications</a></li>
         <li><a href="#related-h">Related</a></li>
         <li><a href="#gaps-h">Known gaps</a></li>
@@ -142,8 +144,6 @@ const embedCode = `<iframe src="${embedUrl}" title="${c.name.replace(/"/g, '&quo
     </nav>
 
     <div class="record-main">
-    <RecordNotes c={c} />
-
     <section aria-labelledby="seq-h">
       <h2 id="seq-h">Sequence <Cite n={numberOf(c.sequenceCitation)} /></h2>
       <SequenceViewer name={c.name} sequence={c.sequence} tokens={d.tokens} numbers={d.numbers} modifications={c.modifications} />
@@ -184,6 +184,8 @@ const embedCode = `<iframe src="${embedUrl}" title="${c.name.replace(/"/g, '&quo
         <LessonLink lesson="05" />
       </section>
     </div>
+
+    <RecordNotes c={c} />
 
     <section aria-labelledby="mods-h">
       <h2 id="mods-h">Modifications</h2>
@@ -230,6 +232,7 @@ const embedCode = `<iframe src="${embedUrl}" title="${c.name.replace(/"/g, '&quo
       <p><a href={`/embed/${slug}`}>Preview the embed</a></p>
     </section>
     <HistoryBlock changes={c.changes} id="record-history" />
+    </div>
     </div>
   </article>
   <CompareTray />
