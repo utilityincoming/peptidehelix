@@ -11,6 +11,7 @@ export async function researchBundle(data: Research) {
   for (const { plate } of data.rows) {
     const { pdb, structurePath, slug } = plate;
     const entry = releases.find(r => r.id === pdb?.id);
+    if (pdb && (!entry || !structurePath)) throw new Error('Missing PDB provenance for ' + slug);
     if (pdb) bibliography.set(pdb.url, { label: 'PDB ' + pdb.id, url: pdb.url });
     if (entry?.publication) {
       const url = 'https://doi.org/' + entry.publication.doi;
@@ -24,9 +25,15 @@ export async function researchBundle(data: Research) {
       if (!files[file]) {
         const response = await fetch(url);
         if (!response.ok) throw new Error('Missing structure file');
-        const content = await response.text();
-        if (!/^(ATOM {2}|HETATM)/m.test(content)) throw new Error('Missing coordinates');
-        files[file] = strToU8(content);
+        files[file] = new Uint8Array(await response.arrayBuffer());
+      }
+      if (pdb) {
+        // Bind the downloaded bytes to the exact extract used to compute Cα coverage.
+        const digest = await crypto.subtle.digest('SHA-256', new Uint8Array(files[file]));
+        const hex = Array.from(new Uint8Array(digest), n => n.toString(16).padStart(2, '0')).join('');
+        if (hex !== pdb.sha256) throw new Error('Coordinate mismatch for ' + slug);
+      } else if (!/^(ATOM {2}|HETATM)/m.test(new TextDecoder().decode(files[file]))) {
+        throw new Error('Missing coordinates');
       }
     }
     records.push({

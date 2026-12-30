@@ -9,7 +9,9 @@ import '../../styles/timeline.css';
 
 const members = (await allCompounds()).flatMap(({ id, data }) => {
   const pdb = pdbEvidence(data, tokenize(data.sequence).length);
-  return pdb ? [{ slug: id, name: data.name, pdb }] : [];
+  const ref = data.structure.source === 'pdb' ? data.structure.citation : undefined;
+  const doi = ref?.source === 'doi' ? ref.id : undefined;
+  return pdb ? [{ slug: id, name: data.name, pdb, doi }] : [];
 });
 const entries = timelineEntries(members);
 const years = [...new Set(entries.map(entry => entry.release.slice(0, 4)))];

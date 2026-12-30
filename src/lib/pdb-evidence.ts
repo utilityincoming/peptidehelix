@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { structureFile } from './compound';
 import type { Compound } from './schema';
@@ -19,6 +20,9 @@ function methodGroup(method: string): keyof typeof methods {
 export function pdbEvidence(c: Compound, length: number) {
   const s = c.structure;
   if (s.source !== 'pdb') return;
+  if (s.citation.source === 'pdb' && s.citation.id.toUpperCase() !== s.id.toUpperCase()) {
+    throw new Error(c.name + ' · PDB ' + s.id + ' cites ' + s.citation.id);
+  }
   const offset = s.numberOffset ?? 0;
   const start = c.numbering.start;
   const positions = new Set<number>();
@@ -35,6 +39,7 @@ export function pdbEvidence(c: Compound, length: number) {
   }
   if (!positions.size) throw new Error(`${c.name} · ${s.id} · no mapped Cα coordinates`);
   return {
+    sha256: createHash('sha256').update(file).digest('hex'),
     id: s.id, chain: s.chain, offset, positions: [...positions],
     method: s.method, group: methodGroup(s.method), length,
     coverage: positions.size === length ? 'complete' : 'partial',

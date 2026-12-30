@@ -754,6 +754,7 @@ it('exports a selected site to actual figure, table and bibliography files', asy
     const manifest = JSON.parse(strFromU8(archive['manifest.json']));
     expect(manifest.comparison).toContain('site=r0008');
     expect(manifest.comparison).not.toContain('private-value');
+    expect(manifest.records[1].pdb.sha256).toMatch(/^[a-f0-9]{64}$/);
     expect(manifest.records[1].file).toBe('structures/4zgm-B.pdb');
     expect(strFromU8(archive[manifest.records[1].file])).toMatch(/^ATOM {2}/m);
     expect(strFromU8(archive['comparison.svg'])).toContain('data-selected="r0008"');
@@ -969,3 +970,14 @@ it('round trips local bookmarks, a named selection, focused residue and filtered
     } finally { await guest.close(); }
   } finally { await page.close(); }
 }, 30_000);
+
+it('rejects stale coordinate files even when they still contain atom records', async () => {
+  const page = await browser.newPage();
+  try {
+    await page.route('**/structures/4zgm-B.pdb', (route: import('playwright-core').Route) =>
+      route.fulfill({ body: 'ATOM  ' }));
+    await page.goto(base + '/compare?ids=glp-1,semaglutide');
+    await page.locator('[data-research="zip"]').click();
+    await page.waitForSelector('#comparison [role=status]:has-text("Export unavailable")', { timeout: 8000 });
+  } finally { await page.close(); }
+}, 15_000);
