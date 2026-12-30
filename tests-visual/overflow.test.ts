@@ -596,3 +596,82 @@ it('carries a selection into the 2D fallback when WebGL is unavailable', async (
     await page.close();
   }
 });
+
+it('shares a cited comparison column and restores it on a narrow screen', async () => {
+  const page = await browser.newPage({ viewport: { width: 320, height: 850 } });
+  try {
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, 'clipboard', { value: {
+        writeText: async (value: string) => { document.body.dataset.copied = value; },
+      } });
+    });
+    await page.goto(base + '/compare?ids=glp-1,semaglutide');
+    const panel = page.locator('#site-inspector');
+    await page.locator('#alignment [data-jump] select').selectOption('26');
+    expect(await page.locator('#alignment [aria-pressed="true"]').count()).toBe(2);
+    expect(await panel.innerText()).toContain('Lysine');
+    expect(await panel.innerText()).toContain('C18 fatty diacid');
+    expect(await panel.innerText()).toContain('Cα at residue 26');
+    expect(await panel.locator('a[href*="pubchem.ncbi.nlm.nih.gov"]').count()).toBeGreaterThan(0);
+    await page.locator('#copy-url').click();
+    const copied = await page.locator('body').getAttribute('data-copied');
+    expect(new URL(copied).searchParams.get('site')).toBe('r0026');
+    await page.goto(copied);
+    await page.waitForSelector('#site-inspector');
+    expect(await panel.innerText()).toContain('Reference residue 26');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+    await page.locator('#alignment [data-jump] select').selectOption('8');
+    expect(await panel.innerText()).toContain('Aib8');
+    expect(await panel.innerText()).toContain('no coordinates');
+    await page.keyboard.press('ArrowRight');
+    expect(await panel.innerText()).toContain('Reference residue 9');
+    await page.keyboard.press('Escape');
+    expect(await panel.isVisible()).toBe(false);
+    expect(new URL(page.url()).searchParams.has('site')).toBe(false);
+  } finally {
+    await page.close();
+  }
+}, 30_000);
+
+it('preserves insertion columns and rejects stale or invalid sites', async () => {
+  const page = await browser.newPage();
+  try {
+    await page.goto(base + '/compare?ids=bpc-157,semaglutide&site=invalid');
+    await page.waitForSelector('#alignment table');
+    expect(new URL(page.url()).searchParams.has('site')).toBe(false);
+    await page.locator('#alignment [data-kind="insertion"]').first().focus();
+    const url = page.url();
+    expect(new URL(url).searchParams.get('site')).toMatch(/i\d+$/);
+    await page.goto(url);
+    await page.waitForSelector('#site-inspector');
+    expect(await page.locator('#site-inspector').innerText()).toContain('Alignment gap');
+    expect(await page.locator('#alignment [aria-pressed="true"]').count()).toBe(2);
+    await page.getByLabel('Peptide 3', { exact: true }).selectOption('glp-1');
+    expect(await page.locator('#site-inspector').isVisible()).toBe(false);
+    expect(new URL(page.url()).searchParams.has('site')).toBe(false);
+  } finally {
+    await page.close();
+  }
+});
+
+it('replays the shared column in two models and follows model picks and reset', async () => {
+  const page = await browser.newPage();
+  try {
+    await page.goto(base + '/compare?ids=glp-1,semaglutide&site=r0026');
+    for (const slug of ['glp-1', 'semaglutide']) {
+      const model = page.locator('#models ph-viewer[data-slug="' + slug + '"]');
+      await model.locator('[data-role="load"]').evaluate((button: HTMLButtonElement) => button.click());
+      await model.locator('.viewer-host').waitFor({ timeout: 15_000 });
+      expect(await model.locator('.model-note').innerText()).toContain('26 · PDB 26');
+    }
+    await page.locator('#models [data-slug="semaglutide"] [data-position="8"]').click();
+    expect(await page.locator('#site-heading').innerText()).toContain('Reference residue 8');
+    expect(await page.locator('#models [aria-pressed="true"][data-position="8"]').count()).toBe(2);
+    expect(await page.locator('#models [data-slug="semaglutide"] .model-note').innerText()).toContain('no coordinates');
+    await page.locator('#models [data-fit]').first().click();
+    expect(await page.locator('#comparison [aria-pressed="true"]').count()).toBe(0);
+    expect(await page.locator('#site-inspector').isVisible()).toBe(false);
+  } finally {
+    await page.close();
+  }
+}, 45_000);
