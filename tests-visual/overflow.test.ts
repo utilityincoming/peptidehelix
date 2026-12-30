@@ -675,3 +675,56 @@ it('replays the shared column in two models and follows model picks and reset', 
     await page.close();
   }
 }, 45_000);
+
+it('guides differences and returns from the wheel at the newly selected site', async () => {
+  const page = await browser.newPage({ viewport: { width: 320, height: 850 } });
+  try {
+    await page.goto(base + '/compare?ids=glp-1,semaglutide');
+    const next = page.locator('.difference-guide [data-next]');
+    const previous = page.locator('.difference-guide [data-previous]');
+    const actions = page.locator('#site-inspector .site-actions').last();
+    await next.click();
+    expect(await page.locator('#site-heading').innerText()).toContain('Reference residue 8');
+    expect(await actions.locator('[href$="#struct-h"]').count()).toBe(0);
+    await previous.click();
+    expect(await page.locator('#site-heading').innerText()).toContain('Reference residue 34');
+    await previous.click();
+    expect(await page.locator('#site-heading').innerText()).toContain('Reference residue 26');
+    expect(await actions.locator('[href$="#struct-h"]').count()).toBe(1);
+    expect(await actions.locator('[href$="#mods-h"]').count()).toBe(1);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+    await actions.locator('[href$="#wheel-h"]').click();
+    await page.waitForSelector('#residue-26.active');
+    expect(new URL(page.url()).hash).toBe('#wheel-h');
+    expect(await page.locator('g.residue-selected').getAttribute('data-position')).toBe('26');
+    expect(await page.locator('[aria-labelledby="mods-h"] tr.residue-selected').count()).toBe(1);
+    await page.locator('g[data-position="8"] text').first().click();
+    await page.locator('[aria-labelledby="wheel-h"] .return-comparison').click();
+    await page.waitForSelector('#site-inspector');
+    expect(new URL(page.url()).searchParams.get('site')).toBe('r0008');
+    expect(await page.locator('#alignment [aria-pressed="true"]').count()).toBe(2);
+  } finally {
+    await page.close();
+  }
+}, 35_000);
+
+it('round trips an insertion without assigning a residue to a gap', async () => {
+  const page = await browser.newPage();
+  try {
+    await page.goto(base + '/compare?ids=bpc-157,semaglutide');
+    await page.locator('#alignment [data-kind="insertion"]').first().focus();
+    const key = new URL(page.url()).searchParams.get('site');
+    expect(key).toMatch(/i\d+$/);
+    expect(await page.locator('#site-inspector .site-actions').count()).toBe(1);
+    await page.locator('#site-inspector .site-actions [href$="#seq-h"]').click();
+    await page.locator('[aria-labelledby="seq-h"] .return-comparison').click();
+    await page.waitForSelector('#site-inspector');
+    expect(new URL(page.url()).searchParams.get('site')).toBe(key);
+    await page.goto(base + '/compounds/bpc-157?residue=999&ids=other');
+    await page.waitForSelector('[data-track][role="listbox"]');
+    expect(await page.locator('[data-selected-position], .return-comparison:visible').count()).toBe(0);
+    expect(new URL(page.url()).searchParams.has('residue')).toBe(false);
+  } finally {
+    await page.close();
+  }
+}, 35_000);
