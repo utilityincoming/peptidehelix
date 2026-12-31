@@ -15,6 +15,6 @@ it('exports one record per DOI with both related structures and ordered authors'
   const paper = literature().find(p => p.ids.includes('8E3X'))!;
   const papers = [paper, { ...paper, doi: paper.doi.toUpperCase() }];
   expect(bibliography(papers, 'bib').match(/@article/g)).toHaveLength(1);
-  expect(bibliography(papers, 'ris').match(/AU  - /g)).toHaveLength(paper.authors.length);
+  expect(bibliography(papers, 'ris').match(/AU {2}- /g)).toHaveLength(paper.authors.length);
   expect(bibliography(papers, 'csv')).toContain('"8E3X; 8E3Z"');
 });

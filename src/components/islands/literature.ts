@@ -33,12 +33,26 @@ function readSaved() {
 }
 
 let saved = readSaved();
-const collections = () => new Set(readWorkspace(catalog).collections.flatMap(c => c.ids));
-let linked = collections();
+function collections() {
+  const groups = readWorkspace(catalog).collections;
+  const previous = scope.selectedOptions[0]?.dataset.name;
+  scope.querySelectorAll('option[data-name]').forEach(option => option.remove());
+  groups.forEach(({ name }, index) => {
+    const option = new Option('Collection · ' + name, 'group-' + index);
+    option.dataset.name = name;
+    scope.add(option);
+    if (name === previous) option.selected = true;
+  });
+  return groups;
+}
+let groups = collections();
 
 function refresh() {
   const terms = parseQuery(search.value).toLowerCase().replace(/^https?:\/\/doi\.org\//, '')
     .replace(/^(doi|pmid|pdb)\s*:?\s*/, '').split(' ');
+  const group = scope.selectedOptions[0]?.dataset.name;
+  const byCollection = group !== undefined || scope.value === 'collections';
+  const linked = new Set(groups.filter(c => group === undefined || c.name === group).flatMap(c => c.ids));
   let visible = 0;
   let selected = 0;
   for (const { node, ids, text, paper, save, box } of rows) {
@@ -46,7 +60,7 @@ function refresh() {
     save.setAttribute('aria-pressed', String(active));
     save.textContent = active ? 'Saved' : 'Save paper';
     node.hidden = (scope.value === 'saved' && !active) || (scope.value === 'shared' && ids.length < 2)
-      || (scope.value === 'collections' && !ids.some(id => linked.has(id)))
+      || (byCollection && !ids.some(id => linked.has(id)))
       || !terms.every(term => text.includes(term));
     if (!node.hidden) visible++;
     if (box.checked) selected++;
@@ -54,7 +68,9 @@ function refresh() {
   select.disabled = !visible;
   clear.disabled = download.disabled = !selected;
   count.textContent = visible + ' of ' + rows.length + ' papers · ' + selected + ' selected · ' + saved.size + ' saved'
-    + (!visible ? ' · Try a different filter or clear the search.' : '');
+    + (visible ? '' : byCollection && !linked.size ? ' · Save a collection in the workspace first.'
+      : scope.value === 'saved' && !saved.size ? ' · Choose All papers to save your first paper.'
+      : ' · Try a different filter or clear the search.');
 }
 
 for (const { save, box, paper } of rows) {
@@ -93,7 +109,7 @@ download.addEventListener('click', () => {
 window.addEventListener('storage', event => {
   if (!event.key || event.key === key || event.key === KEY) {
     saved = readSaved();
-    linked = collections();
+    groups = collections();
     refresh();
   }
 });
