@@ -118,10 +118,12 @@ const list = {
   .branch { border-left: 2px solid var(--color-accent); padding-left: 1rem; margin-bottom: .75rem; }
   .branch p { padding-left: 1rem; margin-top: .25rem; }
   #count { min-height: 1.6em; }
-  /* Reserve control space during hydration without exposing inactive controls. */
-  @media (scripting: enabled) {
-    [data-tools][hidden] { display: block !important; visibility: hidden; }
-    [data-actions][hidden] { display: flex !important; visibility: hidden; margin: .8rem 0; }
+  /* Match the layer of Tailwind's important hidden reset, as on the timeline. */
+  @layer base {
+    @media screen and (scripting: enabled) {
+      #library [data-tools][hidden] { display: block !important; visibility: hidden; }
+      #library [data-actions][hidden] { display: flex !important; visibility: hidden; margin: .8rem 0; }
+    }
   }
   [data-tools] { margin-bottom: 1.25rem; }
   .tools label { min-width: 0; }
