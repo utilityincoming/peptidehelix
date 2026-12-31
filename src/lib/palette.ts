@@ -26,12 +26,25 @@ export function findSnippet(sequence: string, start: number, snippet: string): n
 
 /** How well a record matches, or null. Names rank above receptor targets, sequences and citations. */
 export function matchRecord(r: PaletteRecord, query: string): Match | null {
+  const id = query.trim().toLowerCase()
+    .replace(/^(?:https?:\/\/)?(?:(?:dx\.)?doi\.org\/|(?:www\.)?rcsb\.org\/structure\/)/, '')
+    .replace(/^(doi|pmid|pdb|uniprot|cid)[:\s]+/, '').trim();
+  const refs = r.refs.split('|');
+  if (/^(?:[0-9][a-z0-9]{3}|10\.\d{4,9}\/\S+)$/.test(id)) {
+    const exact = refs.find(ref => ref.toLowerCase().replace(/^(doi|pdb) /, '') === id);
+    if (exact) return { score: 110, reason: 'Cites ' + exact };
+  }
   const q = fold(query);
   if (!q) return { score: 0, reason: '' };
-  const names = r.names.split('|').map(fold);
-  if (names.includes(q)) return { score: 100, reason: '' };
-  if (names.some((n) => n.startsWith(q))) return { score: 90, reason: '' };
-  if (names.some((n) => q.split(' ').every((w) => n.includes(w)))) return { score: 80, reason: '' };
+  const labels = r.names.split('|');
+  const names = labels.map(fold);
+  const reason = (i: number) => i === 0 ? 'Name match' : 'Also indexed as ' + labels[i];
+  const exact = names.indexOf(q);
+  if (exact >= 0) return { score: 100, reason: reason(exact) };
+  const prefix = names.findIndex(n => n.startsWith(q));
+  if (prefix >= 0) return { score: 90, reason: reason(prefix) };
+  const part = names.findIndex(n => q.split(' ').every(w => n.includes(w)));
+  if (part >= 0) return { score: 80, reason: reason(part) };
 
   const target = q.replace(/ (receptor|agonist)s?( agonist)?$/, '');
   if (r.targets.split('|').some((t) => t && (fold(t) === target || (target.length > 2 && fold(t).startsWith(target))))) return { score: 60, reason: `Receptor target: ${r.targets.split('|').join(', ')}` };
@@ -42,9 +55,8 @@ export function matchRecord(r: PaletteRecord, query: string): Match | null {
     if (at !== null) return { score: 50, reason: `Sequence match at residue ${at}` };
   }
 
-  const id = query.toLowerCase().replace(/^(https?:\/\/)?(dx\.)?doi\.org\//, '').replace(/^(doi|pmid|pdb|uniprot|cid)[:\s]+/, '').trim();
   if (id.length >= 3) {
-    const ref = r.refs.split('|').find((x) => x.toLowerCase().includes(id));
+    const ref = refs.find((x) => x.toLowerCase().includes(id));
     if (ref) return { score: 40, reason: `Cites ${ref}` };
   }
   return null;

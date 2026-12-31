@@ -473,3 +473,11 @@ g.residue-selected text:last-child { fill: var(--ink); font-weight: 700; }
 [data-sheet] .coordinate-map button[data-present="false"] { background: transparent; border: 1px dashed var(--muted); }
 [data-sheet] .coordinate-map button[aria-pressed="true"] { color: var(--paper); background: var(--ink); outline: 1px solid var(--ink); }
 [data-sheet] .coordinate-map button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.palette-tools:not([hidden]), .palette-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: 14px; }
+.palette-tools:not([hidden]) { justify-content: space-between; padding: 4px 0 8px; }
+.palette-actions { padding: 0 8px 10px; border-bottom: 1px solid var(--rule-hair); }
+[data-sheet] #global-search .palette-list a[data-compound] { border: 0; overflow-wrap: anywhere; }
+[data-sheet] #global-search .palette-actions a { border: 0; padding: 8px 0; text-decoration: underline; }
+.palette-actions button { min-height: 36px; }
+.palette-actions button[aria-pressed=true] { background: var(--paper-deep); border-color: var(--accent); }

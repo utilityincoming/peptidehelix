@@ -3,6 +3,8 @@ import { basename } from 'node:path';
 import { parse } from 'yaml';
 import { describe, expect, it } from 'vitest';
 import { parseHistory } from '../../src/lib/build-info';
+import releases from '../../src/lib/pdb-releases.json';
+import { searchRecord } from '../../src/lib/search-index';
 import { collectCitations } from '../../src/lib/citations';
 import { matchRecord, findSnippet, type PaletteRecord } from '../../src/lib/palette';
 import { parseCompareIds, parseQuery } from '../../src/lib/query';
@@ -16,14 +18,24 @@ import { sequenceBlocks } from '../../src/lib/ui/sequence-blocks';
 import { derive } from '../../src/lib/compound';
 
 const compounds = new Map(readdirSync('src/content/compounds').map((f) => [basename(f, '.yaml'), compoundSchema.parse(parse(readFileSync(`src/content/compounds/${f}`, 'utf8')))]));
-const records = new Map<string, PaletteRecord>([...compounds].map(([id, c]) => [id, {
-  names: [c.name, ...c.aliases, id].join('|'), sequence: c.sequence, start: c.numbering.start,
-  targets: c.receptorProfile?.targets.join('|') ?? '', refs: collectCitations(c).map((x) => x.citation.id).join('|'),
-}]));
+const records = new Map<string, PaletteRecord>([...compounds].map(([id, c]) => [id, searchRecord(id, c)]));
 const search = (q: string) => [...records].map(([id, r]) => ({ id, m: matchRecord(r, parseQuery(q)) })).filter((x) => x.m)
   .sort((a, b) => b.m!.score - a.m!.score).map((x) => ({ id: x.id, reason: x.m!.reason }));
 
 describe('command palette', () => {
+  it('finds every compound for every PDB accession and primary paper', () => {
+    for (const { id, publication } of releases) {
+      const members = [...compounds].filter(([, c]) => c.structure.source === 'pdb' && c.structure.id === id);
+      expect(members.length).toBeGreaterThan(0);
+      for (const [slug] of members) {
+        const queries = [id.toLowerCase(), 'PDB: ' + id, 'https://www.rcsb.org/structure/' + id];
+        if (publication) queries.push(publication.doi, 'doi:' + publication.doi, 'https://doi.org/' + publication.doi);
+        for (const q of queries) expect(matchRecord(records.get(slug)!, q)?.score, slug + ' ' + q).toBe(110);
+      }
+    }
+    expect(search('7CZ5').map(r => r.id)).toEqual(expect.arrayContaining(['ghrh', 'sermorelin']));
+    expect(search('10.1038/s41467-022-34629-3').map(r => r.id)).toEqual(expect.arrayContaining(['vip', 'pacap-27']));
+  });
   it('ranks an exact name first', () => expect(search('glucagon')[0].id).toBe('glucagon'));
   it('finds aliases', () => expect(search('NN9535')[0].id).toBe('semaglutide'));
   it('finds a sequence snippet and says where', () => {
