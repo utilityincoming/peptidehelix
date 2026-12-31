@@ -32,6 +32,7 @@ const list = {
     <p>{rows.length} compound records · {new Set(rows.map(r => r.pdb.id)).size} PDB entries · {rows.length - partial} complete · {partial} partial</p>
     <p>Each strip spans one reference sequence from left to right. Solid cells mark recorded Cα coordinates. Dashed cells mark missing coordinates. Full backbone coverage can still omit side chains or modifications.</p>
     <p>Expand experimental context to inspect individual positions. Select two to four records to compare aligned positions.</p>
+    <p><a href="/discovery/evidence-illusion">Which structures share a primary paper?</a></p>
   </header>
   <div class="evidence-tools" hidden>
     <label>Backbone coverage

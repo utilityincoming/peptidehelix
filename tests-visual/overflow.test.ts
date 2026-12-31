@@ -1499,3 +1499,41 @@ it('keeps the static trace and sequence readable without scripting', async () =>
     expect(await page.locator('#illustration [data-absent]').count()).toBe(3);
   } finally { await page.close(); }
 });
+
+it('traces shared and missing citations by keyboard and restores the selected entry', async () => {
+  const page = await browser.newPage({ viewport: { width: 320, height: 812 } });
+  try {
+    await page.goto(base + '/discovery/evidence-illusion?pdb=invalid');
+    const select = page.locator('#entry');
+    const reading = page.locator('[data-reading]');
+    await select.waitFor();
+    expect(await reading.locator('[data-node]').count()).toBe(2);
+    await select.selectOption('8E3X');
+    expect(await reading.innerText()).toContain('8E3Z');
+    expect(await reading.locator('a[href^="/literature"]').getAttribute('href')).toBe('/literature#paper-8E3X');
+    await page.locator('[data-step="1"]').press('Enter');
+    expect(await select.inputValue()).toBe('8E3Z');
+    await select.selectOption('4APD');
+    expect(await reading.locator('a[href^="/literature"]').count()).toBe(0);
+    expect(await reading.innerText()).toContain('No primary paper indexed');
+    expect(page.url()).toContain('pdb=4APD');
+    await page.reload();
+    await select.waitFor();
+    expect(await select.inputValue()).toBe('4APD');
+    expect(await page.locator('[data-active]').getAttribute('data-branch')).toBe('4APD');
+  } finally { await page.close(); }
+}, 30000);
+
+it('keeps the full citation index and both comparisons usable without scripting', async () => {
+  const page = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 320, height: 812 } });
+  try {
+    await page.goto(base + '/discovery/evidence-illusion');
+    expect(await page.locator('#entry').isVisible()).toBe(false);
+    await page.locator('#directory summary').click();
+    expect(await page.locator('#directory [data-node]:visible').count()).toBe(await page.locator('#entry option').count());
+    expect(await page.locator('#directory [data-path="7F53 7F55"]').innerText()).toContain('Shared primary paper');
+    await page.locator('.cases summary').last().click();
+    expect(await page.locator('a[href$="/8E3Y"]').isVisible()).toBe(true);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  } finally { await page.close(); }
+}, 30000);
