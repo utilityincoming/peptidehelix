@@ -20,6 +20,7 @@ export const PAGES = [
   '/literature',
   '/discovery',
   '/discovery/scale',
+  '/discovery/invisible-molecule',
   '/discovery/glp-1-semaglutide',
   '/discovery/pacap-vip',
   '/discovery/melanocortins',

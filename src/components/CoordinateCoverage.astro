@@ -34,6 +34,7 @@ const publication = citation.source === 'doi' || citation.source === 'pmid';
   <p data-coordinate-note aria-live="polite"></p>
   <p>Coverage counts alpha carbons only. Side chains and modifications may be absent.</p>
   {note && <p>{note}</p>}
+  {slug === 'semaglutide' && <p><a href="/discovery/invisible-molecule">Inspect missing coordinates and alternate locations in 4ZGM</a></p>}
   {studies.filter(s => s.pair.includes(slug)).map(s =>
     <p>Guided comparison · <a href={studyPath(s)}>{s.title}</a></p>)}
   {paper && <section class="primary-paper" data-primary-paper={paper.doi}>
