@@ -1111,3 +1111,54 @@ it('shares ordered evidence records and filters without leaking unrelated URL or
     expect(await guest.locator('#records article[hidden]').count()).toBe(0);
   } finally { await page.close(); await guest.close(); }
 }, 30_000);
+
+it('finds shared structural papers and keeps search actions private and keyboard accessible', async () => {
+  const page = await browser.newPage({ viewport: { width: 375, height: 820 } });
+  try {
+    await page.goto(base + '/atlas');
+    await page.evaluate(() => {
+      const events: unknown[] = [];
+      Object.assign(window, { va: (_type: string, event: unknown) => {
+        events.push(event);
+        document.body.dataset.events = JSON.stringify(events);
+      } });
+    });
+    await page.keyboard.press('Control+k');
+    const dialog = page.locator('#global-search');
+    const input = dialog.locator('input');
+    await input.fill('https://doi.org/10.1038/s41467-022-34629-3');
+    await dialog.locator('.palette-actions:visible').first().waitFor();
+    expect(await dialog.locator('[data-compound="vip"]').isVisible()).toBe(true);
+    expect(await dialog.locator('[data-compound="pacap-27"]').isVisible()).toBe(true);
+    await input.fill('https://www.rcsb.org/structure/7cz5');
+    expect(await dialog.locator('li[data-pdb="7CZ5"]:visible').count()).toBe(2);
+    await input.fill('4ZGM');
+    const result = dialog.locator('li[data-pdb="4ZGM"]');
+    expect(await result.innerText()).toContain('28/31 Cα');
+    expect(await result.innerText()).toContain('X-ray diffraction');
+    expect(await result.locator('a[href="/atlas/evidence#semaglutide"]').count()).toBe(1);
+    expect(await result.locator('a[href="/atlas/timeline#pdb-4ZGM"]').count()).toBe(1);
+    await input.press('ArrowDown');
+    for (let i = 0; i < 3; i++) await page.keyboard.press('Tab');
+    expect(await page.locator(':focus').getAttribute('aria-label')).toBe('Save Semaglutide');
+    await page.keyboard.press('Space');
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Space');
+    expect(await dialog.locator('[data-open-compare]').getAttribute('href')).toBe('/compare?ids=semaglutide');
+    expect(await page.evaluate(() => document.querySelector('#global-search')!.scrollWidth <= document.querySelector('#global-search')!.clientWidth)).toBe(true);
+    expect(page.url()).toBe(base + '/atlas');
+    expect(JSON.parse(await page.locator('body').getAttribute('data-events'))).toEqual([{ name: 'bookmark_save' }, { name: 'compare_add' }]);
+    await page.keyboard.press('Escape');
+    expect(await page.locator('.compare-tray').isVisible()).toBe(true);
+    await page.goto(base + '/compare#workspace');
+    await page.waitForSelector('[data-saved] a[href="/compounds/semaglutide"]');
+    await page.keyboard.press('Control+k');
+    await input.fill('GEPPPGK');
+    await dialog.locator('button[aria-label="Compare BPC-157"]').click();
+    expect(new URL(page.url()).searchParams.get('ids')).toBe('semaglutide,bpc-157');
+    await dialog.locator('button[aria-label="Save BPC-157"]').click();
+    await page.keyboard.press('Escape');
+    expect(await page.locator('[data-saved] a[href="/compounds/bpc-157"]').count()).toBe(1);
+    expect(await page.locator('#alignment tbody tr').count()).toBe(2);
+  } finally { await page.close(); }
+}, 30_000);
