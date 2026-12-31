@@ -1538,3 +1538,34 @@ it('keeps the full citation index and both comparisons usable without scripting'
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   } finally { await page.close(); }
 }, 30000);
+
+it('isolates one model, restores the residue and reveals the central model', async () => {
+  const page = await browser.newPage({ viewport: { width: 320, height: 800 } });
+  try {
+    await page.goto(base + '/discovery/twenty-shapes?model=100&residue=0');
+    await page.locator('[data-solo]').click();
+    expect(await page.locator('[data-choice]').inputValue()).toBe('1');
+    expect(await page.locator('[data-model][visibility="visible"]').count()).toBe(0);
+    await page.locator('[data-choice]').selectOption('5');
+    await page.locator('[data-site="29"]').press('Enter');
+    await page.reload();
+    await page.locator('[data-choice]').waitFor();
+    expect(await page.locator('[data-result]').innerText()).toContain('Ile29 · Model 5');
+    expect(await page.locator('[data-count]').inputValue()).toBe('1');
+    await page.locator('#article summary').first().click();
+    await page.locator('[data-pick]').click();
+    expect(await page.locator('[data-choice]').inputValue()).toBe('8');
+    expect(await page.locator('[data-model][visibility="visible"]').count()).toBe(19);
+  } finally { await page.close(); }
+}, 30000);
+
+it('retains the superposition and measurement tables without JavaScript', async () => {
+  const page = await browser.newPage({ javaScriptEnabled: false });
+  try {
+    await page.goto(base + '/discovery/twenty-shapes');
+    expect(await page.locator('[data-model]').count()).toBe(20);
+    expect(await page.locator('[data-controls]').isVisible()).toBe(false);
+    await page.locator('#article summary').last().click();
+    expect(await page.locator('#article tbody tr:visible').count()).toBe(51);
+  } finally { await page.close(); }
+});

@@ -1,0 +1,157 @@
+---
+import { readFileSync } from 'node:fs';
+import Base from '../../layouts/Base.astro';
+import { ensemble } from '../../lib/ensemble';
+import { abs } from '../../lib/seo/site';
+
+const path = '/discovery/twenty-shapes';
+const title = 'The Twenty Shapes of One Molecule';
+const { models, sites, scores, central } = ensemble();
+const names = readFileSync('public/structures/4apd-A.pdb', 'utf8').split('\n')
+  .filter(l => l.startsWith('ATOM  ') && l.slice(12, 16).trim() === 'CA' && l[21] === 'A')
+  .map(l => l[17] + l.slice(18, 20).toLowerCase() + Number(l.slice(22, 26)));
+const traces = models.map(m => m.map(([x, y]) => [+(360 + x * 10).toFixed(2), +(130 - y * 10).toFixed(2)]));
+const ranked = [...sites].sort((a, b) => a.spread - b.spread);
+const low = ranked[0], high = ranked[ranked.length - 1];
+const article = {
+  '@id': abs(path) + '#article', '@type': 'Article', headline: title,
+  citation: ['https://www.rcsb.org/structure/4APD', 'https://spin.niddk.nih.gov/bax/lit/508/413.pdf'],
+};
+---
+<Base path={path} title={title + ' | PeptideHelix'}
+  description="Explore all 20 NMR models of liraglutide in PDB 4APD. Overlay the backbones, measure the spread at each residue and choose one model to represent the ensemble."
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Discovery', path: '/discovery' }, { name: title, path }]}
+  mainEntityId={article['@id']} jsonLd={[article]}>
+  <header class="page-head">
+    <h1>{title}</h1>
+    <p>Which one is the real molecule?</p>
+    <p>The <a href="/compounds/liraglutide#struct-h">liraglutide record</a> opens on model 1.
+      The scientists behind <a href="https://www.rcsb.org/structure/4APD">PDB 4APD</a> submitted {models.length} models.
+      Each offers a way to fit the same solution NMR data.</p>
+  </header>
+  <article id="article" data-stats={JSON.stringify({ sites, scores })}>
+    <section id="ensemble" tabindex="-1">
+      <h2>The ensemble</h2>
+      <div class="plate">
+        <figure>
+          <figcaption><strong data-caption>Model 1 of {models.length}</strong> · Chain A · Cα positions · <span data-total>{models.length}</span> shown</figcaption>
+          <svg viewBox="0 0 720 260" role="img" aria-label="Superimposed liraglutide traces with one model highlighted. The ring marks the selected residue.">
+            {traces.map((line, i) => <polyline data-model={i + 1} points={line.map(p => p.join(',')).join(' ')} />)}
+            <polyline data-focus points={traces[0].map(p => p.join(',')).join(' ')} />
+            <circle data-pin cx={traces[0][0][0]} cy={traces[0][0][1]} r="8" />
+            <path d="M30 225v10m0 -5h100m0 -5v10" stroke="currentColor" stroke-width="2" />
+            <text x="145" y="237" fill="currentColor" font-size="21">10 Å</text>
+          </svg>
+          <p>The heavy line follows the chosen model. The fine lines show alternatives. Model numbers give file order. They tell us nothing about the order in which shapes occur in time.</p>
+        </figure>
+        <aside>
+          <div hidden data-controls>
+            <label>Chosen model
+              <select class="control" data-choice>
+                {scores.map((_, i) => <option value={i + 1}>Model {i + 1}</option>)}
+              </select>
+            </label>
+            <label>Models on screen
+              <input type="range" min="1" max={models.length} value={models.length} data-count />
+            </label>
+            <div class="actions">
+              <button type="button" class="control" data-solo>Isolate</button>
+              <button type="button" class="control" data-all>Overlay all</button>
+            </div>
+            <p>Start with one. Move the slider to add the other traces in file order.</p>
+          </div>
+          <p role="status" data-result>{names[0]} · Model 1 lies {sites[0].distances[0].toFixed(2)} Å from the mean position. Full ensemble spread {sites[0].spread.toFixed(2)} Å.</p>
+        </aside>
+      </div>
+      <h2>Where certainty ends</h2>
+      <p>Each bar shows how far the models scatter around the mean position of one alpha carbon.
+        The bars always use the full ensemble. Select a bar to move the ring on the drawing above.</p>
+      <div class="sites" role="group" aria-label="Spread by residue">
+        {sites.map((site, i) => <button disabled type="button" data-site={site.position} data-name={names[i]}
+          aria-pressed={i === 0} aria-label={names[i] + ', spread ' + site.spread.toFixed(2) + ' angstroms'}>
+          <svg viewBox="0 0 20 54" aria-hidden="true">
+            <rect x="4" y={54 - 52 * site.spread / high.spread} width="12" height={52 * site.spread / high.spread} />
+          </svg>
+          {site.position}
+        </button>)}
+      </div>
+      <p>In this alignment the spread runs from {low.spread.toFixed(2)} Å at {names[low.position - 7]} to {high.spread.toFixed(2)} Å at {names[high.position - 7]}. A wide fan can reflect how the data constrain
+        that part of the chain or how we align the models. It cannot tell us how fast or how often a residue moves.</p>
+    </section>
+    <section>
+      <h2>The representative problem</h2>
+      <p>You have space for one drawing. Would you publish the first model, or the one closest to its neighbours?</p>
+      <p class="score" data-score>Model 1 · Mean distance to the other models {scores[0].toFixed(2)} Å</p>
+      <details>
+        <summary>Reveal the closest model in this alignment</summary>
+        <p>Model {central + 1} has the smallest average backbone distance to the others, {scores[central].toFixed(2)} Å.
+          This choice rewards agreement within the group. It tells us neither which shape occurs most often in solution
+          nor which model best fits the original measurements.</p>
+        <button class="control" type="button" hidden data-pick={central + 1}>See model {central + 1} in the ensemble ↑</button>
+      </details>
+      <details>
+        <summary>Inspect every residue and model</summary>
+        <div class="tables">
+          <table><caption>Full ensemble</caption><thead><tr><th>Residue</th><th>Spread (Å)</th></tr></thead>
+            <tbody>{sites.map((s, i) => <tr><td>{names[i]}</td><td>{s.spread.toFixed(2)}</td></tr>)}</tbody>
+          </table>
+          <table><caption>Distance to other models</caption><thead><tr><th>Model</th><th>Mean RMSD (Å)</th></tr></thead>
+            <tbody>{scores.map((s, i) => <tr><td>{i + 1}</td><td>{s.toFixed(2)}</td></tr>)}</tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+    <section>
+      <h2>How to read the drawing</h2>
+      <p>We centre each chain and rotate it to minimise squared distances to model 1 across all {sites.length} Cα sites.
+        The drawing projects those coordinates onto the XY plane at a fixed scale. Connecting lines guide the eye.
+        Side chains and the lipid are outside this view.</p>
+      <p>All measurements use three dimensions. Spread is the root mean square distance from a site's mean position.
+        For each pair we calculate the root mean square deviation (RMSD) across corresponding sites in the common frame,
+        without fitting the pair again. Each model's score averages its distances to all other models.
+        Changing the reference or fitted residues can change the result.</p>
+      <p><a href="https://files.rcsb.org/download/4APD.pdb">Original 4APD coordinates</a> ·
+        <a href="https://spin.niddk.nih.gov/bax/lit/508/413.pdf#page=3">wwPDB NMR Validation Task Force recommendations</a></p>
+      <p><a href="/discovery/evidence-illusion#unfinished">Why 4APD has no indexed primary paper</a> · <a href="/discovery">All studies</a></p>
+    </section>
+  </article>
+</Base>
+<script>
+  import '../../components/islands/ensemble';
+</script>
+<style>
+  section { margin-block: 28px; border-top: 1px solid var(--ink); scroll-margin-top: 6rem; }
+  h2 { margin: 20px 0 10px; font: 28px/1.2 var(--font-serif); }
+  p { margin-block: 10px; }
+  .plate, .tables { display: grid; grid-template-columns: minmax(0, 1fr) minmax(270px, 30%); }
+  .plate { background: var(--surface); border: 1px solid var(--rule-hair); }
+  figure, aside { min-width: 0; padding: 16px; margin: 0; }
+  figure { align-self: center; }
+  figure p, aside p, figcaption, label, table { font: 14px/1.5 var(--font-sans); }
+  aside { border-left: 1px solid var(--rule-hair); }
+  svg { width: 100%; display: block; }
+  figure svg { margin: 12px 0; }
+  polyline { fill: none; stroke: var(--accent); stroke-width: 1.7; opacity: .32; stroke-linejoin: round; }
+  [data-focus] { stroke: var(--ink); stroke-width: 4; opacity: 1; }
+  circle { fill: var(--surface); stroke: var(--signal); stroke-width: 4; }
+  label, select, input { display: block; width: 100%; margin: 6px 0 12px; }
+  .control, input { min-height: 44px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  [data-result], .score { border-left: 3px solid var(--signal); padding-left: 12px; }
+  .sites { display: grid; grid-template-columns: repeat(31, minmax(0,1fr)); gap: 2px; margin: 18px 0; }
+  .sites button { padding: 4px 0; color: var(--ink); background: var(--surface); font: 12px/1.5 var(--font-mono); opacity: 1; }
+  .sites svg { height: 54px; fill: var(--accent); }
+  .sites [aria-pressed=true] { background: var(--ink); color: var(--surface); }
+  .sites [aria-pressed=true] svg { fill: currentColor; }
+  details { padding-block: 8px; border-top: 1px solid var(--rule-hair); }
+  summary { color: var(--accent); padding-block: 6px; }
+  .tables { grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; gap: 20px; }
+  td, th { text-align: left; border-bottom: 1px solid var(--rule-hair); padding: 4px; }
+  @media(max-width: 1000px) { .sites { grid-template-columns: repeat(16,minmax(0,1fr)); } }
+  @media(max-width: 780px) {
+    .plate, .tables { grid-template-columns: minmax(0,1fr); }
+    aside { border: 0; border-top: 1px solid var(--rule-hair); }
+    .sites { grid-template-columns: repeat(8,minmax(0,1fr)); }
+    figure, aside { padding: 10px; }
+  }
+</style>

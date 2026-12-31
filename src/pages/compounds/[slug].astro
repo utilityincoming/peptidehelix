@@ -117,6 +117,7 @@ const embedCode = `<iframe src="${embedUrl}" title="${c.name.replace(/"/g, '&quo
     {structureSrc && s.source !== 'none' && (
       <section class="record-figure" aria-labelledby="struct-h">
         <h2 id="struct-h">Structure <Cite n={numberOf(s.citation)} /></h2>
+        {slug === 'liraglutide' && <p><a href="/discovery/twenty-shapes">Compare all the NMR models in 4APD →</a></p>}
         <a class="return-comparison" href="/compare" hidden>Return to comparison</a>
             <Viewer3D manual compound={c} slug={slug} src={structureSrc} label={structureLabel(s)} residues={d.tokens.length} poster={platePath(slug)} posterAlt={thumbnailAlt(c)}>
               <div slot="fallback">
