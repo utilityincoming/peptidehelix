@@ -46,7 +46,7 @@ const compare = (index: number) => '/compare' + selectionQuery(study.pair, colum
         </figure>;
       })}
     </div>
-    <p class="note">Independent views, each scaled to fit. The curves join recorded Cα positions. Select a column or point to inspect both chains. A dash indicates an alignment gap.</p>
+    <p class="note">Independent views, each scaled to fit. The curves join recorded Cα positions. Select a column or point to inspect both chains. A dash indicates an alignment gap. <a href={'/discovery/scale?pair=' + ids}>Compare at a shared scale →</a></p>
     <div class="alignment-strip" role="group" aria-label={'Aligned sequences, ' + panels[0].data.name + ' above ' + panels[1].data.name}>
       {columns.map((column, index) => {
         const [a, b] = panels.map(p => p.cells[index]);
