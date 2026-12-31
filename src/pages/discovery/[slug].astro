@@ -1,0 +1,114 @@
+---
+import Base from '../../layouts/Base.astro';
+import { studies, studyPath } from '../../lib/discovery';
+import { studyFigure } from '../../lib/study-figure';
+import { allCompounds } from '../../lib/compounds';
+import { NW_LABEL } from '../../lib/align';
+import { paperHref } from '../../lib/paper-links';
+import { selectionQuery } from '../../lib/query';
+
+export function getStaticPaths() {
+  return studies.map((study, i) => ({ params: { slug: study.slug }, props: { study, i } }));
+}
+const { study, i } = Astro.props;
+const path = studyPath(study);
+const { columns, panels, stops, pairwise } = studyFigure(study, await allCompounds());
+const initial = stops[0].index;
+const next = studies[(i + 1) % studies.length];
+const ids = study.pair.join(',');
+const compare = (index: number) => '/compare' + selectionQuery(study.pair, columns[index].key);
+---
+<Base path={path} title={study.subject + ' · Study ' + (i + 1) + ' | PeptideHelix'} description={study.description}
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Discovery', path: '/discovery' }, { name: study.subject, path }]}>
+  <header class="page-head">
+    <p>Study {String(i + 1).padStart(2, '0')} · {study.subject}</p>
+    <h1>{study.title}</h1>
+    <p>{study.lead}</p>
+  </header>
+  <div id="study" data-slug={study.slug} data-subject={study.subject}>
+    <div class="panels">
+      {panels.map(({ data, s, cells, trace, slug, paper }, j) => {
+        const point = cells[initial].point;
+        return <figure data-panel data-name={data.name} data-pdb={s.id + ' · chain ' + s.chain} data-doi={paper.doi}>
+          <figcaption><a href={'/compounds/' + slug + '#struct-h'}>{data.name}</a>
+            <a href={'https://www.rcsb.org/structure/' + s.id}>PDB {s.id} · {s.chain}</a></figcaption>
+          <svg viewBox="0 0 500 180" role="img" aria-label={data.name + ' Cα trace · ' + trace.points.length + ' of ' + trace.sites.length + ' positions present'}>
+            <g fill="none" stroke-linecap="round">
+              {trace.segments.map(({ path: d, depth }) => <g>
+                <path d={d} stroke="white" stroke-width={12 + Math.round(depth * 7)} />
+                <path d={d} stroke={j ? '#385589' : '#096961'} stroke-opacity={(0.4 + depth * 0.6).toFixed(2)} stroke-width={8 + Math.round(depth * 7)} />
+              </g>)}
+            </g>
+            {cells.map((cell, index) => cell.point && <circle data-point={index} cx={cell.point.x} cy={cell.point.y} r="6" fill="white" stroke={j ? '#385589' : '#096961'} stroke-width="3" />)}
+            <circle data-marker cx={point?.x ?? 0} cy={point?.y ?? 0} r="14" fill="none" stroke="#9b402d" stroke-width="4" visibility={point ? 'visible' : 'hidden'} />
+          </svg>
+          <p data-label>{cells[initial].label}</p>
+        </figure>;
+      })}
+    </div>
+    <p class="note">Independent views, each scaled to fit. The curves join recorded Cα positions. Select a column or point to inspect both chains. A dash indicates an alignment gap.</p>
+    <div class="alignment-strip" role="group" aria-label={'Aligned sequences, ' + panels[0].data.name + ' above ' + panels[1].data.name}>
+      {columns.map((column, index) => {
+        const [a, b] = panels.map(p => p.cells[index]);
+        return <button disabled type="button" data-column={column.key} data-first={a.label} data-second={b.label}
+          aria-pressed={index === initial} tabindex={index === initial ? 0 : -1}
+          aria-label={panels[0].data.name + ' ' + a.label + ', ' + panels[1].data.name + ' ' + b.label}>
+          <small>{column.label || '+'}</small><span>{a.code}</span><span>{b.code}</span>
+        </button>;
+      })}
+    </div>
+    <p class="note">Top row · {panels[0].data.name}. Bottom row · {panels[1].data.name}.
+      {pairwise ? ' Columns use ' + NW_LABEL + '. A plus marks an insertion.' : ' Columns follow shared atlas numbering.'}</p>
+    <div class="actions">
+      <a class="control primary" data-compare-site href={compare(initial)}>Compare selected site</a>
+      <a href={'/literature?ids=' + ids}>Papers for this pair</a>
+      <button type="button" hidden class="control" data-format="svg">Export SVG</button>
+      <button type="button" hidden class="control" data-format="png">Export PNG</button>
+    </div>
+    <p role="status"></p>
+    <div class="stops">
+      {stops.map(stop => <article>
+        <h2>{stop.heading}</h2><p>{stop.text}</p>
+        <a data-stop={stop.index} href={compare(stop.index)}>Inspect position {stop.position} →</a>
+      </article>)}
+    </div>
+    <h2>What the models contain</h2>
+    {panels.map(({ data, s, slug, paper }) => <article class="source">
+      <h3><a href={'/compounds/' + slug}>{data.name}</a> · {s.id} chain {s.chain}</h3>
+      <p>{s.note}</p>
+      <p><a href={data.sequenceCitation.url}>Sequence source</a> · <a href={'/compounds/' + slug + '#refs-h'}>Record citations</a> · <a href={'/atlas/evidence#' + slug}>Coordinate coverage</a></p>
+      <p><a href={paperHref(paper.doi)}>{paper.title}</a> · <a href={'https://doi.org/' + paper.doi}>DOI {paper.doi}</a></p>
+    </article>)}
+    <p class="actions"><a href="/discovery">All studies</a><a href={studyPath(next)}>Next · {next.title} →</a></p>
+  </div>
+</Base>
+<script>
+  import '../../components/islands/study';
+</script>
+<style>
+  #study { overflow-wrap: anywhere; scroll-margin-top: 5rem; font: 15px/1.55 var(--font-sans); }
+  .panels, .stops { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  figure { background: var(--surface); padding: 14px; border: 1px solid var(--rule-hair); margin: 0; }
+  figcaption, .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; font-size: 14px; }
+  figcaption { justify-content: space-between; font-weight: 600; }
+  svg { width: 100%; max-height: 195px; margin: 10px auto; background: white; }
+  [data-point] { cursor: pointer; }
+  [data-marker] { pointer-events: none; }
+  [data-label] { font: 14px/1.4 var(--font-mono); margin: 0; }
+  .alignment-strip { display: flex; gap: 3px; overflow-x: auto; padding: 5px 3px 10px; }
+  .alignment-strip button { flex: 1 0 30px; max-width: 54px; background: var(--surface); color: var(--ink); border: 1px solid var(--rule-hair); cursor: pointer; font: 14px/1.7 var(--font-mono); padding: 0; opacity: 1; }
+  .alignment-strip span { display: block; }
+  .alignment-strip [aria-pressed=true] { background: var(--ink); color: var(--surface); }
+  .alignment-strip small { font-size: 12px; }
+  .actions, .note { margin-block: 14px; }
+  .stops { grid-template-columns: repeat(3, minmax(0,1fr)); margin: 28px 0; }
+  article { border-top: 1px solid var(--rule-hair); padding: 14px 0; }
+  article p { margin: 6px 0 12px; }
+  h2, h3 { font: 22px/1.3 var(--font-serif); }
+  .source { font-size: 14px; }
+  @media (max-width: 740px) {
+    .panels, .stops { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    figure { padding: 8px; }
+    svg { max-height: 118px; margin: 4px auto; }
+  }
+</style>

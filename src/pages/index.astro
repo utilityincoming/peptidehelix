@@ -2,6 +2,7 @@
 import { tokenize } from '../lib/chem/parse';
 import { methods, pdbEvidence } from '../lib/pdb-evidence';
 import DiscoveryTrace from '../components/DiscoveryTrace.astro';
+import { studies, studyPath } from '../lib/discovery';
 import DiscoveryStory from '../components/DiscoveryStory.astro';
 import InstrumentIcon from '../components/InstrumentIcon.astro';
 import { literature } from '../lib/literature';
@@ -71,6 +72,16 @@ const topRules = RULES.slice(0, 4);
   </nav>
 
   <DiscoveryStory native={native.data} analog={hero.data} />
+
+  <section aria-labelledby="studies-h">
+    <h2 id="studies-h"><a href="/discovery">Molecular Discovery Series</a></h2>
+    <ol class="study-list">
+      {studies.map((study, i) => <li>
+        <span>Study {String(i + 1).padStart(2, '0')} · {study.subject}</span>
+        <a href={studyPath(study)}>{study.title}</a>
+      </li>)}
+    </ol>
+  </section>
 
   <section aria-labelledby="backbones-h">
     <h2 id="backbones-h">Experimental structures</h2>
@@ -147,6 +158,10 @@ const topRules = RULES.slice(0, 4);
     .research-paths span { grid-column: 2; }
     .research-paths a + a { border-left: 0; border-top: 1px solid var(--rule-hair); }
   }
+  .study-list { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding: 0; }
+  .study-list li { display: grid; gap: 6px; align-content: start; font-size: 14px; }
+  .study-list a { font: 21px/1.3 var(--font-serif); }
+  @media (max-width: 760px) { .study-list { grid-template-columns: minmax(0,1fr); } }
   .backbone-summary { padding: 0; list-style: none; }
   .backbone-summary li {
     display: grid; grid-template-columns: 13rem minmax(0, 1fr) 12rem; align-items: center;
