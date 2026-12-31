@@ -64,8 +64,8 @@ const article = {
         </aside>
       </div>
       <h2>Where certainty ends</h2>
-      <p>Each bar measures how far the models scatter around the mean position of one alpha carbon.
-        The bars always use the full ensemble. The ring follows your choice on the drawing above.</p>
+      <p>Each bar shows how far the models scatter around the mean position of one alpha carbon.
+        The bars always use the full ensemble. Select a bar to move the ring on the drawing above.</p>
       <div class="sites" role="group" aria-label="Spread by residue">
         {sites.map((site, i) => <button disabled type="button" data-site={site.position} data-name={names[i]}
           aria-pressed={i === 0} aria-label={names[i] + ', spread ' + site.spread.toFixed(2) + ' angstroms'}>
@@ -75,8 +75,7 @@ const article = {
           {site.position}
         </button>)}
       </div>
-      <p>In this alignment the spread runs from {low.spread.toFixed(2)} Å at {names[low.position - 7]}
-        to {high.spread.toFixed(2)} Å at {names[high.position - 7]}. A wide fan can reflect how the data constrain
+      <p>In this alignment the spread runs from {low.spread.toFixed(2)} Å at {names[low.position - 7]} to {high.spread.toFixed(2)} Å at {names[high.position - 7]}. A wide fan can reflect how the data constrain
         that part of the chain or how we align the models. It cannot tell us how fast or how often a residue moves.</p>
     </section>
     <section>
