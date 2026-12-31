@@ -1061,3 +1061,53 @@ it('aligns evidence marks with selected residues and keeps records without PDB d
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
   } finally { await page.close(); }
 }, 25_000);
+
+it('opens a method from home and the precise record from a compound', async () => {
+  const page = await browser.newPage({ viewport: { width: 375, height: 820 } });
+  try {
+    await page.goto(base + '/');
+    const marks = await page.locator('.backbone-summary rect').count();
+    await page.locator('.backbone-summary a[href$="method=xray"]').click();
+    await page.waitForSelector('.evidence-tools:visible');
+    expect(await page.locator('#records article').count()).toBe(marks);
+    expect(await page.locator('#records article:not([data-method=xray]):visible').count()).toBe(0);
+    await page.locator('#semaglutide h2 a').click();
+    await page.locator('.coordinate-card a[href="/atlas/evidence#semaglutide"]').click();
+    await page.waitForSelector('#semaglutide:target');
+    expect(await page.locator('#semaglutide').innerText()).toContain('4ZGM');
+  } finally { await page.close(); }
+}, 25_000);
+
+it('shares ordered evidence records and filters without leaking unrelated URL or tab state', async () => {
+  const page = await browser.newPage();
+  const guest = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  try {
+    await page.addInitScript(() => Object.defineProperty(navigator, 'clipboard', { value: {
+      writeText: async (value: string) => { document.body.dataset.copied = value; },
+    } }));
+    await page.goto(base + '/atlas/evidence?private=omit#semaglutide');
+    await page.locator('#semaglutide input').check();
+    await page.locator('#bremelanotide input').check();
+    await page.locator('[data-extent]').selectOption('partial');
+    await page.locator('[data-method-filter]').selectOption('xray');
+    await page.locator('.evidence-share button').click();
+    const copied = new URL(await page.locator('body').getAttribute('data-copied'));
+    expect(copied.searchParams.get('ids')).toBe('semaglutide,bremelanotide');
+    expect(copied.searchParams.has('private')).toBe(false);
+    expect(copied.hash).toBe('#semaglutide');
+    await guest.goto(base + '/atlas/evidence');
+    await guest.evaluate(() => sessionStorage.setItem('ph-compare', 'glp-1'));
+    await guest.goto(copied.href);
+    await guest.waitForSelector('.compare-tray:visible');
+    expect(await guest.locator('[data-extent]').inputValue()).toBe('partial');
+    expect(await guest.locator('[data-method-filter]').inputValue()).toBe('xray');
+    expect(await guest.locator('.compare-tray a').getAttribute('href')).toBe('/compare?ids=semaglutide,bremelanotide');
+    expect(await guest.evaluate(() => sessionStorage.getItem('ph-compare'))).toBe('glp-1');
+    await guest.locator('.evidence-tools button').click();
+    expect(await guest.locator('#bremelanotide input').isChecked()).toBe(true);
+    await guest.goto(base + '/atlas/evidence?coverage=nope&method=unknown&ids=bogus,ghrh,ghrh,bpc-157');
+    await guest.waitForSelector('#ghrh input:checked');
+    expect(await guest.locator('#records input:checked').count()).toBe(1);
+    expect(await guest.locator('#records article[hidden]').count()).toBe(0);
+  } finally { await page.close(); await guest.close(); }
+}, 30_000);
