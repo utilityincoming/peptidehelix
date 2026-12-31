@@ -76,11 +76,14 @@ const examples = [
             <div data-reading aria-live="polite" aria-atomic="true"></div>
           </div>
           <p>{entries.length - unlisted.length} entries lead to {papers.length} distinct primary papers.
-            {shared.length} papers each connect multiple entries in this atlas.
+            Of those papers, {shared.length} each connect multiple entries in this atlas.
             The remaining {unlisted.length} entries have no indexed primary paper.</p>
           <a href="#directory">Read the complete index ↓</a>
         </aside>
       </div>
+      <p>Why are there more records than structures? Follow the lines from <a href="/compounds/ghrh#struct-h">GHRH</a> and <a href="/compounds/sermorelin#struct-h">sermorelin</a>.
+        They meet at <a href="https://www.rcsb.org/structure/7CZ5">7CZ5</a>. The experiment used GHRH.
+        The sermorelin record borrows the matching stretch of that chain as a reference.</p>
       <p>We count each article DOI once. A paper can report several experiments, and several papers can reuse data.
         To check independence, first name the claim. Then look in the methods for the samples, measurements
         and analyses behind it.</p>
@@ -142,6 +145,7 @@ const examples = [
         {nodes.map(n => <div data-node={n.id}>
           <a class="entry" href={n.pdb.url}>{n.id}</a>
           {n.records.map(r => <a href={'/compounds/' + r.slug + '#struct-h'}>{r.name} · chain {r.pdb.chain}</a>)}
+          {n.id === '7CZ5' && <p>Chain P is GHRH. Sermorelin shares part of its sequence.</p>}
         </div>)}
         {paper ? <p><a href={paperHref(paper.doi)}>{paper.title}</a>
           <br /><a class="citation" href={'https://doi.org/' + paper.doi}>DOI {paper.doi}</a></p>
