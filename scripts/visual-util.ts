@@ -17,6 +17,7 @@ export const PAGES = [
   '/',
   '/atlas',
   '/atlas/timeline',
+  '/literature',
   '/atlas/evidence',
   '/methodology',
   '/changelog',
