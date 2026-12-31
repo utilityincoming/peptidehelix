@@ -5,6 +5,7 @@ if (root) {
   const select = root.querySelector<HTMLSelectElement>('#entry')!;
   const options = Array.from(select.options);
   const branches = Array.from(root.querySelectorAll<SVGGElement>('[data-branch]'));
+  const nodes = root.querySelectorAll<SVGGElement>('[data-entry]');
   const index = Array.from(document.querySelectorAll<HTMLElement>('#directory [data-path]'));
   const reading = root.querySelector<HTMLElement>('[data-reading]')!;
   const requested = parseQuery(new URLSearchParams(location.search).get('pdb')).toUpperCase();
@@ -19,6 +20,9 @@ if (root) {
       if (node.dataset.node === id) node.setAttribute('aria-current', 'true');
     }
     reading.replaceChildren(copy);
+    for (const node of nodes) {
+      node.toggleAttribute('data-selected', node.dataset.entry === id);
+    }
     for (const branch of branches) {
       const active = branch.dataset.branch === source.dataset.path;
       branch.toggleAttribute('data-active', active);
@@ -32,6 +36,13 @@ if (root) {
     }
   }
 
+  // The native select exposes the same paths to keyboard and screen reader users.
+  for (const node of nodes) {
+    node.addEventListener('click', () => {
+      select.value = node.dataset.entry!;
+      render(true);
+    });
+  }
   select.addEventListener('change', () => render(true));
   for (const button of root.querySelectorAll<HTMLButtonElement>('[data-step]')) {
     button.addEventListener('click', () => {

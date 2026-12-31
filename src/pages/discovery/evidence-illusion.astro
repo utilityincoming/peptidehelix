@@ -28,8 +28,8 @@ const examples = [
   <header class="page-head">
     <h1>{title}</h1>
     <p>Counting structures is easy. Understanding what they establish is harder.</p>
-    <p>Open the structures for α-MSH and bremelanotide in separate tabs. You have two models.
-      Follow their citations and you arrive at the same paper. How many times was the finding tested?</p>
+    <p>The α-MSH and bremelanotide structures have different accession numbers. Follow their citations
+      and you arrive at the same paper. How many independent tests does that give you?</p>
   </header>
   <article id="article">
     <section id="constellation" aria-labelledby="map-title">
@@ -45,7 +45,8 @@ const examples = [
             {branches.map(({ nodes, paper, y, ids }) =>
               <g data-branch={ids.join(' ')} class:list={{ shared: nodes.length > 1, gap: !paper }}>
                 <title>{ids.join(' + ')} · {paper?.title ?? 'No primary paper indexed'}</title>
-                {nodes.map(node => <g>
+                {nodes.map(node => <g data-entry={node.id}>
+                  <title>{node.id} · {node.records.map(r => r.name).join(', ')}</title>
                   {node.records.map(r => <g>
                     <path d={`M32 ${r.y} C146 ${r.y} 156 ${node.y} 270 ${node.y}`} />
                     <circle cx="32" cy={r.y} r="4" />
@@ -59,7 +60,7 @@ const examples = [
               </g>)}
           </svg>
           <figcaption id="map-key">Records run alphabetically down the left. Each square is a Protein Data Bank entry.
-            Lines that meet share a paper. A dashed line stops where the citation is missing.</figcaption>
+            Lines that end at the same dot share a paper. A dashed line stops where the citation is missing.</figcaption>
         </figure>
         <aside aria-label="Trace a citation">
           <div hidden data-tools>
@@ -134,7 +135,7 @@ const examples = [
     </section>
     <details id="directory">
       <summary>Complete index of records, PDB entries and papers</summary>
-      <p>Only records with a deposited structure appear here. Some use a fragment or a related model.
+      <p>Only records linked to a PDB entry appear here. Some use a fragment or a related model.
         Follow the compound name for the chain notes.</p>
       {branches.map(({ nodes, paper, ids }) => <div class="reading" data-path={ids.join(' ')}>
         <h3>{!paper ? 'No primary paper indexed' : nodes.length > 1 ? 'Shared primary paper' : 'One entry in this atlas'}</h3>
@@ -180,6 +181,9 @@ const examples = [
   .gap[data-active] { color: var(--signal); }
   [data-active] path { stroke-width: 3.5; }
   [data-active] :is(circle,rect) { stroke: currentColor; stroke-width: 3; fill: var(--surface); }
+  svg:has([data-active]) [data-entry] { cursor: pointer; }
+  svg:has([data-active]) [data-branch]:has([data-entry]:hover) { opacity: 1; }
+  [data-entry][data-selected] rect { fill: currentColor; }
   aside, .gaps div + div { border-left: 1px solid var(--rule-hair); }
   aside, aside p, .gaps p, .citation, .reading, .reading p { font: 14px/1.55 var(--font-sans); }
   aside > p { color: var(--muted); }

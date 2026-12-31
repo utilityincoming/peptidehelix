@@ -1508,7 +1508,8 @@ it('traces shared and missing citations by keyboard and restores the selected en
     const reading = page.locator('[data-reading]');
     await select.waitFor();
     expect(await reading.locator('[data-node]').count()).toBe(2);
-    await select.selectOption('8E3X');
+    await page.locator('[data-entry="8E3X"] rect').click();
+    expect(await select.inputValue()).toBe('8E3X');
     expect(await reading.innerText()).toContain('8E3Z');
     expect(await reading.locator('a[href^="/literature"]').getAttribute('href')).toBe('/literature#paper-8E3X');
     await page.locator('[data-step="1"]').press('Enter');
