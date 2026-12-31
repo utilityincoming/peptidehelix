@@ -1,7 +1,6 @@
 ---
 import { allCompounds, allFamilies, familyMembers } from '../lib/compounds';
-import { collectCitations } from '../lib/citations';
-import { derive } from '../lib/compound';
+import { searchRecord } from '../lib/search-index';
 import InstrumentIcon from './InstrumentIcon.astro';
 import mark from '../assets/brand/logo-mark.svg?raw';
 const [compounds, families] = await Promise.all([allCompounds(), allFamilies()]);
@@ -14,14 +13,11 @@ const routes = [
   { href: '/atlas#structures', label: 'Structures / Wheels', active: false },
   { href: '/methodology', label: 'Methodology', active: under('/methodology') },
 ];
-const REF = { uniprot: '', pubchem: '', drugbank: '', 'fda-label': '', pdb: 'PDB ', doi: 'DOI ', pmid: 'PMID ', other: '' } as const;
 const familyTitle = new Map(families.map((f) => [f.id, f.data.title]));
-const records = compounds.map(({ id, data }) => ({
-  id, name: data.name, names: [data.name, ...data.aliases, id].join('|'), sequence: data.sequence, start: data.numbering.start,
-  targets: data.receptorProfile?.targets.join('|') ?? '',
-  refs: [...new Set(collectCitations(data).map((x) => REF[x.citation.source] + x.citation.id))].join('|'),
-  detail: `${familyTitle.get(data.family ?? '') ?? 'No family'} · ${derive(data).tokens.length} residues`,
-}));
+const records = compounds.map(({ id, data }) => {
+  const record = searchRecord(id, data);
+  return { ...record, detail: (familyTitle.get(data.family ?? '') ?? 'No family') + ' · ' + record.length + ' residues' };
+});
 ---
 <header class="work-nav">
   <nav aria-label="Primary" class="nav-inner">
@@ -35,11 +31,11 @@ const records = compounds.map(({ id, data }) => ({
 </header>
 <dialog id="global-search" aria-labelledby="search-title">
   <div class="panel-title"><h2 id="search-title">Search the atlas</h2><form method="dialog"><button class="control">Close</button></form></div>
-  <input aria-label="Name, sequence, receptor target or DOI" autofocus type="search" autocomplete="off" spellcheck="false" maxlength="100" placeholder="Name, sequence, receptor or DOI" />
+  <input aria-label="Name, sequence, receptor target, PDB ID or DOI" autofocus type="search" autocomplete="off" spellcheck="false" maxlength="100" placeholder="Name, sequence, receptor, PDB or DOI" />
   <p data-role="status" class="palette-status" aria-live="polite"></p>
   <ul class="palette-list">
     {records.map((r) => (
-      <li data-names={r.names} data-sequence={r.sequence} data-start={r.start} data-targets={r.targets} data-refs={r.refs}>
+      <li data-names={r.names} data-sequence={r.sequence} data-start={r.start} data-targets={r.targets} data-refs={r.refs} data-pdb={r.pdb} data-context={r.context}>
         <a href={`/compounds/${r.id}`} data-compound={r.id}><strong>{r.name}</strong><small data-detail={r.detail}>{r.detail}</small></a>
       </li>
     ))}
