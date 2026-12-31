@@ -81,7 +81,7 @@ const common = Math.min(...chains.map(c => fittedScale(c.chain.view)));
             <div><dt>Projected span</dt><dd data-projected>{drawing.projected.toFixed(1)} Å</dd></div>
             <div><dt>Cα coverage</dt><dd>{chain.positions.length}/{sites.length}</dd></div>
           </dl>
-          <div class="strip" aria-label={data.name + ' residues'} role="group">
+          <div class="scale-residues" aria-label={data.name + ' residues'} role="group">
             {sites.map(site => <span class:list={{ absent: !site.present }} title={site.label + (site.present ? ' · recorded' : ' · missing Cα')}>
               <small>{site.position}</small><b>{site.code}</b>{!site.present && <i aria-hidden="true">–</i>}
             </span>)}
@@ -133,13 +133,13 @@ const common = Math.min(...chains.map(c => fittedScale(c.chain.view)));
   dl { display: flex; flex-wrap: wrap; justify-content: space-between; padding-block: 10px; gap: 8px; border-block: 1px solid var(--rule-hair); }
   dt { font-size: 13px; }
   dd { margin: 0; font: 22px/1.4 var(--font-serif); font-variant-numeric: tabular-nums; }
-  .strip { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 16px; }
-  .strip span { display: grid; min-width: 25px; text-align: center; border: 1px solid var(--rule-hair); padding: 2px; }
-  .strip small { font-size: 12px; }
-  .strip b, .strip i { font: 14px/1.4 var(--font-mono); }
-  .strip .absent { border: 1px dashed var(--signal); }
+  .scale-residues { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 16px; }
+  .scale-residues span { display: grid; min-width: 25px; text-align: center; border: 1px solid var(--rule-hair); padding: 2px; }
+  .scale-residues small { font-size: 12px; }
+  .scale-residues b, .scale-residues i { font: 14px/1.4 var(--font-mono); }
+  .scale-residues .absent { border: 1px dashed var(--signal); }
   summary { cursor: pointer; color: var(--accent); }
-  .strip i, [data-coverage] .absent b { display: none; }
+  .scale-residues i, [data-coverage] .absent b { display: none; }
   [data-coverage] .absent i { display: block; }
   p { margin: 10px 0; }
   section { margin: 28px 0; border-top: 1px solid var(--ink); padding-top: 12px; }
@@ -148,8 +148,7 @@ const common = Math.min(...chains.map(c => fittedScale(c.chain.view)));
     .plates { grid-template-columns: minmax(0,1fr); }
     article { padding: 12px; }
     .rotation label { width: 100%; }
-    .rotation { position: sticky; top: 0; z-index: 2; padding: 8px 0; background: var(--paper); }
+    .rotation { position: sticky; top: 0; z-index: 2; gap: 4px 8px; padding: 8px 0; background: var(--paper); }
     .rotation button { min-height: 36px; }
-    .rotation { gap: 4px 8px; }
   }
 </style>
