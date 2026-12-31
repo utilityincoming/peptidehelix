@@ -1,0 +1,217 @@
+---
+import Base from '../../layouts/Base.astro';
+import { allCompounds } from '../../lib/compounds';
+import { constellation } from '../../lib/constellation';
+import { paperHref } from '../../lib/paper-links';
+import { timelineMembers } from '../../lib/timeline';
+import { abs } from '../../lib/seo/site';
+
+const path = '/discovery/evidence-illusion';
+const title = 'The Illusion of Evidence';
+const members = timelineMembers((await allCompounds()).map(({ id, data }) => ({ slug: id, data })));
+const { branches, height, entries, papers, unlisted } = constellation(members);
+const shared = branches.filter(b => b.nodes.length > 1);
+const article = {
+  '@type': 'Article', '@id': abs(path) + '#article', headline: title,
+  citation: shared.map(b => 'https://doi.org/' + b.paper!.doi),
+  isPartOf: { '@id': abs('/discovery') },
+};
+const examples = [
+  { id: '7F53', title: 'Same receptor, different peptide', study: 'melanocortins' },
+  { id: '8E3X', title: 'Two things change at once', study: 'pacap-vip' },
+];
+---
+<Base path={path} title="The Illusion of Evidence | PeptideHelix"
+  description="Trace peptide records through Protein Data Bank entries to primary papers. See where citations converge and what a missing publication link can tell you."
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Discovery', path: '/discovery' }, { name: title, path }]}
+  mainEntityId={article['@id']} jsonLd={[article]}>
+  <header class="page-head">
+    <h1>{title}</h1>
+    <p>Counting structures is easy. Understanding what they establish is harder.</p>
+    <p>The α-MSH and bremelanotide structures have different accession numbers. Follow their citations
+      and you arrive at the same paper. How many independent tests does that give you?</p>
+  </header>
+  <article id="article">
+    <section id="constellation" aria-labelledby="map-title">
+      <h2 id="map-title">The evidence constellation</h2>
+      <div class="frame">
+        <figure>
+          <div class="headings">
+            <span><b>{members.length}</b> Records</span>
+            <span><b>{entries.length}</b> PDB entries</span>
+            <span><b>{papers.length}</b> Papers</span>
+          </div>
+          <svg viewBox={'0 0 540 ' + height} role="img" aria-labelledby="map-title map-key">
+            {branches.map(({ nodes, paper, y, ids }) =>
+              <g data-branch={ids.join(' ')} class:list={{ shared: nodes.length > 1, gap: !paper }}>
+                <title>{ids.join(' + ')} · {paper?.title ?? 'No primary paper indexed'}</title>
+                {nodes.map(node => <g data-entry={node.id}>
+                  <title>{node.id} · {node.records.map(r => r.name).join(', ')}</title>
+                  {node.records.map(r => <g>
+                    <path d={`M32 ${r.y} C146 ${r.y} 156 ${node.y} 270 ${node.y}`} />
+                    <circle cx="32" cy={r.y} r="4" />
+                  </g>)}
+                  {paper
+                    ? <path d={`M270 ${node.y} C392 ${node.y} 385 ${y} 508 ${y}`} />
+                    : <path d={`M270 ${node.y} H390`} stroke-dasharray="6 5" />}
+                  <rect x="266" y={node.y - 4} width="8" height="8" />
+                </g>)}
+                {paper && <circle cx="508" cy={y} r="4.5" />}
+              </g>)}
+          </svg>
+          <figcaption id="map-key">Records run alphabetically down the left. Each square is a Protein Data Bank entry.
+            Lines that end at the same dot share a paper. A dashed line stops where the citation is missing.</figcaption>
+        </figure>
+        <aside aria-label="Trace a citation">
+          <div hidden data-tools>
+            <label for="entry">Follow a PDB entry</label>
+            <select class="control" id="entry">
+              {branches.flatMap(b => b.nodes).map(n =>
+                <option value={n.id}>{n.id} · {n.records.map(r => r.name).join(', ')}</option>)}
+            </select>
+            <div class="steps">
+              <button type="button" class="control" data-step="-1">← Previous</button>
+              <button type="button" class="control" data-step="1">Next →</button>
+            </div>
+            <div data-reading aria-live="polite" aria-atomic="true"></div>
+          </div>
+          <p>{entries.length - unlisted.length} entries lead to {papers.length} distinct primary papers.
+            Of those papers, {shared.length} each connect multiple entries in this atlas.
+            The remaining {unlisted.length} entries have no indexed primary paper.</p>
+          <a href="#directory">Read the complete index ↓</a>
+        </aside>
+      </div>
+      <p>Why are there more records than structures? Follow the lines from <a href="/compounds/ghrh#struct-h">GHRH</a> and <a href="/compounds/sermorelin#struct-h">sermorelin</a>.
+        They meet at <a href="https://www.rcsb.org/structure/7CZ5">7CZ5</a>. The experiment used GHRH.
+        The sermorelin record borrows the matching stretch of that chain as a reference.</p>
+      <p>We count each article DOI once. A paper can report several experiments, and several papers can reuse data.
+        To check independence, first name the claim. Then look in the methods for the samples, measurements
+        and analyses behind it.</p>
+    </section>
+    <section>
+      <h2 id="pairs">Two structures, one experiment?</h2>
+      <div class="cases">
+        {examples.map(example => {
+          const { nodes, paper } = shared.find(b => b.ids.includes(example.id))!;
+          return <div>
+            <h3>{example.title}</h3>
+            <p>{nodes.map(n => <a class="entry" href={n.pdb.url}>PDB {n.id}</a>)}</p>
+            {example.id === '7F53' ? <>
+              <p>In 7F53, α-MSH sits in the melanocortin-4 receptor. In 7F55, bremelanotide occupies that receptor.
+                The authors can compare how two ligands fit MC4R.</p>
+              <details>
+                <summary>Does 7F55 confirm the pose of α-MSH?</summary>
+                <p>The second model contains a different ligand. To check the pose of α-MSH independently,
+                  look for another determination of α-MSH bound to MC4R and check whether it used new data.</p>
+              </details>
+            </> : <>
+              <p>In 8E3X, PACAP-27 binds PAC1R. In 8E3Z, VIP binds VPAC1R.
+                If a contact differs, which change accounts for it?</p>
+              <details>
+                <summary>Find the missing comparison</summary>
+                <p>The same paper reports <a href="https://www.rcsb.org/structure/8E3Y">8E3Y</a>,
+                  PACAP-27 bound to VPAC1R. Pair it with 8E3X to hold the peptide fixed, or with 8E3Z
+                  to hold the receptor fixed. This third structure sits outside the atlas count.</p>
+              </details>
+            </>}
+            <p class="citation"><a href={'https://doi.org/' + paper!.doi}>{paper!.title}</a> {paper!.journal} · {paper!.year}</p>
+            <p><a href={'/discovery/' + example.study}>Compare the peptide chains →</a></p>
+          </div>;
+        })}
+      </div>
+    </section>
+    <section>
+      <h2 id="unfinished">The unfinished record</h2>
+      <p>A structure can have its own DOI while the space for a journal article stays empty.
+        On 31 December 2026, the Literature section of each entry below read “To be published.”</p>
+      <div class="gaps">
+        {unlisted.map(({ id, pdb, release, members }) => <div>
+          <a class="entry" href={pdb.url}>PDB {id}</a>
+          <h3>{members.map(m => m.name).join(', ')}</h3>
+          <p>Released <a href={'/atlas/timeline#pdb-' + id}><time datetime={release}>{release}</time></a></p>
+          <a href={'https://doi.org/10.2210/pdb' + id + '/pdb'}>Structure DOI ↗</a>
+        </div>)}
+      </div>
+      <p>The release date belongs to the coordinates. Even years later, that placeholder tells us only what
+        the archive lists. It cannot establish that the research was never published. A paper that mentions
+        the same peptide may describe a different structure. Check its data availability statement for the PDB ID.</p>
+    </section>
+    <details id="directory">
+      <summary>Complete index of records, PDB entries and papers</summary>
+      <p>Only records linked to a PDB entry appear here. Some use a fragment or a related model.
+        Follow the compound name for the chain notes.</p>
+      {branches.map(({ nodes, paper, ids }) => <div class="reading" data-path={ids.join(' ')}>
+        <h3>{!paper ? 'No primary paper indexed' : nodes.length > 1 ? 'Shared primary paper' : 'One entry in this atlas'}</h3>
+        {nodes.map(n => <div data-node={n.id}>
+          <a class="entry" href={n.pdb.url}>{n.id}</a>
+          {n.records.map(r => <a href={'/compounds/' + r.slug + '#struct-h'}>{r.name} · chain {r.pdb.chain}</a>)}
+          {n.id === '7CZ5' && <p>Chain P is GHRH. Sermorelin shares part of its sequence.</p>}
+        </div>)}
+        {paper ? <p><a href={paperHref(paper.doi)}>{paper.title}</a>
+          <br /><a class="citation" href={'https://doi.org/' + paper.doi}>DOI {paper.doi}</a></p>
+          : <p>The entry has been released. <a href="#unfinished">Read the archive note</a></p>}
+      </div>)}
+    </details>
+    <p><a href="/literature">Explore the literature</a> · <a href="/atlas/evidence">Check coordinate coverage</a> · <a href="/discovery">All studies</a></p>
+  </article>
+</Base>
+<script>
+  import '../../components/islands/constellation';
+</script>
+<style>
+  article { overflow-wrap: anywhere; }
+  section, #directory { border-top: 1px solid var(--ink); margin-block: 32px; padding-top: 16px; scroll-margin-top: 6rem; }
+  h2 { font: 30px/1.15 var(--font-serif); }
+  h3 { font: 23px/1.25 var(--font-serif); }
+  p { margin-block: 12px; }
+  .frame, .cases, .gaps, .headings, .steps { display: grid; gap: 20px; }
+  .frame, .gaps { margin-block: 18px; border: 1px solid var(--rule-hair); background: var(--surface); gap: 0; }
+  .frame { grid-template-columns: minmax(0, 3fr) minmax(320px, 2fr); }
+  figure, aside, .gaps div { min-width: 0; padding: clamp(12px, 2vw, 24px); }
+  figure { margin: 0; }
+  .headings, .gaps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .headings { gap: 4px; text-align: center; font: 13px/1.4 var(--font-sans); }
+  .headings span:first-child { text-align: left; }
+  .headings span:last-child { text-align: right; }
+  b { display: block; font: 26px/1.2 var(--font-mono); }
+  svg { width: 100%; margin: 12px auto; display: block; }
+  [data-branch] { color: var(--muted); fill: currentColor; }
+  path { stroke: currentColor; stroke-width: 1.4; fill: none; }
+  .shared { color: var(--accent); }
+  .shared path { stroke-width: 2.6; }
+  .gap { color: var(--signal); }
+  svg:has([data-active]) [data-branch]:not([data-active]) { opacity: .38; }
+  [data-active] { color: var(--accent); }
+  .gap[data-active] { color: var(--signal); }
+  [data-active] path { stroke-width: 3.5; }
+  [data-active] :is(circle,rect) { stroke: currentColor; stroke-width: 3; fill: var(--surface); }
+  svg:has([data-active]) [data-entry] { cursor: pointer; }
+  svg:has([data-active]) [data-branch]:has([data-entry]:hover) { opacity: 1; }
+  [data-entry][data-selected] rect { fill: currentColor; }
+  aside, .gaps div + div { border-left: 1px solid var(--rule-hair); }
+  aside, aside p, .gaps p, .citation, .reading, .reading p { font: 14px/1.55 var(--font-sans); }
+  aside > p { color: var(--muted); }
+  select { width: 100%; min-width: 0; margin-block: 8px; text-overflow: ellipsis; }
+  .steps, .cases { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .steps { gap: 8px; }
+  .control { min-height: 44px; }
+  .cases { margin-top: 20px; gap: 32px; }
+  .entry { margin-right: 12px; font: 14px/1.5 var(--font-mono); }
+  .reading { padding-block: 16px; margin-top: 12px; border-block-start: 1px solid var(--rule-hair); }
+  .reading h3, .gaps h3 { margin-block: 6px; }
+  [data-node] { padding-block: 4px; }
+  [data-node] a + a { margin-right: 8px; }
+  [data-reading] { border-bottom: 1px solid var(--rule-hair); }
+  [data-reading] :global([aria-current]) { font-weight: 600; border-left: 3px solid var(--accent); padding-left: 8px; }
+  summary { cursor: pointer; color: var(--accent); padding: 10px 0; }
+  .cases details { border-block: 1px solid var(--rule-hair); }
+  @media (max-width: 800px) {
+    .frame, .cases, .gaps { grid-template-columns: minmax(0,1fr); }
+    aside, .gaps div + div { border: 0; border-top: 1px solid var(--rule-hair); }
+    figure { width: min(100%, 470px); margin-inline: auto; }
+  }
+  @media print {
+    [data-tools] { display: none; }
+    svg:has([data-active]) [data-branch]:not([data-active]) { opacity: 1; }
+  }
+</style>
