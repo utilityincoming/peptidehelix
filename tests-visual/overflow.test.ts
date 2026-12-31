@@ -1163,3 +1163,35 @@ it('finds shared structural papers and keeps search actions private and keyboard
     expect(await page.locator('#alignment tbody tr').count()).toBe(2);
   } finally { await page.close(); }
 }, 30_000);
+
+it('finds shared papers, persists saves and exports a DOI once across collections', async () => {
+  const page = await browser.newPage({ viewport: { width: 375, height: 812 } });
+  try {
+    await page.goto(base + '/literature');
+    await page.locator('#library input[type=search]').fill('PMID 36385145');
+    const result = page.locator('[data-paper]:visible');
+    await result.locator('button').click();
+    expect(await result.locator('.branch').count()).toBe(2);
+    expect(await result.locator('a[href^="/compare?"]').count()).toBe(1);
+    await page.evaluate(() => localStorage.setItem('ph-workspace-v1', JSON.stringify({
+      saved: [], collections: [{ name: 'A', ids: ['vip'] }, { name: 'B', ids: ['vip', 'pacap-27'] }],
+    })));
+    await page.goto(base + '/literature?view=saved');
+    await page.locator('#select-visible').waitFor();
+    expect(await result.count()).toBe(1);
+    await page.selectOption('#scope', 'group-0');
+    expect(await result.count()).toBe(1);
+    await page.selectOption('#scope', 'collections');
+    await page.click('#select-visible');
+    for (const format of ['bib', 'ris', 'csv']) {
+      await page.selectOption('#format', format);
+      const pending = page.waitForEvent('download');
+      await page.click('#download');
+      const file = readFileSync(await (await pending).path(), 'utf8');
+      expect(file).toContain('10.1038/s41467-022-34629-3');
+      if (format === 'bib') expect(file.match(/@article/g)).toHaveLength(1);
+      if (format === 'ris') expect(file.match(/TY {2}- JOUR/g)).toHaveLength(1);
+      if (format === 'csv') expect(file.trim().split('\n')).toHaveLength(2);
+    }
+  } finally { await page.close(); }
+}, 30000);

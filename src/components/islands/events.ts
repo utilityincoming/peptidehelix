@@ -4,7 +4,7 @@ type Action = 'sequence_copy' | 'wheel_select' | 'wheel_table_open' | 'pdb_load'
   | 'bookmark_save' | 'bookmark_remove' | 'collection_save' | 'collection_open' | 'collection_delete'
   | 'workspace_share' | 'export_workspace' | 'timeline_share' | 'evidence_share'
   | 'export_svg' | 'export_png' | 'print_comparison'
-  | 'doi_click' | 'export_bibtex' | 'export_ris' | 'export_csv';
+  | 'paper_save' | 'paper_remove' | 'doi_click' | 'export_bibtex' | 'export_ris' | 'export_csv';
 
 export function track(name: Action) {
   const client = window as Window & { va?: (event: 'event', payload: { name: Action }) => void };
