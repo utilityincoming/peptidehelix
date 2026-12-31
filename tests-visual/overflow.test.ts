@@ -387,6 +387,7 @@ it('searches the command palette by DOI, sequence and keyboard', async () => {
     await page.keyboard.press('Control+k');
     const links = page.locator('#global-search li a:visible');
     await page.keyboard.type('10.1021/acs.jmedchem.5b00726');
+    await links.first().waitFor();
     expect(await links.first().textContent()).toContain('Cites DOI 10.1021/acs.jmedchem.5b00726');
     await page.locator('#global-search input').fill('GEPPPGK');
     expect(await links.count()).toBe(1);
@@ -945,7 +946,7 @@ it('round trips local bookmarks, a named selection, focused residue and filtered
     await page.locator('[data-bookmark="semaglutide"]').click();
     await page.goto(base + '/atlas/timeline');
     await page.waitForSelector('[data-bookmark="semaglutide"][aria-pressed="true"]');
-    await page.locator('a[href="/compare#workspace"]').click();
+    await page.getByRole('link', { name: 'Research workspace', exact: true }).click();
     await page.waitForSelector('#workspace[open]');
     expect(await page.locator('.comparison-grid select').first().inputValue()).toBe('');
     await page.locator('.comparison-grid select').first().selectOption('glp-1');

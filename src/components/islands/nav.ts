@@ -1,5 +1,5 @@
 import './theme';
-import { matchRecord, type PaletteRecord } from '../../lib/palette';
+import type { PaletteRecord } from '../../lib/palette';
 import { parseQuery } from '../../lib/query';
 
 const dialog = document.querySelector<HTMLDialogElement>('#global-search')!;
@@ -13,8 +13,13 @@ const items = Array.from(list.children as HTMLCollectionOf<HTMLElement>, (el) =>
   return { el, link: el.querySelector('a')!, detail: el.querySelector<HTMLElement>('small')!, record };
 });
 let results = items;
+type Ranking = typeof import('../../lib/palette');
+let ranking: Ranking | undefined;
+let loading: Promise<void> | undefined;
 
 function update() {
+  if (!ranking) return;
+  const { matchRecord } = ranking;
   const query = parseQuery(input.value);
   const hits = items.map((item) => ({ item, match: matchRecord(item.record, query) }));
   for (const { item, match } of hits) {
@@ -31,7 +36,17 @@ function update() {
 function open() {
   dialog.showModal();
   input.select();
-  update();
+  if (ranking) update();
+  else {
+    list.hidden = true;
+    status.textContent = 'Loading search…';
+    loading ??= import('../../lib/palette').then(module => {
+      ranking = module;
+      update();
+    }).catch(() => {
+      status.textContent = 'Search unavailable. Browse the records below.';
+    }).finally(() => { list.hidden = false; });
+  }
   void import('./palette-actions').then(module => module.refresh()).catch(() => {
     status.textContent = 'Record links available. Reload for workspace actions.';
   });
@@ -50,15 +65,18 @@ document.addEventListener('keydown', (event) => {
     open();
   }
 });
-dialog.addEventListener('keydown', (event) => {
+dialog.addEventListener('keydown', async (event) => {
   if (event.key === 'Enter' && event.target === input) {
     event.preventDefault();
-    if (parseQuery(input.value)) results[0]?.link.click();
+    if (!ranking) await loading;
+    if (dialog.open && ranking && parseQuery(input.value)) results[0]?.link.click();
     return;
   }
   const step = event.key === 'ArrowDown' ? 1 : event.key === 'ArrowUp' ? -1 : 0;
   if (!step) return;
   event.preventDefault();
+  if (!ranking) await loading;
+  if (!dialog.open) return;
   const at = results.findIndex(r => r.el.contains(document.activeElement));
   const next = at + step;
   if (next < 0) input.focus();
