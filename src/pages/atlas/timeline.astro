@@ -1,4 +1,5 @@
 ---
+import { paperHref } from '../../lib/paper-links';
 import Base from '../../layouts/Base.astro';
 import { allCompounds } from '../../lib/compounds';
 import { tokenize } from '../../lib/chem/parse';
@@ -99,7 +100,8 @@ const symbols = { nmr: '▲', xray: '◆', em: '■' };
                   <span>{chain.chain && 'Chain ' + chain.chain + ' · '}{chain.positions.length}/{chain.length} Cα</span>
                 </div>)}
                 {publication ? <p>Primary paper · <time datetime={String(publication.year)}>{publication.year}</time>
-                  {' · '}<a href={'https://doi.org/' + publication.doi}>DOI {publication.doi}</a></p>
+                  {' · '}<a href={'https://doi.org/' + publication.doi}>DOI {publication.doi}</a>
+                  {' · '}<a href={paperHref(publication.doi)}>View paper</a></p>
                   : <p>Publication year and DOI unlisted in the PDB entry.</p>}
               </div>
             </article>)}

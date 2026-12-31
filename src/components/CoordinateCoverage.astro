@@ -1,8 +1,11 @@
 ---
+import { paperForPdb } from '../lib/literature';
+import { paperHref } from '../lib/paper-links';
 import type { PdbEvidence } from '../lib/pdb-evidence';
 import type { Citation } from '../lib/schema';
 interface Props { slug: string; pdb: PdbEvidence; numbers: number[]; citation: Citation; note?: string }
 const { slug, pdb, numbers, citation, note } = Astro.props;
+const paper = paperForPdb(pdb.id);
 const offset = pdb.offset > 0 ? '+' + pdb.offset : String(pdb.offset);
 const publication = citation.source === 'doi' || citation.source === 'pmid';
 ---
@@ -30,4 +33,27 @@ const publication = citation.source === 'doi' || citation.source === 'pmid';
   <p data-coordinate-note aria-live="polite"></p>
   <p>Coverage counts alpha carbons only. Side chains and modifications may be absent.</p>
   {note && <p>{note}</p>}
+  {paper && <section class="primary-paper" data-primary-paper={paper.doi}>
+    <h3>Primary paper for PDB {pdb.id}</h3>
+    <p><a href={paperHref(paper.doi)}>{paper.title}</a></p>
+    <p>{paper.journal} · {paper.year} · <a href={'https://doi.org/' + paper.doi}>DOI {paper.doi}</a></p>
+    <details>
+      <summary>{paper.authors[0]} · {paper.authors.length} authors</summary>
+      <p>{paper.authors.join(' · ')}</p>
+    </details>
+    <div class="flex flex-wrap items-center gap-3 mt-2">
+      <button type="button" hidden class="control" aria-pressed="false">Save paper</button>
+      <a href="/literature?view=saved">Saved papers</a>
+      <span role="status"></span>
+    </div>
+  </section>}
 </div>
+
+<script>
+  import './islands/primary-paper';
+</script>
+<style>
+  .primary-paper { border-top: 1px solid var(--color-rule); margin-top: 1rem; padding-top: 1rem; overflow-wrap: anywhere; }
+  .primary-paper summary { cursor: pointer; }
+  .primary-paper button[aria-pressed=true] { color: white; background: var(--color-accent); }
+</style>

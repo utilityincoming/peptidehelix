@@ -4,7 +4,7 @@ import { readWorkspace, KEY } from '../../lib/workspace';
 import { parseQuery } from '../../lib/query';
 import { track } from './events';
 
-const key = 'ph-bibliography-v1';
+import { PAPER_KEY, readPapers, togglePaper } from './paper-store';
 const root = document.querySelector<HTMLElement>('#library')!;
 const catalog = new Set(root.dataset.catalog!.split(','));
 const scope = root.querySelector<HTMLSelectElement>('#scope')!;
@@ -25,11 +25,8 @@ const rows = Array.from(root.querySelectorAll<HTMLElement>('[data-paper]'), node
 });
 
 function readSaved() {
-  try {
-    const value: unknown = JSON.parse(localStorage.getItem(key) ?? '[]');
-    if (Array.isArray(value)) return new Set(rows.filter(r => value.includes(r.paper.doi)).map(r => r.paper.doi));
-  } catch { /* Browsing and downloads still work without storage. */ }
-  return new Set<string>();
+  const stored = readPapers();
+  return new Set(rows.filter(r => stored.has(r.paper.doi)).map(r => r.paper.doi));
 }
 
 let saved = readSaved();
@@ -76,13 +73,11 @@ function refresh() {
 for (const { save, box, paper } of rows) {
   box.addEventListener('change', refresh);
   save.addEventListener('click', () => {
-    const next = readSaved();
-    const removing = next.delete(paper.doi);
-    if (!removing) next.add(paper.doi);
-    try { localStorage.setItem(key, JSON.stringify([...next])); }
-    catch { count.textContent = 'Unable to save. Check browser storage permissions.'; return; }
-    saved = next;
-    track(removing ? 'paper_remove' : 'paper_save');
+    if (!togglePaper(paper.doi)) {
+      count.textContent = 'Unable to save. Check browser storage permissions.';
+      return;
+    }
+    saved = readSaved();
     refresh();
   });
 }
@@ -107,7 +102,7 @@ download.addEventListener('click', () => {
   track(format === 'bib' ? 'export_bibtex' : format === 'ris' ? 'export_ris' : 'export_csv');
 });
 window.addEventListener('storage', event => {
-  if (!event.key || event.key === key || event.key === KEY) {
+  if (!event.key || event.key === PAPER_KEY || event.key === KEY) {
     saved = readSaved();
     groups = collections();
     refresh();
