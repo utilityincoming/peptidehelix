@@ -1,5 +1,17 @@
 /** Ranking behind the command palette. Pure, so tests run it over the published records. */
 
+import publications from './publications.json';
+import releases from './pdb-releases.json';
+import { paperHref } from './paper-links';
+
+// This module is loaded on first search, outside the initial navigation bundle.
+export const paperResults = publications.map(p => {
+  const entries = releases.filter(r => r.publication?.doi.toLowerCase() === p.doi.toLowerCase());
+  const year = entries[0].publication!.year;
+  return { ...p, year, ids: entries.map(r => r.id), href: paperHref(p.doi),
+    context: [p.authors[0], p.journal, year].join(' · ') };
+});
+
 export interface PaletteRecord {
   /** Display name first, then aliases, separated by "|". */
   names: string;
@@ -14,6 +26,24 @@ export interface PaletteRecord {
 export interface Match { score: number; reason: string }
 
 const fold = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+
+export function matchPaper(p: typeof paperResults[number], query: string): Match | null {
+  const id = query.trim().toLowerCase()
+    .replace(/^(?:https?:\/\/)?(?:(?:dx\.)?doi\.org\/|pubmed\.ncbi\.nlm\.nih\.gov\/|(?:www\.)?rcsb\.org\/structure\/)/, '')
+    .replace(/^(doi|pmid|pdb)[:\s]+/, '').replace(/\/$/, '');
+  if (id === p.doi.toLowerCase()) return { score: 109, reason: 'DOI ' + p.doi };
+  if (id === p.pmid) return { score: 109, reason: 'PMID ' + p.pmid };
+  if (p.ids.includes(id.toUpperCase())) return { score: 109, reason: 'PDB ' + id.toUpperCase() };
+  const q = fold(query);
+  if (q.length < 3) return null;
+  const title = fold(p.title);
+  if (title === q || (q.length >= 12 && title.startsWith(q))) return { score: 105, reason: 'Paper title' };
+  const author = p.authors.find(name => fold(name) === q || fold(name).startsWith(q + ' '));
+  if (author) return { score: 85, reason: 'Author · ' + author };
+  if (fold(p.journal) === q) return { score: 85, reason: 'Journal' };
+  const text = fold([title, ...p.authors, p.journal, p.year].join(' '));
+  return q.split(' ').every(word => text.includes(word)) ? { score: 35, reason: 'Paper' } : null;
+}
 
 /** Residue number where `snippet` starts, or null if the sequence does not contain it. */
 export function findSnippet(sequence: string, start: number, snippet: string): number | null {

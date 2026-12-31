@@ -30,4 +30,9 @@ export function literature(source: unknown = publications, rows = releases) {
   return papers.sort((a, b) => b.year - a.year || a.title.localeCompare(b.title));
 }
 
+const papers = literature();
+export function paperForPdb(id: string) {
+  return papers.find(p => p.ids.includes(id));
+}
+
 export type Paper = ReturnType<typeof literature>[number];

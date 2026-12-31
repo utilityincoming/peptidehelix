@@ -7,11 +7,26 @@ const launch = document.querySelector<HTMLButtonElement>('.search-launch')!;
 const input = dialog.querySelector('input')!;
 const list = dialog.querySelector('ul')!;
 const status = dialog.querySelector('[data-role="status"]')!;
-const items = Array.from(list.children as HTMLCollectionOf<HTMLElement>, (el) => {
+type PaperResult = typeof import('../../lib/palette').paperResults[number];
+type Result = { el: HTMLElement; link: HTMLAnchorElement; detail: HTMLElement; record: PaletteRecord | PaperResult };
+const items: Result[] = Array.from(list.children as HTMLCollectionOf<HTMLElement>, (el) => {
   const { names, sequence, start, targets, refs } = el.dataset;
   const record: PaletteRecord = { names: names!, sequence: sequence!, start: Number(start), targets: targets!, refs: refs! };
   return { el, link: el.querySelector('a')!, detail: el.querySelector<HTMLElement>('small')!, record };
 });
+
+function addPaper(record: PaperResult) {
+  const el = document.createElement('li');
+  el.dataset.context = record.context;
+  const link = document.createElement('a');
+  link.href = record.href;
+  const title = document.createElement('strong');
+  title.textContent = 'Paper · ' + record.title;
+  const detail = document.createElement('small');
+  link.append(title, detail);
+  el.append(link);
+  items.push({ el, link, detail, record });
+}
 let results = items;
 type Ranking = typeof import('../../lib/palette');
 let ranking: Ranking | undefined;
@@ -19,9 +34,10 @@ let loading: Promise<void> | undefined;
 
 function update() {
   if (!ranking) return;
-  const { matchRecord } = ranking;
+  const { matchRecord, matchPaper } = ranking;
   const query = parseQuery(input.value);
-  const hits = items.map((item) => ({ item, match: matchRecord(item.record, query) }));
+  const hits = items.map((item) => ({ item, match: 'doi' in item.record
+    ? matchPaper(item.record, query) : matchRecord(item.record, query) }));
   for (const { item, match } of hits) {
     item.el.hidden = !match;
     item.detail.textContent = [match?.reason || item.detail.dataset.detail, item.el.dataset.context].filter(Boolean).join(' · ');
@@ -30,7 +46,7 @@ function update() {
   results = hits.filter((h) => h.match).sort((a, b) => b.match!.score - a.match!.score).map((h) => h.item);
   list.append(...results.map((r) => r.el));
   list.scrollTop = 0;
-  status.textContent = !query ? '' : results.length ? `${results.length} result${results.length === 1 ? '' : 's'}` : 'No record matches. Try a name, three or more residues, a receptor, PDB ID or DOI.';
+  status.textContent = !query ? '' : results.length ? `${results.length} result${results.length === 1 ? '' : 's'}` : 'No record matches. Try a name, three or more residues, a receptor, PDB ID, DOI or paper title.';
 }
 
 function open() {
@@ -41,6 +57,7 @@ function open() {
     list.hidden = true;
     status.textContent = 'Loading search…';
     loading ??= import('../../lib/palette').then(module => {
+      module.paperResults.forEach(addPaper);
       ranking = module;
       update();
     }).catch(() => {
@@ -53,7 +70,13 @@ function open() {
 }
 
 dialog.addEventListener('click', event => {
-  if (event.target instanceof Element && event.target.closest('a')) dialog.close();
+  if (!(event.target instanceof Element)) return;
+  const link = event.target.closest('a');
+  if (!link) return;
+  dialog.close();
+  if (link.href === location.href && link.hash.startsWith('#paper-')) {
+    window.dispatchEvent(new Event('ph-paper-open'));
+  }
 });
 launch.hidden = false;
 launch.querySelector('kbd')!.textContent = /Mac|iPhone|iPad/.test(navigator.userAgent) ? '⌘ K' : 'Ctrl K';

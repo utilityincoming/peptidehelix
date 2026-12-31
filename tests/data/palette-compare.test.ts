@@ -6,7 +6,7 @@ import { parseHistory } from '../../src/lib/build-info';
 import releases from '../../src/lib/pdb-releases.json';
 import { searchRecord } from '../../src/lib/search-index';
 import { collectCitations } from '../../src/lib/citations';
-import { matchRecord, findSnippet, type PaletteRecord } from '../../src/lib/palette';
+import { matchPaper, paperResults, matchRecord, findSnippet, type PaletteRecord } from '../../src/lib/palette';
 import { parseCompareIds, parseQuery } from '../../src/lib/query';
 import { numberReferences } from '../../src/lib/references';
 import { compoundSchema } from '../../src/lib/schema';
@@ -156,4 +156,16 @@ describe('record history', () => {
       { collection: 'compounds', slug: 'vip', type: 'added' }, { collection: 'families', slug: 'vip', type: 'changed' },
     ] }]);
   });
+});
+
+it('finds each paper by title, journal, authors and identifiers with one shared target', () => {
+  for (const p of paperResults) {
+    for (const q of [p.title, p.journal, p.authors[0], 'https://doi.org/' + p.doi, ...p.ids]) {
+      expect(matchPaper(p, parseQuery(q)), q).not.toBeNull();
+    }
+    if (p.pmid) expect(matchPaper(p, 'PMID ' + p.pmid)?.score).toBe(109);
+    expect(matchPaper(p, '')).toBeNull();
+  }
+  const shared = paperResults.filter(p => p.ids.includes('8E3Z'));
+  expect(shared.map(p => p.href)).toEqual(['/literature#paper-8E3X']);
 });

@@ -37,6 +37,9 @@ share.querySelector('button')!.addEventListener('click', async () => {
 });
 
 function render() {
+  const papers = document.querySelector<HTMLAnchorElement>('[data-literature]')!;
+  papers.href = ids.length ? '/literature?ids=' + ids.join(',') : '/literature';
+  papers.textContent = ids.length ? 'Papers for selected records' : 'Browse primary papers';
   const groups = new Map<string, HTMLElement[]>();
   const visible = entries.filter(entry =>
     (filter.value === 'all' || filter.value === entry.dataset.method) &&

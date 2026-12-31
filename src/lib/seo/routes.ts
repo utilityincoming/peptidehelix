@@ -19,7 +19,8 @@ export function compoundSources(c: CompoundEntry, all: CompoundEntry[]): string[
     ...c.data.comparedTo.map((r) => r.slug),
     ...all.filter((x) => x.data.derivedFrom?.slug === c.id).map((x) => x.id),
   ].filter((s): s is string => !!s);
-  return [compoundFile(c.id), ...related.map(compoundFile), ...(c.data.family ? [familyFile(c.data.family)] : [])];
+  const sources = c.data.structure.source === 'pdb' ? ['src/lib/publications.json', 'src/lib/pdb-releases.json'] : [];
+  return [...sources, compoundFile(c.id), ...related.map(compoundFile), ...(c.data.family ? [familyFile(c.data.family)] : [])];
 }
 
 /**

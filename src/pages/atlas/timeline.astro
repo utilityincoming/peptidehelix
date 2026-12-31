@@ -1,4 +1,5 @@
 ---
+import { paperHref } from '../../lib/paper-links';
 import Base from '../../layouts/Base.astro';
 import { allCompounds } from '../../lib/compounds';
 import { tokenize } from '../../lib/chem/parse';
@@ -34,7 +35,7 @@ const symbols = { nmr: '▲', xray: '◆', em: '■' };
     <h1>Structural evidence timeline</h1>
     <p>{entries.length} PDB entries · {members.length} atlas records · {years[0]}–{years.at(-1)}</p>
     <p>RCSB lists each structure’s release date and its primary paper’s publication year. Either may come first.
-      <a href="/atlas/evidence">Explore backbone coverage</a> · <a href="/literature">Browse primary papers</a></p>
+      <a href="/atlas/evidence">Explore backbone coverage</a> · <a data-literature href="/literature">Browse primary papers</a></p>
   </header>
   <div class="timeline" data-timeline>
     <div class="timeline-tools" hidden>
@@ -99,7 +100,8 @@ const symbols = { nmr: '▲', xray: '◆', em: '■' };
                   <span>{chain.chain && 'Chain ' + chain.chain + ' · '}{chain.positions.length}/{chain.length} Cα</span>
                 </div>)}
                 {publication ? <p>Primary paper · <time datetime={String(publication.year)}>{publication.year}</time>
-                  {' · '}<a href={'https://doi.org/' + publication.doi}>DOI {publication.doi}</a></p>
+                  {' · '}<a href={'https://doi.org/' + publication.doi}>DOI {publication.doi}</a>
+                  {' · '}<a href={paperHref(publication.doi)}>View paper</a></p>
                   : <p>Publication year and DOI unlisted in the PDB entry.</p>}
               </div>
             </article>)}

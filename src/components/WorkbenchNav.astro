@@ -30,11 +30,12 @@ const records = compounds.map(({ id, data }) => {
   </nav>
 </header>
 <dialog id="global-search" aria-labelledby="search-title">
-  <div class="panel-title"><h2 id="search-title">Search the atlas</h2><form method="dialog"><button class="control">Close</button></form></div>
-  <input aria-label="Name, sequence, receptor target, PDB ID or DOI" autofocus type="search" autocomplete="off" spellcheck="false" maxlength="100" placeholder="Name, sequence, receptor, PDB or DOI" />
+  <div class="panel-title"><h2 id="search-title">Search the atlas and literature</h2><form method="dialog"><button class="control">Close</button></form></div>
+  <input aria-label="Name, sequence, receptor target, PDB ID, DOI, PMID, paper title, author or journal" autofocus type="search" autocomplete="off" spellcheck="false" maxlength="100" placeholder="Compound, sequence, paper, author or ID" />
   <p data-role="status" class="palette-status" aria-live="polite"></p>
   <div class="palette-tools" hidden>
     <a href="/compare#workspace">Saved records</a>
+    <a href="/literature">Literature</a>
     <a data-open-compare href="/compare" hidden>Compare</a>
   </div>
   <ul class="palette-list">
