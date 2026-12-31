@@ -1,5 +1,5 @@
 import { KEY, readWorkspace, saveWorkspace } from '../../lib/workspace';
-import { MAX_COMPARE, parseQuery } from '../../lib/query';
+import { MAX_COMPARE, parseQuery, selectionQuery } from '../../lib/query';
 import type { Plate } from '../../lib/ui/comparison-figure';
 import { track } from './events';
 
@@ -10,6 +10,12 @@ export function bindWorkspace(catalog: Map<string, Plate>, selection: () => stri
   const notice = panel.querySelector<HTMLElement>('[data-notice]')!;
   const papers = panel.querySelector<HTMLAnchorElement>('[data-papers-link]')!;
   const timeline = panel.querySelector<HTMLAnchorElement>('[data-timeline-link]')!;
+  function updateLinks() {
+    const query = selectionQuery(selection(), new URLSearchParams(location.search).get('site'));
+    papers.href = '/literature' + query;
+    timeline.href = '/atlas/timeline' + query;
+  }
+  window.addEventListener('comparison-focus', updateLinks);
   const saved = panel.querySelector('ul[data-saved]')!;
   const groups = panel.querySelector('ul[data-collections]')!;
   const read = () => readWorkspace(catalog);
@@ -53,10 +59,9 @@ export function bindWorkspace(catalog: Map<string, Plate>, selection: () => stri
     form.querySelector('button')!.disabled = !ids.length;
     const structures = ids.filter(id => catalog.get(id)?.pdb);
     papers.hidden = !structures.length;
-    papers.href = '/literature?ids=' + ids.join(',');
+    updateLinks();
     timeline.hidden = !structures.length;
     timeline.textContent = 'View selected PDB records on timeline (' + structures.length + ' of ' + ids.length + ')';
-    timeline.href = '/atlas/timeline?ids=' + structures.join(',');
     saved.replaceChildren();
     groups.replaceChildren();
     for (const id of state.saved) {

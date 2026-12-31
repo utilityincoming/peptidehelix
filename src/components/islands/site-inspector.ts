@@ -112,6 +112,7 @@ export function bindInspector(host: HTMLElement, alignment: Alignment, plates: P
     if (selected) url.searchParams.set('site', selected.key);
     else url.searchParams.delete('site');
     history.replaceState(null, '', url);
+    window.dispatchEvent(new Event('comparison-focus'));
     for (const button of table.querySelectorAll('[aria-pressed="true"]')) button.setAttribute('aria-pressed', 'false');
     const index = differences.indexOf(column);
     count.textContent = index < 0 ? total : `Difference ${index + 1} of ${differences.length}`;

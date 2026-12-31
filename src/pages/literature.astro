@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import { allCompounds } from '../lib/compounds';
 import { literature } from '../lib/literature';
 import releases from '../lib/pdb-releases.json';
+import { paperHref } from '../lib/paper-links';
 import { abs } from '../lib/seo/site';
 import { MAX_QUERY } from '../lib/query';
 
@@ -15,7 +16,9 @@ const list = {
   '@type': 'ItemList', '@id': listId, numberOfItems: papers.length,
   itemListElement: papers.map((p, i) => ({
     '@type': 'ListItem', position: i + 1, item: {
-      '@type': 'ScholarlyArticle', headline: p.title, datePublished: String(p.year),
+      '@type': 'ScholarlyArticle', '@id': abs(paperHref(p.doi)),
+      ...(p.pmid ? { sameAs: 'https://pubmed.ncbi.nlm.nih.gov/' + p.pmid + '/' } : {}),
+      headline: p.title, datePublished: String(p.year),
       url: 'https://doi.org/' + p.doi, identifier: p.doi,
       author: p.authors.map(name => ({ '@type': 'Person', name })),
       isPartOf: { '@type': 'Periodical', name: p.journal },
@@ -42,6 +45,7 @@ const list = {
         <label>Show
           <select class="control" id="scope">
             <option value="all">All papers</option>
+            <option value="selected">Selected for export</option>
             <option value="shared">Multiple compounds</option>
             <option value="saved">Saved papers</option>
             <option value="collections">All workspace collections</option>
@@ -64,10 +68,10 @@ const list = {
       {papers.map(p => {
         const branches = p.ids.map(id => ({ id, records: all.filter(c => c.data.structure.source === 'pdb' && c.data.structure.id === id) }));
         const slugs = branches.flatMap(b => b.records.map(c => c.id));
-        return <article id={'paper-' + p.ids[0]} data-paper={JSON.stringify(p)} data-records={slugs.join(',')}>
+        return <article tabindex="-1" aria-labelledby={'title-' + p.ids[0]} id={'paper-' + p.ids[0]} data-paper={JSON.stringify(p)} data-records={slugs.join(',')}>
           <div>
             <p class="imprint">{p.year} · {p.journal}</p>
-            <h2>{p.title}</h2>
+            <h2 id={'title-' + p.ids[0]}>{p.title}</h2>
             <details>
               <summary>{p.authors[0]} · {p.authors.length} authors</summary>
               <p>{p.authors.join(' · ')}</p>
@@ -113,6 +117,14 @@ const list = {
   .branches { align-self: center; }
   .branch { border-left: 2px solid var(--color-accent); padding-left: 1rem; margin-bottom: .75rem; }
   .branch p { padding-left: 1rem; margin-top: .25rem; }
+  #count { min-height: 1.6em; }
+  /* Match the layer of Tailwind's important hidden reset, as on the timeline. */
+  @layer base {
+    @media screen and (scripting: enabled) {
+      #library [data-tools][hidden] { display: block !important; visibility: hidden; }
+      #library [data-actions][hidden] { display: flex !important; visibility: hidden; margin: .8rem 0; }
+    }
+  }
   [data-tools] { margin-bottom: 1.25rem; }
   .tools label { min-width: 0; }
   .tools .control { display: block; width: 100%; margin-top: .3rem; }

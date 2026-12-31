@@ -6,7 +6,7 @@ export async function checkPerformance(base: string) {
   const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH, args: ['--no-sandbox'] });
   try {
     for (const width of [1280, 390]) {
-      for (const path of ['/compounds', '/compounds/semaglutide']) {
+      for (const path of ['/compounds', '/compounds/semaglutide', '/literature']) {
         const page = await browser.newPage({ viewport: { width, height: 850 }, deviceScaleFactor: width === 390 ? 2 : 1 });
         const session = await page.context().newCDPSession(page);
         await session.send('Network.enable');

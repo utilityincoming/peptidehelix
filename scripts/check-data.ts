@@ -6,6 +6,8 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, basename } from 'node:path';
 import { parse } from 'yaml';
 import { dateOnly, lastModified } from '../src/lib/seo/lastmod';
+import { literature } from '../src/lib/literature';
+import { timelineEntries, timelineMembers } from '../src/lib/timeline';
 import { checkDataset } from '../src/lib/integrity';
 import { derive, structureFile } from '../src/lib/compound';
 import { modelDifferences } from '../src/lib/prose';
@@ -49,6 +51,16 @@ for (const { slug, data } of report.compounds) {
     report.errors.push({ slug, message: `prose.structureCaveat: required, the PDB model differs from the compound (${differences.join('; ')})` });
   }
 }
+try {
+  const papers = literature();
+  const entries = timelineEntries(timelineMembers(report.compounds));
+  const missing = entries.filter(e => !e.publication).map(e => e.id);
+  console.log('Structural literature: ' + papers.length + ' papers across ' + entries.length
+    + ' PDB entries. Unlisted primary papers: ' + (missing.join(', ') || 'none'));
+} catch (error) {
+  report.errors.push({ slug: 'structural literature', message: String(error) });
+}
+
 for (const w of report.warnings) console.warn(`WARN  ${w.slug}: ${w.message}`);
 for (const e of report.errors) console.error(`ERROR ${e.slug}: ${e.message}`);
 if (report.errors.length) {
