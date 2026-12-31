@@ -18,7 +18,10 @@ export function featuredTrace(c: Compound) {
     if (coordinates.has(position)) continue;
     const xyz = [30, 38, 46].map(i => Number.parseFloat(line.slice(i, i + 8))) as Vec3;
     const residue = RESIDUES[tokens[position - c.numbering.start]];
-    if (!xyz.every(Number.isFinite) || residue.three.toUpperCase() !== line.slice(17, 20).trim()) {
+    const dPhe = tokens[position - c.numbering.start] === 'F' &&
+      c.modifications.some(m => m.position === position && m.residueLabel === 'D-Phe');
+    const expected = dPhe ? 'DPN' : residue.three.toUpperCase();
+    if (!xyz.every(Number.isFinite) || expected !== line.slice(17, 20).trim()) {
       throw new Error(s.id + ' · check featured chain at ' + position);
     }
     coordinates.set(position, xyz);
@@ -52,7 +55,7 @@ export function featuredTrace(c: Compound) {
     const position = i + c.numbering.start;
     const point = points.find(p => p.position === position);
     const modification = c.modifications.find(m => m.position === position);
-    const label = RESIDUES[token].three + position;
+    const label = (modification?.residueLabel ?? RESIDUES[token].three) + position;
     return { position, point, modification, label, code: token.startsWith('[') ? RESIDUES[token].three : token };
   });
   return { points, segments, sites };
