@@ -1,0 +1,66 @@
+---
+import type { Compound } from '../lib/schema';
+import { tokenize } from '../lib/chem/parse';
+import { RESIDUES } from '../lib/chem/residues';
+import { refKey } from '../lib/align';
+import { paperHref } from '../lib/paper-links';
+
+interface Props { native: Compound; analog: Compound }
+const { native, analog } = Astro.props;
+const a = tokenize(native.sequence), b = tokenize(analog.sequence);
+const start = native.numbering.start;
+const s = analog.structure;
+if (a.length !== b.length || start !== analog.numbering.start || s.source !== 'pdb' || s.citation.source !== 'doi') {
+  throw new Error('Review the featured GLP-1 alignment and source');
+}
+const captions = [
+  { position: 8, text: 'Alanine gives way to 2-aminoisobutyric acid (Aib). The sequence identifies it, but the crystal supplies no Cα position here.' },
+  { position: 26, text: 'Both sequences read K. In semaglutide, a linker connects the lysine side chain to a C18 fatty diacid. The crystal shows the backbone here and omits the lipid.' },
+  { position: 34, text: 'Arginine replaces lysine. With this change, Lys26 is the only lysine left in the semaglutide sequence.' },
+];
+---
+<section id="glp-story" aria-labelledby="glp-heading">
+  <h2 id="glp-heading">GLP-1 and semaglutide · What the letters leave out</h2>
+  <p class="lead">Align <a href="/compounds/glp-1">{native.name}</a> and <a href="/compounds/semaglutide">semaglutide</a>.
+    Each has {a.length} residues. Two substitutions stand out. To find the third change, look at a letter they share.</p>
+  <div class="sites">
+    {captions.map(({ position, text }) => {
+      const i = position - start;
+      const first = Math.max(0, i - 2);
+      const modification = analog.modifications.find(m => m.position === position)!;
+      const before = RESIDUES[a[i]].three, after = RESIDUES[b[i]].three;
+      return <article>
+        <h3>{before}{position} {before === after ? '· Lipid attachment' : '→ ' + after + position}</h3>
+        <div class="alignment" aria-label={'Sequence around position ' + position} role="group">
+          {[a, b].map((tokens, row) => <div>
+            <span>{row ? 'Semaglutide' : 'GLP-1'}</span>
+            {tokens.slice(first, first + 5).map((token, j) =>
+              <code class:list={{ selected: first + j === i }}>{token.startsWith('[') ? RESIDUES[token].three : token}</code>)}
+          </div>)}
+        </div>
+        <p>{text} <a href={modification.citation.url} aria-label={'Source for position ' + position}>Source</a></p>
+        <div class="actions">
+          <button hidden type="button" class="control" data-jump={position}>Inspect {position}</button>
+          <a href={'/compare?ids=glp-1,semaglutide&site=' + refKey(position)}>Compare at {position} →</a>
+        </div>
+      </article>;
+    })}
+  </div>
+  <p class="links"><a href="/compare/semaglutide-vs-glp-1">Full comparison</a> ·
+    <a href={paperHref(s.citation.id)}>Read the primary citation</a> ·
+    <a href={'https://www.rcsb.org/structure/' + s.id}>PDB {s.id} chain {s.chain}</a></p>
+</section>
+<style>
+  #glp-story { scroll-margin-top: 6rem; }
+  .lead { max-width: 76ch; }
+  .sites { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 20px 0 16px; }
+  article { border-top: 1px solid var(--rule-hair); display: flex; flex-direction: column; gap: 12px; padding-top: 12px; }
+  article h3 { font: 20px/1.25 var(--font-serif); color: var(--ink); margin: 0; }
+  article p, .links { font-size: 14px; line-height: 1.55; margin: 0; }
+  .alignment { padding: 10px; background: var(--surface); border: 1px solid var(--rule-hair); }
+  .alignment div { display: grid; grid-template-columns: minmax(86px, 1fr) repeat(5, minmax(0, 1fr)); align-items: center; font-size: 13px; }
+  .alignment code { text-align: center; font: 13px/2 var(--font-mono); padding: 0; }
+  .selected { background: var(--ink); color: var(--surface); }
+  .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: auto; font-size: 13px; }
+  @media (max-width: 930px) { .sites { grid-template-columns: minmax(0, 1fr); } }
+</style>

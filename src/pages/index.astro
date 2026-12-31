@@ -1,6 +1,11 @@
 ---
 import { tokenize } from '../lib/chem/parse';
 import { methods, pdbEvidence } from '../lib/pdb-evidence';
+import DiscoveryTrace from '../components/DiscoveryTrace.astro';
+import DiscoveryStory from '../components/DiscoveryStory.astro';
+import InstrumentIcon from '../components/InstrumentIcon.astro';
+import { literature } from '../lib/literature';
+import { MAX_COMPARE } from '../lib/query';
 import HistoryBlock from '../components/HistoryBlock.astro';
 import { siteChanges } from '../lib/history';
 import FamilyBrief from '../components/FamilyBrief.astro';
@@ -13,15 +18,21 @@ import { datasetNode, DATASET_ID } from '../lib/seo/jsonld';
 
 const [all, families, coverage] = await Promise.all([allCompounds(), allFamilies(), datasetCoverage()]);
 const hero = all.find((c) => c.id === 'semaglutide')!;
-const s = hero.data.structure;
-const heroSource = s.source === 'pdb' ? `PDB ${s.id}${s.chain ? ` chain ${s.chain}` : ''}` : null;
+const native = all.find(c => c.id === hero.data.derivedFrom?.slug)!;
 const featured = families.find((f) => f.id === 'glp-1')!;
-const heroSizes = '(max-width: 699px) 144px, 286px';
-const heroSet = (format: string) => [640, 960, 1200].map(w => `/hero/ribbon-${w}.${format} ${w}w`).join(', ');
 const structures = all.flatMap(({ data }) => {
   const pdb = pdbEvidence(data, tokenize(data.sequence).length);
   return pdb ? [pdb] : [];
 });
+const entries = new Set(structures.map(p => p.id)).size;
+const papers = literature();
+const discovery = [
+  { icon: 'chain', title: 'Structural atlas', href: '/atlas', detail: all.length + ' compound records' },
+  { icon: 'structure', title: 'Evidence explorer', href: '/atlas/evidence', detail: entries + ' PDB entries' },
+  { icon: 'search', title: 'Scientific literature', href: '/literature', detail: papers.length + ' primary papers' },
+  { icon: 'arrow', title: 'Evidence timeline', href: '/atlas/timeline', detail: 'Release and publication dates' },
+  { icon: 'sequence', title: 'Comparison workspace', href: '/compare#workspace', detail: 'Align up to ' + MAX_COMPARE + ' records' },
+] as const;
 const groups = Object.entries(methods).map(([key, label]) => {
   const rows = structures.filter(p => p.group === key);
   return { key, label, total: rows.length, complete: rows.filter(p => p.coverage === 'complete').length };
@@ -37,28 +48,33 @@ const topRules = RULES.slice(0, 4);
   aboutIds={[DATASET_ID]}
   jsonLd={[datasetNode(coverage)]}
 >
-  <section class="home-hero" aria-labelledby="hero-h">
+  <section class="home-hero discovery-hero" aria-labelledby="hero-h">
     <div class="hero-copy">
       <h1 id="hero-h">A cited structure atlas for research peptides.</h1>
-      <p>Sequences, structures and computed properties, each traced to a primary source. Known gaps are listed on each record.</p>
+      <p>Explore peptide sequences, structures and computed properties. Follow each record to its primary sources and see where the evidence ends.</p>
       <p class="hero-actions">
         <a class="control primary" href="/atlas">Open the atlas</a>
         <a class="control" href="/methodology">How the build checks citations</a>
       </p>
+      <p class="hero-question"><a href="#glp-story">What changes when the sequence letter stays the same?</a></p>
     </div>
-    <figure class="ribbon-stage">
-      <a href={`/compounds/${hero.id}`}><picture>
-        <source type="image/avif" srcset={heroSet('avif')} sizes={heroSizes} />
-        <img src="/hero/ribbon-1200.webp" srcset={heroSet('webp')} sizes={heroSizes} alt="Semaglutide backbone ribbon from PDB 4ZGM chain B" width="1200" height="720" fetchpriority="high" />
-      </picture></a>
-      <figcaption>{hero.data.name} · {heroSource}</figcaption>
-    </figure>
+    <DiscoveryTrace compound={hero.data} />
   </section>
   <ProofStrip />
 
+  <nav class="research-paths" aria-label="Research tools">
+    {discovery.map(({ icon, title, href, detail }) => <a href={href}>
+      <InstrumentIcon name={icon} />
+      <strong>{title}</strong>
+      <span>{detail}</span>
+    </a>)}
+  </nav>
+
+  <DiscoveryStory native={native.data} analog={hero.data} />
+
   <section aria-labelledby="backbones-h">
     <h2 id="backbones-h">Experimental structures</h2>
-    <p>{structures.length} compound records share {new Set(structures.map(p => p.id)).size} PDB entries.
+    <p>{structures.length} compound records share {entries} PDB entries.
       Each square represents one record. Filled squares mark complete Cα coverage and outlines mark partial coverage.</p>
     <ul class="backbone-summary">
       {groups.filter(g => g.total).map(({ key, label, total, complete }) =>
@@ -109,6 +125,28 @@ const topRules = RULES.slice(0, 4);
   <HistoryBlock changes={siteChanges} id="site-history" />
 </Base>
 <style>
+  :global([data-sheet] main) > .discovery-hero.home-hero { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); }
+  .discovery-hero .hero-copy { align-self: center; }
+  .hero-question { margin-top: 20px; max-width: 42ch; font-size: 14px; }
+  .research-paths { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-bottom: 40px; border-block: 1px solid var(--rule-hair); }
+  .research-paths a { display: grid; align-content: start; gap: 6px; padding: 16px 12px; text-decoration: none; }
+  .research-paths a + a { border-left: 1px solid var(--rule-hair); }
+  .research-paths a:is(:hover, :focus-visible) { background: var(--surface); }
+  .research-paths strong { font: 600 14px/1.4 var(--font-sans); text-decoration: underline; text-underline-offset: 3px; }
+  .research-paths span { color: var(--ink); font: 13px/1.45 var(--font-sans); }
+  @media (max-width: 900px) {
+    :global([data-sheet] main) > .discovery-hero.home-hero { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    .research-paths { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .research-paths a:nth-child(odd) { border-left: 0; }
+    .research-paths a:nth-child(n+3) { border-top: 1px solid var(--rule-hair); }
+    .research-paths a:last-child { grid-column: 1 / -1; }
+  }
+  @media (max-width: 520px) {
+    .research-paths { grid-template-columns: minmax(0, 1fr); }
+    .research-paths a { grid-template-columns: 22px 1fr; gap: 2px 8px; align-items: center; padding: 12px 4px; }
+    .research-paths span { grid-column: 2; }
+    .research-paths a + a { border-left: 0; border-top: 1px solid var(--rule-hair); }
+  }
   .backbone-summary { padding: 0; list-style: none; }
   .backbone-summary li {
     display: grid; grid-template-columns: 13rem minmax(0, 1fr) 12rem; align-items: center;

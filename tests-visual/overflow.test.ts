@@ -1325,3 +1325,42 @@ it('reviews hidden export selections with the keyboard at mobile width', async (
     expect(await page.locator('#download').isDisabled()).toBe(true);
   } finally { await page.close(); }
 }, 30000);
+
+it('synchronizes the homepage sequence, measured trace and comparison focus', async () => {
+  const page = await browser.newPage({ viewport: { width: 375, height: 812 } });
+  try {
+    await page.goto(base + '/');
+    const trace = page.locator('#featured-trace');
+    expect(await trace.locator('[data-atom]').count()).toBe(28);
+    expect(await trace.locator('[data-residue]').count()).toBe(31);
+    expect(await trace.locator('[data-missing]').count()).toBe(3);
+    expect(await trace.locator('output').textContent()).toContain('Lipid absent');
+    await page.locator('[data-jump="8"]').click();
+    expect(await page.locator(':focus').getAttribute('data-residue')).toBe('8');
+    expect(await trace.locator('[data-ring]').getAttribute('visibility')).toBe('hidden');
+    expect(await trace.locator('output').textContent()).toContain('No Cα coordinates');
+    await page.keyboard.press('ArrowRight');
+    await page.keyboard.press('ArrowRight');
+    expect(await trace.locator('[data-ring]').getAttribute('visibility')).toBe('visible');
+    await trace.locator('[data-atom="34"]').click();
+    expect(await trace.locator('[aria-pressed="true"]').getAttribute('data-residue')).toBe('34');
+    expect(await trace.locator('[data-ring]').getAttribute('cx')).toBe(await trace.locator('[data-atom="34"]').getAttribute('cx'));
+    expect(await page.locator('.research-paths a').count()).toBe(5);
+    expect(await page.evaluate(() => performance.getEntriesByType('resource').some(r => /3dmol|\.pdb$/i.test(r.name)))).toBe(false);
+    await trace.locator('[data-inspect]').click();
+    await page.waitForSelector('.matrix');
+    expect(new URL(page.url()).searchParams.get('site')).toBe('r0034');
+  } finally { await page.close(); }
+}, 30000);
+
+it('keeps the discovery sources and focused comparisons accessible without scripting', async () => {
+  const page = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 320, height: 812 } });
+  try {
+    await page.goto(base + '/');
+    expect(await page.locator('#glp-story [data-jump]:visible').count()).toBe(0);
+    expect(await page.locator('#glp-story a[href*="site=r"]').count()).toBe(3);
+    expect(await page.locator('.research-paths a[href="/literature"]').isVisible()).toBe(true);
+    expect(await page.locator('#featured-trace svg').isVisible()).toBe(true);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  } finally { await page.close(); }
+});

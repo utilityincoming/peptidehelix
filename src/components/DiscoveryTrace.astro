@@ -1,0 +1,71 @@
+---
+import type { Compound } from '../lib/schema';
+import { featuredTrace } from '../lib/featured-trace';
+import { refKey } from '../lib/align';
+
+interface Props { compound: Compound }
+const { compound } = Astro.props;
+const s = compound.structure;
+if (s.source !== 'pdb') throw new Error('Missing featured structure');
+const { sites, points, segments } = featuredTrace(compound);
+const initial = sites.find(site => site.modification?.type === 'lipidation')!;
+const compare = '/compare?ids=glp-1,semaglutide&site=';
+const summary = (site: typeof initial) => [
+  site.label, site.point ? 'Cα present' : 'No Cα coordinates',
+  site.modification?.type === 'lipidation' ? 'Lipid absent from model' : site.modification?.description,
+].filter(Boolean).join(' · ');
+---
+<figure id="featured-trace" aria-labelledby="trace-caption">
+  <figcaption id="trace-caption">
+    <a href="/compounds/semaglutide#struct-h">{compound.name}</a>
+    <a class="font-mono" href={'https://www.rcsb.org/structure/' + s.id}>PDB {s.id} · {s.chain}</a>
+  </figcaption>
+  <svg viewBox="0 0 500 180" role="img" aria-label={compound.name + ' backbone projection, ' + points.length + ' of ' + sites.length + ' alpha carbons present'}>
+    <g fill="none" stroke-linecap="round">
+      {segments.map(({ path, depth }) => <g>
+        <path d={path} stroke="var(--surface)" stroke-width={12 + Math.round(depth * 7)} />
+        <path d={path} stroke="var(--accent)" stroke-opacity={(0.35 + depth * 0.65).toFixed(2)} stroke-width={8 + Math.round(depth * 7)} />
+      </g>)}
+    </g>
+    {points.map(p => <circle data-atom={p.position} cx={p.x} cy={p.y} r="6" />)}
+    <circle data-ring cx={initial.point!.x} cy={initial.point!.y} r="14" fill="none" stroke="var(--signal)" stroke-width="4" />
+  </svg>
+  <div class="trace-key">
+    <span>Choose a residue</span><span>{points.length}/{sites.length} Cα · dashed means missing</span>
+  </div>
+  <div class="trace-sequence" role="group" aria-label="Semaglutide residues in GLP-1 numbering">
+    {sites.map(site => <button disabled type="button" data-residue={site.position} data-site={refKey(site.position)}
+      data-summary={summary(site)} data-missing={!site.point ? '' : undefined}
+      aria-pressed={site === initial} aria-label={summary(site)} tabindex={site === initial ? 0 : -1}>
+      <span>{site.position}</span>{site.code}
+    </button>)}
+  </div>
+  <div class="trace-readout">
+    <output aria-live="polite">{summary(initial)}</output>
+    <a data-inspect href={compare + refKey(initial.position)}>Compare this position →</a>
+  </div>
+</figure>
+<script>
+  import './islands/discovery-trace';
+</script>
+<style>
+  #featured-trace { margin: 0; padding: 14px 18px; background: var(--surface); border: 1px solid var(--rule-hair); container-type: inline-size; min-width: 0; scroll-margin-top: 6rem; }
+  figcaption, .trace-key, .trace-readout { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px; font: 14px/1.45 var(--font-sans); }
+  figcaption a:first-child { font: 20px/1.2 var(--font-serif); }
+  svg { display: block; width: 100%; max-height: 190px; margin: 6px auto; }
+  [data-atom] { fill: var(--surface); stroke: var(--accent); stroke-width: 3; cursor: pointer; }
+  [data-atom]:hover { fill: var(--signal); }
+  [data-ring] { pointer-events: none; }
+  .trace-key { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+  .trace-sequence { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); gap: 3px; }
+  .trace-sequence button { display: grid; place-content: center; min-height: 42px; font: 600 14px/1.15 var(--font-mono); padding: 0; color: var(--ink); background: var(--paper); border: 1px solid var(--rule-hair); cursor: pointer; opacity: 1; }
+  .trace-sequence span { font: 12px/1.4 var(--font-sans); }
+  .trace-sequence [data-missing] { border: 1px dashed var(--muted); font-size: 12px; }
+  .trace-sequence button:hover { border-color: var(--accent); }
+  .trace-sequence [aria-pressed=true] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+  .trace-readout { margin-top: 10px; border-top: 1px solid var(--rule-hair); padding-top: 8px; font-size: 13px; }
+  @container (max-width: 465px) {
+    .trace-sequence { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  }
+  @media (max-width: 540px) { #featured-trace { padding: 12px; } }
+</style>

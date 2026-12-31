@@ -52,7 +52,7 @@ export interface Member {
 }
 
 /** Column key for a reference position, or for the k-th residue inserted after reference position n. */
-const refKey = (n: number) => `r${String(n).padStart(4, '0')}`;
+export const refKey = (n: number) => `r${String(n).padStart(4, '0')}`;
 const insKey = (after: number, k: number) => `r${String(after).padStart(4, '0')}i${String(k).padStart(3, '0')}`;
 
 export function alignFamily(reference: Member, members: Member[]): Alignment {

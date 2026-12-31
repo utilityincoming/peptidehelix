@@ -168,7 +168,7 @@ export interface BackboneInput {
 }
 
 /** The projected view used for drawing: principal frame rotated to its best angle about PC1. */
-function projectedView(pts: Vec3[]): { view: Vec3[]; angle: number } {
+export function projectedView(pts: Vec3[]): { view: Vec3[]; angle: number } {
   const frame = principalFrame(pts);
   const { angle } = bestAngle(frame);
   return { view: rotateAboutPC1(frame, angle), angle };
