@@ -124,7 +124,7 @@ const embedCode = `<iframe src="${embedUrl}" title="${c.name.replace(/"/g, '&quo
                 {showWheel && <HelicalWheel tokens={d.tokens} numbers={d.numbers} id="wheel-fallback" />}
               </div>
             </Viewer3D>
-        {pdb ? <CoordinateCoverage pdb={pdb} numbers={d.numbers} citation={s.citation} note={s.note} />
+        {pdb ? <CoordinateCoverage slug={slug} pdb={pdb} numbers={d.numbers} citation={s.citation} note={s.note} />
           : s.note && <p class="note">{s.note}</p>}
         <LessonLink lesson="04" />
       </section>
