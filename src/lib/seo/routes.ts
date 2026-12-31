@@ -1,3 +1,5 @@
+import { studies, studyPath } from '../discovery';
+import { structureFile } from '../compound';
 import { getCollection } from 'astro:content';
 import { published } from '../lessons';
 import { allCompounds, allFamilies, familyMembers, type CompoundEntry } from '../compounds';
@@ -20,7 +22,7 @@ export function compoundSources(c: CompoundEntry, all: CompoundEntry[]): string[
     ...all.filter((x) => x.data.derivedFrom?.slug === c.id).map((x) => x.id),
   ].filter((s): s is string => !!s);
   const sources = c.data.structure.source === 'pdb' ? ['src/lib/publications.json', 'src/lib/pdb-releases.json'] : [];
-  return [...sources, compoundFile(c.id), ...related.map(compoundFile), ...(c.data.family ? [familyFile(c.data.family)] : [])];
+  return [...sources, ...(studies.some(s => s.pair.includes(c.id)) ? ['src/lib/discovery.ts'] : []), compoundFile(c.id), ...related.map(compoundFile), ...(c.data.family ? [familyFile(c.data.family)] : [])];
 }
 
 /**
@@ -35,7 +37,14 @@ export async function indexableRoutes(): Promise<Route[]> {
   const families = await allFamilies();
   const allData = [...all.map((c) => compoundFile(c.id)), ...families.map((f) => familyFile(f.id))];
   return [
-    { path: '/', sources: ['src/pages/index.astro', 'src/components/DiscoveryTrace.astro',
+    { path: '/discovery', sources: ['src/pages/discovery/index.astro', 'src/lib/discovery.ts'] },
+    ...studies.map(study => ({
+      path: studyPath(study),
+      sources: ['src/pages/discovery/[slug].astro', 'src/lib/discovery.ts', 'src/lib/study-figure.ts',
+        'src/lib/featured-trace.ts', 'src/lib/align.ts', 'src/lib/publications.json', 'src/lib/pdb-releases.json',
+        ...study.pair.flatMap(id => [compoundFile(id), 'public' + structureFile(all.find(c => c.id === id)!.data.structure)])],
+    })),
+    { path: '/', sources: ['src/pages/index.astro', 'src/lib/discovery.ts', 'src/components/DiscoveryTrace.astro',
       'src/components/DiscoveryStory.astro', 'src/lib/featured-trace.ts', 'src/lib/pdb-evidence.ts',
       'src/lib/pdb-releases.json', 'src/lib/publications.json', 'public/structures/4zgm-B.pdb', ...allData] },
     { path: '/learn', sources: ['src/pages/learn/index.astro', ...lessons.map(l => lessonFile(l.id))] },
@@ -43,7 +52,7 @@ export async function indexableRoutes(): Promise<Route[]> {
     { path: '/atlas', sources: ['src/pages/atlas.astro', ...allData] },
     { path: '/atlas/evidence', sources: ['src/pages/atlas/evidence.astro', 'src/lib/pdb-releases.json',
       'src/lib/pdb-evidence.ts', 'src/lib/ui/evidence.ts', ...allData] },
-    { path: '/literature', sources: ['src/pages/literature.astro', 'src/lib/publications.json',
+    { path: '/literature', sources: ['src/pages/literature.astro', 'src/lib/discovery.ts', 'src/lib/publications.json',
       'src/lib/pdb-releases.json', 'src/lib/literature.ts', ...allData] },
     { path: '/atlas/timeline', sources: ['src/pages/atlas/timeline.astro', 'src/lib/pdb-releases.json', 'src/lib/timeline.ts',
       'src/lib/pdb-evidence.ts', ...allData] },

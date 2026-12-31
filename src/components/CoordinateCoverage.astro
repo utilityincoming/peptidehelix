@@ -1,4 +1,5 @@
 ---
+import { studies, studyPath } from '../lib/discovery';
 import { paperForPdb } from '../lib/literature';
 import { paperHref } from '../lib/paper-links';
 import type { PdbEvidence } from '../lib/pdb-evidence';
@@ -33,6 +34,8 @@ const publication = citation.source === 'doi' || citation.source === 'pmid';
   <p data-coordinate-note aria-live="polite"></p>
   <p>Coverage counts alpha carbons only. Side chains and modifications may be absent.</p>
   {note && <p>{note}</p>}
+  {studies.filter(s => s.pair.includes(slug)).map(s =>
+    <p>Guided comparison · <a href={studyPath(s)}>{s.title}</a></p>)}
   {paper && <section class="primary-paper" data-primary-paper={paper.doi}>
     <h3>Primary paper for PDB {pdb.id}</h3>
     <p><a href={paperHref(paper.doi)}>{paper.title}</a></p>

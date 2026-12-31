@@ -1,4 +1,5 @@
 ---
+import { studies, studyPath } from '../lib/discovery';
 import Base from '../layouts/Base.astro';
 import { allCompounds } from '../lib/compounds';
 import { literature } from '../lib/literature';
@@ -89,6 +90,8 @@ const list = {
               {' · '}<a href={'/atlas/timeline#pdb-' + id}>Timeline</a>
               {records.map(c => <p><a href={'/compounds/' + c.id + '#struct-h'}>{c.data.name}</a></p>)}
             </div>)}
+            {studies.filter(s => s.pair.some(id => slugs.includes(id))).map(s =>
+              <p><a href={studyPath(s)}>Study · {s.subject}</a></p>)}
             {slugs.length > 1 && <a href={'/compare?ids=' + slugs.join(',')}>Compare {slugs.length} records →</a>}
           </div>
         </article>;

@@ -1364,3 +1364,40 @@ it('keeps the discovery sources and focused comparisons accessible without scrip
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   } finally { await page.close(); }
 });
+
+it('keeps discovery gaps, modified residues, PDB offsets and exports in sync', async () => {
+  const page = await browser.newPage({ viewport: { width: 375, height: 812 } });
+  try {
+    await page.goto(base + '/discovery/glp-1-semaglutide');
+    await page.locator('[data-stop]').nth(1).click();
+    expect(await page.locator('[data-marker]').last().getAttribute('visibility')).toBe('hidden');
+    expect(await page.locator('[data-label]').last().textContent()).toContain('Aib8');
+    await page.goto(base + '/discovery/pacap-vip');
+    await page.locator('[data-column]:enabled').first().press('End');
+    expect(await page.locator('[data-label]').first().textContent()).toBe('Alignment gap');
+    expect(await page.locator('[data-label]').last().textContent()).toContain('Asn28');
+    await page.goto(base + '/discovery/melanocortins?site=r0005');
+    await page.waitForSelector('[data-format="svg"]:visible');
+    expect(await page.locator('[data-label]').last().textContent()).toContain('Asp5 · PDB 2');
+    await page.locator('[data-panel]').last().locator('[data-point="6"]').click();
+    expect(await page.locator('[data-label]').last().textContent()).toContain('D-Phe7 · PDB 4');
+    expect(new URL(page.url()).searchParams.get('site')).toBe('r0007');
+    for (const format of ['svg', 'png']) {
+      const download = page.waitForEvent('download', { timeout: 10000 });
+      await page.locator('[data-format="' + format + '"]').click();
+      const data = readFileSync(await (await download).path());
+      if (format === 'svg') {
+        const svg = data.toString();
+        for (const label of ['7F53', '7F55', 'D-Phe7', 'site=r0007', '10.1038/s41422-021-00552-3']) {
+          expect(svg).toContain(label);
+        }
+      } else {
+        expect(data.readUInt32BE(16)).toBe(2400);
+        expect(data.readUInt32BE(20)).toBe(1040);
+      }
+    }
+    await page.locator('[data-compare-site]').click();
+    await page.waitForSelector('.matrix');
+    expect(new URL(page.url()).searchParams.get('site')).toBe('r0007');
+  } finally { await page.close(); }
+}, 45000);

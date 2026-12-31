@@ -3,6 +3,7 @@ import '../../styles/evidence.css';
 import { pdbEvidence } from '../../lib/pdb-evidence';
 import StructureBadge from '../../components/StructureBadge.astro';
 import { hasWheel, structureProps } from '../../lib/structure';
+import { studies, studyPath } from '../../lib/discovery';
 import Base from '../../layouts/Base.astro';
 import LessonLink from '../../components/LessonLink.astro';
 import Viewer3D from '../../components/Viewer3D.astro';
@@ -95,6 +96,8 @@ const records = all.map(({id, data}): Plate => {
       </div>
       <details id="workspace" class="methods mt-3">
         <summary>Research workspace <span data-count></span></summary>
+        <p class="note"><a href="/discovery">Guided studies</a>{studies.map(s =>
+          <span> · <a href={studyPath(s)}>{s.subject}</a></span>)}</p>
         <p class="note">Bookmarks and named collections stay in this browser. Links share only the selected records and focused position.</p>
         <div class="mt-3 grid gap-5 sm:grid-cols-2">
           <div class="min-w-0">

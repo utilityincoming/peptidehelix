@@ -1,0 +1,40 @@
+---
+import Base from '../../layouts/Base.astro';
+import { studies, studyPath } from '../../lib/discovery';
+import { abs } from '../../lib/seo/site';
+
+const path = '/discovery';
+const listId = abs(path) + '#studies';
+const list = {
+  '@type': 'ItemList', '@id': listId, numberOfItems: studies.length,
+  itemListElement: studies.map((s, i) => ({
+    '@type': 'ListItem', position: i + 1, name: s.title, url: abs(studyPath(s)),
+  })),
+};
+---
+<Base path={path} pageType="CollectionPage" mainEntityId={listId} jsonLd={[list]}
+  title="Molecular Discovery Series | PeptideHelix"
+  description="Explore paired peptide structures through guided residue comparisons. Follow aligned sequences to PDB chains, read primary papers and export annotated figures."
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Discovery', path }]}>
+  <header class="page-head">
+    <h1>Molecular Discovery Series</h1>
+    <p>What can a sequence tell you about a structure? Choose a pair, step through its residues and follow the evidence back to the original chains.</p>
+  </header>
+  <ol id="studies">
+    {studies.map((s, i) => <li>
+      <span>Study {String(i + 1).padStart(2, '0')} · {s.subject}</span>
+      <h2><a href={studyPath(s)}>{s.title}</a></h2>
+      <p>{s.lead}</p>
+      <a href={'/compare?ids=' + s.pair.join(',')}>Compare {s.subject} →</a>
+    </li>)}
+  </ol>
+  <p><a href="/atlas/evidence">Explore coordinate coverage</a> · <a href="/literature">Browse the papers</a></p>
+</Base>
+<style>
+  ol { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 24px; margin: 32px 0; padding: 0; }
+  li { display: flex; flex-direction: column; gap: 12px; padding: 18px 0; border-top: 2px solid var(--accent); }
+  h2 { font: 26px/1.2 var(--font-serif); margin: 0; }
+  li > a { margin-top: auto; }
+  span, li > a { font: 14px/1.5 var(--font-sans); }
+  @media (max-width: 820px) { ol { grid-template-columns: 1fr; } }
+</style>
