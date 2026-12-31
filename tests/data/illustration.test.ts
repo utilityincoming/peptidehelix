@@ -17,10 +17,13 @@ it('matches the atlas backbone and leaves unresolved positions empty', () => {
 
 it('keeps both alternate locations and preserves the original lysine coordinates', () => {
   expect(plate.alternatives.map(s => s.label)).toEqual(['Thr13', 'Ser14']);
-  for (const site of plate.alternatives) {
-    const ca = plate.atoms.filter(a => a.name === 'CA' && a.position === site.position);
-    expect(ca.map(a => a.occupancy).sort()).toEqual([0.3, 0.7]);
-    expect(new Set(ca.map(a => a.alt))).toEqual(new Set(['A', 'B']));
+  const thr = plate.atoms.filter(a => a.position === 13);
+  const ser = plate.atoms.filter(a => a.position === 14);
+  expect(thr.every(a => a.alt !== '')).toBe(true);
+  expect(ser.filter(a => a.alt).map(a => a.name)).toEqual(['H', 'H']);
+  expect(ser.find(a => a.name === 'CA')?.occupancy).toBe(1);
+  for (const pair of [thr.filter(a => a.name === 'CA'), ser.filter(a => a.name === 'H')]) {
+    expect(pair.map(a => [a.alt, a.occupancy]).sort()).toEqual([['A', 0.3], ['B', 0.7]]);
   }
   expect(plate.atoms.find(a => a.position === 26 && a.name === 'NZ')?.xyz).toEqual([1.735, 46.134, 20.985]);
 });

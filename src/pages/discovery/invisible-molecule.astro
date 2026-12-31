@@ -18,7 +18,7 @@ const layers = [
 ];
 const stops = [
   { position: 8, title: 'A letter without a point', text: 'The sequence gives Aib at position 8. No atom in this chain locates it. Adding more detail to the drawing cannot fill the gap.' },
-  { position: 13, title: 'One residue, two locations', text: 'Thr13 and Ser14 have alternate locations. Switch between A and B to see how the same atom names appear at different coordinates.' },
+  { position: 13, title: 'One residue, two locations', text: 'Switch between A and B and inspect the atom records. Every Thr13 atom has two locations. At Ser14 only the hydrogen labelled H has two locations.' },
   { position: 26, title: 'A point without the attachment', text: 'The model includes the lysine side chain through its NZ nitrogen. The semaglutide record describes a C18 fatty diacid attached through a linker. That attachment is absent from this crystal model.' },
 ];
 ---
@@ -66,7 +66,7 @@ const stops = [
         <a data-source href={lipid.modification!.citation.url}>Annotation source</a>
         <details hidden data-detail>
           <summary>Atom records</summary>
-          <p>Original PDB coordinates in Å. Occ. gives the recorded occupancy.</p>
+          <p>All recorded atoms for the selected location. Original PDB coordinates in Å. Occ. gives the recorded occupancy.</p>
           <div class="records"><table>
             <thead><tr><th>Atom</th><th>X</th><th>Y</th><th>Z</th><th>Occ.</th></tr></thead>
             <tbody></tbody>

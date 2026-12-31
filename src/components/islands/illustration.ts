@@ -73,7 +73,7 @@ function init(plate: HTMLElement) {
     const alternate = selected.find(a => a.alt);
     plate.querySelector('[data-readout]')!.textContent = site.dataset.label + ' · ' + (selected.length
       ? n + ' of ' + selected.length + ' atom positions shown.'
-        + (alternate ? ' Location ' + alternate.alt + ', occupancy ' + alternate.occupancy.toFixed(2) + '.' : '')
+        + (alternate ? (position === 14 ? ' H only, location ' : ' Location ') + alternate.alt + ', occupancy ' + alternate.occupancy.toFixed(2) + '.' : '')
         + (position === 26 ? ' The lipid attachment is absent from this model.' : '')
       : 'Sequence only. This chain has no coordinates here.');
     plate.querySelector('[data-modification]')!.textContent = site.dataset.note ?? '';

@@ -1476,6 +1476,10 @@ it('keeps 4ZGM layers, missing sites and alternate locations in sync', async () 
     expect(await plate.locator('[data-readout]').textContent()).toContain('0.70');
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await plate.locator('[data-layer="all"]').click();
+    await plate.locator('[data-position="14"]').click();
+    expect(await rows.textContent()).toContain('H B');
+    expect(await rows.textContent()).not.toContain('CA B');
+    await plate.locator('[data-position="13"]').click();
     expect(await dots.count()).toBe(423);
     await page.reload();
     await plate.locator('[data-controls]').waitFor();
