@@ -2,7 +2,7 @@
 type Action = 'sequence_copy' | 'wheel_select' | 'wheel_table_open' | 'pdb_load' | 'pdb_representation'
   | 'compare_add' | 'compare_remove' | 'compare_clear' | 'compare_selection'
   | 'bookmark_save' | 'bookmark_remove' | 'collection_save' | 'collection_open' | 'collection_delete'
-  | 'workspace_share' | 'export_workspace' | 'timeline_share'
+  | 'workspace_share' | 'export_workspace' | 'timeline_share' | 'evidence_share'
   | 'export_svg' | 'export_png' | 'print_comparison'
   | 'doi_click' | 'export_bibtex' | 'export_ris' | 'export_csv';
 
