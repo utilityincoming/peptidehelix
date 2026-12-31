@@ -24,19 +24,9 @@ export function pdbEvidence(c: Compound, length: number) {
     throw new Error(c.name + ' · PDB ' + s.id + ' cites ' + s.citation.id);
   }
   const offset = s.numberOffset ?? 0;
-  const start = c.numbering.start;
   const positions = new Set<number>();
   const file = readFileSync('public' + structureFile(s), 'utf8');
-  for (const line of file.split('\n')) {
-    if (!/^(ATOM {2}|HETATM)/.test(line) || line.slice(12, 16).trim() !== 'CA') continue;
-    if (line[16] !== ' ' && line[16] !== 'A') continue;
-    if (s.chain && line[21] !== s.chain) continue;
-    const number = Number(line.slice(22, 26));
-    if (!Number.isInteger(number) || number - offset < start || number - offset >= start + length) {
-      throw new Error(`${c.name} · ${s.id} · unmapped Cα at ${number}`);
-    }
-    positions.add(number);
-  }
+  for (const { number } of alphaCarbons(c, length, file)) positions.add(number);
   if (!positions.size) throw new Error(`${c.name} · ${s.id} · no mapped Cα coordinates`);
   return {
     sha256: createHash('sha256').update(file).digest('hex'),
@@ -48,3 +38,21 @@ export function pdbEvidence(c: Compound, length: number) {
 }
 
 export type PdbEvidence = NonNullable<ReturnType<typeof pdbEvidence>>;
+
+/** Use one chain and alternate-location policy for coverage and rendered coordinates. */
+export function* alphaCarbons(c: Compound, length: number, file: string) {
+  const s = c.structure;
+  if (s.source !== 'pdb') return;
+  const offset = s.numberOffset ?? 0;
+  const start = c.numbering.start;
+  for (const line of file.split('\n')) {
+    if (!/^(ATOM {2}|HETATM)/.test(line) || line.slice(12, 16).trim() !== 'CA') continue;
+    if (line[16] !== ' ' && line[16] !== 'A') continue;
+    if (s.chain && line[21] !== s.chain) continue;
+    const number = Number(line.slice(22, 26));
+    if (!Number.isInteger(number) || number - offset < start || number - offset >= start + length) {
+      throw new Error(`${c.name} · ${s.id} · unmapped Cα at ${number}`);
+    }
+    yield { number, line };
+  }
+}
