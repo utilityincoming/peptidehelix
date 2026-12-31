@@ -1195,3 +1195,34 @@ it('finds shared papers, persists saves and exports a DOI once across collection
     }
   } finally { await page.close(); }
 }, 30000);
+
+it('follows a paper from global search to a record, saved list, comparison and timeline', async () => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  try {
+    await page.goto(base + '/methodology');
+    await page.keyboard.press('Control+k');
+    const input = page.locator('#global-search input');
+    await input.fill('Piper');
+    const paper = page.locator('#global-search li a[href="/literature#paper-8E3X"]');
+    await paper.waitFor();
+    await input.fill('PMID 36385145');
+    await input.press('Enter');
+    await page.waitForURL('**/literature#paper-8E3X');
+    const article = page.locator('#paper-8E3X');
+    await article.locator('a[href="/compounds/vip#struct-h"]').click();
+    const panel = page.locator('[data-primary-paper]');
+    expect(await panel.innerText()).toContain('Understanding VPAC');
+    await panel.locator('button').click();
+    await panel.locator('a[href="/literature?view=saved"]').click();
+    await page.locator('#select-visible').waitFor();
+    expect(await article.locator('button').getAttribute('aria-pressed')).toBe('true');
+    await article.locator('a[href^="/compare?ids="]').click();
+    await page.locator('#workspace summary').first().click();
+    await page.locator('[data-papers-link]').click();
+    await page.locator('#selection-links').waitFor();
+    expect(await page.locator('[data-paper]:visible').count()).toBe(1);
+    await page.locator('#selection-links a').last().click();
+    await page.locator('[data-literature][href*="ids="]').waitFor();
+    expect(await page.locator('#pdb-8E3Z a[href="/literature#paper-8E3X"]').count()).toBe(1);
+  } finally { await page.close(); }
+}, 30000);

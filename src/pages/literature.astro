@@ -56,6 +56,7 @@ const list = {
         </select>
         <button class="control" id="download">Export selection</button>
       </div>
+      <p hidden id="selection-links"><a>Return to comparison</a> · <a>Selection on timeline</a></p>
       <p role="status" id="count"></p>
       <p class="note">Selections carry across filters. Papers and <a href="/compare#workspace">workspace collections</a> are saved in this browser.</p>
     </div>
@@ -104,6 +105,7 @@ const list = {
 <style>
   #library { overflow-wrap: anywhere; }
   article:not([hidden]), .tools { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 1.25rem; }
+  article:target { border-top: 3px solid var(--color-accent); scroll-margin-top: 5rem; }
   article, footer { border-top: 1px solid var(--color-rule); padding: 1.5rem 0; font-size: .9rem; }
   h2 { font: 600 1.3rem/1.3 var(--font-serif); margin: .4rem 0; }
   .imprint { font: 600 .85rem var(--font-mono); color: var(--color-accent); }

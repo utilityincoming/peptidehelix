@@ -8,6 +8,7 @@ export function bindWorkspace(catalog: Map<string, Plate>, selection: () => stri
   const form = panel.querySelector('form')!;
   const input = form.querySelector('input')!;
   const notice = panel.querySelector<HTMLElement>('[data-notice]')!;
+  const papers = panel.querySelector<HTMLAnchorElement>('[data-papers-link]')!;
   const timeline = panel.querySelector<HTMLAnchorElement>('[data-timeline-link]')!;
   const saved = panel.querySelector('ul[data-saved]')!;
   const groups = panel.querySelector('ul[data-collections]')!;
@@ -51,6 +52,8 @@ export function bindWorkspace(catalog: Map<string, Plate>, selection: () => stri
     panel.querySelector('[data-count]')!.textContent = ' · ' + state.saved.length + ' saved · ' + state.collections.length + ' collections';
     form.querySelector('button')!.disabled = !ids.length;
     const structures = ids.filter(id => catalog.get(id)?.pdb);
+    papers.hidden = !structures.length;
+    papers.href = '/literature?ids=' + ids.join(',');
     timeline.hidden = !structures.length;
     timeline.textContent = 'View selected PDB records on timeline (' + structures.length + ' of ' + ids.length + ')';
     timeline.href = '/atlas/timeline?ids=' + structures.join(',');

@@ -1,12 +1,14 @@
 import type { Paper } from '../../lib/literature';
 import { bibliography, type Format } from '../../lib/ui/bibliography';
 import { readWorkspace, KEY } from '../../lib/workspace';
-import { parseQuery } from '../../lib/query';
+import { parseCompareIds, parseQuery } from '../../lib/query';
 import { track } from './events';
 
 import { PAPER_KEY, readPapers, togglePaper } from './paper-store';
 const root = document.querySelector<HTMLElement>('#library')!;
 const catalog = new Set(root.dataset.catalog!.split(','));
+const params = new URLSearchParams(location.search);
+const comparison = parseCompareIds(params.get('ids'), catalog);
 const scope = root.querySelector<HTMLSelectElement>('#scope')!;
 const search = root.querySelector<HTMLInputElement>('input[type=search]')!;
 const count = root.querySelector<HTMLElement>('#count')!;
@@ -57,6 +59,7 @@ function refresh() {
     save.setAttribute('aria-pressed', String(active));
     save.textContent = active ? 'Saved' : 'Save paper';
     node.hidden = (scope.value === 'saved' && !active) || (scope.value === 'shared' && ids.length < 2)
+      || (scope.value === 'comparison' && !ids.some(id => comparison.includes(id)))
       || (byCollection && !ids.some(id => linked.has(id)))
       || !terms.every(term => text.includes(term));
     if (!node.hidden) visible++;
@@ -108,9 +111,38 @@ window.addEventListener('storage', event => {
     refresh();
   }
 });
-const view = new URLSearchParams(location.search).get('view');
+window.addEventListener('pageshow', () => {
+  saved = readSaved();
+  groups = collections();
+  refresh();
+});
+if (comparison.length) {
+  scope.add(new Option('Current comparison', 'comparison'));
+  scope.value = 'comparison';
+  const links = root.querySelector<HTMLElement>('#selection-links')!;
+  const [back, timeline] = links.querySelectorAll('a');
+  back.href = '/compare?ids=' + comparison.join(',');
+  timeline.href = '/atlas/timeline?ids=' + comparison.join(',');
+  links.hidden = false;
+}
+const view = params.get('view');
 if (view === 'saved' || view === 'collections') scope.value = view;
 scope.addEventListener('change', refresh);
 search.addEventListener('input', refresh);
 root.querySelector<HTMLElement>('[data-tools]')!.hidden = false;
 refresh();
+
+// A palette result can point into this page while filters hide the destination.
+function revealPaper() {
+  const row = rows.find(r => '#' + r.node.id === location.hash);
+  if (!row) return;
+  if (row.node.hidden) {
+    search.value = '';
+    scope.value = 'all';
+    refresh();
+  }
+  row.node.scrollIntoView();
+}
+window.addEventListener('hashchange', revealPaper);
+window.addEventListener('ph-paper-open', revealPaper);
+revealPaper();
