@@ -6,8 +6,8 @@ import { structureFile } from './compound';
 import { alphaCarbons } from './pdb-evidence';
 import type { Compound } from './schema';
 
-/** Static projection of the featured chain. The client only moves a selection ring. */
-export function featuredTrace(c: Compound) {
+/** Validate and orient the experimental chain before any screen scaling or rounding. */
+export function orientedChain(c: Compound) {
   const s = c.structure;
   if (s.source !== 'pdb') throw new Error('Featured trace requires an experimental chain');
   const tokens = tokenize(c.sequence);
@@ -29,6 +29,12 @@ export function featuredTrace(c: Compound) {
   const positions = [...coordinates.keys()].sort((a, b) => a - b);
   if (positions.length < 2) throw new Error('Insufficient Cα coordinates for ' + s.id);
   const { view } = projectedView(positions.map(n => coordinates.get(n)!));
+  return { tokens, positions, view };
+}
+
+/** Static projection of the featured chain. The client only moves a selection ring. */
+export function featuredTrace(c: Compound) {
+  const { tokens, positions, view } = orientedChain(c);
   const range = (axis: number) => {
     const values = view.map(p => p[axis]);
     const min = Math.min(...values), max = Math.max(...values);
