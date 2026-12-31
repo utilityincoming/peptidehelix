@@ -1401,3 +1401,53 @@ it('keeps discovery gaps, modified residues, PDB offsets and exports in sync', a
     expect(new URL(page.url()).searchParams.get('site')).toBe('r0007');
   } finally { await page.close(); }
 }, 45000);
+
+it('preserves measured geometry through scale, coverage and perspective changes', async () => {
+  const page = await browser.newPage({ viewport: { width: 375, height: 850 } });
+  try {
+    await page.goto(base + '/discovery/glp-1-semaglutide');
+    await page.locator('a[href^="/discovery/scale?pair="]').click();
+    await page.waitForSelector('#scale-lab [data-tools]:visible');
+    const cards = page.locator('[data-chain]:visible');
+    expect(await cards.count()).toBe(2);
+    const second = cards.nth(1);
+    expect(await second.getAttribute('data-chain')).toBe('semaglutide');
+    expect(await second.locator('[data-point]').count()).toBe(28);
+    const ruler = (index: number) => cards.nth(index).locator('[data-ruler]').getAttribute('d');
+    expect(await ruler(0)).toBe(await ruler(1));
+    const span = await second.locator('dd').first().textContent();
+    const projected = await second.locator('[data-projected]').textContent();
+    await page.locator('[data-quarter]').click();
+    expect(await second.locator('dd').first().textContent()).toBe(span);
+    expect(await second.locator('[data-projected]').textContent()).not.toBe(projected);
+    await page.selectOption('[data-layer]', 'coverage');
+    expect(await second.locator('.absent i:visible').count()).toBe(3);
+    expect(await second.locator('[data-notes]').innerText()).toContain('Lys26');
+    expect(await second.locator('[data-point="8"]').count()).toBe(0);
+    await page.locator('[data-reset]').click();
+    expect(await cards.nth(1).getAttribute('data-chain')).toBe('bremelanotide');
+    await page.selectOption('[data-mode]', 'fit');
+    expect(await ruler(0)).not.toBe(await ruler(1));
+    await page.locator('#angle').press('ArrowRight');
+    await page.reload();
+    await page.waitForSelector('#scale-lab [data-tools]:visible');
+    expect(await page.locator('#angle').inputValue()).toBe('1');
+    expect(await page.locator('[data-mode]').inputValue()).toBe('fit');
+    await page.goto(base + '/discovery/scale?pair=vip,vip&angle=900&scale=invalid');
+    await page.waitForSelector('#scale-lab [data-tools]:visible');
+    expect(await cards.count()).toBe(2);
+    expect(await page.locator('#angle').inputValue()).toBe('0');
+    expect(await page.locator('[data-mode]').inputValue()).toBe('shared');
+  } finally { await page.close(); }
+}, 30000);
+
+it('serves all six calibrated traces with their evidence without JavaScript', async () => {
+  const page = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 320, height: 812 } });
+  try {
+    await page.goto(base + '/discovery/scale');
+    expect(await page.locator('[data-chain]:visible').count()).toBe(6);
+    expect(await page.locator('[data-ruler]').count()).toBe(6);
+    expect(await page.locator('[data-notes] a[href^="/atlas/evidence#"]').count()).toBe(6);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  } finally { await page.close(); }
+});

@@ -19,6 +19,7 @@ export const PAGES = [
   '/atlas/timeline',
   '/literature',
   '/discovery',
+  '/discovery/scale',
   '/discovery/glp-1-semaglutide',
   '/discovery/pacap-vip',
   '/discovery/melanocortins',

@@ -20,6 +20,10 @@ const list = {
     <h1>Molecular Discovery Series</h1>
     <p>What can a sequence tell you about a structure? Choose a pair, step through its residues and follow the evidence back to the original chains.</p>
   </header>
+  <section class="experiment">
+    <h2><a href="/discovery/scale">The Molecular Scale</a></h2>
+    <p>Put two chains on the same ruler, rotate them and see which parts of the sequence have coordinates.</p>
+  </section>
   <ol id="studies">
     {studies.map((s, i) => <li>
       <span>Study {String(i + 1).padStart(2, '0')} · {s.subject}</span>
@@ -31,6 +35,7 @@ const list = {
   <p><a href="/atlas/evidence">Explore coordinate coverage</a> · <a href="/literature">Browse the papers</a></p>
 </Base>
 <style>
+  .experiment { padding: 16px; background: var(--surface); border-left: 3px solid var(--accent); }
   ol { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 24px; margin: 32px 0; padding: 0; }
   li { display: flex; flex-direction: column; gap: 12px; padding: 18px 0; border-top: 2px solid var(--accent); }
   h2 { font: 26px/1.2 var(--font-serif); margin: 0; }
