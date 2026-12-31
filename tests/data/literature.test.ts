@@ -18,3 +18,12 @@ it('exports one record per DOI with both related structures and ordered authors'
   expect(bibliography(papers, 'ris').match(/AU {2}- /g)).toHaveLength(paper.authors.length);
   expect(bibliography(papers, 'csv')).toContain('"8E3X; 8E3Z"');
 });
+
+it('rejects ambiguous publication identities even if the release table repeats a bad DOI', () => {
+  const [first, second] = publications;
+  expect(() => literature([first, { ...second, pmid: first.pmid }])).toThrow('Duplicate PMID ' + first.pmid);
+  const doi = first.doi + '.';
+  const rows = releases.map(r => r.publication?.doi === first.doi
+    ? { ...r, publication: { ...r.publication, doi } } : r);
+  expect(() => literature([{ ...first, doi }], rows)).toThrow(/malformed DOI/);
+});

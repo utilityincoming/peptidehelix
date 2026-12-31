@@ -1,3 +1,4 @@
+import { citationErrors } from './citations';
 import { z } from 'zod';
 import publications from './publications.json';
 import releases from './pdb-releases.json';
@@ -12,8 +13,16 @@ const article = z.strictObject({
 
 export function literature(source: unknown = publications, rows = releases) {
   const seen = new Set<string>();
+  const pmids = new Map<string, string>();
   const papers = z.array(article).parse(source).map(paper => {
     const key = paper.doi.toLowerCase();
+    const errors = citationErrors({ source: 'doi', id: paper.doi, url: 'https://doi.org/' + paper.doi });
+    if (errors.length) throw new Error(paper.doi + ' · ' + errors.join(', '));
+    if (paper.pmid) {
+      const previous = pmids.get(paper.pmid);
+      if (previous) throw new Error('Duplicate PMID ' + paper.pmid + ' · ' + previous + ' and ' + key);
+      pmids.set(paper.pmid, key);
+    }
     if (seen.has(key)) throw new Error('Duplicate publication ' + key);
     seen.add(key);
     const entries = rows.filter(r => r.publication?.doi.toLowerCase() === key);
@@ -30,8 +39,9 @@ export function literature(source: unknown = publications, rows = releases) {
   return papers.sort((a, b) => b.year - a.year || a.title.localeCompare(b.title));
 }
 
-const papers = literature();
+let papers: ReturnType<typeof literature> | undefined;
 export function paperForPdb(id: string) {
+  papers ??= literature();
   return papers.find(p => p.ids.includes(id));
 }
 

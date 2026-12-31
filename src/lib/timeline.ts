@@ -1,6 +1,9 @@
 import { z } from 'zod';
 import releases from './pdb-releases.json';
-import type { PdbEvidence } from './pdb-evidence';
+import { pdbEvidence, type PdbEvidence } from './pdb-evidence';
+import { tokenize } from './chem/parse';
+import type { Compound } from './schema';
+import { paperForPdb } from './literature';
 
 // RCSB entry pages, checked 2026-12-29. Read "Released" and the primary citation's
 // journal year and DOI. Null means the entry lists "To be published".
@@ -14,6 +17,18 @@ const release = z.strictObject({
 });
 
 export type TimelineMember = { slug: string; name: string; pdb: PdbEvidence; doi?: string };
+
+export function timelineMembers(records: { slug: string; data: Compound }[]): TimelineMember[] {
+  return records.flatMap(({ slug, data }) => {
+    if (data.structure.source !== 'pdb') return [];
+    const pdb = pdbEvidence(data, tokenize(data.sequence).length)!;
+    const ref = data.structure.citation;
+    if (ref.source === 'pmid' && paperForPdb(pdb.id)?.pmid !== ref.id) {
+      throw new Error(slug + ' · PDB ' + pdb.id + ' · check structure PMID ' + ref.id);
+    }
+    return [{ slug, name: data.name, pdb, doi: ref.source === 'doi' ? ref.id : undefined }];
+  });
+}
 
 export function timelineEntries(members: TimelineMember[], source: unknown = releases) {
   const rows = z.array(release).parse(source);

@@ -2,18 +2,13 @@
 import { paperHref } from '../../lib/paper-links';
 import Base from '../../layouts/Base.astro';
 import { allCompounds } from '../../lib/compounds';
-import { tokenize } from '../../lib/chem/parse';
-import { methods, pdbEvidence } from '../../lib/pdb-evidence';
-import { timelineEntries } from '../../lib/timeline';
+import { methods } from '../../lib/pdb-evidence';
+import { timelineEntries, timelineMembers } from '../../lib/timeline';
 import { abs } from '../../lib/seo/site';
 import '../../styles/timeline.css';
 
-const members = (await allCompounds()).flatMap(({ id, data }) => {
-  const pdb = pdbEvidence(data, tokenize(data.sequence).length);
-  const ref = data.structure.source === 'pdb' ? data.structure.citation : undefined;
-  const doi = ref?.source === 'doi' ? ref.id : undefined;
-  return pdb ? [{ slug: id, name: data.name, pdb, doi }] : [];
-});
+const all = await allCompounds();
+const members = timelineMembers(all.map(({ id, data }) => ({ slug: id, data })));
 const entries = timelineEntries(members);
 const years = [...new Set(entries.map(entry => entry.release.slice(0, 4)))];
 const path = '/atlas/timeline';

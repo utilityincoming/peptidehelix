@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import { allCompounds } from '../lib/compounds';
 import { literature } from '../lib/literature';
 import releases from '../lib/pdb-releases.json';
+import { paperHref } from '../lib/paper-links';
 import { abs } from '../lib/seo/site';
 import { MAX_QUERY } from '../lib/query';
 
@@ -15,7 +16,9 @@ const list = {
   '@type': 'ItemList', '@id': listId, numberOfItems: papers.length,
   itemListElement: papers.map((p, i) => ({
     '@type': 'ListItem', position: i + 1, item: {
-      '@type': 'ScholarlyArticle', headline: p.title, datePublished: String(p.year),
+      '@type': 'ScholarlyArticle', '@id': abs(paperHref(p.doi)),
+      ...(p.pmid ? { sameAs: 'https://pubmed.ncbi.nlm.nih.gov/' + p.pmid + '/' } : {}),
+      headline: p.title, datePublished: String(p.year),
       url: 'https://doi.org/' + p.doi, identifier: p.doi,
       author: p.authors.map(name => ({ '@type': 'Person', name })),
       isPartOf: { '@type': 'Periodical', name: p.journal },
