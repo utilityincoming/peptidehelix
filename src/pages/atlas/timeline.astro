@@ -32,7 +32,7 @@ const symbols = { nmr: '▲', xray: '◆', em: '■' };
     <p>RCSB lists each structure’s release date and its primary paper’s publication year. Either may come first.
       <a href="/atlas/evidence">Explore backbone coverage</a> · <a data-literature href="/literature">Browse primary papers</a></p>
   </header>
-  <div class="timeline" data-timeline>
+  <div class="timeline" data-timeline data-catalog={all.map(c => c.id).join(',')}>
     <div class="timeline-tools" hidden>
       <label>Group by
         <select class="control" data-axis>

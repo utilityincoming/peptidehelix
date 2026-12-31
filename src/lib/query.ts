@@ -29,3 +29,11 @@ export function parseCompareIds(input: unknown, known?: { has(id: string): boole
   const ids = input.split(',').filter((id) => SLUG.test(id) && (!known || known.has(id)));
   return [...new Set(ids)].slice(0, MAX_COMPARE);
 }
+
+/** Carry only the ordered selection and a canonical alignment key between views.
+ * Compare checks that the key exists in the restored alignment before using it. */
+export function selectionQuery(ids: string[], site: string | null) {
+  if (!ids.length) return '';
+  const focus = ids.length > 1 && site && /^r\d{4}(?:i\d{3,4})?$/.test(site) ? '&site=' + site : '';
+  return '?ids=' + ids.join(',') + focus;
+}

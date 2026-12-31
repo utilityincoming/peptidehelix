@@ -18,7 +18,7 @@ const LIGHTHOUSE = 'lighthouse@12.8.2';
 const BUDGET = 95;
 const RUNS = 3;
 const PORT = 4398;
-const WORKBENCHES = ['/compounds/semaglutide', '/compare', '/compare#workspace', '/atlas/timeline', '/atlas/evidence'];
+const WORKBENCHES = ['/compounds/semaglutide', '/compare', '/compare#workspace', '/literature', '/atlas/timeline', '/atlas/evidence'];
 const PAGES = [...WORKBENCHES, '/', '/atlas', '/analogs/glp-1', '/compare/semaglutide-vs-glp-1', '/mass-check', '/learn', '/learn/05-reading-a-charge'];
 const OUT = join(process.cwd(), 'lighthouse-reports');
 

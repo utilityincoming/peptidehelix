@@ -1,4 +1,4 @@
-import { parseCompareIds } from '../../lib/query';
+import { parseCompareIds, selectionQuery } from '../../lib/query';
 import { track } from './events';
 
 const root = document.querySelector<HTMLElement>('[data-timeline]')!;
@@ -12,15 +12,19 @@ const yearLabel = (year: string) => year === 'unlisted' ? 'Unlisted' : year;
 const share = root.querySelector<HTMLElement>('[data-share-panel]')!;
 const message = share.querySelector('span')!;
 const url = new URL(location.href);
-const known = new Set(Array.from(root.querySelectorAll<HTMLElement>('[data-bookmark]'), b => b.dataset.bookmark!));
-let ids = parseCompareIds(url.searchParams.get('ids'), known);
+const catalog = new Set(root.dataset.catalog!.split(','));
+const structures = new Set(Array.from(root.querySelectorAll<HTMLElement>('[data-bookmark]'), b => b.dataset.bookmark!));
+let selection = parseCompareIds(url.searchParams.get('ids'), catalog);
+let ids = selection.filter(id => structures.has(id));
+function query() {
+  return ids.length ? selectionQuery(selection, url.searchParams.get('site')) : '';
+}
 for (const control of [axis, filter]) {
   const value = url.searchParams.get(control === axis ? 'axis' : 'method');
   if (value && Array.from(control.options).some(o => o.value === value)) control.value = value;
 }
 function viewUrl() {
-  const link = new URL(location.pathname, location.origin);
-  if (ids.length) link.searchParams.set('ids', ids.join(','));
+  const link = new URL(location.pathname + query(), location.origin);
   if (axis.value !== 'release') link.searchParams.set('axis', axis.value);
   if (filter.value !== 'all') link.searchParams.set('method', filter.value);
   return link;
@@ -38,7 +42,7 @@ share.querySelector('button')!.addEventListener('click', async () => {
 
 function render() {
   const papers = document.querySelector<HTMLAnchorElement>('[data-literature]')!;
-  papers.href = ids.length ? '/literature?ids=' + ids.join(',') : '/literature';
+  papers.href = '/literature' + query();
   papers.textContent = ids.length ? 'Papers for selected records' : 'Browse primary papers';
   const groups = new Map<string, HTMLElement[]>();
   const visible = entries.filter(entry =>
@@ -99,6 +103,7 @@ function regroup() {
 axis.addEventListener('change', regroup);
 filter.addEventListener('change', regroup);
 root.querySelector('[data-reset]')!.addEventListener('click', () => {
+  selection = [];
   ids = [];
   axis.value = 'release';
   filter.value = 'all';

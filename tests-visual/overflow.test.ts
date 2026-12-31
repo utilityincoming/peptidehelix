@@ -1226,3 +1226,102 @@ it('follows a paper from global search to a record, saved list, comparison and t
     expect(await page.locator('#pdb-8E3Z a[href="/literature#paper-8E3X"]').count()).toBe(1);
   } finally { await page.close(); }
 }, 30000);
+
+it('matches article markup to visible citations, timeline entries and compound sources', async () => {
+  const page = await browser.newPage();
+  try {
+    await page.goto(base + '/literature');
+    const issues = await page.evaluate(async () => {
+      const errors: string[] = [];
+      async function read(path: string) {
+        const response = await fetch(path);
+        if (!response.ok) throw new Error(path + ' returned ' + response.status);
+        return new DOMParser().parseFromString(await response.text(), 'text/html');
+      }
+      const [timeline, evidence] = await Promise.all([read('/atlas/timeline'), read('/atlas/evidence')]);
+      const graph = JSON.parse(document.querySelector('script[type="application/ld+json"]')!.textContent!)['@graph'];
+      const list = graph.find((n: { '@type': string }) => n['@type'] === 'ItemList');
+      const rows = document.querySelectorAll<HTMLElement>('[data-paper]');
+      if (!rows.length || rows.length !== list.numberOfItems || rows.length !== list.itemListElement.length) {
+        errors.push('Article count mismatch');
+      }
+      const seen = new Set<string>();
+      for (const [index, row] of Array.from(rows).entries()) {
+        const article = list.itemListElement[index].item;
+        const doi = article.identifier;
+        const target = '/literature#' + row.id;
+        if (seen.has(doi) || article['@type'] !== 'ScholarlyArticle' ||
+          article['@id'] !== 'https://peptidehelix.com' + target ||
+          row.querySelector('h2')?.textContent !== article.headline ||
+          row.querySelector('.imprint')?.textContent !== article.datePublished + ' · ' + article.isPartOf.name ||
+          row.querySelector('details p')?.textContent !== article.author.map((a: { name: string }) => a.name).join(' · ') ||
+          article.url !== 'https://doi.org/' + doi || !row.querySelector('a[href="' + article.url + '"]') ||
+          row.querySelector('a[href^="https://pubmed."]')?.getAttribute('href') !== article.sameAs) {
+          errors.push(target + ' · inconsistent article metadata for ' + doi);
+        }
+        seen.add(doi);
+      }
+      for (const entry of timeline.querySelectorAll<HTMLElement>('[data-entry]')) {
+        const id = entry.id.slice(4);
+        const target = entry.querySelector('a[href^="/literature#"]')?.getAttribute('href');
+        const doi = entry.querySelector('a[href^="https://doi.org/"]')?.getAttribute('href')?.slice('https://doi.org/'.length);
+        const article = target && document.getElementById(target.split('#')[1]);
+        if (!document.querySelector('a[href="/atlas/timeline#' + entry.id + '"]') ||
+          (doi ? !article || !article.querySelector('a[href="https://doi.org/' + doi + '"]') : target)) {
+          errors.push(id + ' · inconsistent publication link');
+        }
+        for (const link of entry.querySelectorAll<HTMLAnchorElement>('.chain-entry a')) {
+          const slug = link.pathname.split('/').pop()!;
+          const record = await read(link.pathname);
+          const primary = record.querySelector<HTMLElement>('[data-primary-paper]');
+          if (!record.getElementById('struct-h') || !evidence.getElementById(slug)?.querySelector('a[href$="/structure/' + id + '"]') ||
+            primary?.dataset.primaryPaper !== doi ||
+            (target && (!primary?.querySelector('a[href="' + target + '"]') ||
+              !article || !article.querySelector('a[href="' + link.getAttribute('href') + '"]')))) {
+            errors.push(slug + ' · check ' + id + ' and ' + doi);
+          }
+        }
+      }
+      return errors;
+    });
+    expect(issues).toEqual([]);
+  } finally { await page.close(); }
+}, 60000);
+
+it('keeps mixed comparison order and focused residue through literature and timeline', async () => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  try {
+    const ids = 'glp-1,semaglutide,bpc-157';
+    await page.goto(base + '/compare?ids=' + ids + '&site=r0008&unrelated=private-value');
+    await page.locator('#workspace summary').first().click();
+    await page.locator('[data-papers-link]').click();
+    await page.locator('#selection-links a').last().click();
+    await page.locator('[data-axis]').selectOption('publication');
+    await page.locator('[data-literature]').click();
+    await page.locator('#selection-links a').first().click();
+    await page.waitForSelector('.matrix');
+    const params = new URL(page.url()).searchParams;
+    expect(params.get('ids')).toBe(ids);
+    expect(params.get('site')).toBe('r0008');
+    expect(params.has('unrelated')).toBe(false);
+  } finally { await page.close(); }
+}, 30000);
+
+it('reviews hidden export selections with the keyboard at mobile width', async () => {
+  const page = await browser.newPage({ viewport: { width: 320, height: 812 } });
+  try {
+    await page.goto(base + '/literature#paper-8E3X');
+    const article = page.locator('#paper-8E3X');
+    await page.locator('#paper-8E3X:focus').waitFor();
+    const search = page.locator('#library input[type=search]');
+    await search.fill('https://pubmed.ncbi.nlm.nih.gov/36385145/');
+    await article.locator('input').press('Space');
+    await search.fill('4ZGM');
+    expect(await page.locator('#count').textContent()).toContain('1 outside results');
+    await page.selectOption('#scope', 'selected');
+    expect(await page.locator('[data-paper]:visible').count()).toBe(1);
+    await article.locator('input').press('Space');
+    expect(await page.locator(':focus').getAttribute('id')).toBe('scope');
+    expect(await page.locator('#download').isDisabled()).toBe(true);
+  } finally { await page.close(); }
+}, 30000);

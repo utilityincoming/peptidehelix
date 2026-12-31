@@ -1,7 +1,7 @@
 import type { Paper } from '../../lib/literature';
 import { bibliography, type Format } from '../../lib/ui/bibliography';
 import { readWorkspace, KEY } from '../../lib/workspace';
-import { parseCompareIds, parseQuery } from '../../lib/query';
+import { parseCompareIds, parseQuery, selectionQuery } from '../../lib/query';
 import { track } from './events';
 
 import { PAPER_KEY, readPapers, togglePaper } from './paper-store';
@@ -47,34 +47,44 @@ function collections() {
 let groups = collections();
 
 function refresh() {
-  const terms = parseQuery(search.value).toLowerCase().replace(/^https?:\/\/doi\.org\//, '')
-    .replace(/^(doi|pmid|pdb)\s*:?\s*/, '').split(' ');
+  const terms = parseQuery(search.value).toLowerCase()
+    .replace(/^(?:https?:\/\/)?(?:(?:dx\.)?doi\.org\/|pubmed\.ncbi\.nlm\.nih\.gov\/|(?:www\.)?rcsb\.org\/structure\/)/, '')
+    .replace(/^(doi|pmid|pdb)[:\s]+/, '').replace(/\/$/, '').split(' ');
   const group = scope.selectedOptions[0]?.dataset.name;
   const byCollection = group !== undefined || scope.value === 'collections';
   const linked = new Set(groups.filter(c => group === undefined || c.name === group).flatMap(c => c.ids));
   let visible = 0;
   let selected = 0;
+  let hidden = 0;
   for (const { node, ids, text, paper, save, box } of rows) {
     const active = saved.has(paper.doi);
     save.setAttribute('aria-pressed', String(active));
     save.textContent = active ? 'Saved' : 'Save paper';
     node.hidden = (scope.value === 'saved' && !active) || (scope.value === 'shared' && ids.length < 2)
+      || (scope.value === 'selected' && !box.checked)
       || (scope.value === 'comparison' && !ids.some(id => comparison.includes(id)))
       || (byCollection && !ids.some(id => linked.has(id)))
       || !terms.every(term => text.includes(term));
     if (!node.hidden) visible++;
-    if (box.checked) selected++;
+    if (box.checked) {
+      selected++;
+      if (node.hidden) hidden++;
+    }
   }
   select.disabled = !visible;
   clear.disabled = download.disabled = !selected;
-  count.textContent = visible + ' of ' + rows.length + ' papers · ' + selected + ' selected · ' + saved.size + ' saved'
+  count.textContent = visible + ' of ' + rows.length + ' papers · ' + selected + ' selected'
+    + (hidden ? ' (' + hidden + ' outside results)' : '') + ' · ' + saved.size + ' saved'
     + (visible ? '' : byCollection && !linked.size ? ' · Save a collection in the workspace first.'
       : scope.value === 'saved' && !saved.size ? ' · Choose All papers to save your first paper.'
       : ' · Try a different filter or clear the search.');
 }
 
 for (const { save, box, paper } of rows) {
-  box.addEventListener('change', refresh);
+  box.addEventListener('change', () => {
+    refresh();
+    if (box.closest('article')?.hidden) scope.focus();
+  });
   save.addEventListener('click', () => {
     if (!togglePaper(paper.doi)) {
       count.textContent = 'Unable to save. Check browser storage permissions.';
@@ -82,6 +92,7 @@ for (const { save, box, paper } of rows) {
     }
     saved = readSaved();
     refresh();
+    if (save.closest('article')?.hidden) scope.focus();
   });
 }
 select.addEventListener('click', () => {
@@ -121,13 +132,17 @@ if (comparison.length) {
   scope.value = 'comparison';
   const links = root.querySelector<HTMLElement>('#selection-links')!;
   const [back, timeline] = links.querySelectorAll('a');
-  back.href = '/compare?ids=' + comparison.join(',');
-  timeline.href = '/atlas/timeline?ids=' + comparison.join(',');
+  const query = selectionQuery(comparison, params.get('site'));
+  back.href = '/compare' + query;
+  timeline.href = '/atlas/timeline' + query;
   links.hidden = false;
 }
 const view = params.get('view');
 if (view === 'saved' || view === 'collections') scope.value = view;
-scope.addEventListener('change', refresh);
+scope.addEventListener('change', () => {
+  if (scope.value === 'selected') search.value = '';
+  refresh();
+});
 search.addEventListener('input', refresh);
 root.querySelector<HTMLElement>('[data-tools]')!.hidden = false;
 refresh();
@@ -141,6 +156,7 @@ function revealPaper() {
     scope.value = 'all';
     refresh();
   }
+  row.node.focus({ preventScroll: true });
   row.node.scrollIntoView();
 }
 window.addEventListener('hashchange', revealPaper);

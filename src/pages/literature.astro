@@ -45,6 +45,7 @@ const list = {
         <label>Show
           <select class="control" id="scope">
             <option value="all">All papers</option>
+            <option value="selected">Selected for export</option>
             <option value="shared">Multiple compounds</option>
             <option value="saved">Saved papers</option>
             <option value="collections">All workspace collections</option>
@@ -67,10 +68,10 @@ const list = {
       {papers.map(p => {
         const branches = p.ids.map(id => ({ id, records: all.filter(c => c.data.structure.source === 'pdb' && c.data.structure.id === id) }));
         const slugs = branches.flatMap(b => b.records.map(c => c.id));
-        return <article id={'paper-' + p.ids[0]} data-paper={JSON.stringify(p)} data-records={slugs.join(',')}>
+        return <article tabindex="-1" aria-labelledby={'title-' + p.ids[0]} id={'paper-' + p.ids[0]} data-paper={JSON.stringify(p)} data-records={slugs.join(',')}>
           <div>
             <p class="imprint">{p.year} · {p.journal}</p>
-            <h2>{p.title}</h2>
+            <h2 id={'title-' + p.ids[0]}>{p.title}</h2>
             <details>
               <summary>{p.authors[0]} · {p.authors.length} authors</summary>
               <p>{p.authors.join(' · ')}</p>
@@ -116,6 +117,12 @@ const list = {
   .branches { align-self: center; }
   .branch { border-left: 2px solid var(--color-accent); padding-left: 1rem; margin-bottom: .75rem; }
   .branch p { padding-left: 1rem; margin-top: .25rem; }
+  #count { min-height: 1.6em; }
+  /* Reserve control space during hydration without exposing inactive controls. */
+  @media (scripting: enabled) {
+    [data-tools][hidden] { display: block !important; visibility: hidden; }
+    [data-actions][hidden] { display: flex !important; visibility: hidden; margin: .8rem 0; }
+  }
   [data-tools] { margin-bottom: 1.25rem; }
   .tools label { min-width: 0; }
   .tools .control { display: block; width: 100%; margin-top: .3rem; }
