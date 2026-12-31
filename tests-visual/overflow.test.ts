@@ -1569,3 +1569,37 @@ it('retains the superposition and measurement tables without JavaScript', async 
     expect(await page.locator('#article tbody tr:visible').count()).toBe(51);
   } finally { await page.close(); }
 });
+
+it('changes the common frame, retains the residue and restores the URL', async () => {
+  const page = await browser.newPage({ viewport: { width: 320, height: 800 } });
+  try {
+    await page.goto(base + '/discovery/observer-effect?anchor=21&residue=0');
+    const study = page.locator('#observer');
+    const result = study.locator('[data-central]');
+    expect(await result.innerText()).toBe('2');
+    const line = study.locator('[data-winner]');
+    const before = await line.getAttribute('points');
+    await study.locator('[data-anchor="1"]').press('Enter');
+    expect(await result.innerText()).toBe('8');
+    expect(await line.getAttribute('points')).not.toBe(before);
+    await study.locator('[data-site="29"]').click();
+    await study.locator('[data-anchor="20"]').click();
+    expect(await result.innerText()).toBe('1');
+    expect(page.url()).toContain('anchor=20&residue=29');
+    await page.reload();
+    await study.locator('[data-anchor="20"]:enabled').waitFor();
+    expect(await study.locator('[data-readout]').innerText()).toContain('Ile29');
+    expect(await result.innerText()).toBe('1');
+  } finally { await page.close(); }
+}, 30000);
+
+it('keeps the reference comparison available without scripting', async () => {
+  const page = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 320, height: 800 } });
+  try {
+    await page.goto(base + '/discovery/observer-effect');
+    expect(await page.locator('#observer [data-trace]').count()).toBe(20);
+    for (const summary of await page.locator('#observer summary').all()) await summary.click();
+    expect(await page.locator('#observer tbody tr:visible').count()).toBe(51);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  } finally { await page.close(); }
+});

@@ -1,0 +1,176 @@
+---
+import { readFileSync } from 'node:fs';
+import Base from '../../layouts/Base.astro';
+import { project, survey } from '../../lib/observer';
+import { abs } from '../../lib/seo/site';
+
+const path = '/discovery/observer-effect';
+const title = 'The Observer Effect';
+const { frames, pairwise, best, votes, scale } = survey();
+const first = frames[0], initial = frames[5];
+const names = readFileSync('public/structures/4apd-A.pdb', 'utf8').split('\n')
+  .filter(l => l.startsWith('ATOM  ') && l.slice(12, 16).trim() === 'CA' && l[21] === 'A')
+  .map(l => l[17] + l.slice(18, 20).toLowerCase() + Number(l.slice(22, 26)));
+const traces = initial.models.map(m => project(m, scale));
+const maximum = Math.max(...frames.flatMap(f => f.sites.map(s => s.spread)));
+const article = {
+  '@id': abs(path) + '#article', '@type': 'Article', headline: title,
+  citation: ['https://www.rcsb.org/structure/4APD', 'https://spin.niddk.nih.gov/bax/lit/508/413.pdf'],
+};
+---
+<Base path={path} title="The Observer Effect · Liraglutide | PeptideHelix"
+  description="Align the same 20 liraglutide NMR models to different references. Compare residue spread and see why the choice of a representative structure can change."
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Discovery', path: '/discovery' }, { name: title, path }]}
+  mainEntityId={article['@id']} jsonLd={[article]}>
+  <header class="page-head">
+    <h1>{title}</h1>
+    <p>What changes when you hold a different model still?</p>
+    <p>In <a href="/discovery/twenty-shapes">The Twenty Shapes of One Molecule</a>, we held model 1 still
+      and fitted the others to it. Model {first.central + 1} came closest to the rest. Hold model 6 still instead.
+      The coordinates in the file are identical. Does the same model win?</p>
+  </header>
+  <article id="observer" data-scale={scale} data-maximum={maximum}>
+    <section>
+      <h2>Change the anchor</h2>
+      <p>The anchor is the model we hold still. The representative is the model with the smallest average
+        distance to the others after alignment. The same model can play both parts.</p>
+      <div class="anchors" role="group" aria-label="Choose the fixed model">
+        {frames.map((_, i) => <button type="button" disabled data-anchor={i + 1} aria-pressed={i === 5}
+          aria-label={'Anchor model ' + (i + 1)}>{i + 1}</button>)}
+      </div>
+      <div class="frame">
+        <figure>
+          <svg viewBox="0 0 720 300" role="img" aria-label="Liraglutide backbone models. Dashed line for the anchor, solid for the representative. Rings mark the selected residue.">
+            {traces.map(t => <polyline data-trace points={t.map(p => p.join(',')).join(' ')} />)}
+            <polyline data-winner points={traces[initial.central].map(p => p.join(',')).join(' ')} />
+            <polyline data-fixed points={traces[5].map(p => p.join(',')).join(' ')} />
+            {traces.map(t => <circle cx={t[0][0]} cy={t[0][1]} r="5" />)}
+          </svg>
+          <figcaption>Dashed · anchor. Solid · representative. Rings · <span data-name>{names[0]}</span> in every model.
+            The lines coincide when the anchor also wins.</figcaption>
+        </figure>
+        <aside aria-live="polite" aria-atomic="true">
+          <p>Anchor <b data-current>6</b></p>
+          <p>Representative <b data-central>{initial.central + 1}</b></p>
+          <p>Mean distance <b data-distance>{initial.scores[initial.central].toFixed(2)} Å</b></p>
+          <p>With anchor 1, model {first.central + 1} leads at {first.scores[first.central].toFixed(2)} Å.</p>
+        </aside>
+      </div>
+    </section>
+    <section>
+      <h2>The moving average</h2>
+      <p>At each residue, compare the spread around its mean position. The short horizontal mark keeps
+        the reading for anchor 1. The bar shows the current reading.</p>
+      <div class="sites" role="group" aria-label="Select a residue">
+        {initial.sites.map((s, i) => <button type="button" disabled data-site={s.position} data-label={names[i]}
+          aria-pressed={i === 0} aria-label={names[i] + ', ' + s.spread.toFixed(2) + ' angstroms'}>
+          <svg viewBox="0 0 24 66" aria-hidden="true">
+            <rect x="5" width="14" height={60 * s.spread / maximum} y={64 - 60 * s.spread / maximum} />
+            <line x1="1" x2="23" y1={64 - 60 * first.sites[i].spread / maximum} y2={64 - 60 * first.sites[i].spread / maximum} />
+          </svg>
+          {s.position}
+        </button>)}
+      </div>
+      <p role="status" data-readout>{names[0]} · Anchor 1 gives {first.sites[0].spread.toFixed(2)} Å. Anchor 6 gives {initial.sites[0].spread.toFixed(2)} Å.</p>
+      <p>Every fit preserves distances within a model. What changes is where one model sits relative to
+        another. The illustration projects the fitted traces onto a plane. The measurements use all three dimensions.</p>
+    </section>
+    <section>
+      <h2>The verdict</h2>
+      <p>Across {frames.length} choices of anchor, {votes.filter(n => n > 0).length} different models finish first.
+        Here is the result of every fit. Read each column from the fixed model down to the representative.</p>
+      <div class="results">
+        {frames.map((f, i) => <div data-outcome={i + 1} aria-current={i === 5 ? 'true' : undefined}>
+          <span>{i + 1}</span>↓<strong>{f.central + 1}</strong>
+        </div>)}
+      </div>
+      <h3>What if every pair gets its own fit?</h3>
+      <p>Take two models at a time and align them directly. Repeat for all {frames.length * (frames.length - 1) / 2} pairs.
+        Now no single reference dictates the whole comparison.</p>
+      <p>Model {best + 1} has the lowest mean pairwise distance, {pairwise[best].toFixed(2)} Å.
+        It also leads in {votes[best]} of the shared alignments. These counts describe the behaviour of the
+        calculation. They cannot tell us how often a shape occurs in solution.</p>
+      <details>
+        <summary>All reference choices and pairwise scores</summary>
+        <table>
+          <thead><tr><th>Model</th><th>Closest when this model anchors</th><th>Times chosen</th><th>Mean pairwise RMSD (Å)</th></tr></thead>
+          <tbody>{frames.map((f, i) => <tr><td>{i + 1}</td><td>{f.central + 1}</td><td>{votes[i]}</td><td>{pairwise[i].toFixed(3)}</td></tr>)}</tbody>
+        </table>
+      </details>
+      <details>
+        <summary>Residue spread for anchors 1 and 6</summary>
+        <table>
+          <thead><tr><th>Residue</th><th>Anchor 1 (Å)</th><th>Anchor 6 (Å)</th></tr></thead>
+          <tbody>{first.sites.map((s, i) => <tr><td>{names[i]}</td><td>{s.spread.toFixed(2)}</td><td>{initial.sites[i].spread.toFixed(2)}</td></tr>)}</tbody>
+        </table>
+      </details>
+    </section>
+    <section>
+      <h2>What changed?</h2>
+      <p>The observer here chooses a coordinate frame. No physical disturbance of the molecule is implied.</p>
+      <p>We use all {names.length} chain A alpha carbons from each <a href="https://www.rcsb.org/structure/4APD">4APD</a> solution NMR model.
+        To keep the view steady we orient each new anchor against model 1, then independently translate and rotate
+        each original model to minimise squared distances to that anchor. The drawing scale stays fixed.</p>
+      <p>Spread is the root mean square distance from a site's mean position. A model's score averages the
+        root mean square deviations (RMSDs) to the other models across matching sites. In the shared frame we
+        leave those fits in place. For the pairwise score we use each model's own turn as anchor, when every
+        other model is fitted directly to it. We rank before rounding.</p>
+      <p><a href="https://files.rcsb.org/download/4APD.pdb">Source coordinates</a> · <a href="https://spin.niddk.nih.gov/bax/lit/508/413.pdf#page=3">NMR validation guidance</a></p>
+      <p><a href="/compounds/liraglutide">Liraglutide record</a> · <a href="/discovery">All studies</a></p>
+    </section>
+  </article>
+</Base>
+<script>
+  import '../../components/islands/observer';
+</script>
+<style>
+  section { border-top: 1px solid var(--ink); margin-block: 28px; }
+  h2 { font: 28px/1.2 var(--font-serif); margin: 18px 0 10px; }
+  h3 { font: 23px/1.25 var(--font-serif); }
+  p { margin-block: 10px; }
+  .anchors, .results, .sites { display: grid; grid-template-columns: repeat(20,minmax(0,1fr)); gap: 3px; margin-block: 18px; }
+  .sites { grid-template-columns: repeat(31,minmax(0,1fr)); }
+  button, .results div { background: var(--surface); color: var(--ink); border: 1px solid var(--rule-hair); min-height: 44px; font: 14px/1.6 var(--font-mono); opacity: 1; }
+  button:enabled:hover { border-color: var(--accent); }
+  [aria-pressed=true], .results [aria-current] { background: var(--ink); color: var(--surface); }
+  .frame { display: grid; grid-template-columns: minmax(0,1fr) minmax(260px,28%); background: var(--surface); border: 1px solid var(--rule-hair); }
+  figure, aside { padding: 16px; margin: 0; align-self: center; }
+  aside { border-left: 1px solid var(--rule-hair); }
+  aside p, figcaption, table { font: 14px/1.55 var(--font-sans); }
+  b { display: block; font: 26px/1.25 var(--font-mono); }
+  [data-central] { color: var(--accent); }
+  [data-current] { color: var(--signal); }
+  svg { width: 100%; display: block; }
+  polyline { stroke: var(--muted); stroke-width: 1.6; stroke-linejoin: round; fill: none; }
+  [data-trace] { opacity: .37; }
+  [data-winner] { stroke: var(--accent); stroke-width: 6; }
+  [data-fixed] { stroke: var(--signal); stroke-width: 4; stroke-dasharray: 9 5; }
+  circle { fill: var(--surface); stroke: var(--ink); stroke-width: 2; }
+  .sites button { padding-block: 4px; font-size: 12px; }
+  .sites svg { height: 66px; fill: var(--accent); }
+  line { stroke: currentColor; stroke-width: 2; }
+  .sites [aria-pressed=true] svg { fill: var(--muted); }
+  [data-readout] { border-left: 3px solid var(--accent); padding-left: 12px; }
+  .results div { display: grid; text-align: center; padding: 6px 0; }
+  .results strong { font-size: 18px; }
+  details { border-top: 1px solid var(--rule-hair); }
+  summary { color: var(--accent); padding: 14px 0; }
+  table { width: 100%; max-width: 660px; table-layout: fixed; overflow-wrap: anywhere; }
+  th, td { text-align: left; padding: 5px; border-bottom: 1px solid var(--rule-hair); }
+  @media(max-width: 1050px) {
+    .sites { grid-template-columns: repeat(16,minmax(0,1fr)); }
+    .anchors, .results { grid-template-columns: repeat(10,minmax(0,1fr)); }
+  }
+  @media(max-width: 760px) {
+    .frame { grid-template-columns: minmax(0,1fr); }
+    aside { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; border: 0; border-top: 1px solid var(--rule-hair); }
+    aside p { margin: 0; }
+    aside b { font-size: 22px; }
+    .sites { grid-template-columns: repeat(8,minmax(0,1fr)); }
+    figure, aside { padding: 10px; }
+  }
+  @media(max-width: 480px) {
+    .anchors, .results { grid-template-columns: repeat(5,minmax(0,1fr)); }
+    table { font-size: 13px; }
+  }
+</style>
