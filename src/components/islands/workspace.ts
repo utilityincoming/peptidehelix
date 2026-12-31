@@ -112,6 +112,7 @@ export function bindWorkspace(catalog: Map<string, Plate>, selection: () => stri
   reveal();
   window.addEventListener('hashchange', reveal);
   window.addEventListener('pageshow', refresh);
+  window.addEventListener('workspace-change', refresh);
   window.addEventListener('storage', e => { if (!e.key || e.key === KEY) refresh(); });
   return refresh;
 }

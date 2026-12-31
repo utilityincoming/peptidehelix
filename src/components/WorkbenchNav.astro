@@ -33,6 +33,10 @@ const records = compounds.map(({ id, data }) => {
   <div class="panel-title"><h2 id="search-title">Search the atlas</h2><form method="dialog"><button class="control">Close</button></form></div>
   <input aria-label="Name, sequence, receptor target, PDB ID or DOI" autofocus type="search" autocomplete="off" spellcheck="false" maxlength="100" placeholder="Name, sequence, receptor, PDB or DOI" />
   <p data-role="status" class="palette-status" aria-live="polite"></p>
+  <div class="palette-tools" hidden>
+    <a href="/compare#workspace">Saved records</a>
+    <a data-open-compare href="/compare" hidden>Compare</a>
+  </div>
   <ul class="palette-list">
     {records.map((r) => (
       <li data-names={r.names} data-sequence={r.sequence} data-start={r.start} data-targets={r.targets} data-refs={r.refs} data-pdb={r.pdb} data-context={r.context}>
@@ -45,6 +49,6 @@ const records = compounds.map(({ id, data }) => {
       </li>
     ))}
   </ul>
-  <p class="palette-help" aria-hidden="true"><kbd>↑</kbd> <kbd>↓</kbd> move · <kbd>↵</kbd> open · <kbd>Esc</kbd> close</p>
+  <p class="palette-help" aria-hidden="true"><kbd>↑</kbd> <kbd>↓</kbd> move · <kbd>Tab</kbd> actions · <kbd>↵</kbd> open · <kbd>Esc</kbd> close</p>
 </dialog>
 <script>import './islands/nav';</script>

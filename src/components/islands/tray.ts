@@ -37,6 +37,10 @@ function set(ids: string[], clear = false) {
   writeSelection(ids);
   render();
 }
+tray.addEventListener('palette-selection', () => {
+  selected = readSelection(names);
+  render();
+});
 const flip = (id: string) => set(selected.includes(id) ? selected.filter((x) => x !== id) : [...selected, id].slice(0, MAX_COMPARE));
 
 for (const box of boxes) {

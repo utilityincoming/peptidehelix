@@ -31,4 +31,5 @@ for (const button of buttons) {
 document.querySelectorAll<HTMLElement>('[data-bookmark-links]').forEach(node => { node.hidden = false; });
 refresh();
 window.addEventListener('pageshow', refresh);
+window.addEventListener('workspace-change', refresh);
 window.addEventListener('storage', e => { if (!e.key || e.key === KEY) refresh(); });

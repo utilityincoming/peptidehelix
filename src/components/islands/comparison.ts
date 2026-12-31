@@ -206,7 +206,13 @@ const refreshWorkspace = bindWorkspace(catalog, () => selected, ids => {
   render();
 });
 
+root.addEventListener('palette-selection', () => {
+  selected = readSelection(catalog);
+  render();
+});
+
 function render(restore = false) {
+  root.dataset.selection = selected.join(',');
   slots.forEach((slot, index) => {
     slot.value = selected[index] ?? '';
     slot.disabled = index > selected.length;
