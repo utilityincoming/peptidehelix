@@ -1,8 +1,8 @@
 ---
 import type { PdbEvidence } from '../lib/pdb-evidence';
 import type { Citation } from '../lib/schema';
-interface Props { pdb: PdbEvidence; numbers: number[]; citation: Citation; note?: string }
-const { pdb, numbers, citation, note } = Astro.props;
+interface Props { slug: string; pdb: PdbEvidence; numbers: number[]; citation: Citation; note?: string }
+const { slug, pdb, numbers, citation, note } = Astro.props;
 const offset = pdb.offset > 0 ? '+' + pdb.offset : String(pdb.offset);
 const publication = citation.source === 'doi' || citation.source === 'pmid';
 ---
@@ -15,7 +15,8 @@ const publication = citation.source === 'doi' || citation.source === 'pmid';
     {' · '}{pdb.offset ? 'PDB numbering offset ' + offset : 'Same numbering'}
     {publication && <>{' · '}<a href={citation.url}>{citation.source === 'doi' ? 'DOI' : 'PubMed'} {citation.id}</a></>}
   </p>
-  <p>{pdb.method} · <a href={`/atlas/timeline#pdb-${pdb.id}`}>View on timeline</a></p>
+  <p>{pdb.method} · <a href={`/atlas/timeline#pdb-${pdb.id}`}>View on timeline</a>
+    {' · '}<a href={'/atlas/evidence#' + slug}>View in evidence explorer</a></p>
   <div class="coordinate-map" role="group" aria-label="Alpha carbon coverage by residue">
     {numbers.map(position => {
       const number = position + pdb.offset;

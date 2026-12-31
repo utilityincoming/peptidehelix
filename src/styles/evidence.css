@@ -1,3 +1,5 @@
+.evidence-list article { scroll-margin-top: 6rem; }
+.evidence-list article:target { outline: 2px solid var(--accent); outline-offset: 4px; }
 .evidence-tools:not([hidden]) { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 24px; padding-block: 16px; }
 .evidence-tools label { display: grid; gap: 6px; min-width: 0; }
 .evidence-tools select { max-width: 100%; }
