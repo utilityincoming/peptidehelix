@@ -73,6 +73,7 @@ const compare = (index: number) => '/compare' + selectionQuery(study.pair, colum
       </article>)}
     </div>
     <h2>What the models contain</h2>
+    {study.slug === 'glp-1-semaglutide' && <p><a href="/discovery/invisible-molecule">Inspect the recorded atoms at Lys26</a></p>}
     {panels.map(({ data, s, slug, paper }) => <article class="source">
       <h3><a href={'/compounds/' + slug}>{data.name}</a> · {s.id} chain {s.chain}</h3>
       <p>{s.note}</p>

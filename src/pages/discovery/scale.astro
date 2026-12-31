@@ -107,6 +107,7 @@ const common = Math.min(...chains.map(c => fittedScale(c.chain.view)));
       <p><strong>Perspective.</strong> The 3D span is the greatest straight-line distance between any two recorded Cα atoms in the chain. Projected span repeats that calculation on the flat drawing. Each chain starts in its own principal-axis frame and turns about its vertical axis at fixed magnification.</p>
     </section>
     <section>
+      <p><a href="/discovery/invisible-molecule">The Invisible Molecule</a> · See what the semaglutide trace leaves out.</p>
       <h2>Try the study pairs</h2>
       {studies.map(study => <p><a href={path + '?pair=' + study.pair.join(',')}>{study.subject}</a> · <a href={studyPath(study)}>{study.title}</a></p>)}
     </section>

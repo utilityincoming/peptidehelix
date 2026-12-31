@@ -1,0 +1,150 @@
+---
+import Base from '../../layouts/Base.astro';
+import { allCompounds } from '../../lib/compounds';
+import { illustration } from '../../lib/illustration';
+import { paperForPdb } from '../../lib/literature';
+import { paperHref } from '../../lib/paper-links';
+
+const path = '/discovery/invisible-molecule';
+const compound = (await allCompounds()).find(c => c.id === 'semaglutide')!.data;
+const { sites, atoms, trace, missing, alternatives, file, counts } = illustration(compound);
+const lipid = sites.find(site => site.modification?.type === 'lipidation')!;
+const selected = trace.find(a => a.position === lipid.position)!;
+const paper = paperForPdb('4ZGM')!;
+const layers = [
+  { id: 'trace', name: 'Cα trace', count: counts.trace },
+  { id: 'heavy', name: 'Non-hydrogen atoms', count: counts.heavy },
+  { id: 'all', name: 'Include hydrogens', count: counts.all },
+];
+const stops = [
+  { position: 8, title: 'A letter without a point', text: 'The sequence gives Aib at position 8. No atom in this chain locates it. Adding more detail to the drawing cannot fill the gap.' },
+  { position: 13, title: 'One residue, two locations', text: 'Thr13 and Ser14 have alternate locations. Switch between A and B to see how the same atom names appear at different coordinates.' },
+  { position: 26, title: 'A point without the attachment', text: 'The model includes the lysine side chain through its NZ nitrogen. The semaglutide record describes a C18 fatty diacid attached through a linker. That attachment is absent from this crystal model.' },
+];
+---
+<Base path={path} title="The Invisible Molecule · Semaglutide | PeptideHelix"
+  description="Explore semaglutide in PDB 4ZGM from a backbone trace to individual atom coordinates. Inspect alternate positions, unresolved residues and the missing lipid."
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Discovery', path: '/discovery' }, { name: 'The Invisible Molecule', path }]}>
+  <header class="page-head">
+    <h1>The Invisible Molecule</h1>
+    <p>Every molecular illustration is an argument about what matters enough to show.</p>
+    <p>Start with a single line through <a href="/compounds/semaglutide#struct-h">semaglutide</a>.
+      Add the atoms in <a href="https://www.rcsb.org/structure/4ZGM">PDB 4ZGM, chain B</a>.
+      Even the most detailed view leaves part of the molecule invisible.</p>
+  </header>
+  <div id="illustration" data-atoms={JSON.stringify(atoms)}>
+    <div hidden data-controls>
+      <div class="layers" role="group" aria-label="Drawing layer">
+        {layers.map(l => <button class="control" type="button" data-layer={l.id} aria-pressed={l.id === 'trace'}>
+          <b>{l.count}</b> {l.name}
+        </button>)}
+      </div>
+      <label>Alternate location
+        <select class="control" data-alt><option value="A">A</option><option value="B">B</option></select>
+      </label>
+    </div>
+    <div class="plate">
+      <figure>
+        <figcaption><strong data-caption>Cα trace</strong><a href={file}>4ZGM · chain B</a></figcaption>
+        <svg viewBox="0 0 720 330" role="img" aria-label="Semaglutide, chain B projected from PDB 4ZGM">
+          <g data-lines stroke="var(--accent)" stroke-width="7" stroke-linecap="round">
+            {trace.slice(1).map((atom, i) => atom.position === trace[i].position + 1 &&
+              <line x1={trace[i].x} y1={trace[i].y} x2={atom.x} y2={atom.y} />)}
+          </g>
+          <g data-dots>
+            {trace.map(atom => <circle cx={atom.x} cy={atom.y} r="7" fill="var(--surface)" stroke="var(--accent)" stroke-width="3" />)}
+          </g>
+          <circle data-ring cx={selected.x} cy={selected.y} r="15" stroke="var(--signal)" stroke-width="3" fill="none" pointer-events="none" />
+        </svg>
+        <p data-legend>The line guides the eye between consecutive alpha carbons. Its segments do not represent individual chemical bonds.</p>
+      </figure>
+      <aside aria-label="Selected residue">
+        <p>Selected residue</p>
+        <h2 data-residue-title>{lipid.label}</h2>
+        <p data-readout role="status">The alpha carbon is present. The lipid attachment is absent.</p>
+        <p data-modification>{lipid.modification!.description}</p>
+        <a data-source href={lipid.modification!.citation.url}>Annotation source</a>
+        <details hidden data-detail>
+          <summary>Atom records</summary>
+          <p>Original PDB coordinates in Å. Occ. gives the recorded occupancy.</p>
+          <div class="records"><table>
+            <thead><tr><th>Atom</th><th>X</th><th>Y</th><th>Z</th><th>Occ.</th></tr></thead>
+            <tbody></tbody>
+          </table></div>
+        </details>
+      </aside>
+    </div>
+    <div class="atom-sequence" role="group" aria-label="Sequence in GLP-1 numbering">
+      {sites.map(site => <button disabled type="button" data-position={site.position} data-label={site.label}
+        data-note={site.modification?.description} data-cite={site.modification?.citation.url}
+        data-absent={missing.includes(site) ? '' : undefined} tabindex={site === lipid ? 0 : -1}
+        aria-pressed={site === lipid} aria-label={site.label + (missing.includes(site) ? ' · no coordinates' : '')}>
+        <span>{site.position}</span>{site.code.startsWith('[') ? site.code.slice(1, -1) : site.code}
+      </button>)}
+    </div>
+    <p>Dashed boxes mark missing coordinates · {missing.map(site => site.label).join(', ')}.
+      <a href={compound.sequenceCitation.url}>Sequence source</a></p>
+    <section>
+      <h2>Three ways to read the same model</h2>
+      <div class="stops">
+        {stops.map(stop => <article>
+          <h3>{stop.title}</h3><p>{stop.text}</p>
+          <button hidden type="button" class="control" data-stop={stop.position}>Inspect {stop.position}</button>
+        </article>)}
+      </div>
+    </section>
+    <section>
+      <h2>How the illustration was made</h2>
+      <p>All layers use the same viewing angle and scale. The trace retains {counts.trace} alpha carbons.
+        The next layer shows {counts.heavy} non-hydrogen positions. Including hydrogens brings the total to {counts.all} positions.</p>
+      <p>These counts use chain B peptide ATOM records with one location at a time for {alternatives.map(s => s.label).join(' and ')}.
+        The separate 32M component is excluded. Dots represent model coordinates. Their size is symbolic, and a recorded coordinate alone does not establish direct experimental observation.</p>
+      <p><a href={paperHref(paper.doi)}>{paper.title}</a> · <a href={'https://doi.org/' + paper.doi}>DOI {paper.doi}</a></p>
+      <p><a href="/discovery/glp-1-semaglutide">Compare GLP-1 and semaglutide</a> · <a href="/discovery/scale">The Molecular Scale</a> · <a href="/discovery">All studies</a></p>
+    </section>
+  </div>
+</Base>
+<script>
+  import '../../components/islands/illustration';
+</script>
+<style>
+  #illustration { font: 15px/1.55 var(--font-sans); overflow-wrap: anywhere; scroll-margin-top: 5rem; }
+  [data-controls]:not([hidden]), .layers, figcaption { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+  .layers .control { gap: 8px; min-height: 44px; }
+  [data-controls] { margin-bottom: 12px; font-size: 14px; }
+  .plate { display: grid; grid-template-columns: minmax(0, 1fr) minmax(310px, 32%); align-items: start; background: var(--surface); border: 1px solid var(--rule-hair); }
+  figure, aside { padding: 16px; margin: 0; min-width: 0; font-size: 14px; }
+  aside { border-left: 1px solid var(--rule-hair); align-self: stretch; }
+  svg { width: 100%; display: block; margin-block: 10px; }
+  [data-dots] { cursor: pointer; }
+  [data-legend] { min-height: 3em; }
+  aside h2 { color: var(--accent); font: 28px/1.3 var(--font-mono); }
+  aside p { margin: 6px 0; }
+  details { margin-top: 12px; }
+  summary { cursor: pointer; }
+  .records { overflow-x: auto; max-height: 18rem; }
+  table { width: 100%; font: 12px/1.8 var(--font-mono); font-variant-numeric: tabular-nums; }
+  th, table :global(td) { text-align: right; padding: 1px; border-bottom: 1px solid var(--rule-hair); }
+  .atom-sequence { display: grid; grid-template-columns: repeat(31, minmax(0,1fr)); margin: 16px 0 8px; gap: 3px; }
+  .atom-sequence button { background: var(--surface); border: 1px solid var(--rule-hair); min-height: 46px; color: var(--ink); font: 14px/1.3 var(--font-mono); padding: 0; cursor: pointer; opacity: 1; }
+  .atom-sequence span { display: block; font: 12px/1.5 var(--font-sans); }
+  .atom-sequence [data-absent] { border: 1px dashed var(--signal); font-size: 12px; }
+  #illustration [aria-pressed=true] { background: var(--ink); color: var(--surface); }
+  section { border-top: 1px solid var(--ink); margin: 28px 0; padding-top: 12px; }
+  section h2, h3 { font: 23px/1.35 var(--font-serif); }
+  h3 { font-size: 20px; }
+  section p { margin: 10px 0; }
+  .stops { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 20px; margin-top: 16px; }
+  @media (max-width: 1040px) { .atom-sequence { grid-template-columns: repeat(16, minmax(0,1fr)); } }
+  @media (max-width: 800px) {
+    .plate, .stops { grid-template-columns: minmax(0,1fr); }
+    aside { border-left: none; border-top: 1px solid var(--rule-hair); }
+    figure, aside { padding: 10px; }
+    .layers { justify-content: start; }
+  }
+  @media (max-width: 540px) {
+    .atom-sequence { grid-template-columns: repeat(8, minmax(0,1fr)); }
+    .layers .control { flex: 1; flex-direction: column; gap: 2px; padding: 6px; }
+    .layers { width: 100%; align-items: stretch; }
+  }
+</style>

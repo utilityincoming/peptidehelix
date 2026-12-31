@@ -38,6 +38,9 @@ export async function indexableRoutes(): Promise<Route[]> {
   const allData = [...all.map((c) => compoundFile(c.id)), ...families.map((f) => familyFile(f.id))];
   return [
     { path: '/discovery', sources: ['src/pages/discovery/index.astro', 'src/lib/discovery.ts'] },
+    { path: '/discovery/invisible-molecule', sources: ['src/pages/discovery/invisible-molecule.astro',
+      'src/lib/illustration.ts', 'src/components/islands/illustration.ts', 'src/lib/backbone.ts',
+      'src/lib/publications.json', 'src/lib/pdb-releases.json', compoundFile('semaglutide'), 'public/structures/4zgm-B.pdb'] },
     { path: '/discovery/scale', sources: ['src/pages/discovery/scale.astro', 'src/lib/molecular-scale.ts',
       'src/lib/featured-trace.ts', 'src/lib/backbone.ts', 'src/lib/discovery.ts', 'src/components/islands/molecular-scale.ts',
       ...studies.flatMap(study => study.pair.flatMap(id =>

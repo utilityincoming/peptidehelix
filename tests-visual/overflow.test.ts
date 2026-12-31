@@ -1451,3 +1451,47 @@ it('serves all six calibrated traces with their evidence without JavaScript', as
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   } finally { await page.close(); }
 });
+
+it('keeps 4ZGM layers, missing sites and alternate locations in sync', async () => {
+  const page = await browser.newPage({ viewport: { width: 375, height: 812 } });
+  try {
+    await page.goto(base + '/discovery/invisible-molecule');
+    const plate = page.locator('#illustration');
+    await plate.locator('[data-controls]').waitFor();
+    const dots = plate.locator('[data-dots] circle');
+    expect(await dots.count()).toBe(28);
+    await plate.locator('[data-position="8"]').click();
+    expect(await plate.locator('[data-ring]').getAttribute('visibility')).toBe('hidden');
+    expect(await plate.locator('[data-readout]').textContent()).toContain('Sequence only');
+    await page.keyboard.press('End');
+    expect(await plate.locator('[data-position="37"]').getAttribute('aria-pressed')).toBe('true');
+    await plate.locator('[data-stop="13"]').click();
+    expect(await dots.count()).toBe(216);
+    expect(await plate.locator('[data-readout]').textContent()).toContain('0.30');
+    await plate.locator('summary').click();
+    const rows = plate.locator('tbody');
+    expect(await rows.textContent()).toContain('CA A');
+    await plate.locator('[data-alt]').selectOption('B');
+    expect(await rows.textContent()).toContain('CA B');
+    expect(await plate.locator('[data-readout]').textContent()).toContain('0.70');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await plate.locator('[data-layer="all"]').click();
+    expect(await dots.count()).toBe(423);
+    await page.reload();
+    await plate.locator('[data-controls]').waitFor();
+    expect(await dots.count()).toBe(423);
+    expect(await plate.locator('[data-readout]').textContent()).toContain('Thr13');
+    expect(await plate.locator('[data-alt]').inputValue()).toBe('B');
+  } finally { await page.close(); }
+}, 30000);
+
+it('keeps the static trace and sequence readable without scripting', async () => {
+  const page = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 320, height: 812 } });
+  try {
+    await page.goto(base + '/discovery/invisible-molecule');
+    expect(await page.locator('#illustration [data-controls]').isVisible()).toBe(false);
+    expect(await page.locator('#illustration [data-dots] circle').count()).toBe(28);
+    expect(await page.locator('#illustration [data-position][disabled]').count()).toBe(31);
+    expect(await page.locator('#illustration [data-absent]').count()).toBe(3);
+  } finally { await page.close(); }
+});
