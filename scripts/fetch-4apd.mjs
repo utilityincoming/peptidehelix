@@ -1,4 +1,4 @@
-export async function GET() {
+import { writeFileSync } from 'node:fs';
 // Regenerate the 4APD Cα snapshot from the complete RCSB file.
 const response = await fetch('https://files.rcsb.org/download/4APD.pdb');
 if (!response.ok) throw new Error('4APD ' + response.status);
@@ -14,6 +14,4 @@ const models = source.split(/^MODEL +/m).slice(1).map((block, i) => {
   });
 });
 if (models.length !== 20) throw new Error('Model count');
-
-return Response.json(models);
-}
+writeFileSync('src/lib/4apd.json', '[\n' + models.map(m => '  ' + JSON.stringify(m)).join(',\n') + '\n]\n');
