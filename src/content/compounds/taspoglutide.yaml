@@ -1,11 +1,13 @@
 name: Taspoglutide
-title: "Taspoglutide — sequence and cited properties | PeptideHelix"
-description: "A 30-residue GLP-1 analog with two Aib substitutions at positions 8 and 35. No structure available. No regulatory label to cross-check the sequence."
+title: "Taspoglutide — sequence, PDB 7KI1, cited data | PeptideHelix"
+description: "A 30-residue GLP-1 analog with Aib at positions 8 and 35. PDB 7KI1 holds the receptor-bound peptide. No regulatory label cross-checks the sequence."
 aliases: [BIM-51077, R1583, Ro-5073031]
 class: Incretin analog (Aib-substituted GLP-1 analog)
 sequence: H[Aib]EGTFTSDVSSYLEGQAAKEFIAWLVK[Aib]R
-lastUpdated: "2026-12-24"
+lastUpdated: "2027-01-01"
 changes:
+  - date: "2027-01-01"
+    note: "Added PDB 7KI1 chain P, the receptor-bound taspoglutide structure."
   - date: "2026-12-24"
     note: "Added a source for the two Aib residues and a phase 3 trial number."
   - date: "2026-12-23"
@@ -78,18 +80,30 @@ comparedTo: []
 plate: 20
 family: glp-1
 structure:
-  source: none
+  source: pdb
+  id: 7KI1
+  chain: P
+  method: Cryo-EM, 2.50 Å, bound to the GLP-1 receptor–Gs complex
   note: >-
-    No PDB entry contains this sequence (RCSB sequence search, 2026-12-09), and no predicted
-    model is published on this site.
+    Chain P is taspoglutide: SEQRES H(AIB)EGTFTSDVSSYLEGQAAKEFIAWLVK(AIB)R(NH2).
+    All 30 residues and the C-terminal amide have modelled coordinates.
+  citation:
+    source: doi
+    id: 10.1016/j.celrep.2021.109374
+    url: https://doi.org/10.1016/j.celrep.2021.109374
+    note: >-
+      Zhang X, et al. Cell Rep 2021;36:109374. PMID 34260945. Primary citation of PDB 7KI1.
+      States that taspoglutide is an Aib8- and Aib35-substituted analog, that taspoglutide is helical,
+      and that its C terminus beyond Arg34 extends the peptide α-helical secondary structure.
+      Data availability lists taspoglutide:GLP-1R:Gs coordinates as PDB 7KI1.
 helix:
   relevant: true
-  note: No experimental structure of taspoglutide; its GLP-1 backbone is helical (residues 8–34) in PDB 6X18.
+  note: Helical from Aib8 to Arg36 in the receptor-bound structure (PDB 7KI1, chain P).
   citation:
     source: pdb
-    id: 6X18
-    url: https://www.rcsb.org/structure/6X18
-    note: Parent peptide only.
+    id: 7KI1
+    url: https://www.rcsb.org/structure/7KI1
+    note: HELIX record AIB P8 – ARG P36. The paper states that taspoglutide is helical and that the C terminus beyond Arg34 extends the helix.
 formula:
   value: C152H232N40O45
   citation:
@@ -121,6 +135,22 @@ references:
     id: 'ClinicalTrials.gov NCT00717457'
     url: https://clinicaltrials.gov/study/NCT00717457
     note: 'Phase 3, randomized, open-label study by Hoffmann-La Roche comparing taspoglutide with exenatide in type 2 diabetes. Started July 2008, completed March 2011, 1189 participants.'
+  - source: pdb
+    id: 7KI1
+    url: https://www.rcsb.org/structure/7KI1
+    note: >-
+      Chain P, SEQRES HIS AIB GLU GLY THR PHE THR SER ASP VAL SER SER TYR LEU GLU GLY GLN ALA ALA LYS
+      GLU PHE ILE ALA TRP LEU VAL LYS AIB ARG NH2. Residues 7-36 and the amide at 37 all have coordinates.
+      HELIX AIB P8 – ARG P36. Electron microscopy, 2.50 Å. Released 2021-08-04.
+  - source: doi
+    id: 10.1016/j.celrep.2021.109374
+    url: https://doi.org/10.1016/j.celrep.2021.109374
+    note: >-
+      Zhang X, Belousoff MJ, Liang YL, Danev R, Sexton PM, Wootten D. Cell Rep 2021;36:109374.
+      PMID 34260945. Reports cryo-EM structures of semaglutide- and taspoglutide-bound GLP-1R-Gs
+      complexes at 2.5 Å. States that taspoglutide is an Aib8- and Aib35-substituted analog, that
+      taspoglutide is helical, and that its C terminus beyond Arg34 extends the peptide α-helical
+      secondary structure. Data availability lists PDB 7KI1.
 summary: >-
   Taspoglutide is human GLP-1(7-36) amide with 2-aminoisobutyric acid (Aib) in place of Ala8 and
   Gly35: a 30-residue peptide with a C-terminal Arg amide.
@@ -146,7 +176,7 @@ receptorProfile:
 
 # Cited notes under the summary. Marks and limits: src/lib/prose.ts.
 prose:
-  references: 5
+  references: 6
   why: >-
     Native GLP-1(7-36) amide lasted 50 minutes in a plasma assay outside the body [2]. Taspoglutide is
     an analog of that amide with two substitutions, alanine at position 8 and glycine at position 35,
@@ -161,15 +191,15 @@ prose:
       text: >-
         Alanine is replaced by 2-aminoisobutyric acid, named in PubChem as 2-methylalanine [1]. The analog
         as a whole was fully resistant to DPP-4 during a one-hour incubation [2]. In plasma, only the analog
-        with both substitutions fully resisted cleavage, so Aib8 was not enough alone [4]. <!-- gap: no
+        with both substitutions fully resisted cleavage, so Aib8 was not enough alone [5]. <!-- gap: no
         figure for the analog with Aib8 alone in the cited sources -->
     - position: 35
       heading: Aib35
       text: >-
         Glycine is replaced by the same residue, 2-aminoisobutyric acid [1]. Tested with plasma kallikrein
         and plasmin, Aib35 prevented cleavage around this position, which the authors link to the longer
-        plasma half-life [4]. Analogs with Aib35 also had more helix at the C-terminal end than the native
-        amide [4].
+        plasma half-life [5]. Analogs with Aib35 also had more helix at the C-terminal end than the native
+        amide [5]. In the receptor-bound structure the helix continues past Arg34 [3].
     - position: 36
       heading: C-terminal amide at Arg36
       text: >-
@@ -190,5 +220,5 @@ prose:
     people in the cited sources -->
   status: >-
     Investigational, development halted. Roche registered phase 3 trials that include NCT00717457, a
-    comparison with exenatide [5]. PubChem records that Roche halted the phase III trials in September
+    comparison with exenatide [6]. PubChem records that Roche halted the phase III trials in September
     2010, with no new trials registered as of May 2013 [1].
