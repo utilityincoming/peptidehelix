@@ -39,15 +39,15 @@ const interval = full.pairs.indexOf(shortest);
   title="Molecular Discovery Gallery | PeptideHelix"
   description="Explore six illustrated studies of peptide structures, from scale and missing atoms to NMR ensembles. Compare three peptide pairs and trace the evidence."
   breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Discovery', path }]}>
-  <header class="page-head">
+  <header class="page-head" id="gallery-heading">
     <h1>Molecular Discovery Gallery</h1>
-    <p>What do you see when you look at a molecule? Turn a chain, inspect a missing attachment and follow two structures back to one paper. Then choose a single drawing to represent twenty models.</p>
+    <p>How much can a molecular drawing tell you? Start with a ruler. Finish by asking what happens when you average {traces.length} shapes.</p>
     <p class="entry"><a href={gallery[0].path}>Start with {gallery[0].title} →</a> <a href="#studies">Jump to paired studies ↓</a></p>
   </header>
   <ol id="gallery" aria-label="Guided reading order">
     {gallery.map(item => <li id={item.slug}>
       <a href={item.path} aria-labelledby={'title-' + item.slug}>
-        <span class="theme"><b>{item.number}</b> {item.theme}</span>
+        <span class="theme"><b>{item.number}</b> <span>{item.theme} <span aria-hidden="true">→</span></span></span>
         <figure>
           <svg viewBox="0 0 720 330" role="img" aria-label={item.alt}>
             {item.slug === 'scale' && <>
@@ -94,7 +94,7 @@ const interval = full.pairs.indexOf(shortest);
           </svg>
           <figcaption>{item.caption}</figcaption>
         </figure>
-        <h2 id={'title-' + item.slug}>{item.title} <span aria-hidden="true">→</span></h2>
+        <h2 id={'title-' + item.slug}>{item.title}</h2>
         <p>{item.intro}</p>
       </a>
     </li>)}
@@ -112,7 +112,9 @@ const interval = full.pairs.indexOf(shortest);
   <p><a href="/atlas/evidence">Explore coordinate coverage</a> · <a href="/literature">Browse the papers</a></p>
 </Base>
 <style>
-  .entry { display: flex; flex-wrap: wrap; gap: 12px 28px; }
+  #gallery h2, h2.paired { border-top: 0; padding: 0; text-transform: none; letter-spacing: -.01em; }
+  #gallery-heading .entry { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 12px 28px; }
+  @media (max-width: 550px) { #gallery-heading h1 { font-size: clamp(34px, 9vw, 44px); } }
   .entry a { font: 15px/1.5 var(--font-sans); }
   ol { list-style: none; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 36px 24px; padding: 0; margin: 28px 0 44px; }
   li, #studies { scroll-margin-top: 6rem; min-width: 0; }
@@ -127,9 +129,8 @@ const interval = full.pairs.indexOf(shortest);
   polyline { fill: none; stroke-linejoin: round; }
   figcaption { padding: 8px 12px; border-top: 1px solid var(--rule-hair); font: 13px/1.5 var(--font-sans); }
   h2, h3 { font: 26px/1.18 var(--font-serif); margin: 0; }
-  h2 span { color: var(--accent); }
   #gallery p { margin-top: 10px; font: 15px/1.55 var(--font-sans); }
-  .paired { padding-top: 20px; border-top: 1px solid var(--ink); font-size: 32px; margin-bottom: 8px; }
+  h2.paired { padding-top: 20px; border-top: 1px solid var(--ink); font-size: 32px; margin-bottom: 8px; }
   #studies li { display: flex; flex-direction: column; gap: 12px; padding-top: 14px; border-top: 2px solid var(--accent); }
   #studies li > a { margin-top: auto; }
   #studies span, #studies li > a { font: 14px/1.5 var(--font-sans); }
