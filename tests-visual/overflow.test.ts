@@ -1603,3 +1603,35 @@ it('keeps the reference comparison available without scripting', async () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   } finally { await page.close(); }
 });
+
+it('compares two orders of averaging and restores the overlay and interval', async () => {
+  const page = await browser.newPage({ viewport: { width: 320, height: 800 } });
+  try {
+    await page.goto(base + '/discovery/never-existed?models=999&pair=37');
+    const study = page.locator('#average');
+    await study.locator('[data-jump="1"]').click();
+    expect(await study.locator('[data-summary]').innerText()).toContain('0 of 30');
+    expect(await study.locator('[data-length]').innerText()).toBe(await study.locator('[data-typical]').innerText());
+    await study.locator('input[type=range]').press('ArrowRight');
+    expect(await study.locator('[data-count]').innerText()).toBe('2');
+    await study.locator('[data-jump="20"]').click();
+    expect(await study.locator('[data-length]').innerText()).toBe('0.57 Å');
+    await study.locator('[data-pair="17"]').press('Enter');
+    await study.locator('input[type=checkbox]').check();
+    await page.reload();
+    await study.locator('[data-tools]').waitFor();
+    expect(await study.locator('[data-length]').innerText()).toBe('0.58 Å');
+    expect(await study.locator('[data-reference]').getAttribute('visibility')).toBe('visible');
+    expect(await study.locator('[data-pair="17"]').getAttribute('aria-pressed')).toBe('true');
+  } finally { await page.close(); }
+}, 30000);
+
+it('keeps the full distance table available without JavaScript', async () => {
+  const page = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 320, height: 800 } });
+  try {
+    await page.goto(base + '/discovery/never-existed');
+    await page.locator('#average summary').first().click();
+    expect(await page.locator('#average tbody tr:visible').count()).toBe(30);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  } finally { await page.close(); }
+});

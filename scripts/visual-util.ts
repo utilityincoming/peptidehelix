@@ -24,6 +24,7 @@ export const PAGES = [
   '/discovery/evidence-illusion',
   '/discovery/twenty-shapes',
   '/discovery/observer-effect',
+  '/discovery/never-existed',
   '/discovery/glp-1-semaglutide',
   '/discovery/pacap-vip',
   '/discovery/melanocortins',

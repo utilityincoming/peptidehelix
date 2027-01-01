@@ -38,6 +38,9 @@ export async function indexableRoutes(): Promise<Route[]> {
   const allData = [...all.map((c) => compoundFile(c.id)), ...families.map((f) => familyFile(f.id))];
   return [
     { path: '/discovery', sources: ['src/pages/discovery/index.astro', 'src/lib/discovery.ts'] },
+    { path: '/discovery/never-existed', sources: ['src/pages/discovery/never-existed.astro',
+      'src/lib/average.ts', 'src/components/islands/average.ts', 'src/lib/ensemble.ts',
+      'src/lib/4apd.json', 'public/structures/4apd-A.pdb'] },
     { path: '/discovery/observer-effect', sources: ['src/pages/discovery/observer-effect.astro',
       'src/lib/observer.ts', 'src/components/islands/observer.ts', 'src/lib/ensemble.ts',
       'src/lib/4apd.json', 'public/structures/4apd-A.pdb'] },

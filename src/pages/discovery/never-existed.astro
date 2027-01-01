@@ -1,0 +1,165 @@
+---
+import { readFileSync } from 'node:fs';
+import Base from '../../layouts/Base.astro';
+import { full, points, representative, shortest, total, traces } from '../../lib/average';
+import { abs } from '../../lib/seo/site';
+
+const path = '/discovery/never-existed';
+const title = 'The Molecule That Never Existed';
+const names = readFileSync('public/structures/4apd-A.pdb', 'utf8').split('\n')
+  .filter(l => l.startsWith('ATOM  ') && l.slice(12, 16).trim() === 'CA' && l[21] === 'A')
+  .map(l => l[17] + l.slice(18, 20).toLowerCase() + Number(l.slice(22, 26)));
+const pairName = (i: number) => names[i] + '–' + names[i + 1];
+const index = full.pairs.indexOf(shortest);
+const article = {
+  '@id': abs(path) + '#article', '@type': 'Article', headline: title,
+  citation: ['https://www.rcsb.org/structure/4APD'],
+};
+---
+<Base path={path} title={title + ' | PeptideHelix'}
+  description="Average the coordinates of 20 liraglutide NMR models. Inspect every adjacent alpha-carbon distance and compare the trace with a source model in PDB 4APD."
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Discovery', path: '/discovery' }, { name: title, path }]}
+  mainEntityId={article['@id']} jsonLd={[article]}>
+  <header class="page-head">
+    <h1>{title}</h1>
+    <p>Measure first, then average. Average first, then measure. Should the answers agree?</p>
+    <p>Take {pairName(index)} in <a href="/compounds/liraglutide">liraglutide</a>. Across the {total} models in <a href="https://www.rcsb.org/structure/4APD">PDB 4APD</a>, the two alpha carbons are
+      between {shortest.min.toFixed(3)} and {shortest.max.toFixed(3)} Å apart. Average their positions
+      and the gap shrinks to {shortest.length.toFixed(2)} Å.</p>
+  </header>
+  <article id="average">
+    <section>
+      <h2>The average</h2>
+      <div hidden data-tools>
+        <label>Models included <output data-count>{total}</output> of {total}
+          <input type="range" min="1" max={total} value={total} aria-label="Number of models" />
+        </label>
+        <div class="actions">
+          <button type="button" class="control" data-jump="1">Start with one</button>
+          <button type="button" class="control" data-jump="2">First two</button>
+          <button type="button" class="control" data-jump={total}>All {total}</button>
+        </div>
+      </div>
+      <div class="frame">
+        <figure>
+          <svg viewBox="0 0 720 260" role="img" aria-label="Aligned liraglutide traces with their coordinate mean. Rings mark the two selected sites on the mean trace.">
+            {traces.map(t => <polyline data-source points={points(t)} />)}
+            <polyline data-reference points={points(traces[representative - 1])} visibility="hidden" />
+            <polyline data-mean points={points(full.trace)} />
+            {full.trace.slice(index, index + 2).map(([x,y]) => <circle cx={x} cy={y} r="8" />)}
+          </svg>
+          <figcaption>Thin traces · included models. Heavy trace · mean coordinates. Rings · selected pair.
+            Overlapping rings can hide a short interval. Read the distances in the figure key.</figcaption>
+          <label hidden data-compare><input type="checkbox" /> Overlay model {representative} as a dashed line, even when outside the average</label>
+        </figure>
+        <aside aria-live="polite" aria-atomic="true">
+          <h3 data-name>{pairName(index)}</h3>
+          <p>Mean of distances <b data-typical>{shortest.typical.toFixed(2)} Å</b></p>
+          <svg viewBox="0 0 240 12" aria-hidden="true"><rect data-first width={60 * shortest.typical} height="12" /></svg>
+          <p>Distance between means <b data-length>{shortest.length.toFixed(2)} Å</b></p>
+          <svg viewBox="0 0 240 12" aria-hidden="true"><rect data-second width={60 * shortest.length} height="12" /></svg>
+          <p>Same scale · 0 to 4 Å</p>
+          <p>Model {representative} alone · <span data-actual>{shortest.actual.toFixed(2)} Å</span></p>
+        </aside>
+      </div>
+      <p>The first calculation averages lengths. The second averages positions. Picture two arrows
+        of equal length pointing in opposite directions. Their lengths agree perfectly. Their average arrow has length zero.</p>
+    </section>
+    <section>
+      <h2>The collapse</h2>
+      <p>Each bar shows how much shorter one interval becomes when we average positions first.
+        The number under each bar is the first residue of the pair.</p>
+      <div class="pairs" role="group" aria-label="Inspect adjacent alpha carbons">
+        {full.pairs.map((p, i) => <button type="button" disabled data-pair={p.position} data-label={pairName(i)}
+          aria-pressed={p === shortest} aria-label={pairName(i) + ', shortening ' + p.loss.toFixed(2) + ' angstroms'}>
+          <svg viewBox="0 0 20 66" aria-hidden="true">
+            <rect x="3" width="14" y={64 - p.loss * 16} height={p.loss * 16} />
+          </svg>
+          {p.position}
+        </button>)}
+      </div>
+      <p data-summary role="status">{pairName(index)} · Shortening {shortest.loss.toFixed(2)} Å.
+        In {full.below} of {full.pairs.length} pairs the mean trace falls below the shortest corresponding distance in the included models.</p>
+      <details>
+        <summary>All adjacent distances for the full ensemble (Å)</summary>
+        <table>
+          <thead><tr><th>Pair</th><th>Mean of distances</th><th>Distance between means</th><th>Model {representative}</th></tr></thead>
+          <tbody>{full.pairs.map((p, i) => <tr>
+            <td>{pairName(i)}</td><td>{p.typical.toFixed(3)}</td><td>{p.length.toFixed(3)}</td><td>{p.actual.toFixed(3)}</td>
+          </tr>)}</tbody>
+        </table>
+      </details>
+    </section>
+    <section>
+      <h2>The fallacy of the average</h2>
+      <p>Imagine choosing one drawing for a textbook. Model {representative} is the <a href="/discovery/twenty-shapes">closest to the others on average</a>
+        in this alignment. Its neighbouring alpha carbons retain their original spacing. The coordinate mean
+        gives each model equal weight, yet it draws a backbone that appears in none of them.</p>
+      <p>For a question about where positions cluster, a mean can be useful. For a question about the geometry
+        of an individual chain, start with an individual model.</p>
+      <details>
+        <summary>Coordinates and calculation</summary>
+        <p>We fit all {names.length} chain A alpha carbons of each solution NMR model to model 1 by translation and rotation.
+          The slider takes models in file order, which carries no timing information.
+          We average x, y and z separately at each position, without adjusting the resulting geometry.</p>
+        <p>Distances use all three axes. The drawing shows only x and y at a fixed scale.
+          Lines connect consecutive alpha carbons as a visual guide. They do not represent direct chemical bonds.
+          This trace omits side chains and the lipid. The title refers to the calculated trace, which has no entry of its own in this ensemble.</p>
+        <p><a href="https://files.rcsb.org/download/4APD.pdb">Original coordinates</a> · <a href="/discovery/observer-effect">What changes with a different alignment?</a></p>
+      </details>
+      <blockquote>Every model contributed to the average. None of them looked like it.</blockquote>
+      <a href="/discovery">Return to the Molecular Discovery Series →</a>
+    </section>
+  </article>
+</Base>
+<script>
+  import '../../components/islands/average';
+</script>
+<style>
+  section { margin-block: 30px; border-top: 1px solid var(--ink); }
+  h2, blockquote { margin: 18px 0 12px; font: 28px/1.25 var(--font-serif); }
+  blockquote { padding: 18px; max-width: 34ch; border-left: 3px solid var(--accent); }
+  h3 { font: 24px/1.2 var(--font-serif); }
+  p { margin: 12px 0; }
+  [data-tools]:not([hidden]), .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  [data-tools] label { flex: 1 1 250px; }
+  [data-tools], label, aside p, figcaption, table { font: 14px/1.5 var(--font-sans); }
+  input[type=range] { display: block; width: 100%; min-height: 42px; }
+  .control { min-height: 44px; }
+  .frame { display: grid; grid-template-columns: minmax(0,1fr) minmax(265px,30%); margin-block: 16px; background: var(--surface); border: 1px solid var(--rule-hair); }
+  figure, aside { padding: 16px; margin: 0; align-self: center; }
+  aside { border-left: 1px solid var(--rule-hair); }
+  b { display: block; font: 24px/1.25 var(--font-mono); }
+  svg { width: 100%; display: block; }
+  polyline { stroke: var(--muted); stroke-width: 1.7; stroke-linejoin: round; fill: none; }
+  [data-source] { opacity: .34; }
+  [data-mean] { stroke: var(--signal); stroke-width: 5; }
+  [data-reference] { stroke: var(--accent); stroke-width: 4; stroke-dasharray: 9 5; }
+  circle { stroke: var(--ink); stroke-width: 3; fill: none; }
+  figcaption { margin-block: 14px; }
+  rect { fill: var(--signal); }
+  [data-first] { fill: var(--accent); }
+  [data-length] { color: var(--signal); }
+  .pairs { display: grid; grid-template-columns: repeat(30,minmax(0,1fr)); gap: 3px; margin-block: 16px; }
+  .pairs button { color: var(--ink); background: var(--surface); padding-block: 4px; font: 13px/1.45 var(--font-mono); opacity: 1; }
+  .pairs svg { height: 66px; }
+  .pairs [aria-pressed=true] { background: var(--ink); color: var(--surface); }
+  [aria-pressed=true] rect { fill: currentColor; }
+  [data-summary] { padding-left: 12px; border-left: 3px solid var(--signal); }
+  summary { padding: 12px 0; color: var(--accent); }
+  table { table-layout: fixed; width: 100%; max-width: 740px; overflow-wrap: anywhere; }
+  td, th { padding: 5px; text-align: left; border-bottom: 1px solid var(--rule-hair); }
+  @media(max-width: 1020px) { .pairs { grid-template-columns: repeat(15,minmax(0,1fr)); } }
+  @media(max-width: 760px) {
+    .frame { grid-template-columns: minmax(0,1fr); }
+    figure, aside { padding: 12px; }
+    aside { border-left: 0; border-top: 1px solid var(--rule-hair); }
+    aside p { margin: 6px 0; }
+    aside b { display: inline; font-size: 17px; }
+    .pairs { grid-template-columns: repeat(10,minmax(0,1fr)); }
+  }
+  @media(max-width: 400px) {
+    .pairs { grid-template-columns: repeat(6,minmax(0,1fr)); }
+    table { font-size: 13px; }
+  }
+</style>
