@@ -36,8 +36,8 @@ export function fit(points: number[][], reference: number[][]) {
   throw new Error('4APD fit did not converge');
 }
 
-export function ensemble() {
-  const models = coordinates.map(m => fit(m, coordinates[0]));
+export function ensemble(reference = coordinates[0]) {
+  const models = coordinates.map(m => fit(m, reference));
   const sites = models[0].map((_, i) => {
     const points = models.map(m => m[i]);
     const average = center(points);
