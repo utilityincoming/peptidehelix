@@ -1,4 +1,5 @@
 ---
+import GalleryNav from '../../components/GalleryNav.astro';
 import Base from '../../layouts/Base.astro';
 import { allCompounds } from '../../lib/compounds';
 import { illustration } from '../../lib/illustration';
@@ -100,9 +101,10 @@ const stops = [
       <p>These counts use chain B peptide ATOM records with one location at a time for {alternatives.map(s => s.label).join(' and ')}.
         The separate 32M component is excluded. Dots represent model coordinates. Their size is symbolic, and a recorded coordinate alone does not establish direct experimental observation.</p>
       <p><a href={paperHref(paper.doi)}>{paper.title}</a> · <a href={'https://doi.org/' + paper.doi}>DOI {paper.doi}</a></p>
-      <p><a href="/discovery/glp-1-semaglutide">Compare GLP-1 and semaglutide</a> · <a href="/discovery/scale">The Molecular Scale</a> · <a href="/discovery">All studies</a></p>
+      <p><a href="/discovery/glp-1-semaglutide">Compare GLP-1 and semaglutide</a></p>
     </section>
   </div>
+  <GalleryNav path={path} />
 </Base>
 <script>
   import '../../components/islands/illustration';
