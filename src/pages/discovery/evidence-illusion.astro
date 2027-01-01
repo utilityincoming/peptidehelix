@@ -1,4 +1,5 @@
 ---
+import GalleryNav from '../../components/GalleryNav.astro';
 import Base from '../../layouts/Base.astro';
 import { allCompounds } from '../../lib/compounds';
 import { constellation } from '../../lib/constellation';
@@ -153,8 +154,9 @@ const examples = [
           : <p>The entry has been released. <a href="#unfinished">Read the archive note</a></p>}
       </div>)}
     </details>
-    <p><a href="/literature">Explore the literature</a> · <a href="/atlas/evidence">Check coordinate coverage</a> · <a href="/discovery">All studies</a></p>
+    <p><a href="/literature">Explore the literature</a> · <a href="/atlas/evidence">Check coordinate coverage</a></p>
   </article>
+  <GalleryNav path={path} />
 </Base>
 <script>
   import '../../components/islands/constellation';

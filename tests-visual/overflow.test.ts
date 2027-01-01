@@ -1635,3 +1635,29 @@ it('keeps the full distance table available without JavaScript', async () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   } finally { await page.close(); }
 });
+
+it('walks every illustrated essay and returns to the paired studies without JavaScript', async () => {
+  const page = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 320, height: 812 } });
+  try {
+    await page.goto(base + '/discovery');
+    const links = page.locator('#gallery > li > a');
+    expect(await links.count()).toBe(6);
+    expect(await page.locator('#gallery svg[role="img"][aria-label]').count()).toBe(6);
+    const paths: string[] = [];
+    for (const link of await links.all()) {
+      paths.push(await link.getAttribute('href'));
+      expect(await link.locator('svg').locator('path, circle, polyline').count()).toBeGreaterThan(0);
+    }
+    expect(new Set(paths).size).toBe(6);
+    await links.first().click();
+    for (const [i, path] of paths.entries()) {
+      expect(new URL(page.url()).pathname).toBe(path);
+      const guide = page.getByRole('navigation', { name: 'Gallery reading order' });
+      expect(await guide.getByRole('link').first().getAttribute('href')).toBe('/discovery#' + path.split('/').pop());
+      if (i) expect(await guide.getByRole('link', { name: /Previous/ }).getAttribute('href')).toBe(paths[i - 1]);
+      await guide.getByRole('link').last().click();
+    }
+    expect(page.url()).toContain('/discovery#studies');
+    expect(await page.locator('#studies a[href^="/compare?ids="]').count()).toBe(3);
+  } finally { await page.close(); }
+}, 60000);

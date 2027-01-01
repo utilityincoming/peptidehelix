@@ -1,0 +1,29 @@
+---
+import { gallery } from '../lib/gallery';
+interface Props { path: string }
+const index = gallery.findIndex(item => item.path === Astro.props.path);
+if (index < 0) throw new Error('Missing gallery item ' + Astro.props.path);
+const current = gallery[index], previous = gallery[index - 1], next = gallery[index + 1];
+---
+<nav aria-label="Gallery reading order">
+  <a class="return" href={'/discovery#' + current.slug}>Molecular Discovery Gallery · {current.number} of {gallery.length}</a>
+  <div>
+    {previous && <a href={previous.path}><span>← Previous</span>{previous.title}</a>}
+    <a class="next" href={next?.path ?? '/discovery#studies'}>
+      <span>{next ? 'Next · ' + next.theme : 'Continue exploring'} →</span>
+      {next?.title ?? 'Paired studies'}
+    </a>
+  </div>
+</nav>
+<style>
+  nav { margin-block: 36px; padding-top: 16px; border-top: 1px solid var(--ink); }
+  div { display: flex; gap: 24px; margin-top: 14px; }
+  a { display: block; font: 22px/1.2 var(--font-serif); }
+  .return, span { display: block; font: 14px/1.6 var(--font-sans); }
+  span { color: var(--muted); }
+  .next { margin-left: auto; text-align: right; }
+  @media (max-width: 640px) {
+    div { flex-direction: column-reverse; gap: 16px; }
+    .next { margin: 0; text-align: left; }
+  }
+</style>

@@ -1,5 +1,6 @@
 ---
 import { readFileSync } from 'node:fs';
+import GalleryNav from '../../components/GalleryNav.astro';
 import Base from '../../layouts/Base.astro';
 import { full, points, representative, shortest, total, traces } from '../../lib/average';
 import { abs } from '../../lib/seo/site';
@@ -108,9 +109,9 @@ const article = {
         <p><a href="https://files.rcsb.org/download/4APD.pdb">Original coordinates</a> · <a href="/discovery/observer-effect">What changes with a different alignment?</a></p>
       </details>
       <blockquote>Every model contributed to the average. None of them looked like it.</blockquote>
-      <a href="/discovery">Return to the Molecular Discovery Series →</a>
     </section>
   </article>
+  <GalleryNav path={path} />
 </Base>
 <script>
   import '../../components/islands/average';

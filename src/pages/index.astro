@@ -2,6 +2,7 @@
 import { tokenize } from '../lib/chem/parse';
 import { methods, pdbEvidence } from '../lib/pdb-evidence';
 import DiscoveryTrace from '../components/DiscoveryTrace.astro';
+import { gallery } from '../lib/gallery';
 import { studies, studyPath } from '../lib/discovery';
 import DiscoveryStory from '../components/DiscoveryStory.astro';
 import InstrumentIcon from '../components/InstrumentIcon.astro';
@@ -74,12 +75,14 @@ const topRules = RULES.slice(0, 4);
   <DiscoveryStory native={native.data} analog={hero.data} />
 
   <section aria-labelledby="studies-h">
-    <h2 id="studies-h"><a href="/discovery">Molecular Discovery Series</a></h2>
-    <p class="mb-4"><a href="/discovery/scale">The Molecular Scale</a> · Rotate two peptide chains on a shared scale.</p>
-    <p class="mb-4"><a href="/discovery/invisible-molecule">The Invisible Molecule</a> · See what a drawing of semaglutide leaves out.</p>
-    <p class="mb-4"><a href="/discovery/twenty-shapes">The Twenty Shapes of One Molecule</a> · Which model would you choose for liraglutide? <a href="/discovery/observer-effect">Change the reference →</a></p>
-    <p class="mb-4"><a href="/discovery/never-existed">The Molecule That Never Existed</a> · Can an average preserve a backbone?</p>
-    <p class="mb-4"><a href="/discovery/evidence-illusion">The Illusion of Evidence</a> · Trace two structures to a single paper.</p>
+    <h2 id="studies-h"><a href="/discovery">Molecular Discovery Gallery</a></h2>
+    <p class="mb-4">What can a molecular drawing tell you? <a href="/discovery">Explore the illustrated series →</a></p>
+    <ol class="study-list mb-4">
+      {gallery.map(item => <li>
+        <span>{item.number} · {item.theme}</span>
+        <a href={item.path}>{item.title}</a>
+      </li>)}
+    </ol>
     <ol class="study-list">
       {studies.map((study, i) => <li>
         <span>Study {String(i + 1).padStart(2, '0')} · {study.subject}</span>
