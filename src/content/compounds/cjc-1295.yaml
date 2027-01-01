@@ -4,8 +4,10 @@ description: "A 30-residue GHRH analog carrying an albumin-binding DAC linker. N
 aliases: ["Modified GRF(1-29)", DAC:GRF, "CJC-1295 with DAC"]
 class: GHRH analog (stabilized GRF(1-29) with an albumin-binding linker)
 sequence: YADAIFTQSYRKVLAQLSARKLLQDILSRK
-lastUpdated: "2026-12-24"
+lastUpdated: "2027-01-01"
 changes:
+  - date: "2027-01-01"
+    note: "Rechecked RCSB for a CJC-1295 structure; full-text and sequence searches still find no entry."
   - date: "2026-12-24"
     note: "Added sources for the four substitutions, a trial number and an FDA notice."
   - date: "2026-12-23"
@@ -87,7 +89,9 @@ plate: 2
 family: ghrh
 structure:
   source: none
-  note: No PDB entry found by RCSB full-text search for "CJC-1295" (2026-12-08).
+  note: >-
+    No PDB entry found by RCSB full-text search for "CJC-1295" or "CJC1295", or by a sequence
+    search of the 30-residue backbone at ≥90% identity (2027-01-01).
 helix:
   relevant: true
   note: No experimental structure of CJC-1295; its GHRH(1-29) core is helical (Ala2-Ser28) in PDB 7CZ5.

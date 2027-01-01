@@ -4,8 +4,10 @@ description: "A 44-residue exendin-4 analog with a six-lysine C-terminal extensi
 aliases: [AVE0010, ZP10A]
 class: Incretin analog (exendin-4 analog)
 sequence: HGEGTFTSDLSKQMEEEAVRLFIEWLKNGGPSSGAPPSKKKKKK
-lastUpdated: "2026-12-24"
+lastUpdated: "2027-01-01"
 changes:
+  - date: "2027-01-01"
+    note: "Rechecked RCSB for a lixisenatide structure; hits remain exendin-4 and related peptides."
   - date: "2026-12-24"
     note: "Added sources for the proline deletion and the lysine tail."
   - date: "2026-12-23"
@@ -62,7 +64,10 @@ plate: 14
 family: glp-1
 structure:
   source: none
-  note: No PDB entry found by RCSB full-text search for "lixisenatide" (2026-12-08).
+  note: >-
+    No PDB entry found by RCSB full-text search for "lixisenatide", "AVE0010" or "ZP10"
+    (2027-01-01). A sequence search at ≥95% identity returns exendin-4 and related chains,
+    not this 44-residue sequence. An exact sequence-motif search returns no hit.
 helix:
   relevant: true
   note: No experimental structure of lixisenatide itself; its exendin-4 core is helical in PDB 1JRJ (see exenatide).
@@ -120,7 +125,7 @@ summary: >-
 todos:
   - 'Sources disagree on receptor binding. A 2020 study found equal affinity for lixisenatide and exendin-4 (PMID 32436216); another 2020 paper states, from earlier work, that lixisenatide binds 4-fold more tightly (PMID 35496622). The note uses the direct comparison.'
   - The stand-alone Adlyxin label was not found in openFDA; the Soliqua 100/33 combination label was used for length, amidation and mass.
-  - No PDB structure is recorded.
+  - No PDB entry of lixisenatide itself was found in RCSB searches on 2027-01-01.
 
 halfLife:
   summary: "Mean terminal half-life of approximately 3 hours in patients with type 2 diabetes."

@@ -4,8 +4,10 @@ description: "A cyclic lactam heptapeptide built on alpha-MSH residues 4 to 10, 
 aliases: ["MT-II", "MT2", "Melanotan-II"]
 class: Alpha-MSH analog (cyclic lactam of residues 4-10)
 sequence: "[Nle]DHFRWK"
-lastUpdated: "2026-12-25"
+lastUpdated: "2027-01-01"
 changes:
+  - date: "2027-01-01"
+    note: "Rechecked RCSB for a melanotan II structure; full-text searches still find no entry."
   - date: "2026-12-25"
     note: "Added the record with its cited derivation from alpha-MSH, lactam and terminal groups."
 sequenceCitation: &mt2
@@ -65,7 +67,7 @@ plate: 71
 family: melanocortin
 structure:
   source: none
-  note: No PDB entry found by RCSB full-text search for "melanotan II" (2026-12-25).
+  note: No PDB entry found by RCSB full-text search for "melanotan II", "melanotan-II" or "melanotan 2" (2027-01-01).
 helix:
   relevant: false
   note: No experimental structure of melanotan II; its six-residue lactam ring is too short for a helix.

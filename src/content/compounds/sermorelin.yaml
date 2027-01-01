@@ -4,8 +4,10 @@ description: "A 29-residue N-terminal GHRH fragment, amidated. PDB 7CZ5, the sha
 aliases: ["GRF(1-29) amide", "Somatorelin(1-29)", GRF 1-29]
 class: GHRH analog (N-terminal fragment)
 sequence: YADAIFTNSYRKVLGQLSARKLLQDIMSR
-lastUpdated: "2026-12-24"
+lastUpdated: "2027-01-01"
 changes:
+  - date: "2027-01-01"
+    note: "Rechecked the RCSB full-text search for a sermorelin entry."
   - date: "2026-12-24"
     note: "Added the FDA approval and withdrawal of Geref."
   - date: "2026-12-23"
@@ -72,7 +74,7 @@ structure:
   chain: P
   method: Cryo-EM, 2.6 A, bound to the GHRH receptor-Gs complex
   note: >-
-    No entry of sermorelin itself (RCSB full-text search for "sermorelin", 2026-12-08). This is native
+    No entry of sermorelin itself (RCSB full-text search for "sermorelin", 2027-01-01). This is native
     GHRH(1-44): only Tyr1-Ser28 have modelled coordinates, and they match sermorelin residues 1-28
     exactly. Sermorelin's Arg29 and C-terminal amide are not in the model.
   citation:

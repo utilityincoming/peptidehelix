@@ -4,8 +4,10 @@ description: "A synthetic 15-residue pentadecapeptide. Sequence cited to PubChem
 aliases: [Bepecin, PL 14736, PLD-116]
 class: Synthetic pentadecapeptide
 sequence: GEPPPGKPADDAGLV
-lastUpdated: "2026-12-23"
+lastUpdated: "2027-01-01"
 changes:
+  - date: "2027-01-01"
+    note: "Rechecked RCSB sequence and motif searches; no BPC-157 chain was found."
   - date: "2026-12-23"
     note: "Added cited notes on origin, modifications, pharmacology and status."
   - date: "2026-12-23"
@@ -29,7 +31,8 @@ structure:
   source: none
   note: >-
     No PDB entry contains this sequence (RCSB sequence search at ≥90% identity and exact sequence-motif
-    search, 2026-12-08), and no predicted model is published on this site.
+    search, 2027-01-01), and no predicted model is published on this site. Full-text searches for
+    "BPC-157", "BPC157", "PL 14736" and "bepecin" also return no entry.
 helix:
   relevant: false
   note: >-
@@ -72,7 +75,7 @@ todos:
     The 1993 report introducing BPC (J Physiol Paris 1993;87:313-327, doi:10.1016/0928-4257(93)90038-u)
     is paywalled and its abstract does not state the sequence, so it is not cited for the sequence;
     the sequence is cited to PubChem and an open-access 2017 paper from the same group.
-  - PDB "no entry" claim reflects RCSB sequence and motif searches on 2026-12-08.
+  - PDB "no entry" claim reflects RCSB sequence and motif searches on 2027-01-01.
   - "No receptor target is recorded. No binding study that names a receptor was found."
 
 halfLife:
