@@ -4,8 +4,10 @@ description: "A cited molecular record of GHK-Cu: copper(II) donor chemistry, mo
 aliases: [Copper tripeptide-1, "Gly-His-Lys copper(II)", "GHK-Cu(II)"]
 class: Metallopeptide (copper(II) tripeptide complex)
 sequence: GHK
-lastUpdated: "2027-01-01"
+lastUpdated: "2027-01-02"
 changes:
+  - date: "2027-01-02"
+    note: "Refined coordination schematic spacing and mobile label separation."
   - date: "2027-01-01"
     note: "Added a donor-set schematic and clarified peptide-only charge calculations."
   - date: "2026-12-23"
