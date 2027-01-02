@@ -22,3 +22,28 @@ it('identifies a conflicting structure citation by record and entry', () => {
   expect(() => timelineEntries([{ ...member, doi: entry.publication!.doi }], [{ ...entry, publication: null }]))
     .toThrow('semaglutide · PDB 4ZGM');
 });
+
+it('keeps archive release dates distinct from journal publication years', () => {
+  for (const id of ['8F7W', '7XWO']) {
+    const row = releases.find(candidate => candidate.id === id)!;
+    const record = { ...member, slug: id.toLowerCase(), pdb: { ...member.pdb, id: row.id } };
+    expect(Number(row.release.slice(0, 4))).not.toBe(row.publication!.year);
+    const [timeline] = timelineEntries([record], [row]);
+    expect(timeline.release).toBe(row.release);
+    expect(timeline.publication?.year).toBe(row.publication!.year);
+  }
+});
+
+it('keeps separate PDB records linked to the same primary paper', () => {
+  const rows = releases.filter(row => row.id === '7F53' || row.id === '7F55');
+  expect(rows).toHaveLength(2);
+  expect(rows[0].publication!.doi).toBe(rows[1].publication!.doi);
+  const members = rows.map(row => ({
+    ...member,
+    slug: row.id.toLowerCase(),
+    pdb: { ...member.pdb, id: row.id },
+  }));
+  const entries = timelineEntries(members, rows);
+  expect(entries.map(row => row.id)).toEqual(['7F53', '7F55']);
+  expect(entries.map(row => row.publication!.doi)).toEqual([rows[0].publication!.doi, rows[0].publication!.doi]);
+});
