@@ -3,6 +3,7 @@ import { studies, studyPath } from '../lib/discovery';
 import Base from '../layouts/Base.astro';
 import { allCompounds } from '../lib/compounds';
 import { literature } from '../lib/literature';
+import { auditCitations, FIELDS } from '../lib/citation-audit';
 import releases from '../lib/pdb-releases.json';
 import { paperHref } from '../lib/paper-links';
 import { abs } from '../lib/seo/site';
@@ -12,6 +13,10 @@ const path = '/literature';
 const all = await allCompounds();
 const papers = literature();
 const unlisted = releases.filter(r => !r.publication);
+const audit = auditCitations();
+const checked = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(audit.checked));
+const auditOf = (id: string) => audit.results.find(r => r.id === id)!.discrepancies;
+const agreeing = audit.results.filter(r => !r.discrepancies.length).length;
 const listId = abs(path) + '#papers';
 const list = {
   '@type': 'ItemList', '@id': listId, numberOfItems: papers.length,
@@ -89,6 +94,9 @@ const list = {
             {branches.map(({ id, records }) => <div class="branch">
               <a class="font-mono" href={'https://www.rcsb.org/structure/' + id}>PDB {id}</a>
               {' · '}<a href={'/atlas/timeline#pdb-' + id}>Timeline</a>
+              <p class="audit">{auditOf(id).length
+                ? <a href={'#audit-' + id}>Differs from RCSB: {auditOf(id).map(d => FIELDS[d.field]).join(', ')}</a>
+                : 'Citation matches RCSB'}</p>
               {records.map(c => <p><a href={'/compounds/' + c.id + '#struct-h'}>{c.data.name}</a></p>)}
             </div>)}
             {studies.filter(s => s.pair.some(id => slugs.includes(id))).map(s =>
@@ -103,10 +111,23 @@ const list = {
       <p>These entries have a citable PDB deposition record, but the archive does not currently list a separate journal article as their primary citation. A PDB DOI identifies the archived coordinate record; it is not a substitute for an unpublished paper.</p>
       {unlisted.map(({ id, release, deposition }) => <article class="deposition-record">
         <div><a class="font-mono" href={'/atlas/timeline#pdb-' + id}>PDB {id}</a><p>{deposition?.title ?? 'Structure record'}</p></div>
-        <div>{deposition && <><p>{deposition.authors.join(' · ')} · released {release}</p><a href={'https://doi.org/' + deposition.doi}>PDB deposition DOI {deposition.doi}</a></>}</div>
+        <div>{deposition && <><p>{deposition.authors.join(' · ')} · released {release}</p><a href={'https://doi.org/' + deposition.doi}>PDB deposition DOI {deposition.doi}</a>
+          <p class="audit">{auditOf(id).length
+            ? <a href={'#audit-' + id}>Differs from RCSB: {auditOf(id).map(d => FIELDS[d.field]).join(', ')}</a>
+            : 'Deposition record matches RCSB'}</p></>}</div>
       </article>)}
-      <p class="note">Archive metadata checked 1 January 2027. These deposition records are shown separately from primary journal papers and are excluded from paper citation exports. The <a href="/atlas/timeline">timeline</a> shows release dates.</p>
+      <p class="note">These deposition records are shown separately from primary journal papers and are excluded from paper citation exports. The <a href="/atlas/timeline">timeline</a> shows release dates.</p>
     </footer>
+    <section class="audit-list" aria-labelledby="audit-h">
+      <h2 id="audit-h">Citation audit</h2>
+      <p>The build compares each of the {audit.results.length} PDB entries with a copy of its <a href="https://data.rcsb.org/">RCSB metadata</a> read
+        on {checked}. For a paper it compares DOI, PMID, title, journal, year and authors. For a deposition it compares title and depositors.{' '}
+        {agreeing} entries agree in every field. The audit does not read the papers.</p>
+      {audit.discrepancies.map(d => <article id={'audit-' + d.id}>
+        <div><h3>PDB {d.id} · {FIELDS[d.field]}</h3><p>{d.finding}</p><p><a href={d.source}>Source for this finding</a></p></div>
+        <dl class:list={{ 'font-mono': d.field === 'doi' || d.field === 'pmid' }}><dt>Atlas</dt><dd>{d.atlas ?? 'Not given'}</dd><dt>RCSB</dt><dd>{d.rcsb ?? 'Not given'}</dd></dl>
+      </article>)}
+    </section>
   </div>
 </Base>
 <script>
@@ -116,8 +137,11 @@ const list = {
   #library { overflow-wrap: anywhere; }
   article:not([hidden]), .tools { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 1.25rem; }
   article:target { border-top: 3px solid var(--color-accent); scroll-margin-top: 5rem; }
-  article, footer { border-top: 1px solid var(--color-rule); padding: 1.5rem 0; font-size: .9rem; }
+  article, footer, .audit-list { border-top: 1px solid var(--color-rule); padding: 1.5rem 0; font-size: .9rem; }
   h2 { font: 600 1.3rem/1.3 var(--font-serif); margin: .4rem 0; }
+  h3, dt { font-weight: 600; }
+  dd { margin-bottom: .5rem; }
+  .branch .audit, .audit { font-size: .8125rem; color: var(--color-muted); padding-left: 0; }
   .imprint { font: 600 .85rem var(--font-mono); color: var(--color-accent); }
   summary { cursor: pointer; margin-bottom: .4rem; }
   .branches { align-self: center; }
@@ -136,5 +160,5 @@ const list = {
   .tools .control { display: block; width: 100%; margin-top: .3rem; }
   .actions, [data-actions]:not([hidden]) { display: flex; gap: .75rem; flex-wrap: wrap; align-items: center; margin: .8rem 0; }
   [aria-pressed=true] { background: var(--color-accent); color: white; }
-  @media (max-width: 44rem) { article, .tools { grid-template-columns: minmax(0, 1fr); gap: .6rem; } }
+  @media (max-width: 44rem) { article, .tools, .audit-list article:not([hidden]) { grid-template-columns: minmax(0, 1fr); gap: .6rem; } }
 </style>

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "1PLW",
+    "field": "doi",
+    "atlas": "10.1016/S0006-3495(04)74226-5",
+    "rcsb": null,
+    "finding": "RCSB gives the PubMed ID of this paper but no DOI. The PubMed record for that ID lists the DOI shown here.",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/14990485/"
+  },
+  {
+    "id": "4APD",
+    "field": "depositors",
+    "atlas": "D.B. Steensgaard; J.K. Thomsen; H. Strauss; M. Normann; S. Ludvigsen",
+    "rcsb": "S. Ludvigsen; D.B. Steensgaard; J.K. Thomsen; H. Strauss; M. Normann",
+    "finding": "The same five people in a different order. The atlas follows the author order of the unpublished primary citation. RCSB’s deposition author list and the metadata of the deposition DOI put S. Ludvigsen first.",
+    "source": "https://www.rcsb.org/structure/4APD"
+  },
+  {
+    "id": "6LMK",
+    "field": "title",
+    "atlas": "Structural basis of Gs and Gi recognition by the human glucagon receptor.",
+    "rcsb": "Structural basis of Gsand Girecognition by the human glucagon receptor.",
+    "finding": "RCSB’s title has lost the spaces after the two G protein names. PubMed prints them as G(s) and G(i), with the spaces. The DOI, PMID, journal, year and authors agree.",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/32193322/"
+  }
+]

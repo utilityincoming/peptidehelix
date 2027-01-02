@@ -21,6 +21,7 @@ Astro (static) + TypeScript + Tailwind, deployed on Vercel.
 | `npm run check:meta` | Titles and descriptions of the built pages: length, presence, no repeats (needs `dist/`) |
 | `npm run build` | Runs `check:data` and `lint:scope`, builds, then scope-lints the generated HTML |
 | `npm run serve:dist` | Serve `dist/` with the `vercel.json` headers (CSP) for local testing (port: `npm run serve:dist -- 5000`) |
+| `npx tsx scripts/fetch-pdb-citations.ts` | Store RCSB's citation metadata for every PDB entry; `--check` reports changes and writes nothing |
 | `npx tsx scripts/fetch-structures.ts` | Re-extract PDB chains into `public/structures/` after data changes |
 
 ## Layout
