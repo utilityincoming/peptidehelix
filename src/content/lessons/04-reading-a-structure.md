@@ -26,7 +26,7 @@ sources:
     doi: 10.1126/science.aaz5346
   - citation: "Wlodawer A, Minor W, Dauter Z, Jaskolski M. Protein crystallography for non-crystallographers, or how to get the best (but not more) from published macromolecular structures. FEBS J 2008;275:1–21."
     doi: 10.1111/j.1742-4658.2007.06178.x
-  - citation: "Steensgaard DB, Thomsen JK, Strauss H, Normann M, Ludvigsen S. Liraglutide. PDB entry 4APD."
+  - citation: "Ludvigsen S, Steensgaard DB, Thomsen JK, Strauss H, Normann M. Liraglutide. PDB entry 4APD."
     doi: 10.2210/pdb4APD/pdb
   - citation: "Zhao F, et al. Structural insights into multiplexed pharmacological actions of tirzepatide and peptide 20 at the GIP, GLP-1 or glucagon receptors. Nat Commun 2022;13:1057."
     doi: 10.1038/s41467-022-28683-0
