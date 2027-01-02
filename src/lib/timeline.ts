@@ -14,6 +14,12 @@ const release = z.strictObject({
     year: z.number().int().min(1900).max(new Date().getUTCFullYear()),
     doi: z.string().regex(/^10\.\d{4,9}\/[^\s?#]+$/),
   }).nullable(),
+  deposition: z.strictObject({
+    title: z.string().min(1),
+    authors: z.array(z.string().min(1)).min(1),
+    year: z.number().int().min(1900).max(new Date().getUTCFullYear()),
+    doi: z.string().regex(/^10\.\d{4,9}\/[^\s?#]+$/),
+  }).optional(),
 });
 
 export type TimelineMember = { slug: string; name: string; pdb: PdbEvidence; doi?: string };
