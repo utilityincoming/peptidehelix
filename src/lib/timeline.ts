@@ -41,6 +41,18 @@ export function timelineEntries(members: TimelineMember[], source: unknown = rel
   const seen = new Set<string>();
   const entries = rows.map(row => {
     if (seen.has(row.id)) throw new Error('Duplicate PDB release: ' + row.id);
+    if (row.deposition) {
+      if (row.publication) {
+        throw new Error('PDB ' + row.id + ' · deposition metadata must remain separate from primary publication metadata');
+      }
+      if (row.deposition.year !== Number(row.release.slice(0, 4))) {
+        throw new Error('PDB ' + row.id + ' · deposition year must match the archive release year');
+      }
+      const expectedDoi = '10.2210/pdb' + row.id.toLowerCase() + '/pdb';
+      if (row.deposition.doi.toLowerCase() !== expectedDoi) {
+        throw new Error('PDB ' + row.id + ' · deposition DOI must identify this exact PDB entry');
+      }
+    }
     seen.add(row.id);
     const matches = members.filter(m => m.pdb.id === row.id);
     if (!matches.length) throw new Error('No atlas record for PDB release: ' + row.id);
