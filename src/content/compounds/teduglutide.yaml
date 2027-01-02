@@ -4,8 +4,10 @@ description: "A 33-residue GLP-2 analog with a Gly2 substitution. No structure; 
 aliases: ["[Gly2]GLP-2", ALX-0600]
 class: GLP-2 analog
 sequence: HGDGSFSDEMNTILDNLAARDFINWLIQTKITD
-lastUpdated: "2026-12-23"
+lastUpdated: "2027-01-01"
 changes:
+  - date: "2027-01-01"
+    note: "Rechecked RCSB for a teduglutide structure; hits remain native GLP-2 entries."
   - date: "2026-12-23"
     note: "Added cited notes on origin, modifications, pharmacology and status."
   - date: "2026-12-23"
@@ -51,8 +53,9 @@ family: glp-2
 structure:
   source: none
   note: >-
-    No PDB entry contains this sequence: an RCSB sequence search (≥95% identity, 2026-12-09)
-    returns only native GLP-2 entries (2L63, 2L64, 7D68), and no predicted model is published on this site.
+    No PDB entry contains this sequence: an RCSB sequence search (≥95% identity, 2027-01-01)
+    returns only native GLP-2 entries (2L63, 2L64, 7D68). Full-text searches for "teduglutide",
+    "ALX-0600" and "[Gly2]GLP-2" return no entry, and an exact sequence-motif search returns no hit.
 helix:
   relevant: true
   note: No experimental structure of teduglutide; native GLP-2 is helical (Ala2–Thr29) in PDB 7D68.

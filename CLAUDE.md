@@ -74,7 +74,7 @@ ask only if the amendment would relax the out-of-scope tier.
   licence covers them. The code is MIT (`LICENSE`); keep the two apart.
 
 ## Design
-- Primary routes: `/atlas`, `/compare`, `/atlas#structures`, `/methodology`. Everything else is reached from them.
+- Primary routes: `/atlas`, `/compare`, `/atlas#structures`, `/methodology`. The homepage also leads to `/discovery`, `/literature`, `/atlas/evidence`, `/atlas/timeline` and `/learn`.
 - Neutral surfaces and 1px rules. No gradients, storefront badges or marketing copy.
 - Monospace only for sequences, masses, formulas, identifiers (CAS, PubChem, DOI), code and commit hashes.
   In record notes, also for every number and residue position. The notes are set in the serif face.

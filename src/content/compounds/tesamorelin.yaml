@@ -4,8 +4,10 @@ description: "A 44-residue GHRH analog acylated at the N-terminus. No structure 
 aliases: [TH9507, "TH-9507"]
 class: GHRH analog (N-terminally acylated GHRH(1-44))
 sequence: YADAIFTNSYRKVLGQLSARKLLQDIMSRQQGESNQERGARARL
-lastUpdated: "2026-12-24"
+lastUpdated: "2027-01-01"
 changes:
+  - date: "2027-01-01"
+    note: "Rechecked RCSB for a tesamorelin structure; native GHRH entries remain the closest hits."
   - date: "2026-12-24"
     note: "Added a source for the effect of the hexenoyl group."
   - date: "2026-12-23"
@@ -56,7 +58,10 @@ plate: 4
 family: ghrh
 structure:
   source: none
-  note: No PDB entry found by RCSB full-text search for "tesamorelin" (2026-12-08).
+  note: >-
+    No PDB entry found by RCSB full-text search for "tesamorelin", "TH9507" or "TH-9507"
+    (2027-01-01). A sequence search at ≥95% identity returns native GHRH entries 7CZ5 and 7V9M,
+    which lack the N-terminal hexenoyl group.
 helix:
   relevant: true
   note: No experimental structure of tesamorelin; its GHRH backbone is helical (Ala2-Ser28) in PDB 7CZ5.

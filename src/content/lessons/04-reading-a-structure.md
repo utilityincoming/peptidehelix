@@ -42,20 +42,20 @@ Every record states what kind of structure it has. There are four labels.
 
 | Label | Records | What it tells you |
 | --- | --- | --- |
-| Experimental | 30 | Coordinates measured by experiment, with a PDB code |
+| Experimental | 31 | Coordinates measured by experiment, with a PDB code |
 | Predicted | 0 | A computed model, named with its method and confidence |
 | Sequence only | 19 | No matching chain was verified in the PDB links of the precursor's UniProt entry |
-| No structure available | 8 | This site has no experimental coordinates to show, and publishes no prediction |
+| No structure available | 7 | This site has no experimental coordinates to show, and publishes no prediction |
 
 The last two describe what this site could find and show, not the molecule. [Tesamorelin](/compounds/tesamorelin) reads "No structure available" because a search of the PDB by name found no entry. That doesn't mean the peptide has no shape.
 
 ## How it was measured
 
-The 30 experimental structures here come from three methods.
+The 31 experimental structures here come from three methods.
 
 | Method | Records | What to look for |
 | --- | --- | --- |
-| Cryo-electron microscopy | 18 | A resolution in ångströms, and what the peptide is bound to |
+| Cryo-electron microscopy | 19 | A resolution in ångströms, and what the peptide is bound to |
 | Solution NMR | 8 | A set of models, and the solvent |
 | X-ray diffraction | 4 | A resolution in ångströms, and what was crystallised |
 
@@ -69,7 +69,7 @@ Now the figure that opens this lesson. Chain P of [PDB 9N0E](https://doi.org/10.
 
 Those ten were in the sample. They are missing from the picture. The usual suspect is movement: when part of a chain takes many positions, its signal is smeared across all of them and can sink into the noise. The crystallography guide describes this for crystals. The oxyntomodulin entry gives no reason of its own, and it has no published paper yet.
 
-This is common. In 12 of the 30 experimental records, the model has fewer residues than the sequence on the page. So count before you interpret. A short model is not a short peptide.
+This is common. In 12 of the 31 experimental records, the model has fewer residues than the sequence on the page. So count before you interpret. A short model is not a short peptide.
 
 ## Detail is not completeness
 
