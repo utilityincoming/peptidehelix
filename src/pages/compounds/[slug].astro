@@ -36,6 +36,7 @@ import HistoryBlock from '../../components/HistoryBlock.astro';
 import { trialsFor } from '../../lib/trials';
 import { DATA_LICENSE, SITE_NAME } from '../../lib/seo/site';
 import { citationDownloads, numberReferences } from '../../lib/references';
+import GHKCoordination from '../../components/GHKCoordination.astro';
 
 export async function getStaticPaths() {
   const all = await allCompounds();
@@ -132,6 +133,8 @@ const embedCode = `<iframe src="${embedUrl}" title="${c.name.replace(/"/g, '&quo
     )}
     </div>
 
+    {slug === 'ghk-cu' && <GHKCoordination />}
+
     <div class="record-layout">
     <div class="record-key">
       <QuickSpecs c={c} d={d} slug={slug} refs={refs} />
@@ -142,6 +145,7 @@ const embedCode = `<iframe src="${embedUrl}" title="${c.name.replace(/"/g, '&quo
       <ul>
         <li><a href="#seq-h">Sequence</a></li>
         <li><a href="#props-h">Properties</a></li>
+        {slug === 'ghk-cu' && <li><a href="#coordination-h">Coordination</a></li>}
         <li><a href="#struct-h">Structure</a></li>
         {showWheel && <li><a href="#wheel-h">Wheel</a></li>}
         <li><a href="#why-h">Notes</a></li>
@@ -193,6 +197,7 @@ const embedCode = `<iframe src="${embedUrl}" title="${c.name.replace(/"/g, '&quo
       <section aria-labelledby="charge-h">
         <h2 id="charge-h">Net charge vs pH</h2>
         <ChargeChart tokens={d.tokens} charge={d.charge} pI={pI} id="charge" />
+        {slug === 'ghk-cu' && <p class="note">Scope limitation: this Henderson–Hasselbalch curve models the GHK peptide backbone and side chains only. It does not calculate the net charge, copper coordination, or ligand exchange of the anionic Cu(II) complex.</p>}
         <LessonLink lesson="05" />
       </section>
     </div>
