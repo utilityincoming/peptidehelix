@@ -64,6 +64,10 @@ ask only if the amendment would relax the out-of-scope tier.
 - Structures carry a provenance label: "Experimental (PDB xxxx)", "Predicted (model, confidence)" or
   "No structure available". Never present a predicted model as experimental. If a deposited
   structure differs from the compound (missing side chain, different terminus), say so in `note`.
+- `src/lib/citation-audit.ts` compares `publications.json` and `pdb-releases.json` with RCSB's metadata, stored in
+  `pdb-citations.json` by script and never edited by hand. A difference fails the build until `citation-discrepancies.json`
+  records both values, a finding and its source. Record it there; never change a value silently to match. An entry RCSB lists
+  as "To be published" keeps a deposition record, never a publication.
 
 - Family titles are the bare label ("GHRH", not "GHRH peptides"). `src/lib/rules.ts` lists every rule
   that fails the build; `/methodology` runs each one on a broken copy of a record and prints the output.
@@ -121,6 +125,7 @@ ask only if the amendment would relax the out-of-scope tier.
 | `npm run check:meta` | Titles and descriptions of the built pages: length, presence, no repeats (needs `dist/`) |
 | `npm run build` | Runs `check:data` and `lint:scope`, builds, then scope-lints the generated HTML |
 | `npm run serve:dist` | Serve `dist/` with the `vercel.json` headers (CSP) for local testing (port: `npm run serve:dist -- 5000`) |
+| `npx tsx scripts/fetch-pdb-citations.ts` | Store RCSB's citation metadata for every PDB entry; `--check` reports changes and writes nothing |
 | `npx tsx scripts/fetch-structures.ts` | Re-extract PDB chains into `public/structures/` after data changes |
 
 ## Adding a compound
@@ -130,5 +135,5 @@ ask only if the amendment would relax the out-of-scope tier.
    every modified position is covered in order, and a PDB model that differs from the compound needs a `structureCaveat`.
    A sequence-only record has `readInstead` in place of `receptor`. `references` is the length of the reference list.
 3. If it has a PDB structure, run `npx tsx scripts/fetch-structures.ts` and commit the new file in
-   `public/structures/`.
+   `public/structures/`. A new PDB entry also needs `npx tsx scripts/fetch-pdb-citations.ts`.
 4. `npm run build` must pass.

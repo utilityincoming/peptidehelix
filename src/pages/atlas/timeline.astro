@@ -1,4 +1,5 @@
 ---
+import { auditCitations } from '../../lib/citation-audit';
 import { paperHref } from '../../lib/paper-links';
 import Base from '../../layouts/Base.astro';
 import { allCompounds } from '../../lib/compounds';
@@ -19,6 +20,7 @@ const list = {
     '@type': 'ListItem', position: i + 1, name: 'PDB ' + id, url: pdb.url,
   })),
 };
+const checked = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(auditCitations().checked));
 const date = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZone: 'UTC' });
 const symbols = { nmr: '▲', xray: '◆', em: '■' };
 ---
@@ -103,7 +105,7 @@ const symbols = { nmr: '▲', xray: '◆', em: '■' };
         </div>
       </section>)}
     </div>
-    <p class="timeline-note">Release dates and primary citations were checked against the <a href="https://www.rcsb.org/">RCSB Protein Data Bank</a> on 1 January 2027. This timeline covers the structures selected for the <a href="/atlas#structures">compound atlas</a>.</p>
+    <p class="timeline-note">Release dates and primary citations were checked against the <a href="https://www.rcsb.org/">RCSB Protein Data Bank</a> on {checked}. This timeline covers the structures selected for the <a href="/atlas#structures">compound atlas</a>.</p>
   </div>
 </Base>
 <script>

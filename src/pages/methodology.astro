@@ -66,6 +66,8 @@ const stages = [
     <section aria-labelledby="limits-h" id="provenance">
       <h2 id="limits-h">What the checks do not cover</h2>
       <p>The build confirms that all {coverage.claims} stated values have a citation, and that all {coverage.citations} citations are well formed and link to the identifier they print. It does not open the source or confirm that the source says what the record says. That step is done by hand when a record is written: the value is read from the source, and what was read is kept in the citation note.</p>
+      <p>Structures have one further check. The DOI, PMID, title, journal, year and authors given for each PDB entry's paper are compared with a stored copy of RCSB's own metadata.
+        A difference stops the build unless it is recorded with both values and a source. The <a href="/literature#audit-h">citation audit</a> lists the recorded ones.</p>
       <p>A value that cannot be cited is left out and listed under known data gaps.</p>
     </section>
 
