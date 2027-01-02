@@ -100,7 +100,7 @@ const list = {
     </div>
     <footer>
       <h2>PDB entries without a linked primary publication</h2>
-      <p>These entries have a citable PDB deposition record, but the archive does not currently list a separate journal article as their primary citation. A PDB DOI identifies the deposited structure; it is not a substitute for an unpublished paper.</p>
+      <p>These entries have a citable PDB deposition record, but the archive does not currently list a separate journal article as their primary citation. A PDB DOI identifies the archived coordinate record; it is not a substitute for an unpublished paper.</p>
       {unlisted.map(({ id, release, deposition }) => <article class="deposition-record">
         <div><a class="font-mono" href={'/atlas/timeline#pdb-' + id}>PDB {id}</a><p>{deposition?.title ?? 'Structure record'}</p></div>
         <div>{deposition && <><p>{deposition.authors.join(' · ')} · released {release}</p><a href={'https://doi.org/' + deposition.doi}>PDB deposition DOI {deposition.doi}</a></>}</div>
