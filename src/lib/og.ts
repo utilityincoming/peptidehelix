@@ -8,10 +8,10 @@ import { ribbonLayout, RIBBON, VIEW_W, VIEW_H } from './backbone';
 import { CLASS_INFO } from './ui/residue-class';
 
 const require = createRequire(import.meta.url);
-const inter = (w: number) => readFileSync(require.resolve(`@fontsource/inter/files/inter-latin-${w}-normal.woff`));
+const inter = (w: number) => readFileSync(require.resolve(`@fontsource/inter/files/inter-latin-${w}-normal.woff2`));
 const serif = (w: number, s: 'normal' | 'italic' = 'normal') =>
-  readFileSync(require.resolve(`@fontsource/source-serif-4/files/source-serif-4-latin-${w}-${s}.woff`));
-const mono = (w: number) => readFileSync(require.resolve(`@fontsource/jetbrains-mono/files/jetbrains-mono-latin-${w}-normal.woff`));
+  readFileSync(require.resolve(`@fontsource/source-serif-4/files/source-serif-4-latin-${w}-${s}.woff2`));
+const mono = (w: number) => readFileSync(require.resolve(`@fontsource/jetbrains-mono/files/jetbrains-mono-latin-${w}-normal.woff2`));
 
 const FONTS = [
   { name: 'Inter', data: inter(400), weight: 400 as const, style: 'normal' as const },
