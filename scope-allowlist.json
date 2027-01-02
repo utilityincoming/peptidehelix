@@ -22,5 +22,23 @@
     "term": "certificate of analysis",
     "match": "as written on the certificate of analysis",
     "justification": "Mass-check tool tells users where to read a mass; not a commerce claim."
+  },
+  {
+    "file": "dist/mass-check.html",
+    "term": "certificate of analysis",
+    "match": "certificate of analysis",
+    "justification": "The mass-check utility explains how to compare a calculated mass with the wording on a supplied document; informational terminology only, not a product claim."
+  },
+  {
+    "file": "dist/compounds/liraglutide.html",
+    "term": "route",
+    "match": "subcutaneous administration",
+    "justification": "Quoted half-life condition in the cited FDA label; pharmacokinetic context, not an administration instruction."
+  },
+  {
+    "file": "dist/analogs/glp-1.html",
+    "term": "route",
+    "match": "subcutaneous administration",
+    "justification": "Generated GLP-1 analog page repeats the cited liraglutide half-life condition; pharmacokinetic context, not an administration instruction."
   }
 ]
