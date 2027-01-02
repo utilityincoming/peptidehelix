@@ -1,0 +1,65 @@
+---
+/**
+ * Schematic overview of the GHK-Cu donor set.
+ * This is an explanatory diagram, not a coordinate-derived structure or geometry claim.
+ */
+---
+<section class="coordination" aria-labelledby="ghk-coordination-title" id="coordination-h">
+  <div class="intro">
+    <p class="eyebrow">Molecular identity · Cu(II)</p>
+    <h2 id="ghk-coordination-title">Copper coordination architecture</h2>
+    <p>GHK-Cu is a metallopeptide: one Cu(II) centre is coordinated by three nitrogen donors from the GHK tripeptide. The fourth equatorial position is comparatively labile and can accommodate an oxygen donor or another ligand.</p>
+  </div>
+  <figure>
+    <svg viewBox="0 0 680 270" role="img" aria-labelledby="ghk-cu-svg-title ghk-cu-svg-desc">
+      <title id="ghk-cu-svg-title">Schematic donor set in the GHK-Cu complex</title>
+      <desc id="ghk-cu-svg-desc">A central Cu(II) centre is connected to three nitrogen donor labels: the N-terminal amine, a deprotonated backbone amide, and the histidine imidazole. A dashed connection marks a comparatively labile fourth equatorial position for an oxygen donor or another ligand. The drawing does not specify bond angles or coordination geometry.</desc>
+      <g fill="none" stroke="var(--color-rule)" stroke-width="2">
+        <path d="M295 112 L182 65" />
+        <path d="M295 158 L182 205" />
+        <path d="M385 112 L498 65" />
+        <path d="M385 158 L498 205" stroke="var(--color-signal)" stroke-dasharray="7 7" />
+      </g>
+      <circle cx="340" cy="135" r="48" fill="var(--color-signal-soft)" stroke="var(--color-signal)" stroke-width="2"/>
+      <text x="340" y="130" text-anchor="middle" fill="var(--color-ink)" font-size="19" font-weight="600">Cu</text>
+      <text x="340" y="151" text-anchor="middle" fill="var(--color-muted)" font-size="13">II</text>
+      {[
+        {x:150,y:65,label:'N',sub:'N-terminal amine'},
+        {x:150,y:205,label:'N',sub:'Deprotonated amide'},
+        {x:530,y:65,label:'N',sub:'His2 imidazole'},
+        {x:530,y:205,label:'O / L',sub:'Labile ligand site'},
+      ].map((p) => (
+        <g>
+          <circle cx={p.x} cy={p.y} r="23" fill="var(--color-surface)" stroke={p.label === 'O / L' ? 'var(--color-signal)' : 'var(--color-accent)'} stroke-width="2"/>
+          <text x={p.x} y={p.y + 6} text-anchor="middle" fill="var(--color-ink)" font-size={p.label === 'O / L' ? '11' : '18'} font-weight="600">{p.label}</text>
+          <text x={p.x} y={p.y + (p.y < 100 ? -34 : 48)} text-anchor="middle" fill="var(--color-ink)" font-size="13">{p.sub}</text>
+        </g>
+      ))}
+      <text x="340" y="252" text-anchor="middle" fill="var(--color-muted)" font-size="11">SCHEMATIC DONOR MAP · NOT TO SCALE</text>
+    </svg>
+    <figcaption>Three nitrogen donors are identified in the cited solution-state description. The fourth position is shown as labile; no fixed fourth ligand or bond angle is implied.</figcaption>
+  </figure>
+  <div class="facts">
+    <div><span>Complex</span><strong>1:1 Cu(II)–GHK</strong></div>
+    <div><span>Donor set</span><strong>3 nitrogen donors</strong></div>
+    <div><span>Fourth position</span><strong>Labile / exchangeable</strong></div>
+  </div>
+  <p class="caveat">The diagram explains the reported donor set; it is not an experimental structure, does not assert square-planar geometry, and does not depict a single immutable species in biological fluids. The cited review describes a dimer in the crystal and predominantly monomeric 1:1 complex in solution.</p>
+</section>
+
+<style>
+  .coordination { margin: 2rem 0; padding: clamp(1rem, 3vw, 1.75rem); border: 1px solid var(--color-rule); background: var(--color-surface); }
+  .intro { max-width: 70ch; }
+  .eyebrow { margin: 0 0 .35rem; color: var(--color-signal); font: 600 .72rem/1.4 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
+  h2 { margin: 0 0 .65rem; font: 400 clamp(1.45rem, 3vw, 2rem)/1.15 var(--font-serif); }
+  figure { margin: 1.25rem 0 .5rem; padding: .75rem; border: 1px solid var(--color-rule); background: var(--color-bg); }
+  svg { display: block; width: 100%; height: auto; max-height: 270px; }
+  figcaption, .caveat { color: var(--color-muted); font-size: .82rem; line-height: 1.55; }
+  .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .65rem; margin: 1rem 0; }
+  .facts div { padding: .75rem; border-top: 2px solid var(--color-accent); background: var(--color-bg); }
+  .facts span, .facts strong { display: block; }
+  .facts span { color: var(--color-muted); font: .68rem/1.4 var(--font-mono); text-transform: uppercase; }
+  .facts strong { margin-top: .25rem; font-size: .9rem; font-weight: 600; }
+  .caveat { margin: .75rem 0 0; }
+  @media (max-width: 560px) { .facts { grid-template-columns: 1fr; } figure { padding: .25rem; } }
+</style>
