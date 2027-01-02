@@ -1,6 +1,6 @@
 name: GHK-Cu
-title: "GHK-Cu — copper coordination and molecular identity | PeptideHelix"
-description: "A cited molecular record of the GHK-Cu metallopeptide: copper(II) donor chemistry, molecular composition, computed peptide properties, and unresolved structural limits."
+title: "GHK-Cu — copper complex | PeptideHelix"
+description: "A cited molecular record of GHK-Cu: copper(II) donor chemistry, molecular composition, peptide properties, and limits of the available structural evidence."
 aliases: [Copper tripeptide-1, "Gly-His-Lys copper(II)", "GHK-Cu(II)"]
 class: Metallopeptide (copper(II) tripeptide complex)
 sequence: GHK
