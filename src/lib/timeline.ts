@@ -5,7 +5,7 @@ import { tokenize } from './chem/parse';
 import type { Compound } from './schema';
 import { paperForPdb } from './literature';
 
-// RCSB entry pages, checked 2027-01-01. Read "Released" and the primary citation's
+// Compared with RCSB's metadata by citation-audit.ts. Read "Released" and the primary citation's
 // journal year and DOI. Null means the entry lists "To be published".
 const release = z.strictObject({
   id: z.string().regex(/^[0-9][A-Z0-9]{3}$/),

@@ -3,7 +3,7 @@ import { z } from 'zod';
 import publications from './publications.json';
 import releases from './pdb-releases.json';
 
-// RCSB entry pages → Literature, checked 1 January 2027.
+// Compared with RCSB's primary citations by citation-audit.ts.
 // Keep years and PDB associations in the timeline's single release table.
 const field = z.string().trim().min(1);
 const article = z.strictObject({

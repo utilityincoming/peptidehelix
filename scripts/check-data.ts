@@ -7,6 +7,7 @@ import { join, basename } from 'node:path';
 import { parse } from 'yaml';
 import { dateOnly, lastModified } from '../src/lib/seo/lastmod';
 import { literature } from '../src/lib/literature';
+import { auditCitations } from '../src/lib/citation-audit';
 import { timelineEntries, timelineMembers } from '../src/lib/timeline';
 import { checkDataset } from '../src/lib/integrity';
 import { derive, structureFile } from '../src/lib/compound';
@@ -57,6 +58,9 @@ try {
   const missing = entries.filter(e => !e.publication).map(e => e.id);
   console.log('Structural literature: ' + papers.length + ' papers across ' + entries.length
     + ' PDB entries. Unlisted primary papers: ' + (missing.join(', ') || 'none'));
+  const audit = auditCitations();
+  console.log('Citation audit: ' + audit.results.length + ' PDB entries against RCSB metadata of ' + audit.checked
+    + '. Recorded discrepancies: ' + (audit.discrepancies.map(d => d.id + ' ' + d.field).join(', ') || 'none'));
 } catch (error) {
   report.errors.push({ slug: 'structural literature', message: String(error) });
 }
