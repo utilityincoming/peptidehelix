@@ -160,5 +160,5 @@ const list = {
   .tools .control { display: block; width: 100%; margin-top: .3rem; }
   .actions, [data-actions]:not([hidden]) { display: flex; gap: .75rem; flex-wrap: wrap; align-items: center; margin: .8rem 0; }
   [aria-pressed=true] { background: var(--color-accent); color: white; }
-  @media (max-width: 44rem) { article, .tools, .audit-list article:not([hidden]) { grid-template-columns: minmax(0, 1fr); gap: .6rem; } }
+  @media (max-width: 44rem) { article:not([hidden]), .tools { grid-template-columns: minmax(0, 1fr); gap: .6rem; } }
 </style>

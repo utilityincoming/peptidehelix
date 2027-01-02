@@ -8,14 +8,6 @@
     "source": "https://pubmed.ncbi.nlm.nih.gov/14990485/"
   },
   {
-    "id": "4APD",
-    "field": "depositors",
-    "atlas": "D.B. Steensgaard; J.K. Thomsen; H. Strauss; M. Normann; S. Ludvigsen",
-    "rcsb": "S. Ludvigsen; D.B. Steensgaard; J.K. Thomsen; H. Strauss; M. Normann",
-    "finding": "The same five people in a different order. The atlas follows the author order of the unpublished primary citation. RCSB’s deposition author list and the metadata of the deposition DOI put S. Ludvigsen first.",
-    "source": "https://www.rcsb.org/structure/4APD"
-  },
-  {
     "id": "6LMK",
     "field": "title",
     "atlas": "Structural basis of Gs and Gi recognition by the human glucagon receptor.",
