@@ -11,7 +11,9 @@ const article = z.strictObject({
   pmid: z.string().regex(/^[1-9]\d{0,7}$/).nullable(),
 });
 
-export function literature(source: unknown = publications, rows = releases) {
+type ReleaseRow = { id: string; publication: { year: number; doi: string } | null };
+
+export function literature(source: unknown = publications, rows: ReleaseRow[] = releases) {
   const seen = new Set<string>();
   const pmids = new Map<string, string>();
   const papers = z.array(article).parse(source).map(paper => {
