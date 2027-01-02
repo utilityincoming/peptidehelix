@@ -1,11 +1,13 @@
 name: GHK-Cu
-title: "GHK-Cu — sequence and cited properties | PeptideHelix"
-description: "A copper(II) tripeptide complex. Peptide-only mass and ionization curve, coordination geometry left unasserted, no structure. Formula C14H21CuN6O4."
+title: "GHK-Cu — copper coordination and molecular identity | PeptideHelix"
+description: "A cited molecular record of the GHK-Cu metallopeptide: copper(II) donor chemistry, molecular composition, computed peptide properties, and unresolved structural limits."
 aliases: [Copper tripeptide-1, "Gly-His-Lys copper(II)", "GHK-Cu(II)"]
 class: Metallopeptide (copper(II) tripeptide complex)
 sequence: GHK
-lastUpdated: "2026-12-23"
+lastUpdated: "2027-01-01"
 changes:
+  - date: "2027-01-01"
+    note: "Added a donor-set schematic and clarified peptide-only charge calculations."
   - date: "2026-12-23"
     note: "Added cited notes on origin, modifications, pharmacology and status."
   - date: "2026-12-23"
@@ -90,14 +92,15 @@ references:
     id: 10.3390/pharmaceutics18091077
     url: https://doi.org/10.3390/pharmaceutics18091077
 summary: >-
-  GHK-Cu is the 1:1 copper(II) complex of the tripeptide Gly-His-Lys. Copper is coordinated by the
-  N-terminal amine nitrogen, a deprotonated amide nitrogen and the His2 imidazole nitrogen. The
-  neutral-atom formula is C14H21CuN6O4.
+  GHK-Cu is the 1:1 copper(II) complex of the tripeptide Gly-His-Lys. In the cited solution-state
+  description, Cu(II) is coordinated by the N-terminal amine nitrogen, a deprotonated backbone amide
+  nitrogen and the His2 imidazole nitrogen. A fourth equatorial position is comparatively labile.
+  The neutral-atom formula is C14H21CuN6O4; PubChem records the complex ion with a -1 charge.
 todos:
   - >-
     Coordination geometry is not asserted; the cited review names an equatorial three-nitrogen donor
     set and a labile fourth position but does not state "square-planar" in the text that was read.
-  - The complex is anionic (C14H21CuN6O4-, charge -1); the site models the neutral-atom formula and the peptide-only ionization curve, which does not represent the metal centre.
+  - The complex is anionic (C14H21CuN6O4-, charge -1); the displayed pI and charge curve are peptide-backbone estimates and do not represent the metal centre or ligand exchange.
   - No self-hostable experimental structure; a CSD crystal structure exists but its coordinates are not redistributed.
   - "No receptor target is recorded. PMID 8545239 reports that Gly-His-Lys interacts with angiotensin II AT1 receptors, but it does not describe the copper complex."
   - "No half-life for the copper complex was found."
